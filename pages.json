@@ -5,15 +5,25 @@
   "pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
     // H5因为可以输入浏览器地址，导致首次进入的页面路由不一定是所设置的首页，所以在H5在App.vue和init.vue中做了处理，强制跳转到init中处理完所有初始化业务再跳回与首次进入时对应的路由
     {
+          "path" : "pages/login/login",
+          "style" :                                                                                    
+          {
+              "navigationBarTitleText": "ss",
+              "enablePullDownRefresh": false
+          }
+          
+      },
+	{
       "path": "pages/index/index"
     }
-  ],
+      
+    ],
   "globalStyle": {
     "navigationStyle": "custom",
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "sgu-labor",
     "navigationBarBackgroundColor": "#F8F8F8",
-    "backgroundColor": "#F8F8F8",
+    "backgroundColor": "#b763ff",
     "pageOrientation": "portrait", // 固定为竖屏显示
     "app-plus": {
       "bounce": "none"
