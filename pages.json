@@ -21,7 +21,7 @@
   "globalStyle": {
     "navigationStyle": "custom",
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "sgu-labor",
+    "navigationBarTitleText": "SGU-Labor",
     "navigationBarBackgroundColor": "#F8F8F8",
     "backgroundColor": "#b763ff",
     "pageOrientation": "portrait", // 固定为竖屏显示
