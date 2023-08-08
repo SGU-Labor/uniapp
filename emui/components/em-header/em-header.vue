@@ -3,28 +3,19 @@
     <view class="em-header-bg-wrap" :style="[{'opacity': styles.wrap['opacity']}]">
       <view class="em-header-bg" :style="[{'background-color': styles.wrap['background-color']}]"></view>
     </view>
+	
     <view class="em-header" :style="[{'padding-top': styles.wrap['padding-top'], 'padding-bottom': styles.wrap['padding-bottom']}]">
       <view class="em-header-content" :style="[styles.content]">
         <text class="em-header-title" :style="[styles.title]">{{title}}</text>
         <view class="em-header-left">
-          <view class="em-header-btn em-header-left-btn" v-for="(x, xi) in leftBtns" :key="xi" :class="[x.name]" :ref="x.name" :style="[x.styles.btn]" @click="clickBtn('left', xi)">
+			<view class="em-header-btn em-header-left-btn" style="position: absolute;margin: 0;margin-top:18px; column;justify-content: center;align-items: center;height: 52px;"   @click="avatarBtn">
+						  <image src="https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/shuijiao.jpg" alt="" style="width: 32px;border-radius: 32px;" mode="scaleToFill" >
+							 <text>{{userinfo.name}}</text>  
+			  <!-- <em-icon class="em-header-btn-icon" :unicode="leftbtn.iconUnicode" :name="leftbtn.iconName"></em-icon> -->
+			</view>
+         <!-- <view class="em-header-btn em-header-left-btn" v-for="(x, xi) in leftBtns" :key="xi" :class="[x.name]" :ref="x.name" :style="[x.styles.btn]" @click="clickBtn('left', xi)">
             <em-icon class="em-header-btn-icon" :unicode="x.iconUnicode" :style="[x.styles.icon]"></em-icon>
-          </view>
-          <slot name="left"></slot>
-          <!-- #ifdef MP-WEIXIN -->
-          <view class="em-header-btn em-header-left-btn" v-for="(x, xi) in rightBtns" :key="xi" :class="[x.name]" :ref="x.name" :style="[x.styles.btn]" @click="clickBtn('right', xi)">
-            <em-icon class="em-header-btn-icon" :unicode="x.iconUnicode" :style="[x.styles.icon]"></em-icon>
-          </view>
-          <slot name="right"></slot>
-          <!-- #endif -->
-        </view>
-        <view class="em-header-right">
-          <!-- #ifndef MP-WEIXIN -->
-          <view class="em-header-btn em-header-right-btn" v-for="(x, xi) in rightBtns" :key="xi" :class="[x.name]" :ref="x.name" :style="[x.styles.btn]" @click="clickBtn('right', xi)">
-            <em-icon class="em-header-btn-icon" :unicode="x.iconUnicode" :style="[x.styles.icon]"></em-icon>
-          </view>
-          <slot name="right"></slot>
-          <!-- #endif -->
+          </view> -->
         </view>
       </view>
     </view>
@@ -51,7 +42,7 @@
 
     return systemInfo
   })()
-
+import { mapMutations } from 'vuex'
   export default {
     name: 'em-header',
     props: {
@@ -88,7 +79,11 @@
             'color': '#292929',
             'opacity': '1'
           }
-        }
+        },
+		userinfo:{
+			name:"hh",
+			avatarimg:""
+		},
       }
     },
     watch: {
@@ -101,18 +96,28 @@
               this.styles[key] = Object.assign(style, emStyle)
             }
           })
+		  this.saveContop(`${systemInfo.headerStyle.height+systemInfo.headerStyle.paddingTop+systemInfo.headerStyle.paddingBottom}px`)
         },
         immediate: true,
         deep: true
       }
     },
+	computed:{
+		
+　　
+	},
     methods: {
+		...mapMutations(["saveContop"]),
       clickBtn(position, index) {
         this.$emit('clickBtn', {
           position,
           index
         })
-      }
+      },
+	  //更改图片
+	  avatarBtn(){
+	  		  console.log("图片")
+	  }
     }
   }
 </script>
@@ -201,16 +206,6 @@
     align-items: center;
   }
 
-  .em-header-right {
-    position: absolute;
-    right: 0;
-    z-index: 10;
-    flex-direction: row;
-    flex: 1;
-    justify-content: flex-end;
-    align-items: center;
-  }
-
   .em-header-btn {
     position: relative;
     justify-content: center;
@@ -220,20 +215,6 @@
     border-radius: 9px;
     /* 当前元素为overflow: hidden;时在iOS上，外层或同级元素如果是overflow: scroll;切换页面再回到页面，未显示的滚动区域的内容或暂时被高层的内容遮挡会出现被隐藏的情况 */
     /* overflow: hidden; */
-  }
-
-  .em-header-left-btn {
-    margin-right: 16px;
-    /* background-color: #F76842; */
-    transition-property: background-color;
-    transition-duration: 0.25s;
-  }
-
-  .em-header-right-btn {
-    margin-left: 16px;
-    /* background-color: #393939; */
-    transition-property: background-color;
-    transition-duration: 0.25s;
   }
 
   .em-header-btn-icon {

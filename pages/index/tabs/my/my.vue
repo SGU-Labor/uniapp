@@ -43,24 +43,6 @@
 					wrap: app.$getThemeStyle(['bg-color-1', 'shadow-1']),
 					title: app.$getThemeStyle(['color-1'])
 				}
-			},
-			headerLeftBtns() {
-				return [{
-					iconUnicode: '\uf0d1',
-					styles: {
-						btn: app.$getThemeStyle(['bg-color-103']),
-						icon: app.$getThemeStyle(['color-103'])
-					}
-				}]
-			},
-			headerRightBtns() {
-				return [{
-					iconUnicode: '\ueae5',
-					styles: {
-						btn: app.$getThemeStyle(['bg-color-104']),
-						icon: app.$getThemeStyle(['color-104'])
-					}
-				}]
 			}
 		},
 		created() {
@@ -75,17 +57,6 @@
 			},
 			hide() {
 				console.log('my on hide')
-			},
-			scroll(e) {
-				if (e.scrollBottom <= 150) {
-					this.loadmore()
-				}
-			},
-			loadmore() {
-				if (this.loadmoreState === 'loadmore') {
-					console.log('my on loadmore')
-					this.getGoodsList()
-				}
 			}
 		}
 	}
@@ -98,14 +69,5 @@
 		right: 0;
 		left: 0;
 		z-index: 101;
-	}
-
-	.scroller {
-		position: absolute;
-		top: 0;
-		right: 0;
-		bottom: 0;
-		left: 0;
-		z-index: 100;
 	}
 </style>

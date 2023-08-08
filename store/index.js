@@ -6,7 +6,8 @@ Vue.use(Vuex)
 const store = new Vuex.Store({
   state: {
     systemInfo: uni.getSystemInfoSync(),
-    currentTabName: ''
+    currentTabName: '',
+	conTop:""
   },
   actions: {
     updateSystemInfo({
@@ -37,6 +38,11 @@ const store = new Vuex.Store({
     }, tabName) {
       state.currentTabName = tabName
     }
+  },
+  mutations:{
+	  saveContop(state,num){
+		  state.conTop=num
+	  }
   }
 })
 

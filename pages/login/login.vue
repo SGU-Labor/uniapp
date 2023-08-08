@@ -1,9 +1,9 @@
 <template>
 
 		<view style="background-color: rgba(249, 249, 249, 1);padding-top: 50px;width:100%;height: 100%;">
-			<view class="" style="display: flex;width: 100%;height: 30%;justify-content: center;align-items: center;margin-bottom: 50px;">
-				<img src="https://img.js.design/assets/img/624f949579ea515d8ee63f70.png" alt="" style="width: 30%;height: 100px;margin-right: -70px;margin-top: 70px;">
-				<img src="https://img.js.design/assets/img/624f9495350985e2a9a63dfc.png" alt="" style="width: 70%;">
+			<view class="" style="display: flex;width: 100%;height: 30%;;">
+				<img src="https://img.js.design/assets/img/624f949579ea515d8ee63f70.png" alt="" style="width: 30%;height: 50%;position: relative;top: 45%;left: 24%;">
+				<img src="https://img.js.design/assets/img/624f9495350985e2a9a63dfc.png" alt="" style="width: 70%;height: 100%;">
 			</view>
 			<form @submit="login"  >
 				<view class="uni-form-item uni-column">
@@ -12,11 +12,11 @@
 					<input type="text" placeholder="请输入账号" style="width: 80%;font-size: 14px;margin-left: 5px;">
 					
 				</view>
-				<view class="uni-form-item uni-column">	
+				<view class="uni-form-item uni-column" style="position: relative;">	
 				    <em-icon style="font-size: 20px;" :name="passwordicon[0].iconName" :unicode="passwordicon[0].iconUnicode"></em-icon>
 					
 					<input :type="type" placeholder="请输入账号密码" style="width: 70%;font-size: 14px;margin-left: 5px;">
-					<view  @click="showpwt" style="width: 20%;">
+					<view  @click="showpwt" style="width: 50px;position: absolute;right: 0;">
 						<em-icon style="font-size: 20px;" :name="passwordicon[1].iconName" :unicode="passwordicon[1].iconUnicode"></em-icon>
 					</view>
 					
@@ -44,7 +44,7 @@
 	export default {
 		data() {
 			return {
-				statusBarHeight:0,
+				
 				remflag:false,
 				rempwtColor:"rgba(196, 196, 196, 1)",
 				usericon:{
@@ -70,9 +70,7 @@
 			}
 		},
 		onReady() {
-			this.statusBarHeight = uni.getSystemInfoSync().statusBarHeight
-			console.log("wwe")
-			console.log(this.statusBarHeight)
+			
 		},
 		
 		methods: {
@@ -93,7 +91,7 @@
 			login(){
 				console.log("login")
 				uni.navigateTo({
-					url:'/pages/tab/tab'
+					url:'/pages/index/index'
 				})
 			}
 		}
