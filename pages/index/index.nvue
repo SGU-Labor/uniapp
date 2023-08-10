@@ -4,7 +4,7 @@
 			@change="changeTab">
 			<template v-slot="{tab}">
 				<index v-if="tab.name === 'index'" :ref="tab.name" @loaded="loadedTab($event, tab)"></index>
-				<my v-else-if="tab.name === 'my'" :ref="tab.name" @loaded="loadedTab($event, tab)"></my>
+				<my v-else-if="tab.name === 'my'"  :ref="tab.name" @loaded="loadedTab($event, tab)"></my>
 			</template>
 		</em-tab>
 		<em-tab-bar class="tab-bar" :em-styles="tabBarStyles" :list="tabs" :current="currentTabIndex"
@@ -16,7 +16,7 @@
 	import Index from './tabs/index/index'
 	import My from './tabs/my/my'
 	import {
-		mapState
+		mapState,mapMutations
 	} from 'vuex'
 
 	let app = {}
@@ -38,6 +38,7 @@
 		},
 		data() {
 			return {
+				userlist:{},
 				tabs: [{
 					name: 'index', // 页面名称，标识，唯一
 					text: '首页', // 在底部导航栏展示的文本
@@ -98,11 +99,14 @@
 				noPage: true
 			})
 		},
-		onLoad(options) {
+		
+		 onLoad(options) {
 			let tab = this.tabs.filter(x => x.name === options.tab)[0]
 			if (tab) {
 				this.currentTabIndex = this.tabs.indexOf(tab)
 			}
+			this.getUserinfo()
+			
 		},
 		onShow() {
 			app.$setStatusBarStyle(app.$getTheme()) // 保证页面切换回来，状态栏颜色依旧保持与主题色对应
@@ -136,6 +140,18 @@
 			// #endif
 		},
 		methods: {
+			...mapMutations(['saveuserInfo']),
+			async getUserinfo(){
+			const {data:res} = await uni.$http.post("/student/my");
+			if (res.code==1){
+				
+				this.userlist=res.data[0]
+				console.log(this.userlist);
+				
+				this.saveuserInfo(this.userlist)
+				
+			}	
+			},
 			showTab(index) {
 				let tab = this.tabs[index]
 				if (!tab.loaded || tab.showed) {

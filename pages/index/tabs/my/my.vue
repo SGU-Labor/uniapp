@@ -7,7 +7,7 @@
 <script>
 	import mixin from '../../mixins/tab'
 	import {
-		mapState
+		mapState,mapMutations
 	} from 'vuex'
 
 	let app = {}
@@ -26,9 +26,12 @@
 		mixins: [mixin],
 		data() {
 			return {
-
+			
+				
+			
 			}
 		},
+		props:['userList'],
 		computed: {
 			...mapState([
 				'systemInfo'
@@ -49,8 +52,18 @@
 			this.$em = app.$em
 		},
 		methods: {
-			load() {
-				console.log('my on load')
+			...mapMutations(["saveName"]),
+			async load() {
+				console.log("dd");
+				console.log(this.userlist);
+				// const {data:res} = await uni.$http.post("/student/my");
+				// if (res.code==1){
+					
+				// 	this.userlist=res.data[0]
+				// 	console.log(this.userlist);
+				// 	this.saveName(this.userlist.name)
+					
+				// }
 			},
 			show() {
 				console.log('my on show')

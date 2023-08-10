@@ -7,7 +7,8 @@ const store = new Vuex.Store({
   state: {
     systemInfo: uni.getSystemInfoSync(),
     currentTabName: '',
-	conTop:""
+	
+	userinfo:{}
   },
   actions: {
     updateSystemInfo({
@@ -40,10 +41,17 @@ const store = new Vuex.Store({
     }
   },
   mutations:{
-	  saveContop(state,num){
-		  state.conTop=num
+	  
+	  saveuserInfo(state,info){
+		  state.userinfo=info
+	  }
+  },
+  getters:{
+	  username(state){
+		  return state.userinfo.name
 	  }
   }
+ 
 })
 
 export default store

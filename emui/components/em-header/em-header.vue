@@ -9,8 +9,8 @@
         <text class="em-header-title" :style="[styles.title]">{{title}}</text>
         <view class="em-header-left">
 			<view class="em-header-btn em-header-left-btn" style="position: absolute;margin: 0;margin-top:18px; column;justify-content: center;align-items: center;height: 52px;"   @click="avatarBtn">
-						  <image src="https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/shuijiao.jpg" alt="" style="width: 32px;border-radius: 32px;" mode="scaleToFill" >
-							 <text>{{userinfo.name}}</text>  
+						  <image src="https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/shuijiao.jpg" alt="" style="width: 34px;height:34px;border-radius: 34px;" mode="scaleToFill" >
+							 <text :style="{'font-size':'12px','margin-bottom':'3px','color':styles.title.color}">{{username}}</text>  
 			  <!-- <em-icon class="em-header-btn-icon" :unicode="leftbtn.iconUnicode" :name="leftbtn.iconName"></em-icon> -->
 			</view>
          <!-- <view class="em-header-btn em-header-left-btn" v-for="(x, xi) in leftBtns" :key="xi" :class="[x.name]" :ref="x.name" :style="[x.styles.btn]" @click="clickBtn('left', xi)">
@@ -23,6 +23,9 @@
 </template>
 
 <script>
+	import {
+		mapState,mapGetters
+	} from 'vuex'
   const systemInfo = (function getSystemInfo() {
     let systemInfo = uni.getSystemInfoSync()
 
@@ -42,7 +45,7 @@
 
     return systemInfo
   })()
-import { mapMutations } from 'vuex'
+
   export default {
     name: 'em-header',
     props: {
@@ -96,18 +99,18 @@ import { mapMutations } from 'vuex'
               this.styles[key] = Object.assign(style, emStyle)
             }
           })
-		  this.saveContop(`${systemInfo.headerStyle.height+systemInfo.headerStyle.paddingTop+systemInfo.headerStyle.paddingBottom}px`)
+		 
         },
         immediate: true,
         deep: true
       }
     },
 	computed:{
-		
+	...mapGetters(['username'])
 　　
 	},
     methods: {
-		...mapMutations(["saveContop"]),
+		
       clickBtn(position, index) {
         this.$emit('clickBtn', {
           position,
@@ -116,7 +119,7 @@ import { mapMutations } from 'vuex'
       },
 	  //更改图片
 	  avatarBtn(){
-	  		  console.log("图片")
+	  		  console.log(this.username)
 	  }
     }
   }

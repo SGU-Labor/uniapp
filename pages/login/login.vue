@@ -5,17 +5,17 @@
 				<img src="https://img.js.design/assets/img/624f949579ea515d8ee63f70.png" alt="" style="width: 30%;height: 50%;position: relative;top: 45%;left: 24%;">
 				<img src="https://img.js.design/assets/img/624f9495350985e2a9a63dfc.png" alt="" style="width: 70%;height: 100%;">
 			</view>
-			<form @submit="login"  >
+			<form @submit="login"  :model="userform" @reset="formReset" ref="userform">
 				<view class="uni-form-item uni-column">
 					 <em-icon style="font-size: 20px;" :name="usericon.iconName" :unicode="usericon.iconUnicode"></em-icon>
 					
-					<input type="text" placeholder="请输入账号" style="width: 80%;font-size: 14px;margin-left: 5px;">
+					<input  type="text"  v-model="userform.name" placeholder="请输入账号" style="width: 80%;font-size: 14px;margin-left: 5px;">
 					
 				</view>
 				<view class="uni-form-item uni-column" style="position: relative;">	
 				    <em-icon style="font-size: 20px;" :name="passwordicon[0].iconName" :unicode="passwordicon[0].iconUnicode"></em-icon>
 					
-					<input :type="type" placeholder="请输入账号密码" style="width: 70%;font-size: 14px;margin-left: 5px;">
+					<input :type="type" v-model="userform.intro"  placeholder="请输入账号密码" style="width: 70%;font-size: 14px;margin-left: 5px;">
 					<view  @click="showpwt" style="width: 50px;position: absolute;right: 0;">
 						<em-icon style="font-size: 20px;" :name="passwordicon[1].iconName" :unicode="passwordicon[1].iconUnicode"></em-icon>
 					</view>
@@ -28,7 +28,9 @@
 					    </view>
 					</view>记住密码</label>
 				</view>
-				<view  >
+				<view >
+					 <button form-type="reset" ref="resrtBtn" style="display:none;">Reset</button>
+
 						<button form-type="submit" class="uni-form-item" style="background-color: rgba(69, 175, 155, 1);text-align: center;color: white;line-height: 88rpx;">登录</button>
 				</view>
 			</form>
@@ -62,10 +64,11 @@
 					}
 				],
 				value:"",
-				form:{
+				userform:{
 					name:"",
 					intro:""
 				},
+				
 				type:"password"
 			}
 		},
@@ -87,12 +90,41 @@
 				this.rempwtColor = this.remflag ? "rgba(42, 192, 124, 1)" : "rgba(196, 196, 196, 1)"
 
 			},
+			
 			//登录验证
-			login(){
-				console.log("login")
-				uni.navigateTo({
-					url:'/pages/index/index'
-				})
+			async login(){
+				
+				if (this.userform.name!==""&&this.userform.intro!==""){
+				
+					let params={
+						userNo:this.userform.name,
+						pwd:this.userform.intro
+					}
+					const {data:res} = await uni.$http.get("/login",params);
+					console.log(res);
+						if(res.code==1){
+							//重置form
+							this.userform = this.$options.data().userform
+							uni.setStorageSync("token",res.data.token)
+							if(this.remflag){
+								uni.setStorageSync("pwt",this.userform.intro)
+							}
+							uni.navigateTo({
+								url:'/pages/index/index'
+							})
+						}else{
+							uni.showModal({
+								content:"用户名或密码错误"
+							})
+						}
+					
+				}else{
+				
+					uni.showModal({
+						content:"请输入用户名或密码"
+					})
+				}
+				
 			}
 		}
 	}

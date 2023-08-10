@@ -1,42 +1,48 @@
 <template>
 	<em-page class="tab-index" :em-styles="pageStyles">
 		<em-header class="header" title="韶关学院劳动课" :em-styles="headerStyles"></em-header>
-		
-			<view :style="[{'height': '120px'},{'margin-top': conTop}]">
-				
-				<view class="tab-index-head" >
-					<view class="tab-item" v-for="item in tabList" @click="tabClick(item.tabname)" :style="{'background-color':item.color}">
-						<em-icon style="font-size: 20px;" :name="item.iconName" :unicode="item.iconUnicode"></em-icon>
-						<text :style="{'color':item.color=='rgba(255, 142, 34, 1)' ? 'rgb(255,255,255)' :'rgba(255, 142, 34, 1)'}">{{item.tabname}}</text>
-					</view>
-				</view>
-			</view>
-			<view class="index-content">
-				<view class="" v-for="data in dataList" style="flex-direction: row;justify-content: space-around;align-items: center;height: 75%;">
-					<view style="width: 42px;height: 40px;background-color: rgba(245, 245, 245, 1);line-height: 40px;border-radius: 7px;">
-						<em-icon style="font-size: 20px;" :name="tabList[0].iconName" :unicode="tabList[0].iconUnicode"></em-icon>
-					</view>
-					<view class="" style="width: 75%;height: 100%;justify-content: space-around;">
-						<text style="font-size: 22px;">{{marginTops}}</text>
-						<view style="color:rgba(255, 142, 34, 1);font-size: 10px;flex-direction: row;">
-						<text style="background-color: rgba(255, 243, 232, 1);padding: 3px;">呼唤</text>
-						<text style="padding: 3px;border: 1px solid rgba(255, 142, 34, 1);margin: auto 7px;">15/50人</text>
-						<text style="padding: 3px;border: 1px solid rgba(255, 142, 34, 1);">0.125学分 2学时</text>
-						
-						</view>
-						<text style="color:  rgba(153, 153, 153, 1);background-color:  rgba(245, 245, 245, 1);width:fit-content;border-radius: 7px;padding: 3px;">丁香fdggrtgrfg</text>
-						<text style="color:  rgba(153, 153, 153, 1);border-radius: 2px;">dddd</text>
-					</view>
+		<em-scroller class="scroller" @scroll="scroll" :scroll-top="scrollTop" :style="[$em.$getThemeStyle(['bg-color--1'])]">
+			<view class="" style="padding-bottom: 80px;">
+				<view :style="[{'height': '80px','justify-content':'center'},{'margin-top': headerHeight+10+'px'}]">
 					
+					<view class="tab-index-head" >
+						<view class="tab-item" v-for="item in tabList" @click="tabClick(item.tabname)" :style="{'background-color':item.color}">
+							<em-icon :style="{'font-size': '20px','color':item.color=='rgba(255, 142, 34, 1)' ? 'rgb(255,255,255)' :'rgba(255, 142, 34, 1)'}" :name="item.iconName" :unicode="item.iconUnicode"></em-icon>
+							<text :style="{'color':item.color=='rgba(255, 142, 34, 1)' ? 'rgb(255,255,255)' :'rgba(255, 142, 34, 1)'}">{{item.tabname}}</text>
+						</view>
+					</view>
 				</view>
-				<view class="index-btn">
-					<!-- <text>ss</text> -->
-					<button  size="mini" @click="indexbtn">ss</button>
-					<button  size="mini" style="margin: 0 25px;" @click="indexbtn">ww</button>
-					<button  size="mini" @click="indexbtn" >srr</button>
-					<!-- <button>ee</button> -->
+				<view class="index-content" v-for="data in dataList">
+					<view class=""  style="flex-direction: row;justify-content: space-around;align-items: center;height: 80%;padding-top: 7px;">
+						<view style="width: 42px;height: 40px;background-color: rgba(245, 245, 245, 1);line-height: 40px;border-radius: 7px;">
+							<em-icon style="font-size: 20px;color:rgba(255, 142, 34, 1) ;" name="remixicon" :unicode="'\uf117'" ></em-icon>
+						</view>
+						<view class="" style="width: 75%;height: 100%;justify-content: space-around;">
+							<text style="font-size: 18px;">{{data.ktzt}}</text>
+							<view style="color:rgba(255, 142, 34, 1);font-size: 10px;flex-direction: row;">
+							<text style="background-color: rgba(255, 243, 232, 1);padding: 3px;">{{data.skjs}}</text>
+							<text style="padding: 3px;border: 1px solid rgba(255, 142, 34, 1);margin: auto 7px;">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text>
+							<text style="padding: 3px;border: 1px solid rgba(255, 142, 34, 1);">{{data.xf}}学分 {{data.zxs}}学时</text>
+							
+							</view>
+							<text style="color:  rgba(153, 153, 153, 1);background-color:  rgba(245, 245, 245, 1);width:fit-content;border-radius: 7px;padding: 3px;">{{data.ldkskdz}}</text>
+							<text style="color:  rgba(153, 153, 153, 1);border-radius: 2px;font-size: 14px;">报名时间：{{data.ldkxkkssj}}</text>
+							<text style="color:  rgba(153, 153, 153, 1);border-radius: 2px;font-size: 14px;">活动起止时间：{{data.ldksksj}}</text>
+						</view>
+						
+					</view>
+					<view class="index-btn">
+						<!-- <text>ss</text> -->
+						<button  size="mini" @click="indexbtn">ss</button>
+						<button  size="mini" style="margin: 0 25px;" @click="indexbtn">ww</button>
+						<button  size="mini" @click="indexbtn" >srr</button>
+						<!-- <button>ee</button> -->
+					</view>
 				</view>
+				
 			</view>
+			
+		</em-scroller>
 			
 		
 		
@@ -63,48 +69,40 @@
 		allowDefault: true
 	})
 	// #endif
-
+ 
 	export default {
 		mixins: [mixin],
 		data() {
 			return {
-				
+				headerHeight:0,
 				tabList:[
 					{
 						tabname:"全部",
 						iconName: 'remixicon',
-						iconUnicode: '\ueecc',
+						iconUnicode: '\uef57',
 						color:"rgba(255, 142, 34, 1)"
 					},{
 						tabname:"未报名",
 						iconName: 'remixicon',
-						iconUnicode: '\ueecc',
+						iconUnicode: '\uEB23',
 						color:"rgb(255,255,255)"
 					},{
 						tabname:"已报名",
 						iconName: 'remixicon',
-						iconUnicode: '\ueecc',
+						iconUnicode: '\uF117',
 						color:"rgb(255,255,255)"
 					}
 				],
 				dataList:[
-					{
-						"zxs": "2",//学时
-						"xf": "0.125",//学分
-						"pkrs": "50",//限定人数
-						"ldkxkkssj": "2023-04-28 21:25",//活动报名时间（开始）
-						"skjs": "杨炜成",//授课老师
-						"ldkxksj": "2023-04-29 10:08",//活动起止时间（结束）
-						"ldkskdz": "丁香苑文化长廊仅限20级",//活动地点及联系方式
-						"ldksksj": "2023-04-29 08:08",//活动起止时间（开始）
-					}
-				]
+					
+				],
+				scrollTop: 0
 			}
 		},
 		
 		computed: {
 			...mapState([
-				'systemInfo','conTop'
+				'systemInfo'
 			]),
 			pageStyles() {
 				return {
@@ -119,8 +117,12 @@
 			}
 		},
 		mounted() {
-			// this.marginTop=90
 			
+			uni.createSelectorQuery().in(this).select(".header").boundingClientRect(rect => {
+			        this.headerHeight = rect.height
+			    }).exec()
+		
+					
 		},
 		created() {
 			
@@ -128,28 +130,18 @@
 			this.$em = app.$em
 		},
 		onReady() {
-			   // let info = uni.createSelectorQuery().in(this).select(".header");
-			   //                                          info.boundingClientRect(function(data) { //data - 各种参数
-			   //                                          console.log("得到布局位置信息" + JSON.stringify(data));
-			   //                                              console.log("data.height>" +data.height); // 获取元素宽度
-			   //                                               this.marginTops=data.height
-						// 									 console.log(this.marginTops)
-			   //                                                console.log("节点离页面顶部的距离为" + data.top);
-			   //                                              // _this.domHeight = data/.height;
-			   //                                          }).exec()
-			        
-			                    
-			// this.marginTops="90"
-			// uni.createSelectorQuery().in(this).select('.header').boundingClientRect(function (rect) {
-			  
-			//   this.marginTops = String(rect.height) 
-			//   console.log(this.marginTops)
-			// }).exec()
+			   
 		},
 		methods: {
-			load() {
-				console.log('index on load')
-				
+			async load() {
+				const {data:res} = await uni.$http.post("/student/ldkxk_list?type=0");
+				if (res.code==1){
+					this.dataList=res.data
+				}else{
+					uni.redirectTo({
+						url:"/pages/login/login"
+					})
+				}
 			},
 			show() {
 				console.log('index index on show')
@@ -174,8 +166,12 @@
 			},
 			indexbtn(){
 				console.log("ee")
-				console.log(this.conTop)
-			}
+				
+			},
+			  scroll(e) {
+				  console.log("gun");
+			       
+			      }
 		}
 	}
 </script>
@@ -188,16 +184,27 @@
 		left: 0;
 		z-index: 101;
 	}
+	
+	.scroller {
+	    position: absolute !important;
+	    top: 0;
+	    left: 0;
+	    right: 0;
+	    bottom: 0;
 
+	  }
 	.index-content{
-		width: 90%;
-		height: 180px;
+		width: 95%;
+		height: 220px;
 		margin: 0 auto;
+		margin-top: 20px;
 		border-radius: 16px;
 		background: rgba(255, 255, 255, 1);
 		justify-content: space-between;
 		
+		
 	}
+	
 	.tab-index-head{
 		width: 80%;
 		height: 80%;
