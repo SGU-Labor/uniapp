@@ -29,4 +29,29 @@ module.exports = {
     'background': '#ffffff'
   },
 
+  /* 筛选按钮被选中外框颜色 */
+  'frame-isSelect-out': {
+    'background': 'rgba(255, 142, 34, 1)'
+  },  
+  
+  /* 筛选按钮被选中内部颜色 */
+  'frame-isSelect-in': {
+    'background': '#ffffff'
+  },
+
+  /* 筛选按钮没被选中外框颜色 */
+  'frame-isNoSelect-out': {
+    'background': 'rgba(0,0,0,0)'
+  },  
+  
+  /* 筛选按钮没被选中内部颜色 */
+  'frame-isNoSelect-in': {
+    'background': 'rgba(255, 142, 34, 1)'
+  },
+  
+  /* 筛选按钮被选中阴影部分颜色 */
+  'frame-isSelect-shadow': {
+    'shadow': '0 2px 4px rgba(0, 0, 0, 0.7)'
+  },
+  
 }

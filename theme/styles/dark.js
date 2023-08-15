@@ -28,5 +28,35 @@ module.exports = {
   'frame-1': {
     'background': '#292929'
   },
+  
+  /* 劳动课信息框体颜色 */
+  'frame-1': {
+    'background': '#292929'
+  },
 
+  /* 筛选按钮被选中外框颜色 */
+  'frame-isSelect-out': {
+    'background': '#ffffff'
+  },  
+  
+  /* 筛选按钮被选中内部颜色 */
+  'frame-isSelect-in': {
+    'background': 'rgba(255, 142, 34, 1)'
+  },
+
+  /* 筛选按钮没被选中外框颜色 */
+  'frame-isNoSelect-out': {
+    'background': 'rgba(0,0,0,0)'
+  },  
+  
+  /* 筛选按钮没被选中内部颜色 */
+  'frame-isNoSelect-in': {
+    'background': 'rgba(255, 142, 34, 1)'
+  },
+  
+  /* 筛选按钮被选中阴影部分颜色 */
+  'frame-isSelect-shadow': {
+    'shadow': '0 2px 4px rgba(255, 255, 255, 0.7)'
+  },
+  
 }
