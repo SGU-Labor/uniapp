@@ -67,7 +67,7 @@
             'box-shadow': '0 0 4px #E0E0E0'
           },
           itemTextActive: {
-            'color': '#F76842'
+            'color': '#292929'
           },
           itemOvalActive: {
             // 'background-color': '#F76842'

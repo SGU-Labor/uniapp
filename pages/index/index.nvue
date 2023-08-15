@@ -82,11 +82,11 @@
 			tabBarStyles() {
 				return {
 					wrap: app.$getThemeStyle(['bg-color-1', 'shadow-1']),
-					itemTextActive: app.$getThemeStyle(['color-3']),
-					itemOvalActive: app.$getThemeStyle(['bg-color-3']),
-					itemIcon: app.$getThemeStyle(['color-1'])
+					itemIcon: app.$getThemeStyle(['color-1']),
+					itemTextActive: app.$getThemeStyle(['color-2']),
+					itemOvalActive: app.$getThemeStyle(['bg-color-2']),
 				}
-			}
+			},
 		},
 		created() {
 			this.$em = app.$em
