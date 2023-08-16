@@ -8,13 +8,18 @@
       "path": "pages/index/index"
     },
 	{
-	  "path" : "pages/login/login",
-	  "style" :                                                                                    
-	  {
-		  "navigationBarTitleText": "",
-		  "enablePullDownRefresh": false
-	  }
+      "path" : "pages/login/login",
+      "style" :                                                                                    
+      {
+    	  "navigationBarTitleText": "",
+    	  "enablePullDownRefresh": false
+      }
+    },
+	{
+			  "path":"pages/grade/grade"
 	}
+	
+	
         
     ],
   "globalStyle": {

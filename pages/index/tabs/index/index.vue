@@ -2,7 +2,8 @@
 	<em-page class="tab-index" :em-styles="pageStyles">
 		<!-- 头部 -->
 		<em-header class="header" title="韶关学院劳动课" showFilterButton=true :em-styles="headerStyles"></em-header>
-		<view class="" style="padding-bottom: 80px;">
+		<em-scroller class="scroller"  :style="[$em.$getThemeStyle(['bg-color--1'])]">
+		  <view class="" :style="{'padding-bottom': '80px','margin-top': headerHeight+10+'px'}">
 		
 			<!-- 一个显示框 -->
 			<view class="index-content" :style="[styles.frameStyles]" v-for="data in dataList">
@@ -25,15 +26,16 @@
 		
 				</view>
 				<view class="index-btn">
-					<!-- <text>ss</text> -->
-					<button size="mini" @click="indexbtn">ss</button>
-					<button size="mini" style="margin: 0 25px;" @click="indexbtn">ww</button>
-					<button size="mini" @click="indexbtn">srr</button>
-					<!-- <button>ee</button> -->
+					
+					<button  size="mini" @click="signUp" :disabled="signFlag">报名</button>
+					<button  size="mini" style="margin: 0 25px;" @click="indexbtn" :disabled="!signFlag">签到</button>
+					<button  size="mini" @click="indexbtn" :disabled="!signFlag">签退</button>
+					
 				</view>
 			</view>
 		
 		</view>
+		</em-scroller>
 
 	</em-page>
 </template>
@@ -41,7 +43,8 @@
 <script>
 	import mixin from '../../mixins/tab'
 	import {
-		mapState
+		mapState,
+		mapMutations
 	} from 'vuex'
 
 	let app = {}
@@ -60,7 +63,7 @@
 		mixins: [mixin],
 		data() {
 			return {
-				headerHeight: 0,
+				signFlag:false,
 				dataList: [],
 				styles: {
 					frameStyles: {
@@ -75,7 +78,8 @@
 
 		computed: {
 			...mapState([
-				'systemInfo'
+				'systemInfo',
+				'headerHeight'
 			]),
 			pageStyles() {
 				return {
@@ -96,7 +100,7 @@
 		},
 		mounted() {
 			uni.createSelectorQuery().in(this).select(".header").boundingClientRect(rect => {
-				this.headerHeight = rect.height
+				this.saveHeight(rect.height)
 			}).exec()
 		},
 		created() {
@@ -106,6 +110,7 @@
 
 		},
 		methods: {
+			...mapMutations(['saveHeight']),
 			async load() {
 				const {
 					data: res
@@ -142,7 +147,14 @@
 		left: 0;
 		z-index: 101;
 	}
+    .scroller {
+	    position: absolute !important;
+	    top: 0;
+	    left: 0;
+	    right: 0;
+	    bottom: 0;
 
+	}
 	.index-content {
 		width: 95%;
 		height: 220px;

@@ -15,13 +15,13 @@
 				<view class="uni-form-item uni-column" style="position: relative;">	
 				    <em-icon style="font-size: 20px;" :name="passwordicon[0].iconName" :unicode="passwordicon[0].iconUnicode"></em-icon>
 					
-					<input :type="type" v-model="userform.intro"  placeholder="请输入账号密码" style="width: 70%;font-size: 14px;margin-left: 5px;">
+					<input :password="openPassword" @focus="focus" v-model="userform.intro"  placeholder="请输入账号密码" style="width: 70%;font-size: 14px;margin-left: 5px;">
 					<view  @click="showpwt" style="width: 50px;position: absolute;right: 0;">
 						<em-icon style="font-size: 20px;" :name="passwordicon[1].iconName" :unicode="passwordicon[1].iconUnicode"></em-icon>
 					</view>
 					
 				</view>
-				<view class="" style="width: 90%;margin:0px auto">
+				<view class="" style="width: 30%;margin-left:5%">
 					<label class="radio" :style="[{'display': 'flex','align-items': 'center','font-size': '12px', 'padding-left': '10px','color':rempwtColor}] " @click="rempwt">
 						<view :style="{'border': '1px solid ' + rempwtColor}" class="circle-view">
 					    <view :style="[{'width': '6px','height': '6px'},{'border-radius': '7px'},{'background-color': rempwtColor}]">					
@@ -47,6 +47,7 @@
 		data() {
 			return {
 				
+                openPassword: true,
 				remflag:false,
 				rempwtColor:"rgba(196, 196, 196, 1)",
 				usericon:{
@@ -80,7 +81,9 @@
 			//显示密码与否
 			showpwt(){
 				console.log("wwss")
-				this.type = this.type == "password" ? "text" : "password"
+				
+             this.openPassword = !this.openPassword
+				
 			},
 			//记住密码
 			rempwt(){
@@ -90,7 +93,21 @@
 				this.rempwtColor = this.remflag ? "rgba(42, 192, 124, 1)" : "rgba(196, 196, 196, 1)"
 
 			},
+			//保存密码
+			focus(){
 			
+				const pwt = uni.getStorageSync("pwt")
+				
+				if (pwt&&this.userform.intro==""){
+					console.log("ooo");
+					uni.showModal({
+						content:"是否输入保存的密码",
+						success:()=>{
+							this.userform.intro=pwt
+						}
+					})
+				}
+			},
 			//登录验证
 			async login(){
 				
@@ -101,14 +118,19 @@
 						pwd:this.userform.intro
 					}
 					const {data:res} = await uni.$http.get("/login",params);
-					console.log(res);
+					
 						if(res.code==1){
+							
+							uni.setStorageSync("token",res.data.token)
+							
+							if(this.remflag){
+								console.log(this.userform.intro);
+								uni.setStorageSync("pwt",this.userform.intro)
+							}else{
+								uni.removeStorageSync("pwt")
+							}
 							//重置form
 							this.userform = this.$options.data().userform
-							uni.setStorageSync("token",res.data.token)
-							if(this.remflag){
-								uni.setStorageSync("pwt",this.userform.intro)
-							}
 							uni.navigateTo({
 								url:'/pages/index/index'
 							})

@@ -7,8 +7,8 @@ const store = new Vuex.Store({
   state: {
     systemInfo: uni.getSystemInfoSync(),
     currentTabName: '',
-	
-	userinfo:{}
+	headerHeight:0,//距离导航的高度
+	userinfo:{},//个人信息
   },
   actions: {
     updateSystemInfo({
@@ -44,6 +44,9 @@ const store = new Vuex.Store({
 	  
 	  saveuserInfo(state,info){
 		  state.userinfo=info
+	  },
+	  saveHeight(state,height){
+		  state.headerHeight=height
 	  }
   },
   getters:{
