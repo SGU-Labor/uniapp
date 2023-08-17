@@ -2,39 +2,33 @@
 	<em-page class="tab-index" :em-styles="pageStyles">
 		<!-- 头部 -->
 		<em-header class="header" title="韶关学院劳动课" showFilterButton=true :em-styles="headerStyles"></em-header>
-		<em-scroller class="scroller"  :style="[$em.$getThemeStyle(['bg-color--1'])]">
-		  <view class="" :style="{'padding-bottom': '80px','margin-top': headerHeight+10+'px'}">
-		
-			<!-- 一个显示框 -->
-			<view class="index-content" :style="[styles.frameStyles]" v-for="data in dataList">
-				<view class="" style="flex-direction: row;justify-content: space-around;align-items: center;height: 80%;padding-top: 7px;">
-					<view style="width: 42px;height: 40px;background-color: rgba(245, 245, 245, 1);line-height: 40px;border-radius: 7px;">
-						<em-icon style="font-size: 20px;color:rgba(255, 142, 34, 1) ;" name="remixicon" :unicode="'\uf117'"></em-icon>
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1'])]">
+			<view :style="{'padding-bottom': '80px','margin-top': headerHeight + 'px'}">
+
+				<!-- 一个显示框 -->
+				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="data in dataList">
+					<view class="flex-col justify-start items-center image-wrapper_1">
+						<image class="image_5" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddd32995f17d0011c581f5/16922591174698073136.png" />
 					</view>
-					<view class="" style="width: 75%;height: 100%;justify-content: space-around;">
-						<text style="font-size: 15px;" :style="[styles.laborTextStyles]">{{data.ktzt}}</text>
-						<view style="color:rgba(255, 142, 34, 1);font-size: 10px;flex-direction: row;">
-							<text style="background-color: rgba(255, 243, 232, 1);padding: 3px;">{{data.skjs}}</text>
-							<text style="padding: 3px;border: 1px solid rgba(255, 142, 34, 1);margin: auto 7px;">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text>
-							<text style="padding: 3px;border: 1px solid rgba(255, 142, 34, 1);">{{data.xf}}学分 {{data.zxs}}学时</text>
-		
+					<view class="flex-col items-start flex-auto">
+						<text class="text_4" :style="{'color': styles.laborTextColor}">{{data.ktzt}}</text>
+						<view class="flex-row justify-evenly view">
+							<view class="flex-col justify-start text-wrapper"><text class="font_7 text_5">{{data.skjs}}</text></view>
+							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text></view>
+							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
 						</view>
-						<text style="color:  rgba(153, 153, 153, 1);background-color:  rgba(245, 245, 245, 1);width:fit-content;border-radius: 7px;padding: 3px;">{{data.ldkskdz}}</text>
-						<text style="color:  rgba(153, 153, 153, 1);border-radius: 2px;font-size: 14px;">报名时间：{{data.ldkxkkssj}}</text>
-						<text style="color:  rgba(153, 153, 153, 1);border-radius: 2px;font-size: 14px;">活动起止时间：{{data.ldksksj}}</text>
+						<view class="flex-col justify-start view_2"><text class="font_7 text_6">{{data.ldkskdz}}</text></view>
+						<text class="font_2 text_13">报名时间: {{data.ldkxkkssj}} ~ {{data.ldkxkjssj.slice(6,)}}</text>
+						<text class="font_2 text_14">活动起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(6,)}}</text>
+						<view class="flex-row items-center view_1">
+							<button class="flex-col justify-start items-center text-wrapper_3 button"><text class="font_6 text_9">报名</text></button>
+							<button class="flex-col justify-start items-center text-wrapper_4 button"><text class="font_6">签到</text></button>
+							<button class="flex-col justify-start items-center text-wrapper_4 button"><text class="font_6">签退</text></button>
+						</view>
 					</view>
-		
 				</view>
-				<view class="index-btn">
-					
-					<button  size="mini" @click="signUp" :disabled="signFlag">报名</button>
-					<button  size="mini" style="margin: 0 25px;" @click="indexbtn" :disabled="!signFlag">签到</button>
-					<button  size="mini" @click="indexbtn" :disabled="!signFlag">签退</button>
-					
-				</view>
+
 			</view>
-		
-		</view>
 		</em-scroller>
 
 	</em-page>
@@ -63,15 +57,11 @@
 		mixins: [mixin],
 		data() {
 			return {
-				signFlag:false,
+				signFlag: false,
 				dataList: [],
 				styles: {
-					frameStyles: {
-						'background': 'rgba(0,0,0,0)'
-					},
-					laborTextStyles: {
-						'color': 'rgba(0,0,0,0)',
-					},
+					frameBackgroundColor: 'rgba(0,0,0,0)',
+					laborTextColor: 'rgba(0,0,0,0)',
 				}
 			}
 		},
@@ -92,10 +82,10 @@
 					title: app.$getThemeStyle(['color-1'])
 				}
 			},
-			//监听颜色变化，改写data值
+			//监听主题变化，改写data值
 			changeStyles() {
-				this.$data.styles.frameStyles = app.$getThemeStyle(['frame-1']);
-				this.$data.styles.laborTextStyles = app.$getThemeStyle(['color-1']);
+				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background;
+				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color;
 			},
 		},
 		mounted() {
@@ -126,8 +116,6 @@
 			show() {
 				console.log('index index on show')
 				// this.marginTops="106"
-				console.log("ee")
-
 			},
 			hide() {
 				console.log('index on hide')
@@ -147,33 +135,165 @@
 		left: 0;
 		z-index: 101;
 	}
-    .scroller {
-	    position: absolute !important;
-	    top: 0;
-	    left: 0;
-	    right: 0;
-	    bottom: 0;
+
+	.scroller {
+		position: absolute !important;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
 
 	}
-	.index-content {
-		width: 95%;
-		height: 220px;
-		margin: 0 auto;
-		margin-top: 20px;
-		border-radius: 16px;
-		justify-content: space-between;
+
+	//code.fun
+	.section_4 {
+		margin: 0 32.7rpx;
+		margin-top: 20rpx;
+		padding: 38.83rpx 24.52rpx 32.7rpx;
+		border-radius: 31.68rpx;
+
+		.image-wrapper_1 {
+			padding: 24.52rpx 0;
+			background-color: #f5f5f5;
+			border-radius: 31.68rpx;
+			width: 111.89rpx;
+			height: 96.05rpx;
+
+			.image_5 {
+				width: 48.02rpx;
+				height: 48.02rpx;
+			}
+		}
+
+		.text_4 {
+			color: #222222;
+			font-size: 25rpx;
+			font-family: SourceHanSansCN;
+			line-height: 26.06rpx;
+		}
+
+		.view {
+			margin-top: 10.22rpx;
+			padding: 6.13rpx 0;
+
+			.text-wrapper {
+				padding: 6.13rpx 0;
+				background-color: #fff3e8;
+				border-radius: 4.09rpx;
+				height: 32.7rpx;
+
+				.text_5 {
+					margin-left: 8.17rpx;
+					margin-right: 6.13rpx;
+					color: #ff8e22;
+				}
+			}
+
+			.text-wrapper-1 {
+				padding: 6.13rpx 0;
+				margin-left: 10rpx;
+				border-radius: 4.09rpx;
+				height: 32.7rpx;
+				border: 1px solid rgba(255, 142, 34, 1);
+
+				.text_5 {
+					margin-left: 8.17rpx;
+					margin-right: 6.13rpx;
+					color: #ff8e22;
+				}
+			}
+
+			.image_6 {
+				border-radius: 4.09rpx;
+				width: 89.92rpx;
+				height: 31.68rpx;
+			}
+
+			.image_7 {
+				border-radius: 4.09rpx;
+				width: 177.79rpx;
+				height: 31.68rpx;
+			}
+		}
+
+		.view_2 {
+			margin-top: 10.22rpx;
+			padding: 6.13rpx 0;
+			background-color: #f5f5f5;
+			border-radius: 4.09rpx;
+
+			.text_6 {
+				margin-left: 10rpx;
+				margin-right: 10rpx;
+				color: #999999;
+			}
+		}
+
+		.font_7 {
+			font-size: 21.97rpx;
+			font-family: SourceHanSansCN;
+			line-height: 20.44rpx;
+		}
+
+		.font_2 {
+			font-size: 24.01rpx;
+			font-family: SourceHanSansCN;
+			line-height: 22.48rpx;
+			color: #999999;
+		}
+
+		.text_13 {
+			margin-top: 16.35rpx;
+			line-height: 21.97rpx;
+			white-space: nowrap;
+		}
+
+		.text_14 {
+			margin-top: 22.48rpx;
+			white-space: nowrap;
+		}
+
+		.view_1 {
+			margin-top: 14.31rpx;
+			width: 346.39rpx;
+
+			.text-wrapper_3 {
+				flex: 1 1 108.31rpx;
+
+				.text_9 {
+					line-height: 16.35rpx;
+				}
+			}
+
+			.button {
+				padding: 14.31rpx 0;
+				background-color: #ffffff;
+				border-radius: 7.66rpx;
+				overflow: hidden;
+				width: 108.31rpx;
+				height: 43.43rpx;
+			}
+
+			.text-wrapper_4 {
+				flex: 1 1 108.31rpx;
+				margin-left: 6.13rpx;
+			}
+
+			.font_6 {
+				font-size: 17.37rpx;
+				font-family: SourceHanSansCN;
+				line-height: 15.84rpx;
+				color: #000000;
+			}
+		}
 	}
 
-	.index-btn {
-		flex-direction: row;
-		justify-content: flex-end;
-		align-items: center;
-		// height: 17%;
-	}
+	.space-x-24 {
 
-	button {
-		border-radius: 5px;
-		background-color: rgba(255, 142, 34, 1);
-		line-height: 12%;
+		&>view:not(:first-child),
+		&>text:not(:first-child),
+		&>image:not(:first-child) {
+			margin-left: 24.52rpx;
+		}
 	}
 </style>

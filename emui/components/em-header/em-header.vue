@@ -13,9 +13,9 @@
 		<!-- 三个选择框 -->
 		<view v-if="showFilterButton == true" :style="[{'height': '80px','justify-content':'center'},{'margin-top': headerHeight+10+'px'}]">
 			<view class="tab-index-head">
-				<view class="tab-item" v-for="item in tabList" @click="tabClick(item.tabname)" :style="{'background-color':item.isSelect ? tabSelectOut : tabNoSelectOut,'box-shadow': item.isSelect ? tabNoSelectShadow : ''}">
-					<em-icon :style="{'font-size': '20px','color':item.isSelect ? tabSelectIn : tabNoSelectIn}" :name="item.iconName" :unicode="item.iconUnicode"></em-icon>
-					<text :style="{'font-size': '15px','color':item.isSelect ? tabSelectIn : tabNoSelectIn}">{{item.tabname}}</text>
+				<view class="tab-item" v-for="item in tabList" @click="tabClick(item.tabname)" :style="{'background-color':item.isSelect ? styles.tabSelectOut : styles.tabNoSelectOut,'box-shadow': item.isSelect ? styles.tabNoSelectShadow : ''}">
+					<em-icon :style="{'font-size': '20px','color':item.isSelect ? styles.tabSelectIn : styles.tabNoSelectIn}" :name="item.iconName" :unicode="item.iconUnicode"></em-icon>
+					<text :style="{'font-size': '15px','color':item.isSelect ? styles.tabSelectIn : styles.tabNoSelectIn}">{{item.tabname}}</text>
 				</view>
 			</view>
 		</view>
@@ -95,18 +95,18 @@
 					title: {
 						'color': '#292929',
 						'opacity': '1'
-					}
+					},
+					/* 筛选按钮被选中外框颜色 */
+					tabSelectOut: 'rgba(0,0,0,0)',
+					/* 筛选按钮被选中内部颜色 */
+					tabSelectIn: 'rgba(0,0,0,0)',
+					/* 筛选按钮没被选中外框颜色 */
+					tabNoSelectOut: 'rgba(0,0,0,0)',
+					/* 筛选按钮没被选中内部颜色 */
+					tabNoSelectIn: 'rgba(0,0,0,0)',
+					/* 筛选按钮被选中阴影部分颜色 */
+					tabNoSelectShadow: 'rgba(0,0,0,0)',
 				},
-				/* 筛选按钮被选中外框颜色 */
-				tabSelectOut: 'rgba(0,0,0,0)',
-				/* 筛选按钮被选中内部颜色 */
-				tabSelectIn: 'rgba(0,0,0,0)',
-				/* 筛选按钮没被选中外框颜色 */
-				tabNoSelectOut: 'rgba(0,0,0,0)',
-				/* 筛选按钮没被选中内部颜色 */
-				tabNoSelectIn: 'rgba(0,0,0,0)',
-				/* 筛选按钮被选中阴影部分颜色 */
-				tabNoSelectShadow: 'rgba(0,0,0,0)',
 				tabList: [{
 					tabname: "全部",
 					iconName: 'remixicon',
@@ -142,18 +142,18 @@
 			}
 		},
 		computed: {
-			//监听颜色变化，改写data值
+			//监听主题变化，改写data值
 			changeStyles() {
 				//筛选按钮被选中外框颜色
-				this.$data.tabSelectOut = app.$getThemeStyle(['frame-isSelect-out']).background;
+				this.$data.styles.tabSelectOut = app.$getThemeStyle(['frame-isSelect-out']).background;
 				//筛选按钮被选中内部颜色
-				this.$data.tabSelectIn = app.$getThemeStyle(['frame-isSelect-in']).background;
+				this.$data.styles.tabSelectIn = app.$getThemeStyle(['frame-isSelect-in']).background;
 				//筛选按钮没被选中外框颜色
-				this.$data.tabNoSelectOut = app.$getThemeStyle(['frame-isNoSelect-out']).background;
+				this.$data.styles.tabNoSelectOut = app.$getThemeStyle(['frame-isNoSelect-out']).background;
 				//筛选按钮没被选中内部颜色
-				this.$data.tabNoSelectIn = app.$getThemeStyle(['frame-isNoSelect-in']).background;
+				this.$data.styles.tabNoSelectIn = app.$getThemeStyle(['frame-isNoSelect-in']).background;
 				//筛选按钮被选中阴影部分颜色
-				this.$data.tabNoSelectShadow = app.$getThemeStyle(['frame-isSelect-shadow']).shadow;
+				this.$data.styles.tabNoSelectShadow = app.$getThemeStyle(['frame-isSelect-shadow']).shadow;
 			},
 		},
 		methods: {

@@ -4,7 +4,6 @@ import Emui from './emui'
 import Theme from './emui/common/theme'
 import ThemeConfig from './theme/config'
 import Store from './store'
-import Api from './common/js/api'
 import Util from './common/js/util'
 
 Vue.config.productionTip = false
@@ -17,7 +16,6 @@ Vue.prototype.$store = Store
 uni.onWindowResize(res => {
   Store.dispatch('updateSystemInfo')
 })
-Vue.prototype.$api = Api
 Vue.prototype.$switchTab = Util.switchTab
 
 App.mpType = 'app'
