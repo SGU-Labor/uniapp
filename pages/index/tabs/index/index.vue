@@ -68,7 +68,6 @@
 
 		computed: {
 			...mapState([
-				'systemInfo',
 				'headerHeight'
 			]),
 			pageStyles() {
@@ -86,12 +85,10 @@
 			changeStyles() {
 				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background;
 				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color;
-			},
+			}
 		},
 		mounted() {
-			uni.createSelectorQuery().in(this).select(".header").boundingClientRect(rect => {
-				this.saveHeight(rect.height)
-			}).exec()
+			
 		},
 		created() {
 			this.$em = app.$em
@@ -100,7 +97,6 @@
 
 		},
 		methods: {
-			...mapMutations(['saveHeight']),
 			async load() {
 				const {
 					data: res
@@ -289,7 +285,6 @@
 	}
 
 	.space-x-24 {
-
 		&>view:not(:first-child),
 		&>text:not(:first-child),
 		&>image:not(:first-child) {

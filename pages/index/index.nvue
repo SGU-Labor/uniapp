@@ -1,14 +1,12 @@
 <template>
 	<em-page class="index">
-		<em-tab class="tab" ref="tab" :em-styles="tabStyles" :list="tabs" :current="currentTabIndex"
-			@change="changeTab">
+		<em-tab class="tab" ref="tab" :em-styles="tabStyles" :list="tabs" :current="currentTabIndex" @change="changeTab">
 			<template v-slot="{tab}">
 				<index v-if="tab.name === 'index'" :ref="tab.name" @loaded="loadedTab($event, tab)"></index>
-				<my v-else-if="tab.name === 'my'"  :ref="tab.name" @loaded="loadedTab($event, tab)"></my>
+				<my v-else-if="tab.name === 'my'" :ref="tab.name" @loaded="loadedTab($event, tab)"></my>
 			</template>
 		</em-tab>
-		<em-tab-bar class="tab-bar" :em-styles="tabBarStyles" :list="tabs" :current="currentTabIndex"
-			@click="clickTabBar" :enable-group="false" :each-group-quantity="4"></em-tab-bar>
+		<em-tab-bar class="tab-bar" :em-styles="tabBarStyles" :list="tabs" :current="currentTabIndex" @click="clickTabBar" :enable-group="false" :each-group-quantity="4"></em-tab-bar>
 	</em-page>
 </template>
 
@@ -16,7 +14,8 @@
 	import Index from './tabs/index/index'
 	import My from './tabs/my/my'
 	import {
-		mapState,mapMutations
+		mapState,
+		mapMutations
 	} from 'vuex'
 
 	let app = {}
@@ -38,18 +37,21 @@
 		},
 		data() {
 			return {
-				userlist:{},
-				tabs: [{
-					name: 'index', // 页面名称，标识，唯一
-					text: '首页', // 在底部导航栏展示的文本
-					iconName: 'remixicon', // 在底部导航栏展示的图标库名称，这里选自remixicon，可在em-icon扩展其他字体库
-					iconUnicode: '\uee2b' // 在底部导航栏展示的图标字符编码，选自remixicon
-				}, {
-					name: 'my',
-					text: '我的',
-					iconName: 'remixicon',
-					iconUnicode: '\uf256'
-				}],
+				userlist: {},
+				tabs: [
+					{
+						name: 'index', // 页面名称，标识，唯一
+						text: '首页', // 在底部导航栏展示的文本
+						iconName: 'remixicon', // 在底部导航栏展示的图标库名称，这里选自remixicon，可在em-icon扩展其他字体库
+						iconUnicode: '\uee2b' // 在底部导航栏展示的图标字符编码，选自remixicon
+					},
+					{
+						name: 'my',
+						text: '我的',
+						iconName: 'remixicon',
+						iconUnicode: '\uf256'
+					}
+				],
 				currentTabIndex: 0,
 				previousTabIndex: 0,
 				isPageOnShow: true,
@@ -99,14 +101,13 @@
 				noPage: true
 			})
 		},
-		
-		 onLoad(options) {
+		onLoad(options) {
 			let tab = this.tabs.filter(x => x.name === options.tab)[0]
 			if (tab) {
 				this.currentTabIndex = this.tabs.indexOf(tab)
 			}
 			this.getUserinfo()
-			
+
 		},
 		onShow() {
 			app.$setStatusBarStyle(app.$getTheme()) // 保证页面切换回来，状态栏颜色依旧保持与主题色对应
@@ -140,18 +141,7 @@
 			// #endif
 		},
 		methods: {
-			...mapMutations(['saveuserInfo']),
-			async getUserinfo(){
-			const {data:res} = await uni.$http.post("/student/my");
-			if (res.code==1){
-				
-				this.userlist=res.data[0]
-				console.log(this.userlist);
-				
-				this.saveuserInfo(this.userlist)
-				
-			}	
-			},
+			...mapMutations(['saveHeight']),
 			showTab(index) {
 				let tab = this.tabs[index]
 				if (!tab.loaded || tab.showed) {
@@ -162,6 +152,10 @@
 				let refCurr = this.$refs[tab.name]
 				refCurr && refCurr.show && refCurr.show()
 				this.$set(tab, 'showed', true)
+				//每次展示新的标签页，重新设置子组件中header的高度
+				uni.createSelectorQuery().in(refCurr).select(".header").boundingClientRect(rect => {
+					this.saveHeight(rect.height)
+				}).exec()
 			},
 			hideTab(index) {
 				let tab = this.tabs[index]

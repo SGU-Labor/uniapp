@@ -41,10 +41,6 @@ const store = new Vuex.Store({
     }
   },
   mutations:{
-	  
-	  saveuserInfo(state,info){
-		  state.userinfo=info
-	  },
 	  saveHeight(state,height){
 		  state.headerHeight=height
 	  }

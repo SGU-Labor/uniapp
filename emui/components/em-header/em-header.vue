@@ -11,7 +11,7 @@
 		</view>
 
 		<!-- 三个选择框 -->
-		<view v-if="showFilterButton == true" :style="[{'height': '80px','justify-content':'center'},{'margin-top': headerHeight+10+'px'}]">
+		<view v-if="showFilterButton == true" :style="[{'height': '80px','justify-content':'center'},{'margin-top': '10px'}]">
 			<view class="tab-index-head">
 				<view class="tab-item" v-for="item in tabList" @click="tabClick(item.tabname)" :style="{'background-color':item.isSelect ? styles.tabSelectOut : styles.tabNoSelectOut,'box-shadow': item.isSelect ? styles.tabNoSelectShadow : ''}">
 					<em-icon :style="{'font-size': '20px','color':item.isSelect ? styles.tabSelectIn : styles.tabNoSelectIn}" :name="item.iconName" :unicode="item.iconUnicode"></em-icon>
@@ -154,7 +154,7 @@
 				this.$data.styles.tabNoSelectIn = app.$getThemeStyle(['frame-isNoSelect-in']).background;
 				//筛选按钮被选中阴影部分颜色
 				this.$data.styles.tabNoSelectShadow = app.$getThemeStyle(['frame-isSelect-shadow']).shadow;
-			},
+			}
 		},
 		methods: {
 			tabClick(name) {
@@ -167,7 +167,13 @@
 					}
 				})
 			},
-		}
+		},
+		// mounted(){
+		// 	uni.createSelectorQuery().in(this).select(".em-header-wrap").boundingClientRect(rect => {
+		// 		this.saveHeight(rect.height)
+		// 		console.log("高度" + rect.height)
+		// 	}).exec()
+		// },
 	}
 </script>
 
