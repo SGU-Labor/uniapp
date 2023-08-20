@@ -13,7 +13,7 @@
 		<!-- 三个选择框 -->
 		<view v-if="showFilterButton == true" :style="[{'height': '80px','justify-content':'center'},{'margin-top': '10px'}]">
 			<view class="tab-index-head">
-				<view class="tab-item" v-for="item in tabList" :key="index" @click="tabClick(item.tabname)" :style="{'background-color':item.isSelect ? styles.tabSelectOut : styles.tabNoSelectOut,'box-shadow': item.isSelect ? styles.tabNoSelectShadow : ''}">
+				<view class="tab-item" v-for="(item,index) in tabList" :key="index" @click="tabClick(item.tabname)" :style="{'background-color':item.isSelect ? styles.tabSelectOut : styles.tabNoSelectOut,'box-shadow': item.isSelect ? styles.tabNoSelectShadow : ''}">
 					<em-icon :style="{'font-size': '20px','color':item.isSelect ? styles.tabSelectIn : styles.tabNoSelectIn}" :name="item.iconName" :unicode="item.iconUnicode"></em-icon>
 					<text :style="{'font-size': '15px','color':item.isSelect ? styles.tabSelectIn : styles.tabNoSelectIn}">{{item.tabname}}</text>
 				</view>
