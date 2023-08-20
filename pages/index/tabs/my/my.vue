@@ -27,7 +27,7 @@
 								<text style="color: #a0ceff">></text>
 							</view>
 						</view>
-						
+
 						<view class="flex-col justify-start items-start group_7">
 							<view class="flex-row items-center group_11 space-x-32">
 								<image class="shrink-0 image_10" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16922940936410212024.png" />
@@ -35,7 +35,7 @@
 								<text style="color: #a0ceff">></text>
 							</view>
 						</view>
-						
+
 						<view class="flex-col justify-start items-start group_7">
 							<view class="flex-row items-center group_11 space-x-32">
 								<image class="shrink-0 image_10" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16922940936410212024.png" />
@@ -43,7 +43,7 @@
 								<text style="color: #a0ceff">></text>
 							</view>
 						</view>
-						
+
 						<view class="flex-col justify-start items-start group_7">
 							<view class="flex-row items-center group_11 space-x-32">
 								<image class="shrink-0 image_10" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16922940936410212024.png" />
@@ -107,32 +107,20 @@
 		created() {
 			this.$em = app.$em
 		},
-		mounted() {
-			this.gettotal()
-		},
 		methods: {
 			...mapMutations(["saveName"]),
 			async load() {
 				const {
 					data: res
-				} = await uni.$http.post("/student/my");
-				if (res.code == 1) {
-					this.userlist = res.data[0]
-				}
+				} = await uni.$api.getUserInfo()
+				console.log(res)
+				this.userlist = res.data[0]
 			},
 			show() {
 				console.log('my on show')
 			},
 			hide() {
 				console.log('my on hide')
-			},
-			async gettotal() {
-				const {
-					data: res
-				} = await uni.$http.get("/student/ldkxk_hdlist")
-				if (res.code == 1) {
-					this.Gradeinfo = res.data
-				}
 			},
 			toDetail() {
 				uni.navigateTo({
@@ -222,7 +210,7 @@
 					left: 50rpx;
 					bottom: 52rpx;
 				}
-				
+
 				.pos_7 {
 					position: absolute;
 					left: 50rpx;
@@ -279,7 +267,7 @@
 			color: #ffffff;
 		}
 	}
-	
+
 	//四个跳转框
 	.group_7 {
 		padding: 40rpx 0;
@@ -314,5 +302,4 @@
 			}
 		}
 	}
-
 </style>

@@ -88,7 +88,7 @@
 			}
 		},
 		mounted() {
-			
+
 		},
 		created() {
 			this.$em = app.$em
@@ -100,14 +100,8 @@
 			async load() {
 				const {
 					data: res
-				} = await uni.$http.post("/student/ldkxk_list?type=0");
-				if (res.code == 1) {
-					this.dataList = res.data
-				} else {
-					uni.redirectTo({
-						url: "/pages/login/login"
-					})
-				}
+				} = await uni.$api.getLaborList()
+				this.dataList = res.data
 			},
 			show() {
 				console.log('index index on show')
@@ -285,6 +279,7 @@
 	}
 
 	.space-x-24 {
+
 		&>view:not(:first-child),
 		&>text:not(:first-child),
 		&>image:not(:first-child) {

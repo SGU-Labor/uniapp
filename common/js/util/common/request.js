@@ -7,7 +7,6 @@ export default {
 		config.url = baseUrl + config.url;
 		return new Promise(function(resolve, reject) {
 			uni.request(config).then(response => {
-				console.log(response)
 				//请求失败
 				if (response[0]) {
 					uni.showModal({
