@@ -6,7 +6,7 @@
 			<view :style="{'padding-bottom': '80px','margin-top': headerHeight + 'px'}">
 
 				<!-- 一个显示框 -->
-				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="data in dataList">
+				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="data in dataList" :key="index">
 					<view class="flex-col justify-start items-center image-wrapper_1">
 						<image class="image_5" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddd32995f17d0011c581f5/16922591174698073136.png" />
 					</view>

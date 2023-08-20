@@ -1,185 +1,309 @@
 <template>
-
-		<view style="background-color: rgba(249, 249, 249, 1);padding-top: 50px;width:100%;height: 100%;">
-			<view class="" style="display: flex;width: 100%;height: 30%;;">
-				<img src="https://img.js.design/assets/img/624f949579ea515d8ee63f70.png" alt="" style="width: 30%;height: 50%;position: relative;top: 45%;left: 24%;">
-				<img src="https://img.js.design/assets/img/624f9495350985e2a9a63dfc.png" alt="" style="width: 70%;height: 100%;">
-			</view>
-			<form @submit="login"  :model="userform" @reset="formReset" ref="userform">
-				<view class="uni-form-item uni-column">
-					 <em-icon style="font-size: 20px;" :name="usericon.iconName" :unicode="usericon.iconUnicode"></em-icon>
-					
-					<input  type="text"  v-model="userform.name" placeholder="请输入账号" style="width: 80%;font-size: 14px;margin-left: 5px;">
-					
-				</view>
-				<view class="uni-form-item uni-column" style="position: relative;">	
-				    <em-icon style="font-size: 20px;" :name="passwordicon[0].iconName" :unicode="passwordicon[0].iconUnicode"></em-icon>
-					
-					<input :password="openPassword" @focus="focus" v-model="userform.intro"  placeholder="请输入账号密码" style="width: 70%;font-size: 14px;margin-left: 5px;">
-					<view  @click="showpwt" style="width: 50px;position: absolute;right: 0;">
-						<em-icon style="font-size: 20px;" :name="passwordicon[1].iconName" :unicode="passwordicon[1].iconUnicode"></em-icon>
+	<view class="flex-col page" :style="{'padding-top': headerPaddingTop + 20 + 'px'}">
+		<view class="flex-col justify-start group_2">
+			<view class="flex-col justify-start">
+				<view class="flex-col relative group_4">
+					<image class="self-start image_4" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585201202887.png" />
+					<view class="flex-col justify-start items-end self-end image-wrapper_2">
+						<image class="image_8" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585186885269.png" />
 					</view>
-					
+					<view class="self-start section"></view>
+					<view class="self-end section_2"></view>
+					<image class="image_7 pos_3" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585197257103.png" />
+					<view class="flex-col justify-start items-start image-wrapper pos">
+						<image class="image_5" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292589868705761.png" />
+					</view>
+					<image class="image_6 pos_2" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292588435627422.png" />
 				</view>
-				<view class="" style="width: 30%;margin-left:5%">
-					<label class="radio" :style="[{'display': 'flex','align-items': 'center','font-size': '12px', 'padding-left': '10px','color':rempwtColor}] " @click="rempwt">
-						<view :style="{'border': '1px solid ' + rempwtColor}" class="circle-view">
-					    <view :style="[{'width': '6px','height': '6px'},{'border-radius': '7px'},{'background-color': rempwtColor}]">					
-					    </view>
-					</view>记住密码</label>
-				</view>
-				<view >
-					 <button form-type="reset" ref="resrtBtn" style="display:none;">Reset</button>
-
-						<button form-type="submit" class="uni-form-item" style="background-color: rgba(69, 175, 155, 1);text-align: center;color: white;line-height: 88rpx;">登录</button>
-				</view>
-			</form>
-			
+			</view>
 		</view>
-		
-	
-	
+		<text class="self-start font_1 text">你好 ~</text>
+		<text class="font_1 text_3">欢迎使用韶关学院劳动课签到助手</text>
+		<!-- 账号框 -->
+		<form @submit="login" :model="userForm">
+			<view class="flex-row items-center section_4">
+				<image class="shrink-0 image_9" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585150700892.png" />
+				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入账号">
+			</view>
+			<!-- 密码框 -->
+			<view class="flex-row items-center section_4">
+				<image class="shrink-0 image_9" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585149666688.png" />
+				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入账号密码">
+				<image class="shrink-0 image_10" @click="showPwt()"
+					:src="isShowPwd ? 'https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924439037200354189.png' : 'https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585168065878.png'" />
+			</view>
+			<view class="flex-row self-start group_6 space-x-16" @click="remPwt()">
+				<image class="shrink-0 image_11"
+					:src="isRemPwd ? 'https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/4a3098009853cdc2d0b00690341c5c55.png' : 'https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/116b8327c2509fabbceb152de0a79c15.png'" />
+				<text :style="{'color': isRemPwd ? '#2ac07c' : '#c4c4c4'}" class="text_4">记住密码</text>
+			</view>
+			<button form-type="submit" class="flex-col justify-start items-center text-wrapper"><text class="text_5">登录</text></button>
+		</form>
+	</view>
 </template>
 
 <script>
-	
 	export default {
 		data() {
 			return {
-				
-                openPassword: true,
-				remflag:false,
-				rempwtColor:"rgba(196, 196, 196, 1)",
-				usericon:{
-					iconName: 'remixicon',
-					iconUnicode: '\uf264',
+				// 计算头部导航栏高度
+				headerPaddingTop: (() => {
+					//默认高度
+					let headerPaddingTop = 16
+					// #ifdef APP-PLUS
+					headerPaddingTop = uni.getSystemInfoSync().statusBarHeight ? uni.getSystemInfoSync().statusBarHeight + 4 : headerPaddingTop
+					// #endif
+					// #ifdef MP-WEIXIN
+					headerPaddingTop = uni.getMenuButtonBoundingClientRect().top
+					// #endif
+					return headerPaddingTop
+				})(),
+				//登录表单
+				userForm: {
+					username: "",
+					password: ""
 				},
-				passwordicon:[
-					{
-						iconName: 'remixicon',
-						iconUnicode: '\ueecc',
-					},
-					{
-						iconName: 'remixicon',
-						iconUnicode: '\uecb5',
-					}
-				],
-				value:"",
-				userform:{
-					name:"",
-					intro:""
-				},
-				
-				type:"password"
+				//显示密码与否
+				isShowPwd: true,
+				//记住密码与否
+				isRemPwd: true,
 			}
 		},
-		onReady() {
-			
-		},
-		
 		methods: {
-			//显示密码与否
-			showpwt(){
-				console.log("wwss")
-				
-             this.openPassword = !this.openPassword
-				
+			showPwt() {
+				//显示密码
+				this.isShowPwd = !this.isShowPwd;
 			},
 			//记住密码
-			rempwt(){
-				
-				this.remflag = !this.remflag
-				
-				this.rempwtColor = this.remflag ? "rgba(42, 192, 124, 1)" : "rgba(196, 196, 196, 1)"
-
-			},
-			//保存密码
-			focus(){
-			
-				const pwt = uni.getStorageSync("pwt")
-				
-				if (pwt&&this.userform.intro==""){
-					console.log("ooo");
-					uni.showModal({
-						content:"是否输入保存的密码",
-						success:()=>{
-							this.userform.intro=pwt
-						}
-					})
-				}
+			remPwt() {
+				this.isRemPwd = !this.isRemPwd;
 			},
 			//登录验证
-			async login(){
-				
-				if (this.userform.name!==""&&this.userform.intro!==""){
-				
-					let params={
-						userNo:this.userform.name,
-						pwd:this.userform.intro
-					}
-					const {data:res} = await uni.$http.get("/login",params);
-					
-						if(res.code==1){
-							
-							uni.setStorageSync("token",res.data.token)
-							
-							if(this.remflag){
-								console.log(this.userform.intro);
-								uni.setStorageSync("pwt",this.userform.intro)
-							}else{
-								uni.removeStorageSync("pwt")
-							}
-							//重置form
-							this.userform = this.$options.data().userform
-							uni.navigateTo({
-								url:'/pages/index/index'
-							})
-						}else{
-							uni.showModal({
-								content:"用户名或密码错误"
-							})
-						}
-					
-				}else{
-				
+			async login() {
+				if (this.userForm.username == "" || this.userForm.password == "") {
 					uni.showModal({
-						content:"请输入用户名或密码"
-					})
+						content: "请输入用户名或密码",
+						showCancel: false
+					});
+				} else {
+	
+					const {
+						data: res
+					} = await uni.$api.login(this.userForm)
+
+					if (res.code != 1) {
+						uni.showModal({
+							content: "用户名或密码错误",
+							showCancel: false
+						})
+						//重置密码框
+						this.userForm.password = this.$options.data().userForm.password
+					} else {
+						uni.setStorageSync("token", res.data.token)
+						//记住账号密码
+						if (this.isRemPwd) {
+							uni.setStorageSync("username", this.userForm.username)
+							uni.setStorageSync("password", this.userForm.password)
+						}
+						uni.navigateTo({
+							url: '/pages/index/index'
+						})
+					}
 				}
-				
+
 			}
-		}
+		},
 	}
 </script>
 
-<style>
-	uni-page-body,page{
+<style lang="scss">
+	.page {
+		padding: 0px 48rpx 390rpx;
+		background-color: #f9f9f9;
+		width: 100%;
+		overflow-y: auto;
+		overflow-x: hidden;
 		height: 100%;
-	}
-	.circle-view{
-		width: 10px;
-		height: 10px;
-		border-radius: 10px;
-		margin-right: 7px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-	.uni-form-item {
-		width: 90%;
-		height: 88rpx;
-		opacity: 1;
-		border-radius: 52.5px;
-		background: rgba(255, 255, 255, 1);
-		box-shadow: 0px 0px 28px 7px rgba(193, 217, 206, 0.26);
-		padding-left: 10px;
-		margin:20px auto
-		
 
-	}
-	.uni-column{
-		display: flex;
-		flex-direction: row;
-		align-items: center;
+		.group_2 {
+			margin: 0 32rpx;
+
+			.group_4 {
+				padding: 112rpx 40rpx 0 76rpx;
+
+				.image_4 {
+					margin-left: 20rpx;
+					width: 138rpx;
+					height: 90rpx;
+				}
+
+				.image-wrapper_2 {
+					margin-top: 40rpx;
+					padding: 44rpx 0 38rpx;
+					background-image: url('https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585173841070.png');
+					background-size: 100% 100%;
+					background-repeat: no-repeat;
+					width: 160rpx;
+
+					.image_8 {
+						margin-left: 70rpx;
+						margin-right: 24rpx;
+						width: 66rpx;
+						height: 105rpx;
+					}
+				}
+
+				.section {
+					margin-top: 44rpx;
+					background-color: #eef2ef;
+					filter: blur(5rpx);
+					border-radius: 50%;
+					width: 121rpx;
+					height: 36rpx;
+				}
+
+				.section_2 {
+					margin-right: 66rpx;
+					margin-top: 19rpx;
+					background-color: #eef2ef;
+					filter: blur(5rpx);
+					border-radius: 50%;
+					width: 234rpx;
+					height: 60rpx;
+				}
+
+				.image_7 {
+					width: 100rpx;
+					height: 117rpx;
+				}
+
+				.pos_3 {
+					position: absolute;
+					right: 119.5rpx;
+					bottom: 210.5rpx;
+				}
+
+				.image-wrapper {
+					padding: 154rpx 0 354rpx;
+					background-image: url('https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292588364727109.png');
+					background-size: 100% 100%;
+					background-repeat: no-repeat;
+					width: 457rpx;
+
+					.image_5 {
+						margin-left: 154rpx;
+						opacity: 0.8;
+						width: 70rpx;
+						height: 76rpx;
+					}
+				}
+
+				.pos {
+					position: absolute;
+					right: 6.5rpx;
+					top: 50%;
+					transform: translateY(-50%);
+				}
+
+				.image_6 {
+					width: 153rpx;
+					height: 276rpx;
+				}
+
+				.pos_2 {
+					position: absolute;
+					left: 73.5rpx;
+					bottom: 84rpx;
+				}
+			}
+		}
+
+		.font_1 {
+			font-size: 38rpx;
+			font-family: 微软雅黑;
+			line-height: 35rpx;
+			color: #000000;
+		}
+
+		.text {
+			margin-left: 20rpx;
+		}
+
+		.text_3 {
+			margin-left: 20rpx;
+			margin-top: 26rpx;
+			line-height: 35.5rpx;
+		}
+
+		.section_4 {
+			margin-top: 63rpx;
+			padding: 24rpx 38rpx;
+			background-color: #ffffff;
+			border-radius: 52.5rpx;
+			box-shadow: 0px 0px 28rpx 7rpx #c1d9ce42;
+
+			.text_1 {
+				margin-left: 20rpx;
+			}
+
+			.image_10 {
+				margin-left: 266rpx;
+				width: 40rpx;
+				height: 25rpx;
+			}
+		}
+
+		.image_9 {
+			width: 39rpx;
+			height: 39rpx;
+		}
+
+		.font_2 {
+			font-size: 30rpx;
+			font-family: SourceHanSansCN;
+			line-height: 28rpx;
+			color: #989898;
+		}
+
+		.group_6 {
+			margin-left: 20rpx;
+			margin-top: 45rpx;
+
+			.image_11 {
+				border-radius: 50%;
+				width: 26rpx;
+				height: 26rpx;
+			}
+
+			.text_4 {
+				margin-top: 2rpx;
+				font-size: 26rpx;
+				font-family: SourceHanSansCN;
+				line-height: 24rpx;
+			}
+		}
+
+		.space-x-16 {
+
+			&>view:not(:first-child),
+			&>text:not(:first-child),
+			&>image:not(:first-child) {
+				margin-left: 16rpx;
+			}
+		}
+
+		.text-wrapper {
+			margin-top: 118rpx;
+			padding: 32rpx 0 24rpx;
+			background-color: #45af9b;
+			border-radius: 52.5rpx;
+
+			.text_5 {
+				color: #ffffff;
+				font-size: 34rpx;
+				font-family: SourceHanSansCN;
+				line-height: 31.5rpx;
+			}
+		}
 	}
 </style>

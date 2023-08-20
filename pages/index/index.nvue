@@ -106,8 +106,6 @@
 			if (tab) {
 				this.currentTabIndex = this.tabs.indexOf(tab)
 			}
-			this.getUserinfo()
-
 		},
 		onShow() {
 			app.$setStatusBarStyle(app.$getTheme()) // 保证页面切换回来，状态栏颜色依旧保持与主题色对应
