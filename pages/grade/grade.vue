@@ -40,7 +40,6 @@
 		},
 		onLoad(option) {
 			const item = JSON.parse(decodeURIComponent(option.item))
-			console.log(item)
 		},
 		computed: {
 			...mapState([
@@ -68,10 +67,6 @@
 		},
 		methods: {
 			...mapMutations(["saveName"]),
-			async load() {
-				console.log("ddd");
-				
-			},
 			show() {
 				console.log('my on show')
 			},

@@ -110,9 +110,6 @@
 			hide() {
 				console.log('index on hide')
 			},
-			indexbtn() {
-				console.log("ee")
-			},
 		}
 	}
 </script>

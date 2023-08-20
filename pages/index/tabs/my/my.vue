@@ -113,7 +113,6 @@
 				const {
 					data: res
 				} = await uni.$api.getUserInfo()
-				console.log(res)
 				this.userlist = res.data[0]
 			},
 			show() {
