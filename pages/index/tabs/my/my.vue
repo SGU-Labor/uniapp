@@ -54,7 +54,7 @@
 					</view>
 				</view>
 				<!-- 按钮 -->
-				<view class="flex-col justify-start items-center button text-wrapper">
+				<view @click="exit()" class="flex-col justify-start items-center button text-wrapper">
 					<text class="font_3 text_10">退出登录</text>
 				</view>
 			</view>
@@ -121,10 +121,27 @@
 			hide() {
 				console.log('my on hide')
 			},
-			toDetail() {
-				uni.navigateTo({
-					url: '/pages/grade/grade?item=' + encodeURIComponent(JSON.stringify(this.Gradeinfo.ldklist))
-				})
+			exit(){
+				uni.showModal({
+					title: '提示',
+					content: '是否退出登录',
+					success: function (res) {
+						if (res.confirm) {
+							uni.removeStorageSync('token')
+							uni.removeStorageSync('accountInfo')
+							//跳转登录页面
+							uni.reLaunch({
+								url: '/pages/login/login',
+								success: function(res) {
+									uni.showModal({
+										content: "退出登录成功",
+										showCancel: false,
+									})
+								}
+							})
+						}
+					}
+				});
 			}
 		}
 

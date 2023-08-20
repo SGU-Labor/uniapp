@@ -42,7 +42,6 @@ export default {
 					content: "连接校园服务器失败，请稍后重试",
 					showCancel: false
 				})
-				wx.exitMiniProgram()
 			}
 		});
 	},
