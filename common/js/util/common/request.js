@@ -7,9 +7,15 @@ export default {
 
 	//封装请求
 	request(config) {
+		// 提示加载中
+		uni.showLoading({
+			title: "数据加载中..."
+		})
 		config.url = baseUrl + config.url;
 		return new Promise(function(resolve, reject) {
 			uni.request(config).then(response => {
+				// 关闭提示
+				uni.hideLoading();
 				//请求失败
 				if (response[0]) {
 					uni.showModal({
@@ -30,17 +36,15 @@ export default {
 	async checkServer() {
 		await uni.request({
 			url: baseUrl + '/login',
+			timeout: 3 * 1000,
 			fail: (res) => {
 				uni.showModal({
 					content: "连接校园服务器失败，请稍后重试",
 					showCancel: false
 				})
-				// #ifdef MP-WEIXIN
-				//退出小程序
 				wx.exitMiniProgram()
-				// #endif
 			}
 		});
-	}
+	},
 
 }
