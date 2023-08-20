@@ -7,7 +7,6 @@
     "transformPx" : false,
     /* 5+App特有相关 */
     "app-plus" : {
-		"popGesture": "none",
         "usingComponents" : true,
         "nvueStyleCompiler" : "uni-app",
         "compilerVersion" : 3,

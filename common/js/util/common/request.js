@@ -29,7 +29,7 @@ export default {
 	//检查服务器状态
 	async checkServer() {
 		await uni.request({
-			url: baseUrl,
+			url: baseUrl + '/login',
 			fail: (res) => {
 				uni.showModal({
 					content: "连接校园服务器失败，请稍后重试",
@@ -42,6 +42,5 @@ export default {
 			}
 		});
 	}
-
 
 }
