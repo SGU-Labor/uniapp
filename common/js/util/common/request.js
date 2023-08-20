@@ -1,9 +1,12 @@
+var baseUrl = "/bzb_njwhd";
+// #ifdef MP-WEIXIN
+baseUrl = "http://jwc.sgu.edu.cn:8001/bzb_njwhd";
+// #endif
+
 export default {
+
+	//封装请求
 	request(config) {
-		let baseUrl = "/bzb_njwhd"
-		// #ifdef MP-WEIXIN
-		baseUrl = "http://jwc.sgu.edu.cn:8001/bzb_njwhd"
-		// #endif
 		config.url = baseUrl + config.url;
 		return new Promise(function(resolve, reject) {
 			uni.request(config).then(response => {
@@ -20,5 +23,25 @@ export default {
 		}).catch(error => {
 			reject(error)
 		})
+	},
+
+
+	//检查服务器状态
+	async checkServer() {
+		await uni.request({
+			url: baseUrl,
+			fail: (res) => {
+				uni.showModal({
+					content: "连接校园服务器失败，请稍后重试",
+					showCancel: false
+				})
+				// #ifdef MP-WEIXIN
+				//退出小程序
+				wx.exitMiniProgram()
+				// #endif
+			}
+		});
 	}
+
+
 }

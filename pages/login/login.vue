@@ -106,7 +106,7 @@
 							uni.setStorageSync("accountInfo", [this.userForm.username, this.userForm.password])
 						}
 						//跳转页面
-						uni.navigateTo({
+						uni.redirectTo({
 							url: '/pages/index/index'
 						})
 					}
