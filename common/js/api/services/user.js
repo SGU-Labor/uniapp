@@ -13,9 +13,9 @@ export default {
 				},
 			}).then(response => {
 				//登录成功存储token
-				if (response[1].code == 1) {
+				if (response[1].data.code == 1) {
 					//存储token，以及token过期时间戳(单个token有效期4小时)
-					uni.setStorageSync("token", [response[1].data.token, new Date().getTime() + 4 * 60 * 60 * 1000])
+					uni.setStorageSync("token", [response[1].data.data.token, new Date().getTime() + 4 * 60 * 60 * 1000])
 				}
 				resolve(response[1])
 			})
