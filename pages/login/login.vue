@@ -100,8 +100,6 @@
 						//重置密码框
 						this.userForm.password = this.$options.data().userForm.password
 					} else {
-						//存储token，以及token过期时间戳(暂定8小时，确切时间待测试)
-						uni.setStorageSync("token", [res.data.token, new Date().getTime() + 8 * 60 * 60 * 1000])
 						//记住账号密码
 						if (this.isRemPwd) {
 							uni.setStorageSync("accountInfo", [this.userForm.username, this.userForm.password])

@@ -39,15 +39,13 @@ export default {
 
 		//token过期并且记住了密码
 		if (new Date() > token[1] && accountInfo) {
-			//刷新token
+			//重新调用登录方法，刷新token
 			const {
 				data: res
 			} = await uni.$api.login({
 				username: accountInfo[0],
 				password: accountInfo[1]
 			})
-			//存储新token，以及token过期时间戳(每个token有效期4小时)
-			uni.setStorageSync("token", [res.data.token, new Date().getTime() + 4 * 60 * 60 * 1000])
 		}
 	}
 }
