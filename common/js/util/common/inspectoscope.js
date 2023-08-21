@@ -46,8 +46,8 @@ export default {
 				username: accountInfo[0],
 				password: accountInfo[1]
 			})
-			//存储新token，以及token过期时间戳(暂定8小时，确切时间待测试)
-			uni.setStorageSync("token", [res.data.token, new Date().getTime() + 8 * 60 * 60 * 1000])
+			//存储新token，以及token过期时间戳(每个token有效期4小时)
+			uni.setStorageSync("token", [res.data.token, new Date().getTime() + 4 * 60 * 60 * 1000])
 		}
 	}
 }
