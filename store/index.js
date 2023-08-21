@@ -8,7 +8,7 @@ const store = new Vuex.Store({
     systemInfo: uni.getSystemInfoSync(),
     currentTabName: '',
 	headerHeight:0,//距离导航的高度
-	userinfo:{},//个人信息
+	isInLogin:false,
   },
   actions: {
     updateSystemInfo({

@@ -1,9 +1,8 @@
 import Util from '@/common/js/util'
+import store from '@/store'
 
 export default {
 	async inspectoscope(userForm) {
-		//检查服务器状态
-		await Util.checkServer()
 
 		//获取token
 		let token = uni.getStorageSync('token')
@@ -11,9 +10,12 @@ export default {
 		//token为空，从未登录过
 		if (!token) {
 			//跳转登录页面
-			uni.reLaunch({
-				url: '/pages/login/login'
-			})
+			//判断是否已经在login页面，避免重复跳转
+			if(!store.state.isInLogin){
+				uni.reLaunch({
+					url: '/pages/login/login'
+				})
+			}
 			return
 		}
 

@@ -43,8 +43,6 @@
 		},
 		computed: {
 			...mapState([
-				'systemInfo',
-				'userinfo',
 				'headerHeight'
 			]),
 			pageStyles() {

@@ -43,6 +43,7 @@
 </template>
 
 <script>
+	import {mapState} from 'vuex'
 	export default {
 		data() {
 			return {
@@ -114,6 +115,12 @@
 
 			}
 		},
+		onLoad() {
+			this.$store.state.isInLogin = true;
+		},
+		onUnload() {
+			this.$store.state.isInLogin = false;
+		}
 	}
 </script>
 

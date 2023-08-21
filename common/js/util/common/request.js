@@ -12,6 +12,7 @@ export default {
 			title: "数据加载中..."
 		})
 		config.url = baseUrl + config.url;
+		config.timeout = 20 * 1000;
 		return new Promise(function(resolve, reject) {
 			uni.request(config).then(response => {
 				// 关闭提示
@@ -29,21 +30,6 @@ export default {
 		}).catch(error => {
 			reject(error)
 		})
-	},
-
-
-	//检查服务器状态
-	async checkServer() {
-		await uni.request({
-			url: baseUrl + '/login',
-			timeout: 3 * 1000,
-			fail: (res) => {
-				uni.showModal({
-					content: "连接校园服务器失败，请稍后重试",
-					showCancel: false
-				})
-			}
-		});
 	},
 
 }
