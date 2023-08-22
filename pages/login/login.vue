@@ -112,12 +112,6 @@
 				}
 
 			}
-		},
-		onLoad() {
-			this.$store.state.isInLogin = true;
-		},
-		onUnload() {
-			this.$store.state.isInLogin = false;
 		}
 	}
 </script>

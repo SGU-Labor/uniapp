@@ -1,12 +1,9 @@
 <script>
-	import Util from '@/common/js/util'
 	export default {
 		onLaunch: function() {
 			console.log('App Launch')
 		},
 		onShow: async function() {
-			//每次打开页面检查登录信息
-			await Util.inspectoscope()
 			console.log('App Show')
 		},
 		onHide: function() {
