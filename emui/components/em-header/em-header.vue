@@ -168,12 +168,6 @@
 				})
 			},
 		},
-		// mounted(){
-		// 	uni.createSelectorQuery().in(this).select(".em-header-wrap").boundingClientRect(rect => {
-		// 		this.saveHeight(rect.height)
-		// 		console.log("高度" + rect.height)
-		// 	}).exec()
-		// },
 	}
 </script>
 

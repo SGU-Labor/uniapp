@@ -44,9 +44,7 @@
   }
 </script>
 
-<style>
+<style  lang='scss'>
   /* 引入全局样式 */
-  @import 'common/css/app.css';
-
-  /*每个页面公共css */
+  @import '@/common/css/app.css';
 </style>

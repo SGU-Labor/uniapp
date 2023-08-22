@@ -27,14 +27,15 @@ module.exports = {
     'box-shadow': `0 0 4px #191919`
   },
   
-  /* 框体颜色 */
-  'frame-1': {
-    'background': '#292929'
-  },
-  
   /* 劳动课信息框体颜色 */
   'frame-1': {
     'background': '#292929'
+  },  
+  
+  /* 劳动课按钮样式 */
+  'labor-button': {
+	'border-color': '#ffffff',
+    'background-color': '#f5f5f5'
   },
 
   /* 筛选按钮被选中外框颜色 */

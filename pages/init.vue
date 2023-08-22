@@ -87,7 +87,7 @@
 		},
 		async onLoad(options) {
 			//等待
-			await app.$threadSleep(1000)
+			await app.$threadSleep(750)
 
 			//处理拦截器
 			if (!await this.tokenInterceptor()) {

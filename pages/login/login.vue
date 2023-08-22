@@ -238,16 +238,19 @@
 		.section_4 {
 			margin-top: 63rpx;
 			padding: 24rpx 38rpx;
+			//上右下左
 			background-color: #ffffff;
 			border-radius: 52.5rpx;
 			box-shadow: 0px 0px 28rpx 7rpx #c1d9ce42;
 
 			.text_1 {
 				margin-left: 20rpx;
+				height: 100%;
+				width: 100%
 			}
 
 			.image_10 {
-				margin-left: 266rpx;
+				scroll-margin-right: 0;
 				width: 40rpx;
 				height: 25rpx;
 			}

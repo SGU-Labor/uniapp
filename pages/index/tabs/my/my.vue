@@ -149,6 +149,9 @@
 </script>
 
 <style lang="scss">
+	/* 引入全局样式 */
+	@import '@/common/css/app.css';
+	
 	.header {
 		position: absolute;
 		top: 0;

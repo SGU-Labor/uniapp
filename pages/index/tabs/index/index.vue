@@ -21,9 +21,9 @@
 						<text class="font_2 text_13">报名时间: {{data.ldkxkkssj}} ~ {{data.ldkxkjssj.slice(6,)}}</text>
 						<text class="font_2 text_14">活动起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(6,)}}</text>
 						<view class="flex-row items-center view_1">
-							<button class="flex-col justify-start items-center text-wrapper_3 button"><text class="font_6 text_9">报名</text></button>
-							<button class="flex-col justify-start items-center text-wrapper_4 button"><text class="font_6">签到</text></button>
-							<button class="flex-col justify-start items-center text-wrapper_4 button"><text class="font_6">签退</text></button>
+							<view class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"><text class="font_6">报名</text></view>
+							<view class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"><text class="font_6">签到</text></view>
+							<view class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"><text class="font_6">签退</text></view>
 						</view>
 					</view>
 				</view>
@@ -60,6 +60,10 @@
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',
 					laborTextColor: 'rgba(0,0,0,0)',
+					buttonStyles: {
+						'border-color': 'rgba(0,0,0,0)',
+						'background-color': 'rgba(0,0,0,0)',
+					}
 				}
 			}
 		},
@@ -83,6 +87,8 @@
 			changeStyles() {
 				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background;
 				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color;
+				this.$data.styles.buttonStyles['border-color'] = app.$getThemeStyle(['labor-button'])['border-color'];
+				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color'];
 			}
 		},
 		mounted() {
@@ -241,18 +247,11 @@
 			margin-top: 14.31rpx;
 			width: 346.39rpx;
 
-			.text-wrapper_3 {
-				flex: 1 1 108.31rpx;
-
-				.text_9 {
-					line-height: 16.35rpx;
-				}
-			}
-
 			.button {
+				border-style: solid;
+				border-width: 0.8px;
 				padding: 14.31rpx 0;
-				background-color: #ffffff;
-				border-radius: 7.66rpx;
+				border-radius: 50rpx;
 				overflow: hidden;
 				width: 108.31rpx;
 				height: 43.43rpx;
