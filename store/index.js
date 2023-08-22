@@ -45,11 +45,8 @@ const store = new Vuex.Store({
 	  }
   },
   getters:{
-	  username(state){
-		  return state.userinfo.name
-	  }
+	  
   }
- 
 })
 
 export default store

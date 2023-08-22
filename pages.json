@@ -4,13 +4,22 @@
 	},
 	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
 		// H5因为可以输入浏览器地址，导致首次进入的页面路由不一定是所设置的首页，所以在H5在App.vue和init.vue中做了处理，强制跳转到init中处理完所有初始化业务再跳回与首次进入时对应的路由
-		// 引导页
+		// #ifdef H5
+		// H5因为可以输入浏览器地址，导致首次进入的页面路由不一定是所设置的首页，所以在H5在App.vue和init.vue中做了处理，强制跳转到init中处理完所有初始化业务再跳回与首次进入时对应的路由
 		{
-			"path": "pages/index"
+		  "path": "pages/index/index"
+		}, {
+		  "path": "pages/init"
 		},
+		// #endif
+		// #ifndef H5
+		// 非H5，也就是小程序和App，默认首次进入的页面是init，如需指定初始化完毕后要跳转的页面则在路由后面带上?redirect=/pages/xx/xx即可
 		{
-			"path": "pages/index/index"
+		  "path": "pages/init"
+		}, {
+		  "path": "pages/index/index"
 		},
+		// #endif
 		{
 			"path": "pages/login/login"
 		},

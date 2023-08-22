@@ -37,21 +37,17 @@
 		},
 		data() {
 			return {
-				userlist: {},
-				tabs: [
-					{
-						name: 'index', // 页面名称，标识，唯一
-						text: '首页', // 在底部导航栏展示的文本
-						iconName: 'remixicon', // 在底部导航栏展示的图标库名称，这里选自remixicon，可在em-icon扩展其他字体库
-						iconUnicode: '\uee2b' // 在底部导航栏展示的图标字符编码，选自remixicon
-					},
-					{
-						name: 'my',
-						text: '我的',
-						iconName: 'remixicon',
-						iconUnicode: '\uf256'
-					}
-				],
+				tabs: [{
+					name: 'index', // 页面名称，标识，唯一
+					text: '首页', // 在底部导航栏展示的文本
+					iconName: 'remixicon', // 在底部导航栏展示的图标库名称，这里选自remixicon，可在em-icon扩展其他字体库
+					iconUnicode: '\uee2b' // 在底部导航栏展示的图标字符编码，选自remixicon
+				}, {
+					name: 'my',
+					text: '我的',
+					iconName: 'remixicon',
+					iconUnicode: '\uf256'
+				}],
 				currentTabIndex: 0,
 				previousTabIndex: 0,
 				isPageOnShow: true,
@@ -88,7 +84,7 @@
 					itemTextActive: app.$getThemeStyle(['color-2']),
 					itemOvalActive: app.$getThemeStyle(['bg-color-2']),
 				}
-			},
+			}
 		},
 		created() {
 			this.$em = app.$em

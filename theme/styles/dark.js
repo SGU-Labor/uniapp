@@ -10,6 +10,9 @@ module.exports = {
   'bg-color-2': {
     'background-color': '#60D6D1'
   },
+  'bg-color-3': {
+    'background-color': '#595959'
+  },
 
   /* 文本颜色 */
   'color-1': {

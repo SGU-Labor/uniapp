@@ -37,8 +37,7 @@
 <script>
 	import mixin from '../../mixins/tab'
 	import {
-		mapState,
-		mapMutations
+		mapState
 	} from 'vuex'
 
 	let app = {}
@@ -57,7 +56,6 @@
 		mixins: [mixin],
 		data() {
 			return {
-				signFlag: false,
 				dataList: [],
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',
@@ -105,7 +103,6 @@
 			},
 			show() {
 				console.log('index index on show')
-				// this.marginTops="106"
 			},
 			hide() {
 				console.log('index on hide')
