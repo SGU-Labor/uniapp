@@ -19,11 +19,20 @@
 						</view>
 						<view class="flex-col justify-start view_2"><text class="font_7 text_6">{{data.ldkskdz}}</text></view>
 						<text class="font_2 text_13">报名时间: {{data.ldkxkkssj}} ~ {{data.ldkxkjssj.slice(6,)}}</text>
-						<text class="font_2 text_14">活动起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(6,)}}</text>
+						<text class="font_2 text_14">起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(6,)}}</text>
 						<view class="flex-row items-center view_1">
-							<view class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"><text class="font_6">报名</text></view>
-							<view class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"><text class="font_6">签到</text></view>
-							<view class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"><text class="font_6">签退</text></view>
+							<!-- 是否已经报名 -->
+							<!-- iskx == 0 未报名 -->
+							<view v-if="data.iskx == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signUp(data.jx0404id)"><text
+									class="font_6">报名</text></view>
+							<!-- xksjfw == 1 可以取消报名 -->
+							<view v-if="data.xksjfw == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signDown(data.jx0404id)"><text
+									class="font_6">取消报名</text></view>
+							<!-- iskx == 1 已报名 -->
+							<view v-if="data.iskx == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkIn(data.jx0404id)"><text
+									class="font_6">签到</text></view>
+							<view v-if="data.iskx == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkOut(data.jx0404id)"><text
+									class="font_6">签退</text></view>
 						</view>
 					</view>
 				</view>
@@ -39,6 +48,9 @@
 	import {
 		mapState
 	} from 'vuex'
+	import {
+		title
+	} from 'process'
 
 	let app = {}
 	// #ifdef MP-WEIXIN
@@ -112,6 +124,44 @@
 			},
 			hide() {
 				console.log('index on hide')
+			},
+			signUp() {
+
+			},
+			signDown() {
+
+			},
+			async checkIn(class_id) {
+				const {
+					data: res
+				} = await uni.$api.checkIn(class_id)
+				let title
+				if (res.code == 200) {
+					title = '请求成功'
+				} else {
+					title = '请求失败'
+				}
+				uni.showModal({
+					title: title,
+					content: res.msg,
+					showCancel: false
+				});
+			},
+			async checkOut(class_id) {
+				const {
+					data: res
+				} = await uni.$api.checkOut(class_id)
+				let title
+				if (res.code == 200) {
+					title = '请求成功'
+				} else {
+					title = '请求失败'
+				}
+				uni.showModal({
+					title: title,
+					content: res.msg,
+					showCancel: false
+				});
 			},
 		}
 	}
