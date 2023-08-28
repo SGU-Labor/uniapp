@@ -60,9 +60,7 @@
 				//token过期并且记住了密码
 				if (new Date() > token[1] && accountInfo) {
 					//重新调用登录方法，刷新token
-					const {
-						data: res
-					} = await uni.$api.login({
+					await uni.$api.login({
 						username: accountInfo[0],
 						password: accountInfo[1]
 					})

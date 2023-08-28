@@ -13,10 +13,8 @@ export default {
 					'token': uni.getStorageSync('token')[0]
 				}
 			}).then(response => {
-				resolve(response[1])
+				resolve(response)
 			})
-		}).catch(error => {
-			reject(error)
 		})
 	},
 
@@ -34,19 +32,15 @@ export default {
 	async checkIn(class_id) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
-				url: 'https://connect-drcn.dbankcloud.cn/agc/apigw/func/proxy/40d7xun6/sgu-function-0/check-labor',
-				method: 'POST',
-				dataType: 'json',
+				url: 'sgu-function-$latest',
 				data: {
 					"token": uni.getStorageSync('token')[0],
 					"class_id": class_id,
 					"check_type": 0
 				}
 			}).then(response => {
-				resolve(response[1])
+				resolve(response)
 			})
-		}).catch(error => {
-			reject(error)
 		})
 	},
 
@@ -54,19 +48,15 @@ export default {
 	checkOut(class_id) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
-				url: 'https://connect-drcn.dbankcloud.cn/agc/apigw/func/proxy/40d7xun6/sgu-function-0/check-labor',
-				method: 'POST',
-				dataType: 'json',
+				url: 'sgu-function-$latest',
 				data: {
 					"token": uni.getStorageSync('token')[0],
 					"class_id": class_id,
 					"check_type": 1
 				}
 			}).then(response => {
-				resolve(response[1])
+				resolve(response)
 			})
-		}).catch(error => {
-			reject(error)
 		})
 	}
 }

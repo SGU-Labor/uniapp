@@ -12,7 +12,7 @@ export default {
 		config.url = baseUrl + config.url;
 		return new Promise(function(resolve, reject) {
 			Util.request(config).then(response => {
-				resolve(response)
+				resolve(response.data)
 			})
 		}).catch(error => {
 			reject(error)

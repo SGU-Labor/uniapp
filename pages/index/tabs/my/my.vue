@@ -110,9 +110,7 @@
 		methods: {
 			...mapMutations(["saveName"]),
 			async load() {
-				const {
-					data: res
-				} = await uni.$api.getUserInfo()
+				let res = await uni.$api.getUserInfo()
 				this.userlist = res.data[0]
 			},
 			show() {

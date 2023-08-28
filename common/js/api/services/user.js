@@ -13,14 +13,12 @@ export default {
 				},
 			}).then(response => {
 				//登录成功存储token
-				if (response[1].data.code == 1) {
+				if (response.code == 1) {
 					//存储token，以及token过期时间戳(单个token有效期4小时 减去15分钟，增加容错时间)
-					uni.setStorageSync("token", [response[1].data.data.token, new Date().getTime() + 4 * 60 * 60 * 1000 - 15 * 60 *1000])
+					uni.setStorageSync("token", [response.data.token, new Date().getTime() + 4 * 60 * 60 * 1000 - 15 * 60 *1000])
 				}
-				resolve(response[1])
+				resolve(response)
 			})
-		}).catch(error => {
-			reject(error)
 		})
 	},
 	
@@ -34,10 +32,8 @@ export default {
 					'token': uni.getStorageSync('token')[0]
 				}
 			}).then(response => {
-				resolve(response[1])
+				resolve(response)
 			})
-		}).catch(error => {
-			reject(error)
 		})
 	}
 }

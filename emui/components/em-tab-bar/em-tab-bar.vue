@@ -118,7 +118,6 @@
     computed: {
       tabBarList() {
         let list = this.tabs
-		console.log("enableGroup:"+this.enableGroup)
         if (this.enableGroup) {
           list = this.tabs.slice(
             this.groupCurrentIndex * this.eachGroupQuantity,

@@ -88,9 +88,7 @@
 					});
 				} else {
 
-					const {
-						data: res
-					} = await uni.$api.login(this.userForm)
+					let res = await uni.$api.login(this.userForm)
 
 					if (res.code != 1) {
 						uni.showModal({

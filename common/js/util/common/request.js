@@ -5,7 +5,7 @@ export default {
 		uni.showLoading({
 			title: "数据加载中..."
 		})
-		config.timeout = 20 * 1000;
+		config.timeout = 1 * 60 * 1000;
 		return new Promise(function(resolve, reject) {
 			uni.request(config).then(response => {
 				// 关闭提示
@@ -17,11 +17,9 @@ export default {
 						showCancel: false
 					})
 				} else {
-					resolve(response)
+					resolve(response[1])
 				}
 			})
-		}).catch(error => {
-			reject(error)
 		})
 	},
 }

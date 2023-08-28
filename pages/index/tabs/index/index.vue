@@ -114,9 +114,7 @@
 		},
 		methods: {
 			async load() {
-				const {
-					data: res
-				} = await uni.$api.getLaborList()
+				let res = await uni.$api.getLaborList()
 				this.dataList = res.data
 			},
 			show() {
@@ -132,9 +130,7 @@
 
 			},
 			async checkIn(class_id) {
-				const {
-					data: res
-				} = await uni.$api.checkIn(class_id)
+				let res = await uni.$api.checkIn(class_id)
 				let title
 				if (res.code == 200) {
 					title = '请求成功'
@@ -148,9 +144,7 @@
 				});
 			},
 			async checkOut(class_id) {
-				const {
-					data: res
-				} = await uni.$api.checkOut(class_id)
+				let res = await uni.$api.checkOut(class_id)
 				let title
 				if (res.code == 200) {
 					title = '请求成功'
