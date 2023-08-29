@@ -22,9 +22,6 @@
 		// #endif
 		{
 			"path": "pages/login/login"
-		},
-		{
-			"path": "pages/grade/grade"
 		}
 	],
 	"globalStyle": {

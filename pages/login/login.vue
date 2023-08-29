@@ -1,5 +1,7 @@
 <template>
 	<view class="flex-col page" :style="{'padding-top': headerPaddingTop + 20 + 'px'}">
+		<!-- 遮罩层 -->
+		<em-overlay />
 		<view class="flex-col justify-start group_2">
 			<view class="flex-col justify-start">
 				<view class="flex-col relative group_4">

@@ -40,10 +40,8 @@
 						</view>
 					</view>
 				</view>
-
 			</view>
 		</em-scroller>
-
 	</em-page>
 </template>
 
@@ -72,6 +70,7 @@
 		mixins: [mixin],
 		data() {
 			return {
+				isBlocking: false, // 控制遮罩层的显示与隐藏
 				dataList: [],
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',

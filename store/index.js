@@ -8,6 +8,7 @@ const store = new Vuex.Store({
     systemInfo: uni.getSystemInfoSync(),
     currentTabName: '',
 	headerHeight:0,//距离导航的高度
+	isShowOverlay:false,//是否开启全局遮罩层
   },
   actions: {
     updateSystemInfo({

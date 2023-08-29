@@ -9,6 +9,7 @@ export default {
 				url: '/student/ldkxk_list?type=0',
 				method: 'POST',
 				dataType: 'json',
+				timeout: 2000,
 				header: {
 					'token': uni.getStorageSync('token')[0]
 				}
