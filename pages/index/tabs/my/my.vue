@@ -13,18 +13,17 @@
 						<text class="font_2 pos_7">{{userlist.dateBirth.slice(4,6)}} / {{userlist.dateBirth.slice(6,8)}}</text>
 						<text class="font_2 pos_1">{{userlist.trainingLevel}}</text>
 					</view>
-					<image class="self-end image_6" src="https://foruda.gitee.com/images/1693382542004612638/8a93f689_9532490.png" />
+					<image class="self-end image_6" :src="userlist.gender == '男' ? 'https://foruda.gitee.com/images/1693407213037484955/84cbc25b_9532490.png' : 'https://foruda.gitee.com/images/1693407220107894803/aebacc1a_9532490.png'" />
 				</view>
 				<!-- 标题和四个跳转框 -->
 				<view class="flex-col group_3">
-					<text class="self-start text_5">Available Service</text>
+					<text class="self-start text_5" :style="{'color': styles.textColor}">Available Service</text>
 					<view class="flex-col">
 						<!-- 四个跳转框 -->
 						<view class="flex-col justify-start items-start group_7">
 							<view class="flex-row items-center group_11 space-x-32">
-								
 								<image class="shrink-0 image_10" src="https://foruda.gitee.com/images/1693382550834449628/5bed21fa_9532490.png" />
-								<text class="font_1 text_7">个人信息详情</text>
+								<text class="font_1 text_7" :style="{'color': styles.textColor}">个人信息详情</text>
 								<text style="color: #a0ceff">></text>
 							</view>
 						</view>
@@ -32,7 +31,7 @@
 						<view class="flex-col justify-start items-start group_7">
 							<view class="flex-row items-center group_11 space-x-32">
 								<image class="shrink-0 image_10" src="https://foruda.gitee.com/images/1693382558110830083/392ae342_9532490.png" />
-								<text class="font_1 text_7">隐私政策</text>
+								<text class="font_1 text_7" :style="{'color': styles.textColor}">隐私政策</text>
 								<text style="color: #a0ceff">></text>
 							</view>
 						</view>
@@ -40,7 +39,7 @@
 						<view class="flex-col justify-start items-start group_7">
 							<view class="flex-row items-center group_11 space-x-32">
 								<image class="shrink-0 image_10" src="https://foruda.gitee.com/images/1693382565148351222/0584cf3a_9532490.png" />
-								<text class="font_1 text_7">关于我们</text>
+								<text class="font_1 text_7" :style="{'color': styles.textColor}">关于我们</text>
 								<text style="color: #a0ceff">></text>
 							</view>
 						</view>
@@ -78,7 +77,10 @@
 		mixins: [mixin],
 		data() {
 			return {
-				userlist: []
+				userlist: [],
+				styles: {
+					textColor: 'rgba(0,0,0,0)',
+				}
 			}
 		},
 		computed: {
@@ -95,6 +97,10 @@
 					wrap: app.$getThemeStyle(['bg-color-1', 'shadow-1']),
 					title: app.$getThemeStyle(['color-1'])
 				}
+			},
+			//监听主题变化，改写data值
+			changeStyles() {
+				this.$data.styles.textColor = app.$getThemeStyle(['color-1']).color;
 			}
 		},
 		created() {
@@ -168,7 +174,7 @@
 
 		.section {
 			padding-top: 40rpx;
-			background-image: url('https://foruda.gitee.com/images/1693382576277303206/5d70f584_9532490.png');
+			background-image: url('https://foruda.gitee.com/images/1693406548898465886/debdf769_9532490.png');
 			background-size: 100% 100%;
 			background-repeat: no-repeat;
 			height: 390rpx;

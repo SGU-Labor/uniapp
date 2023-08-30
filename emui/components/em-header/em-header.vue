@@ -13,7 +13,7 @@
 		<!-- 三个选择框 -->
 		<view v-if="showFilterButton == true" :style="[{'height': '80px','justify-content':'center'},{'margin-top': '10px'}]">
 			<view class="tab-index-head">
-				<view class="tab-item" v-for="(item,index) in tabList" :key="index" @click="tabClick(item.tabname)" :style="{'background-color':item.isSelect ? styles.tabSelectOut : styles.tabNoSelectOut,'box-shadow': item.isSelect ? styles.tabNoSelectShadow : ''}">
+				<view class="tab-item" v-for="(item,index) in tabList" :key="index" @click="tabClick(item.tabname)" :style="{'background-color':item.isSelect ? styles.tabSelectOut : styles.tabNoSelectOut,'box-shadow': item.isSelect ? styles.tabSelectShadow : ''}">
 					<em-icon :style="{'font-size': '20px','color':item.isSelect ? styles.tabSelectIn : styles.tabNoSelectIn}" :name="item.iconName" :unicode="item.iconUnicode"></em-icon>
 					<text :style="{'font-size': '15px','color':item.isSelect ? styles.tabSelectIn : styles.tabNoSelectIn}">{{item.tabname}}</text>
 				</view>
@@ -105,7 +105,7 @@
 					/* 筛选按钮没被选中内部颜色 */
 					tabNoSelectIn: 'rgba(0,0,0,0)',
 					/* 筛选按钮被选中阴影部分颜色 */
-					tabNoSelectShadow: 'rgba(0,0,0,0)',
+					tabSelectShadow: 'rgba(0,0,0,0)',
 				},
 				tabList: [{
 					tabname: "全部",
@@ -153,7 +153,7 @@
 				//筛选按钮没被选中内部颜色
 				this.$data.styles.tabNoSelectIn = app.$getThemeStyle(['frame-isNoSelect-in']).background;
 				//筛选按钮被选中阴影部分颜色
-				this.$data.styles.tabNoSelectShadow = app.$getThemeStyle(['frame-isSelect-shadow']).shadow;
+				this.$data.styles.tabSelectShadow = app.$getThemeStyle(['frame-isSelect-shadow']).shadow;
 			}
 		},
 		methods: {
@@ -187,11 +187,11 @@
 		/* 在nvue中z-index不起作用，但是position: sticky;层级要比absolute高些，所以这里用这个 */
 		/* position: sticky;在nvue中会透过swiper */
 		/* position: sticky; */
-		/* position: relative;
-    z-index: 999;
-    top: 0;
-    right: 0;
-    left: 0; */
+		// position: relative;
+		// z-index: 999;
+		// top: 0;
+		// right: 0;
+		// left: 0;
 		padding-top: 16px;
 		padding-right: 28px;
 		padding-bottom: 16px;
@@ -253,7 +253,8 @@
 		flex-direction: row;
 		justify-content: space-around;
 		align-items: center;
-		border-bottom: 10px solid rgba(0,0,0,0);
+		border-bottom: 10px solid rgba(0, 0, 0, 0);
+
 		.tab-item {
 			width: 60px;
 			height: 70px;

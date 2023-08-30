@@ -205,7 +205,7 @@
 				let index = e.index
 				let tab = this.tabs[index]
 				if (!tab.noSelect) {
-					// this.currentTabIndex = index
+					this.currentTabIndex = index
 					app.$switchTab('/pages/index/index', tab.name)
 				}
 				if (tab.name === 'theme') {

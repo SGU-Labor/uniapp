@@ -2,9 +2,20 @@
 	<em-page class="tab-index" :em-styles="pageStyles">
 		<!-- 头部 -->
 		<em-header class="header" title="韶关学院劳动课" :showFilterButton=true :em-styles="headerStyles"></em-header>
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1'])]">
-			<view :style="{'padding-bottom': '80px','margin-top': headerHeight + 'px'}">
 
+		<!-- 缺省页 -->
+		<view v-if="dataList.length == 0" class="flex-col group">
+			<image class="shrink-0 self-center image" src="https://foruda.gitee.com/images/1693404113791083516/7323c942_9532490.png" />
+			<text class="self-center text" :style="{'color': styles.laborTextColor}">啊哦！暂无数据哦~</text>
+			<text class="self-center text_2">下拉也可以刷新</text>
+			<view class="flex-col justify-start items-center relative group_2">
+				<view class="flex-col justify-start items-center text-wrapper pos"><text class="text_3">刷新</text></view>
+			</view>
+		</view>
+
+		<!-- 劳动课列表 -->
+		<em-scroller v-if="dataList.length != 0" class="scroller" :style="[$em.$getThemeStyle(['bg-color--1'])]">
+			<view :style="{'padding-bottom': '80px','margin-top': headerHeight + 'px'}">
 				<!-- 一个显示框 -->
 				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in dataList" :key="index">
 					<view class="flex-col justify-start items-center image-wrapper_1">
@@ -42,6 +53,7 @@
 				</view>
 			</view>
 		</em-scroller>
+
 	</em-page>
 </template>
 
@@ -70,8 +82,127 @@
 		mixins: [mixin],
 		data() {
 			return {
-				isBlocking: false, // 控制遮罩层的显示与隐藏
-				dataList: [],
+				dataList: [{
+						"zxs": "2", //学时
+						"isjs": "1",
+						"ldkxksj": "2023-04-29 10:08", //活动起止时间（结束）
+						"ldkskdz": "丁香苑文化长廊仅限20级", //活动地点及联系方式
+						"ldksksj": "2023-04-29 08:08", //活动起止时间（开始）
+						"bmsyrs": "0", //剩余报名人数
+						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
+						"skjs": "杨炜成", //授课老师
+						"kcmc": "劳动",
+						"cjsj": "2023-04-28 21:26:02",
+						"ldkxkjssj": "2023-04-28 22:25", //活动报名时间（结束）
+						"pkrs": "50", //限定人数
+						"ldkxkkssj": "2023-04-28 21:25", //活动报名时间（开始）
+						"rownums": "5",
+						"ktzt": "期末试卷归档整理",
+						"xf": "0.125", //学分
+						"jx0404id": "202220232019467", //不需要渲染但要保存，因为签到接口需要这个值
+						"wkcmk": "",
+						"kcbh": "N0007700",
+						"iskx": "1",
+						"xnxq": "2022-2023-2", //学年学期
+						"xksjfw": "0"
+					},
+					{
+						"zxs": "2",
+						"isjs": "1",
+						"ldkxksj": "2023-03-02 20:00",
+						"ldkskdz": "丁香苑(仅限20计科)",
+						"ldksksj": "2023-03-02 18:00",
+						"bmsyrs": "3",
+						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
+						"skjs": "杨炜成",
+						"kcmc": "劳动",
+						"cjsj": "2023-03-02 14:47:23",
+						"ldkxkjssj": "2023-03-02 17:59",
+						"pkrs": "100",
+						"ldkxkkssj": "2023-03-02 17:00",
+						"rownums": "4",
+						"ktzt": "期末试卷归档整理",
+						"xf": "0.125",
+						"jx0404id": "202220232015797",
+						"wkcmk": "",
+						"kcbh": "N0007700",
+						"iskx": "1",
+						"xnxq": "2022-2023-2",
+						"xksjfw": "0"
+					},
+					{
+						"zxs": "2",
+						"isjs": "1",
+						"ldkxksj": "2023-03-02 16:50",
+						"ldkskdz": "明德区丁香苑",
+						"ldksksj": "2023-03-02 14:50",
+						"bmsyrs": "0",
+						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
+						"skjs": "邓晓彤",
+						"kcmc": "劳动",
+						"cjsj": "2023-03-02 10:09:43",
+						"ldkxkjssj": "2023-03-02 12:08",
+						"pkrs": "40",
+						"ldkxkkssj": "2023-03-02 10:08",
+						"rownums": "3",
+						"ktzt": "后勤处:校园分片区保洁与维护工作(必选项目)",
+						"xf": "0.125",
+						"jx0404id": "202220232015786",
+						"wkcmk": "",
+						"kcbh": "N0007700",
+						"iskx": "1",
+						"xnxq": "2022-2023-2",
+						"xksjfw": "0"
+					},
+					{
+						"zxs": "2",
+						"isjs": "1",
+						"ldkxksj": "2023-02-28 14:00",
+						"ldkskdz": "善德楼原南1教学楼D203",
+						"ldksksj": "2023-02-28 12:00",
+						"bmsyrs": "0",
+						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
+						"skjs": "张海英",
+						"kcmc": "劳动",
+						"cjsj": "2023-02-28 09:55:00",
+						"ldkxkjssj": "2023-02-28 11:40",
+						"pkrs": "80",
+						"ldkxkkssj": "2023-02-28 09:52",
+						"rownums": "2",
+						"ktzt": "后勤处:校园分片区保洁与维护工作(必选项目)",
+						"xf": "0.125",
+						"jx0404id": "202220232015656",
+						"wkcmk": "",
+						"kcbh": "N0007700",
+						"iskx": "1",
+						"xnxq": "2022-2023-2",
+						"xksjfw": "0"
+					},
+					{
+						"zxs": "2",
+						"isjs": "1",
+						"ldkxksj": "2023-02-27 16:30",
+						"ldkskdz": "明德区蔷薇苑",
+						"ldksksj": "2023-02-27 14:30",
+						"bmsyrs": "0",
+						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
+						"skjs": "邓晓彤",
+						"kcmc": "劳动",
+						"cjsj": "2023-02-27 10:41:26",
+						"ldkxkjssj": "2023-02-27 12:40",
+						"pkrs": "20",
+						"ldkxkkssj": "2023-02-27 10:40",
+						"rownums": "1",
+						"ktzt": "后勤处:校园分片区保洁与维护工作(必选项目)",
+						"xf": "0.125",
+						"jx0404id": "202220232015621",
+						"wkcmk": "",
+						"kcbh": "N0007700",
+						"iskx": "1",
+						"xnxq": "2022-2023-2",
+						"xksjfw": "0"
+					}
+				],
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',
 					laborTextColor: 'rgba(0,0,0,0)',
@@ -312,6 +443,63 @@
 		&>text:not(:first-child),
 		&>image:not(:first-child) {
 			margin-left: 24.52rpx;
+		}
+	}
+
+	//缺省页样式
+	.group {
+		padding: 85.83rpx 40.87rpx;
+		border-radius: 70.5rpx;
+		overflow: hidden;
+		width: 500.68rpx;
+
+		margin: auto auto auto auto;
+
+		.image {
+			width: 417.92rpx;
+			height: 417.92rpx;
+		}
+
+		.text {
+			margin-top: 22.48rpx;
+			font-size: 23.5rpx;
+			font-family: SourceHanSansCN;
+			line-height: 21.97rpx;
+		}
+
+		.text_2 {
+			margin-top: 28.61rpx;
+			color: #999999;
+			font-size: 16.35rpx;
+			font-family: SourceHanSansCN;
+			line-height: 15.33rpx;
+		}
+
+		.group_2 {
+			margin-top: 49.05rpx;
+			padding-top: 32.7rpx;
+
+			.text-wrapper {
+				padding: 24.52rpx 0 20.44rpx;
+				background-color: #ff8f57;
+				border-radius: 32.19rpx;
+				width: 197.72rpx;
+
+				.text_3 {
+					color: #ffffff;
+					font-size: 20.95rpx;
+					font-family: SourceHanSansCN;
+					line-height: 19.41rpx;
+				}
+			}
+
+			.pos {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				box-shadow: 0 1px 4px #EEB4A3
+			}
 		}
 	}
 </style>
