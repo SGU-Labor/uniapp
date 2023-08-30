@@ -44,11 +44,11 @@ export default {
 		// #ifdef MP-WEIXIN
 		config.url = "http://jwc.sgu.edu.cn:8001/bzb_njwhd" + config.url;
 		const envVersion = uni.getAccountInfoSync().miniProgram.envVersion;
-		if (envVersion === 'develop') {
-			// 开发版环境
+		if (envVersion === 'develop' || envVersion === 'trial') {
+			// 体验版环境与开发版环境
 			return this.httpRequest(config)
-		} else if (envVersion === 'trial' || envVersion === 'release') {
-			// 体验版环境与正式版环境
+		} else if (envVersion === 'release') {
+			// 正式版环境
 			return this.httpsRequest(config)
 		} else {
 			// 无法确定环境
