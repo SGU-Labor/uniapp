@@ -5,12 +5,8 @@ export default {
 	login(userForm) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
-				url: '/login',
-				method: 'GET',
-				data: {
-					userNo: userForm.username,
-					pwd: userForm.password
-				},
+				url: '/login?userNo=' + userForm.username + "&pwd=" + userForm.password,
+				method: 'GET'
 			}).then(response => {
 				//登录成功存储token
 				if (response.code == 1) {

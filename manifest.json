@@ -1,6 +1,6 @@
 {
     "name" : "SGU-Labor",
-    "appid" : "__UNI__0376811",
+    "appid" : "__UNI__FC04674",
     "description" : "",
     "versionName" : "1.0.0",
     "versionCode" : "100",
@@ -55,7 +55,7 @@
     "quickapp" : {},
     /* 小程序特有相关 */
     "mp-weixin" : {
-        "appid" : "wx526b14ab538d4a3d",
+        "appid" : "wxda829ca3cd19d5d8",
         "setting" : {
             "urlCheck" : false
         },

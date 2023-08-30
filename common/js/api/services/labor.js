@@ -33,11 +33,11 @@ export default {
 	async checkIn(class_id) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
-				url: 'sgu-function-$latest',
+				function: 'sgu-labor-check-labor-$latest',
 				data: {
-					"token": uni.getStorageSync('token')[0],
-					"class_id": class_id,
-					"check_type": 0
+					token: uni.getStorageSync('token')[0],
+					class_id: class_id,
+					check_type: 0
 				}
 			}).then(response => {
 				resolve(response)
@@ -49,11 +49,11 @@ export default {
 	checkOut(class_id) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
-				url: 'sgu-function-$latest',
+				function: 'sgu-labor-check-labor-$latest',
 				data: {
-					"token": uni.getStorageSync('token')[0],
-					"class_id": class_id,
-					"check_type": 1
+					token: uni.getStorageSync('token')[0],
+					class_id: class_id,
+					check_type: 1
 				}
 			}).then(response => {
 				resolve(response)
