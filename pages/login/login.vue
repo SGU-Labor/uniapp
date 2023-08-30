@@ -5,17 +5,17 @@
 		<view class="flex-col justify-start group_2">
 			<view class="flex-col justify-start">
 				<view class="flex-col relative group_4">
-					<image class="self-start image_4" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585201202887.png" />
+					<image class="self-start image_4" src="https://foruda.gitee.com/images/1693380607276976846/b3207b1b_9532490.png" />
 					<view class="flex-col justify-start items-end self-end image-wrapper_2">
-						<image class="image_8" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585186885269.png" />
+						<image class="image_8" src="https://foruda.gitee.com/images/1693381085003913975/78eab79c_9532490.png" />
 					</view>
 					<view class="self-start section"></view>
 					<view class="self-end section_2"></view>
-					<image class="image_7 pos_3" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585197257103.png" />
+					<image class="image_7 pos_3" src="https://foruda.gitee.com/images/1693381136057588892/44ad7c79_9532490.png" />
 					<view class="flex-col justify-start items-start image-wrapper pos">
-						<image class="image_5" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292589868705761.png" />
+						<image class="image_5" src="https://foruda.gitee.com/images/1693381144111623765/6936ce84_9532490.png" />
 					</view>
-					<image class="image_6 pos_2" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292588435627422.png" />
+					<image class="image_6 pos_2" src="https://foruda.gitee.com/images/1693381161636149138/c7948c59_9532490.png" />
 				</view>
 			</view>
 		</view>
@@ -24,19 +24,19 @@
 		<!-- 账号框 -->
 		<form @submit="login" :model="userForm">
 			<view class="flex-row items-center section_4">
-				<image class="shrink-0 image_9" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585150700892.png" />
+				<image class="shrink-0 image_9" src="https://foruda.gitee.com/images/1693381170245505992/86efa05b_9532490.png" />
 				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入账号">
 			</view>
 			<!-- 密码框 -->
 			<view class="flex-row items-center section_4">
-				<image class="shrink-0 image_9" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585149666688.png" />
+				<image class="shrink-0 image_9" src="https://foruda.gitee.com/images/1693381194916444895/46d34fcd_9532490.png" />
 				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入账号密码">
 				<image class="shrink-0 image_10" @click="showPwt()"
-					:src="isShowPwd ? 'https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924439037200354189.png' : 'https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585168065878.png'" />
+					:src="isShowPwd ? 'https://foruda.gitee.com/images/1693381204326140789/5951d676_9532490.png' : 'https://foruda.gitee.com/images/1693381215219310806/6c184847_9532490.png'" />
 			</view>
 			<view class="flex-row self-start group_6 space-x-16" @click="remPwt()">
 				<image class="shrink-0 image_11"
-					:src="isRemPwd ? 'https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/4a3098009853cdc2d0b00690341c5c55.png' : 'https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/116b8327c2509fabbceb152de0a79c15.png'" />
+					:src="isRemPwd ? 'https://foruda.gitee.com/images/1693381223381785639/6a44e617_9532490.png' : 'https://foruda.gitee.com/images/1693381231076559943/6f33ffd0_9532490.png'" />
 				<text :style="{'color': isRemPwd ? '#2ac07c' : '#c4c4c4'}" class="text_4">记住密码</text>
 			</view>
 			<button form-type="submit" class="flex-col justify-start items-center text-wrapper"><text class="text_5">登录</text></button>
@@ -140,7 +140,7 @@
 				.image-wrapper_2 {
 					margin-top: 40rpx;
 					padding: 44rpx 0 38rpx;
-					background-image: url('https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292585173841070.png');
+					background-image: url('https://foruda.gitee.com/images/1693381608188095836/dabd0e86_9532490.png');
 					background-size: 100% 100%;
 					background-repeat: no-repeat;
 					width: 160rpx;
@@ -185,7 +185,7 @@
 
 				.image-wrapper {
 					padding: 154rpx 0 354rpx;
-					background-image: url('https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16924292588364727109.png');
+					background-image: url('https://foruda.gitee.com/images/1693381615778294546/bf3e204e_9532490.png');
 					background-size: 100% 100%;
 					background-repeat: no-repeat;
 					width: 457rpx;
