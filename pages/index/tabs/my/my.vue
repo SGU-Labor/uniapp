@@ -1,6 +1,6 @@
 <template>
 	<em-page class="tab-my" :em-styles="pageStyles">
-		<em-header ref="myElement" class="header" title="个人中心" :em-styles="headerStyles"></em-header>
+		<em-header class="header" title="个人中心" :em-styles="headerStyles"></em-header>
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1'])]">
 			<view class="flex-col page" :style="{'margin-top': headerHeight + 'px'}">
 				<!-- 卡片 -->
