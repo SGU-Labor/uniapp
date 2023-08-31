@@ -6,14 +6,14 @@
 				<!-- 卡片 -->
 				<view class="flex-col section">
 					<view class="flex-row relative group_4">
-						<text class="font_2 pos_2">{{userlist.school}}</text>
-						<text class="font_3 text_3 pos_3">{{userlist.studentID}}</text>
-						<text class="text_4 pos_4">{{userlist.name}}</text>
+						<text class="font_2 pos_2">{{userInfo.school}}</text>
+						<text class="font_3 text_3 pos_3">{{userInfo.studentID}}</text>
+						<text class="text_4 pos_4">{{userInfo.name}}</text>
 						<text class="font_2 pos_5">BIRTH DATE</text>
-						<text class="font_2 pos_7">{{userlist.dateBirth.slice(4,6)}} / {{userlist.dateBirth.slice(6,8)}}</text>
-						<text class="font_2 pos_1">{{userlist.trainingLevel}}</text>
+						<text class="font_2 pos_7">{{userInfo.dateBirth.slice(4,6)}} / {{userInfo.dateBirth.slice(6,8)}}</text>
+						<text class="font_2 pos_1">{{userInfo.trainingLevel}}</text>
 					</view>
-					<image class="self-end image_6" :src="userlist.gender == '男' ? 'https://foruda.gitee.com/images/1693407213037484955/84cbc25b_9532490.png' : 'https://foruda.gitee.com/images/1693407220107894803/aebacc1a_9532490.png'" />
+					<image class="self-end image_6" :src="userInfo.gender == '男' ? 'https://foruda.gitee.com/images/1693407213037484955/84cbc25b_9532490.png' : 'https://foruda.gitee.com/images/1693407220107894803/aebacc1a_9532490.png'" />
 				</view>
 				<!-- 标题和四个跳转框 -->
 				<view class="flex-col group_3">
@@ -77,7 +77,7 @@
 		mixins: [mixin],
 		data() {
 			return {
-				userlist: [],
+				userInfo: [],
 				styles: {
 					textColor: 'rgba(0,0,0,0)',
 				}
@@ -107,10 +107,9 @@
 			this.$em = app.$em
 		},
 		methods: {
-			...mapMutations(["saveName"]),
 			async load() {
 				let res = await uni.$api.getUserInfo()
-				this.userlist = res.data[0]
+				this.userInfo = res
 			},
 			show() {
 				console.log('my on show')
@@ -123,9 +122,10 @@
 					title: '提示',
 					content: '是否退出登录',
 					success: function(res) {
+						//点击了确认按钮
 						if (res.confirm) {
-							uni.removeStorageSync('token')
-							uni.removeStorageSync('accountInfo')
+							//清除数据
+							uni.$api.exitLogin()
 							//跳转登录页面
 							uni.reLaunch({
 								url: '/pages/login/login',
@@ -138,8 +138,8 @@
 							})
 						}
 					}
-				});
-			}
+				})
+			},
 		}
 
 	}
