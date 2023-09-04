@@ -26,7 +26,8 @@ export default {
 					timeout: config.timeout
 				}
 			}).then(response => {
-				resolve(JSON.parse(response.msg))
+				response = JSON.parse(response.replace('null', '"null"'))
+				resolve(JSON.parse(response.body))
 			})
 		})
 	},

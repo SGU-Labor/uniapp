@@ -20,11 +20,10 @@
 					<text class="self-start text_5" :style="{'color': styles.textColor}">Available Service</text>
 					<view class="flex-col">
 						<!-- 四个跳转框 -->
-						<view class="flex-col justify-start items-start group_7">
+						<view class="flex-col justify-start items-start group_7" @click="navigateToInfo()">
 							<view class="flex-row items-center group_11 space-x-32">
 								<image class="shrink-0 image_10" src="https://foruda.gitee.com/images/1693382550834449628/5bed21fa_9532490.png" />
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">个人信息详情</text>
-								<text style="color: #a0ceff">></text>
 							</view>
 						</view>
 
@@ -32,7 +31,6 @@
 							<view class="flex-row items-center group_11 space-x-32">
 								<image class="shrink-0 image_10" src="https://foruda.gitee.com/images/1693382558110830083/392ae342_9532490.png" />
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">隐私政策</text>
-								<text style="color: #a0ceff">></text>
 							</view>
 						</view>
 
@@ -40,7 +38,6 @@
 							<view class="flex-row items-center group_11 space-x-32">
 								<image class="shrink-0 image_10" src="https://foruda.gitee.com/images/1693382565148351222/0584cf3a_9532490.png" />
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">关于我们</text>
-								<text style="color: #a0ceff">></text>
 							</view>
 						</view>
 					</view>
@@ -118,6 +115,12 @@
 				console.log('my on hide')
 			},
 			exit() {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
 				uni.showModal({
 					title: '提示',
 					content: '是否退出登录',
@@ -140,6 +143,17 @@
 					}
 				})
 			},
+			navigateToInfo() {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
+				uni.navigateTo({
+					url: '/pages/index/tabs/my/info/info'
+				});
+			}
 		}
 
 	}

@@ -1,0 +1,28 @@
+import Api from '@/common/js/api'
+
+export default {
+	//登录接口
+	login(userForm) {
+		return new Promise(function(resolve, reject) {
+			Api.sguRequest({
+				url: '/login?userNo=' + userForm.username + "&pwd=" + userForm.password,
+				method: 'GET'
+			}).then(response => {
+				//登录成功存储token
+				if (response.code == 1) {
+					//存储token，以及token过期时间戳(单个token有效期4小时 减去15分钟，增加容错时间)
+					uni.setStorageSync("token", [response.data.token, new Date().getTime() + 4 * 60 * 60 * 1000 - 15 * 60 * 1000])
+				}
+				resolve(response)
+			})
+		})
+	},
+
+	//退出登录
+	exitLogin() {
+		//清除存储
+		uni.removeStorageSync('token')
+		uni.removeStorageSync('accountInfo')
+		uni.removeStorageSync('userInfo')
+	}
+}

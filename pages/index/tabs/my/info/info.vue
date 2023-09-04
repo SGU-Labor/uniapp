@@ -3,40 +3,76 @@
 		<!-- 头部 -->
 		<em-header class="header" title="个人信息详情" :em-styles="headerStyles"></em-header>
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1'])]">
-
 			<view class="flex-col flex-auto group_2" :style="{'margin-top': headerHeight + 'px'}">
-				<view class="flex-col space-y-36">
-					<text class="self-start font_2">Gender</text>
-					<view class="flex-row group_3 space-x-46">
-						<view class="flex-row space-x-10">
-							<view class="shrink-0 section"></view>
-							<text class="font_3">Male</text>
-						</view>
-						<view class="flex-row space-x-10">
-							<view class="shrink-0 section"></view>
-							<text class="font_3">Female</text>
-						</view>
-					</view>
-				</view>
+				<!-- 姓名 -->
 				<view class="flex-col group_4 space-y-18">
-					<text class="self-start font_2">Date of Birth</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">Choose Date</text></view>
+					<text class="self-start font_2">姓名</text>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.name}}</text></view>
 				</view>
-				
-				<view class="flex-col space-y-36">
-					<text class="self-start font_2">Gender</text>
+
+				<!-- 性别 -->
+				<view class="flex-col space-y-36 space-y-18">
+					<text class="self-start font_2">性别</text>
 					<view class="flex-row group_3 space-x-46">
 						<view class="flex-row space-x-10">
-							<view class="shrink-0 section"></view>
-							<text class="font_3">Male</text>
+							<view class="shrink-0 section" :style="{'border': userInfo.gender == '男' ? '4px solid #d4d4d4' : '2rpx solid #d4d4d4'}"></view>
+							<text class="font_3">男</text>
 						</view>
 						<view class="flex-row space-x-10">
-							<view class="shrink-0 section"></view>
-							<text class="font_3">Female</text>
+							<view class="shrink-0 section" :style="{'border': userInfo.gender == '女' ? '4px solid #d4d4d4' : '2rpx solid #d4d4d4'}"></view>
+							<text class="font_3">女</text>
 						</view>
 					</view>
 				</view>
-				
+
+				<!-- 生日 -->
+				<view class="flex-col group_4 space-y-18">
+					<text class="self-start font_2">生日</text>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.dateBirth}}</text></view>
+				</view>
+
+				<!-- 学号 -->
+				<view class="flex-col group_4 space-y-18">
+					<text class="self-start font_2">学号</text>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.studentID}}</text></view>
+				</view>
+
+				<!-- 手机号 -->
+				<view class="flex-col group_4 space-y-18">
+					<text class="self-start font_2">手机号</text>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.dh}}</text></view>
+				</view>
+
+				<!-- 身份证 -->
+				<view class="flex-col group_4 space-y-18">
+					<text class="self-start font_2">身份证</text>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.idno}}</text></view>
+				</view>
+
+				<!-- 所在年级 -->
+				<view class="flex-col group_4 space-y-18">
+					<text class="self-start font_2">所在年级</text>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.inGrade}}</text></view>
+				</view>
+
+				<!-- 学院 -->
+				<view class="flex-col group_4 space-y-18">
+					<text class="self-start font_2">学院</text>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.academy}}</text></view>
+				</view>
+
+				<!-- 班级 -->
+				<view class="flex-col group_4 space-y-18">
+					<text class="self-start font_2">班级</text>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.className}}</text></view>
+				</view>
+
+				<!-- 学历 -->
+				<view class="flex-col group_4 space-y-18">
+					<text class="self-start font_2">学历</text>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.trainingLevel}}</text></view>
+				</view>
+
 			</view>
 
 
@@ -48,7 +84,7 @@
 	import {
 		mapState
 	} from 'vuex'
-	
+
 	let app = {}
 	// #ifdef MP-WEIXIN
 	app = getApp({
@@ -71,6 +107,10 @@
 			...mapState([
 				'headerHeight'
 			]),
+			async load() {
+				let res = await uni.$api.getUserInfo()
+				this.userInfo = res
+			},
 			pageStyles() {
 				return {
 					wrap: app.$getThemeStyle(['bg-color--1'])
@@ -148,12 +188,6 @@
 
 		.space-y-36 {
 
-			&>view:not(:first-child),
-			&>text:not(:first-child),
-			&>image:not(:first-child) {
-				margin-top: 72rpx;
-			}
-
 			.group_3 {
 				padding: 0 32rpx;
 
@@ -166,15 +200,16 @@
 					}
 
 					.section {
-						border-radius: 50%;
 						width: 24rpx;
 						height: 24rpx;
-						border: solid 2rpx #d4d4d4;
+						border-radius: 50%;
 					}
 				}
 			}
 
 			.space-x-46 {
+				margin-left: 20rpx;
+				padding: 36rpx 0;
 
 				&>view:not(:first-child),
 				&>text:not(:first-child),
@@ -185,7 +220,6 @@
 		}
 
 		.group_4 {
-			margin-top: 72rpx;
 
 			.text-wrapper {
 				padding: 36rpx 0;
@@ -204,7 +238,8 @@
 			&>view:not(:first-child),
 			&>text:not(:first-child),
 			&>image:not(:first-child) {
-				margin-top: 36rpx;
+				margin-top: 25rpx;
+				margin-bottom: 36rpx;
 			}
 		}
 
@@ -219,7 +254,7 @@
 			font-size: 28rpx;
 			font-family: Roboto;
 			line-height: 21rpx;
-			color: #333333;
+			color: #999999;
 		}
 	}
 </style>
