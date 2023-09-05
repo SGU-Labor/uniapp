@@ -35,11 +35,7 @@
 							<!-- 是否已经报名 -->
 							<!-- iskx == 0 未报名 -->
 							<view v-if="data.iskx == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signUp(data.jx0404id)">
-								<text class="font_6">报名</text>
-							</view>
-							<!-- xksjfw == 1 可以取消报名 -->
-							<view v-if="data.xksjfw == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signDown(data.jx0404id)">
-								<text class="font_6">取消报名</text>
+								<text class="font_6">未报名</text>
 							</view>
 							<!-- iskx == 1 已报名 -->
 							<view v-if="data.iskx == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkIn(data.jx0404id)">
@@ -82,127 +78,7 @@
 		mixins: [mixin],
 		data() {
 			return {
-				dataList: [{
-						"zxs": "2", //学时
-						"isjs": "1",
-						"ldkxksj": "2023-04-29 10:08", //活动起止时间（结束）
-						"ldkskdz": "丁香苑文化长廊仅限20级", //活动地点及联系方式
-						"ldksksj": "2023-04-29 08:08", //活动起止时间（开始）
-						"bmsyrs": "0", //剩余报名人数
-						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
-						"skjs": "杨炜成", //授课老师
-						"kcmc": "劳动",
-						"cjsj": "2023-04-28 21:26:02",
-						"ldkxkjssj": "2023-04-28 22:25", //活动报名时间（结束）
-						"pkrs": "50", //限定人数
-						"ldkxkkssj": "2023-04-28 21:25", //活动报名时间（开始）
-						"rownums": "5",
-						"ktzt": "期末试卷归档整理",
-						"xf": "0.125", //学分
-						"jx0404id": "202220232019467", //不需要渲染但要保存，因为签到接口需要这个值
-						"wkcmk": "",
-						"kcbh": "N0007700",
-						"iskx": "1",
-						"xnxq": "2022-2023-2", //学年学期
-						"xksjfw": "0"
-					},
-					{
-						"zxs": "2",
-						"isjs": "1",
-						"ldkxksj": "2023-03-02 20:00",
-						"ldkskdz": "丁香苑(仅限20计科)",
-						"ldksksj": "2023-03-02 18:00",
-						"bmsyrs": "3",
-						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
-						"skjs": "杨炜成",
-						"kcmc": "劳动",
-						"cjsj": "2023-03-02 14:47:23",
-						"ldkxkjssj": "2023-03-02 17:59",
-						"pkrs": "100",
-						"ldkxkkssj": "2023-03-02 17:00",
-						"rownums": "4",
-						"ktzt": "期末试卷归档整理",
-						"xf": "0.125",
-						"jx0404id": "202220232015797",
-						"wkcmk": "",
-						"kcbh": "N0007700",
-						"iskx": "1",
-						"xnxq": "2022-2023-2",
-						"xksjfw": "0"
-					},
-					{
-						"zxs": "2",
-						"isjs": "1",
-						"ldkxksj": "2023-03-02 16:50",
-						"ldkskdz": "明德区丁香苑",
-						"ldksksj": "2023-03-02 14:50",
-						"bmsyrs": "0",
-						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
-						"skjs": "邓晓彤",
-						"kcmc": "劳动",
-						"cjsj": "2023-03-02 10:09:43",
-						"ldkxkjssj": "2023-03-02 12:08",
-						"pkrs": "40",
-						"ldkxkkssj": "2023-03-02 10:08",
-						"rownums": "3",
-						"ktzt": "后勤处:校园分片区保洁与维护工作(必选项目)",
-						"xf": "0.125",
-						"jx0404id": "202220232015786",
-						"wkcmk": "",
-						"kcbh": "N0007700",
-						"iskx": "1",
-						"xnxq": "2022-2023-2",
-						"xksjfw": "0"
-					},
-					{
-						"zxs": "2",
-						"isjs": "1",
-						"ldkxksj": "2023-02-28 14:00",
-						"ldkskdz": "善德楼原南1教学楼D203",
-						"ldksksj": "2023-02-28 12:00",
-						"bmsyrs": "0",
-						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
-						"skjs": "张海英",
-						"kcmc": "劳动",
-						"cjsj": "2023-02-28 09:55:00",
-						"ldkxkjssj": "2023-02-28 11:40",
-						"pkrs": "80",
-						"ldkxkkssj": "2023-02-28 09:52",
-						"rownums": "2",
-						"ktzt": "后勤处:校园分片区保洁与维护工作(必选项目)",
-						"xf": "0.125",
-						"jx0404id": "202220232015656",
-						"wkcmk": "",
-						"kcbh": "N0007700",
-						"iskx": "1",
-						"xnxq": "2022-2023-2",
-						"xksjfw": "0"
-					},
-					{
-						"zxs": "2",
-						"isjs": "1",
-						"ldkxksj": "2023-02-27 16:30",
-						"ldkskdz": "明德区蔷薇苑",
-						"ldksksj": "2023-02-27 14:30",
-						"bmsyrs": "0",
-						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
-						"skjs": "邓晓彤",
-						"kcmc": "劳动",
-						"cjsj": "2023-02-27 10:41:26",
-						"ldkxkjssj": "2023-02-27 12:40",
-						"pkrs": "20",
-						"ldkxkkssj": "2023-02-27 10:40",
-						"rownums": "1",
-						"ktzt": "后勤处:校园分片区保洁与维护工作(必选项目)",
-						"xf": "0.125",
-						"jx0404id": "202220232015621",
-						"wkcmk": "",
-						"kcbh": "N0007700",
-						"iskx": "1",
-						"xnxq": "2022-2023-2",
-						"xksjfw": "0"
-					}
-				],
+				dataList: [],
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',
 					laborTextColor: 'rgba(0,0,0,0)',
@@ -325,7 +201,7 @@
 			color: #222222;
 			font-size: 25rpx;
 			font-family: SourceHanSansCN;
-			line-height: 26.06rpx;
+			line-height: 1.4;
 		}
 
 		.view {
@@ -374,6 +250,7 @@
 
 		.view_2 {
 			margin-top: 10.22rpx;
+			margin-right: 20rpx;
 			padding: 6.13rpx 0;
 			background-color: #f5f5f5;
 			border-radius: 4.09rpx;
@@ -381,6 +258,7 @@
 			.text_6 {
 				margin-left: 10rpx;
 				margin-right: 10rpx;
+				line-height: 1.2;
 				color: #999999;
 			}
 		}

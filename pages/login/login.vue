@@ -31,21 +31,29 @@
 			<view class="flex-row items-center section_4">
 				<image class="shrink-0 image_9" src="https://foruda.gitee.com/images/1693381194916444895/46d34fcd_9532490.png" />
 				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入账号密码">
-				<image class="shrink-0 image_10" @click="showPwt()"
-					:src="isShowPwd ? 'https://foruda.gitee.com/images/1693381204326140789/5951d676_9532490.png' : 'https://foruda.gitee.com/images/1693381215219310806/6c184847_9532490.png'" />
+				<image class="shrink-0 image_10" @click="showPwt()" :src="isShowPwd ? 'https://foruda.gitee.com/images/1693381204326140789/5951d676_9532490.png' : 'https://foruda.gitee.com/images/1693381215219310806/6c184847_9532490.png'" />
 			</view>
 			<view class="flex-row self-start group_6 space-x-16" @click="remPwt()">
-				<image class="shrink-0 image_11"
-					:src="isRemPwd ? 'https://foruda.gitee.com/images/1693381223381785639/6a44e617_9532490.png' : 'https://foruda.gitee.com/images/1693381231076559943/6f33ffd0_9532490.png'" />
+				<image class="shrink-0 image_11" :src="isRemPwd ? 'https://foruda.gitee.com/images/1693381223381785639/6a44e617_9532490.png' : 'https://foruda.gitee.com/images/1693381231076559943/6f33ffd0_9532490.png'" />
 				<text :style="{'color': isRemPwd ? '#2ac07c' : '#c4c4c4'}" class="text_4">记住密码</text>
 			</view>
 			<button form-type="submit" class="flex-col justify-start items-center text-wrapper"><text class="text_5">登录</text></button>
 		</form>
+		<text class="text">—— 第三方登录 ——</text>
+		<image class="image" src="https://foruda.gitee.com/images/1693903069205161025/c78bf723_9532490.png" @click="qrLogin()" />
+		<!-- 普通弹窗 -->
+		<uni-popup ref="qrCode" background-color="#fff">
+			<view>
+				<text class="text">popup 内容</text>
+			</view>
+		</uni-popup>
 	</view>
 </template>
 
 <script>
-	import {mapState} from 'vuex'
+	import {
+		mapState
+	} from 'vuex'
 	export default {
 		data() {
 			return {
@@ -111,6 +119,9 @@
 					}
 				}
 
+			},
+			qrLogin() {
+				this.$refs.qrCode.open('bottom')
 			}
 		}
 	}
@@ -296,7 +307,7 @@
 		}
 
 		.text-wrapper {
-			margin-top: 118rpx;
+			margin-top: 60rpx;
 			padding: 32rpx 0 24rpx;
 			background-color: #45af9b;
 			border-radius: 52.5rpx;
@@ -308,5 +319,24 @@
 				line-height: 31.5rpx;
 			}
 		}
+	}
+
+	.text {
+		margin-top: 50rpx;
+		display: flex;
+		justify-content: center;
+		color: #8d8d9b;
+		font-size: 28rpx;
+		font-family: HarmonyOSSansSC;
+		line-height: 26rpx;
+	}
+
+	.image {
+		margin-top: 30rpx;
+		display: block;
+		margin-left: auto;
+		margin-right: auto;
+		width: 96rpx;
+		height: 96rpx;
 	}
 </style>

@@ -17,6 +17,11 @@ export default {
 			})
 		})
 	},
+	
+	//二维码登录
+	qrloginKey(){
+		
+	},
 
 	//退出登录
 	exitLogin() {
