@@ -5,17 +5,22 @@
 		<view class="flex-col justify-start group_2">
 			<view class="flex-col justify-start">
 				<view class="flex-col relative group_4">
-					<image class="self-start image_4" src="https://foruda.gitee.com/images/1693380607276976846/b3207b1b_9532490.png" />
+					<image class="self-start image_4"
+						src="https://foruda.gitee.com/images/1693380607276976846/b3207b1b_9532490.png" />
 					<view class="flex-col justify-start items-end self-end image-wrapper_2">
-						<image class="image_8" src="https://foruda.gitee.com/images/1693381085003913975/78eab79c_9532490.png" />
+						<image class="image_8"
+							src="https://foruda.gitee.com/images/1693381085003913975/78eab79c_9532490.png" />
 					</view>
 					<view class="self-start section"></view>
 					<view class="self-end section_2"></view>
-					<image class="image_7 pos_3" src="https://foruda.gitee.com/images/1693381136057588892/44ad7c79_9532490.png" />
+					<image class="image_7 pos_3"
+						src="https://foruda.gitee.com/images/1693381136057588892/44ad7c79_9532490.png" />
 					<view class="flex-col justify-start items-start image-wrapper pos">
-						<image class="image_5" src="https://foruda.gitee.com/images/1693381144111623765/6936ce84_9532490.png" />
+						<image class="image_5"
+							src="https://foruda.gitee.com/images/1693381144111623765/6936ce84_9532490.png" />
 					</view>
-					<image class="image_6 pos_2" src="https://foruda.gitee.com/images/1693381161636149138/c7948c59_9532490.png" />
+					<image class="image_6 pos_2"
+						src="https://foruda.gitee.com/images/1693381161636149138/c7948c59_9532490.png" />
 				</view>
 			</view>
 		</view>
@@ -24,27 +29,42 @@
 		<!-- 账号框 -->
 		<form @submit="login" :model="userForm">
 			<view class="flex-row items-center section_4">
-				<image class="shrink-0 image_9" src="https://foruda.gitee.com/images/1693381170245505992/86efa05b_9532490.png" />
+				<image class="shrink-0 image_9"
+					src="https://foruda.gitee.com/images/1693381170245505992/86efa05b_9532490.png" />
 				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入账号">
 			</view>
 			<!-- 密码框 -->
 			<view class="flex-row items-center section_4">
-				<image class="shrink-0 image_9" src="https://foruda.gitee.com/images/1693381194916444895/46d34fcd_9532490.png" />
+				<image class="shrink-0 image_9"
+					src="https://foruda.gitee.com/images/1693381194916444895/46d34fcd_9532490.png" />
 				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入账号密码">
-				<image class="shrink-0 image_10" @click="showPwt()" :src="isShowPwd ? 'https://foruda.gitee.com/images/1693381204326140789/5951d676_9532490.png' : 'https://foruda.gitee.com/images/1693381215219310806/6c184847_9532490.png'" />
+				<image class="shrink-0 image_10" @click="showPwt()"
+					:src="isShowPwd ? 'https://foruda.gitee.com/images/1693381204326140789/5951d676_9532490.png' : 'https://foruda.gitee.com/images/1693381215219310806/6c184847_9532490.png'" />
 			</view>
 			<view class="flex-row self-start group_6 space-x-16" @click="remPwt()">
-				<image class="shrink-0 image_11" :src="isRemPwd ? 'https://foruda.gitee.com/images/1693381223381785639/6a44e617_9532490.png' : 'https://foruda.gitee.com/images/1693381231076559943/6f33ffd0_9532490.png'" />
+				<image class="shrink-0 image_11"
+					:src="isRemPwd ? 'https://foruda.gitee.com/images/1693381223381785639/6a44e617_9532490.png' : 'https://foruda.gitee.com/images/1693381231076559943/6f33ffd0_9532490.png'" />
 				<text :style="{'color': isRemPwd ? '#2ac07c' : '#c4c4c4'}" class="text_4">记住密码</text>
 			</view>
-			<button form-type="submit" class="flex-col justify-start items-center text-wrapper"><text class="text_5">登录</text></button>
+			<button ref="66666" form-type="submit" class="flex-col justify-start items-center text-wrapper"><text
+					class="text_5">登录</text></button>
 		</form>
 		<text class="text">—— 第三方登录 ——</text>
-		<image class="image" src="https://foruda.gitee.com/images/1693903069205161025/c78bf723_9532490.png" @click="qrLogin()" />
+		<image class="image" src="https://foruda.gitee.com/images/1693903069205161025/c78bf723_9532490.png"
+			@click="qrLogin()" />
 		<!-- 普通弹窗 -->
-		<uni-popup ref="qrCode" background-color="#fff">
-			<view>
-				<text class="text">popup 内容</text>
+		<uni-popup ref="popup" type="bottom" background-color="rgba(0,0,0,0)">
+			<view class="popup">
+				<text class="title">企业微信登录“校园卡服务”</text>
+				<br />
+				<view class="tips">
+					<image class="icon" src="https://foruda.gitee.com/images/1693903069205161025/c78bf723_9532490.png"
+						mode=""></image>
+					<text style="margin-left: 10rpx;">企业微信扫码登录</text>
+				</view>
+				<image 	show-menu-by-longpress class="qrcode"
+					src="https://login.work.weixin.qq.com/wwlogin/sso/qrcode?key=f7a305387dd7ede3" mode=""></image>
+				<text class="tip">请保存二维码，使用企业微信扫描二维码登录</text>
 			</view>
 		</uni-popup>
 	</view>
@@ -62,7 +82,8 @@
 					//默认高度
 					let headerPaddingTop = 16
 					// #ifdef APP-PLUS
-					headerPaddingTop = uni.getSystemInfoSync().statusBarHeight ? uni.getSystemInfoSync().statusBarHeight + 4 : headerPaddingTop
+					headerPaddingTop = uni.getSystemInfoSync().statusBarHeight ? uni.getSystemInfoSync()
+						.statusBarHeight + 4 : headerPaddingTop
 					// #endif
 					// #ifdef MP-WEIXIN
 					headerPaddingTop = uni.getMenuButtonBoundingClientRect().top
@@ -121,20 +142,62 @@
 
 			},
 			qrLogin() {
-				this.$refs.qrCode.open('bottom')
-			}
+				this.$refs.popup.open('bottom')
+			},
 		}
 	}
 </script>
 
 <style lang="scss">
+	/deep/ .uni-popup__wrapper {
+		background-color: #fff !important;
+		border-radius: 20rpx !important;
+	}
+
+	.popup {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		.title {
+			display: inline-block;
+			width: 100%;
+			font-weight: 700;
+			font-size: 35rpx;
+			padding: 35rpx;
+			border-bottom: 1px solid #eef2ef;
+		}
+
+		.tips {
+			display: flex;
+			justify-content: center;
+			height: 150rpx;
+			align-items: center;
+		}
+
+		.qrcode {
+			width: 300rpx;
+			height: 300rpx;
+			border-radius: 10rpx;
+		}
+		.tip {
+			color: #8d8d9b;
+			margin: 100rpx 0;
+		}
+	}
+
+	.icon {
+		width: 40rpx;
+		height: 40rpx;
+	}
+
 	.page {
-		padding: 0px 48rpx 390rpx;
-		background-color: #f9f9f9;
+		padding: 0px 48rpx;
 		width: 100%;
 		overflow-y: auto;
 		overflow-x: hidden;
 		height: 100%;
+
 
 		.group_2 {
 			margin: 0 32rpx;
@@ -143,9 +206,8 @@
 				padding: 112rpx 40rpx 0 76rpx;
 
 				.image_4 {
-					margin-left: 20rpx;
 					width: 138rpx;
-					height: 90rpx;
+					height: 50rpx;
 				}
 
 				.image-wrapper_2 {

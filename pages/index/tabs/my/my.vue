@@ -180,11 +180,10 @@
 	}
 
 	.page {
-		padding: 36rpx 64rpx 252rpx;
+		padding: 36rpx 64rpx ;
 		width: 100%;
 		overflow-y: auto;
 		overflow-x: hidden;
-		height: 100%;
 
 		.section {
 			padding-top: 40rpx;
