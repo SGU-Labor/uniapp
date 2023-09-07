@@ -4,20 +4,20 @@
 		<em-header class="header" title="韶关学院劳动课" :showFilterButton=true :em-styles="headerStyles"></em-header>
 
 		<!-- 缺省页 -->
-		<view v-if="dataList.length == 0" class="flex-col group">
+		<view v-if="laborList.length == 0" class="flex-col group">
 			<image class="shrink-0 self-center image" src="https://foruda.gitee.com/images/1693404113791083516/7323c942_9532490.png" />
 			<text class="self-center text" :style="{'color': styles.laborTextColor}">啊哦！暂无数据哦~</text>
 			<text class="self-center text_2">下拉也可以刷新</text>
 			<view class="flex-col justify-start items-center relative group_2">
-				<view class="flex-col justify-start items-center text-wrapper pos"><text class="text_3">刷新</text></view>
+				<view class="flex-col justify-start items-center text-wrapper pos" @click="getLaborList()"><text class="text_3">刷新</text></view>
 			</view>
 		</view>
 
 		<!-- 劳动课列表 -->
-		<em-scroller v-if="dataList.length != 0" class="scroller" :style="[$em.$getThemeStyle(['bg-color--1'])]">
+		<em-scroller v-if="laborList.length != 0" class="scroller" :style="[$em.$getThemeStyle(['bg-color--1'])]">
 			<view :style="{'padding-bottom': '80px','margin-top': headerHeight + 'px'}">
 				<!-- 一个显示框 -->
-				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in dataList" :key="index">
+				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList" :key="index">
 					<view class="flex-col justify-start items-center image-wrapper_1">
 						<image class="image_5" src="https://foruda.gitee.com/images/1693381962367239421/86339800_9532490.png" />
 					</view>
@@ -34,14 +34,18 @@
 						<view class="flex-row items-center view_1">
 							<!-- 是否已经报名 -->
 							<!-- iskx == 0 未报名 -->
-							<view v-if="data.iskx == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signUp(data.jx0404id)">
-								<text class="font_6">未报名</text>
+							<view v-if="data.iskx == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signUp(data.rownums)">
+								<text class="font_6">报名</text>
+							</view>
+							<!-- xksjfw == 1 可以取消报名 -->
+							<view v-if="data.iskx == 1 && data.xksjfw == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signDown(data.jx0404id)">
+								<text class="font_6">取消报名</text>
 							</view>
 							<!-- iskx == 1 已报名 -->
-							<view v-if="data.iskx == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkIn(data.jx0404id)">
+							<view v-if="data.iskx == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkIn(data.rownums)">
 								<text class="font_6">签到</text>
 							</view>
-							<view v-if="data.iskx == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkOut(data.jx0404id)">
+							<view v-if="data.iskx == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkOut(data.rownums)">
 								<text class="font_6">签退</text>
 							</view>
 						</view>
@@ -78,7 +82,7 @@
 		mixins: [mixin],
 		data() {
 			return {
-				dataList: [],
+				laborList: [],
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',
 					laborTextColor: 'rgba(0,0,0,0)',
@@ -124,8 +128,7 @@
 		},
 		methods: {
 			async load() {
-				let res = await uni.$api.getLaborList()
-				this.dataList = res.data
+				await this.getLaborList()
 			},
 			show() {
 				console.log('index index on show')
@@ -133,28 +136,98 @@
 			hide() {
 				console.log('index on hide')
 			},
+			//报名函数
 			signUp() {
 
 			},
+			//取消报名函数
 			signDown() {
 
 			},
-			async checkIn(class_id) {
-				let res = await uni.$api.checkIn(class_id)
+			//签到函数
+			async checkIn(rownums) {
+				let laborData = this.laborList[this.laborList.length - rownums]
+				let startTime = new Date(laborData.ldksksj).getTime() - 1 * 60 * 60 * 1000
+				let endTime = new Date(laborData.ldkxksj).getTime()
+				let nowTime = new Date().getTime()
+
+				if (nowTime < startTime) {
+					uni.showModal({
+						title: "提示",
+						content: "活动还没开始",
+						showCancel: false
+					});
+					return
+				}
+
+				if (nowTime > endTime) {
+					uni.showModal({
+						title: "提示",
+						content: "活动已经结束",
+						showCancel: false
+					});
+					return
+				}
+
 				uni.showModal({
-					title: "提示",
-					content: res.msg,
-					showCancel: false
+					title: '提示',
+					content: '是否进行签到',
+					success: async function(res) {
+						if (res.confirm) {
+							let res = await uni.$api.checkIn(laborData.jx0404id)
+							uni.showModal({
+								title: "提示",
+								content: res.msg,
+								showCancel: false
+							});
+						}
+					}
 				});
 			},
-			async checkOut(class_id) {
-				let res = await uni.$api.checkOut(class_id)
+			//签退函数
+			async checkOut(rownums) {
+				let laborData = this.laborList[this.laborList.length - rownums]
+				let startTime = new Date(laborData.ldksksj).getTime()
+				let endTime = new Date(laborData.ldkxksj).getTime() + 1 * 60 * 60 * 1000
+				let nowTime = new Date().getTime()
+
+				if (nowTime < startTime) {
+					uni.showModal({
+						title: "提示",
+						content: "活动还没开始",
+						showCancel: false
+					});
+					return
+				}
+
+				if (nowTime > endTime) {
+					uni.showModal({
+						title: "提示",
+						content: "活动已经结束",
+						showCancel: false
+					});
+					return
+				}
+
 				uni.showModal({
-					title: "提示",
-					content: res.msg,
-					showCancel: false
-				});
+					title: '提示',
+					content: '是否进行签退',
+					success: async function(res) {
+						if (res.confirm) {
+							let res = await uni.$api.checkOut(laborData.jx0404id)
+							uni.showModal({
+								title: "提示",
+								content: res.msg,
+								showCancel: false
+							});
+						}
+					}
+				})
 			},
+			async getLaborList() {
+				let res = await uni.$api.getLaborList()
+				this.laborList = res.data
+			}
 		}
 	}
 </script>
