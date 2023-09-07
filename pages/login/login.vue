@@ -5,22 +5,17 @@
 		<view class="flex-col justify-start group_2">
 			<view class="flex-col justify-start">
 				<view class="flex-col relative group_4">
-					<image class="self-start image_4"
-						src="https://foruda.gitee.com/images/1693380607276976846/b3207b1b_9532490.png" />
+					<image class="self-start image_4" src="https://foruda.gitee.com/images/1693380607276976846/b3207b1b_9532490.png" />
 					<view class="flex-col justify-start items-end self-end image-wrapper_2">
-						<image class="image_8"
-							src="https://foruda.gitee.com/images/1693381085003913975/78eab79c_9532490.png" />
+						<image class="image_8" src="https://foruda.gitee.com/images/1693381085003913975/78eab79c_9532490.png" />
 					</view>
 					<view class="self-start section"></view>
 					<view class="self-end section_2"></view>
-					<image class="image_7 pos_3"
-						src="https://foruda.gitee.com/images/1693381136057588892/44ad7c79_9532490.png" />
+					<image class="image_7 pos_3" src="https://foruda.gitee.com/images/1693381136057588892/44ad7c79_9532490.png" />
 					<view class="flex-col justify-start items-start image-wrapper pos">
-						<image class="image_5"
-							src="https://foruda.gitee.com/images/1693381144111623765/6936ce84_9532490.png" />
+						<image class="image_5" src="https://foruda.gitee.com/images/1693381144111623765/6936ce84_9532490.png" />
 					</view>
-					<image class="image_6 pos_2"
-						src="https://foruda.gitee.com/images/1693381161636149138/c7948c59_9532490.png" />
+					<image class="image_6 pos_2" src="https://foruda.gitee.com/images/1693381161636149138/c7948c59_9532490.png" />
 				</view>
 			</view>
 		</view>
@@ -29,42 +24,34 @@
 		<!-- 账号框 -->
 		<form @submit="login" :model="userForm">
 			<view class="flex-row items-center section_4">
-				<image class="shrink-0 image_9"
-					src="https://foruda.gitee.com/images/1693381170245505992/86efa05b_9532490.png" />
+				<image class="shrink-0 image_9" src="https://foruda.gitee.com/images/1693381170245505992/86efa05b_9532490.png" />
 				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入账号">
 			</view>
 			<!-- 密码框 -->
 			<view class="flex-row items-center section_4">
-				<image class="shrink-0 image_9"
-					src="https://foruda.gitee.com/images/1693381194916444895/46d34fcd_9532490.png" />
+				<image class="shrink-0 image_9" src="https://foruda.gitee.com/images/1693381194916444895/46d34fcd_9532490.png" />
 				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入账号密码">
-				<image class="shrink-0 image_10" @click="showPwt()"
-					:src="isShowPwd ? 'https://foruda.gitee.com/images/1693381204326140789/5951d676_9532490.png' : 'https://foruda.gitee.com/images/1693381215219310806/6c184847_9532490.png'" />
+				<image class="shrink-0 image_10" @click="showPwt()" :src="isShowPwd ? 'https://foruda.gitee.com/images/1693381204326140789/5951d676_9532490.png' : 'https://foruda.gitee.com/images/1693381215219310806/6c184847_9532490.png'" />
 			</view>
 			<view class="flex-row self-start group_6 space-x-16" @click="remPwt()">
-				<image class="shrink-0 image_11"
-					:src="isRemPwd ? 'https://foruda.gitee.com/images/1693381223381785639/6a44e617_9532490.png' : 'https://foruda.gitee.com/images/1693381231076559943/6f33ffd0_9532490.png'" />
+				<image class="shrink-0 image_11" :src="isRemPwd ? 'https://foruda.gitee.com/images/1693381223381785639/6a44e617_9532490.png' : 'https://foruda.gitee.com/images/1693381231076559943/6f33ffd0_9532490.png'" />
 				<text :style="{'color': isRemPwd ? '#2ac07c' : '#c4c4c4'}" class="text_4">记住密码</text>
 			</view>
-			<button ref="66666" form-type="submit" class="flex-col justify-start items-center text-wrapper"><text
-					class="text_5">登录</text></button>
+			<button ref="66666" form-type="submit" class="flex-col justify-start items-center text-wrapper"><text class="text_5">登录</text></button>
 		</form>
 		<text class="text">—— 第三方登录 ——</text>
-		<image class="image" src="https://foruda.gitee.com/images/1693903069205161025/c78bf723_9532490.png"
-			@click="qrLogin()" />
+		<image class="image" src="https://foruda.gitee.com/images/1693903069205161025/c78bf723_9532490.png" @click="qrLogin()" />
 		<!-- 普通弹窗 -->
-		<uni-popup ref="popup" type="bottom" background-color="rgba(0,0,0,0)">
+		<uni-popup ref="popup" :safeArea="false" @maskClick="closePopup()">
 			<view class="popup">
-				<text class="title">企业微信登录“校园卡服务”</text>
+				<text class="title">企业微信登录“微课程”</text>
 				<br />
 				<view class="tips">
-					<image class="icon" src="https://foruda.gitee.com/images/1693903069205161025/c78bf723_9532490.png"
-						mode=""></image>
+					<image class="icon" src="https://foruda.gitee.com/images/1693903069205161025/c78bf723_9532490.png"></image>
 					<text style="margin-left: 10rpx;">企业微信扫码登录</text>
 				</view>
-				<image 	show-menu-by-longpress class="qrcode"
-					src="https://login.work.weixin.qq.com/wwlogin/sso/qrcode?key=f7a305387dd7ede3" mode=""></image>
-				<text class="tip">请保存二维码，使用企业微信扫描二维码登录</text>
+				<image show-menu-by-longpress class="qrcode" :src="'https://login.work.weixin.qq.com/wwlogin/sso/qrcode?key=' + qrCodeKey"></image>
+				<text class="tip">请长按保存，使用企业微信扫描二维码登录</text>
 			</view>
 		</uni-popup>
 	</view>
@@ -74,6 +61,19 @@
 	import {
 		mapState
 	} from 'vuex'
+
+	let app = {}
+	// #ifdef MP-WEIXIN
+	app = getApp({
+		allowDefault: true
+	}).$vm
+	// #endif
+	// #ifndef MP-WEIXIN
+	app = getApp({
+		allowDefault: true
+	})
+	// #endif
+
 	export default {
 		data() {
 			return {
@@ -99,6 +99,8 @@
 				isShowPwd: true,
 				//记住密码与否
 				isRemPwd: true,
+				//二维码key
+				qrCodeKey: "",
 			}
 		},
 		methods: {
@@ -110,7 +112,7 @@
 			remPwt() {
 				this.isRemPwd = !this.isRemPwd;
 			},
-			//登录验证
+			//账号密码登录验证
 			async login() {
 				if (this.userForm.username == "" || this.userForm.password == "") {
 					uni.showModal({
@@ -119,7 +121,7 @@
 					});
 				} else {
 
-					let res = await uni.$api.login(this.userForm)
+					let res = await uni.$api.passwordLogin(this.userForm)
 
 					if (res.code != 1) {
 						uni.showModal({
@@ -141,9 +143,56 @@
 				}
 
 			},
-			qrLogin() {
+			//二维码登录验证
+			async qrLogin() {
+				//请求二维码key
+				this.qrCodeKey = await uni.$api.getQrloginKey()
+				//弹出登录框
 				this.$refs.popup.open('bottom')
+				//不断监控二维码状态
+				while (true) {
+					let res = await uni.$api.getQrCodeStatus(this.qrCodeKey)
+					let status = res.data.status
+					console.log(res)
+					//登录超时 || 拒绝登录
+					if (this.qrCodeKey == "") {
+						//没有key的时候不进行监控
+						break;
+					} else if (status == "QRCODE_SCAN_ERR" || status == "QRCODE_SCAN_FAIL") {
+						//刷新二维码
+						this.qrCodeKey = await uni.$api.getQrloginKey()
+					} else if (status == "QRCODE_SCAN_SUCC") {
+						//登录成功
+						let code = res.data.auth_code
+						console.log(code)
+						let isLogin = await uni.$api.qrCodeLogin(code)
+						console.log(isLogin)
+						//登录成功
+						if (isLogin) {
+							//跳转页面
+							uni.redirectTo({
+								url: '/pages/index/index'
+							})
+						} else {
+							uni.showModal({
+								title: '登录失败',
+								content: '请重新扫码~~',
+								showCancel: false
+							});
+							//刷新二维码
+							this.qrCodeKey = await uni.$api.getQrloginKey()
+						}
+						break;
+					}
+					//睡眠1秒
+					await app.$threadSleep(1000)
+				}
 			},
+			//点击遮罩层关闭popup触发
+			closePopup() {
+				//移除二维码key
+				this.qrCodeKey = ""
+			}
 		}
 	}
 </script>
@@ -158,6 +207,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+
 
 		.title {
 			display: inline-block;
@@ -180,6 +230,7 @@
 			height: 300rpx;
 			border-radius: 10rpx;
 		}
+
 		.tip {
 			color: #8d8d9b;
 			margin: 100rpx 0;

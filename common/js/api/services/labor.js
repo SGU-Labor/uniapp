@@ -1,7 +1,6 @@
 import Api from '@/common/js/api'
 
 export default {
-
 	// 获取劳动课列表
 	getLaborList() {
 		return new Promise(function(resolve, reject) {
