@@ -3,19 +3,20 @@
 		<!-- 头部 -->
 		<em-header class="header" title="韶关学院劳动课" :showFilterButton=true :em-styles="headerStyles"></em-header>
 
-		<!-- 缺省页 -->
-		<view v-if="laborList.length == 0" class="flex-col group">
-			<image class="shrink-0 self-center image" src="https://foruda.gitee.com/images/1693404113791083516/7323c942_9532490.png" />
-			<text class="self-center text" :style="{'color': styles.laborTextColor}">啊哦！暂无数据哦~</text>
-			<text class="self-center text_2">下拉也可以刷新</text>
-			<view class="flex-col justify-start items-center relative group_2">
-				<view class="flex-col justify-start items-center text-wrapper pos" @click="getLaborList()"><text class="text_3">刷新</text></view>
+		<!-- 滑动列表 -->
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
+			<!-- 缺省页 -->
+			<view v-if="laborList.length == 0" class="flex-col group">
+				<image class="shrink-0 self-center image" src="https://foruda.gitee.com/images/1693404113791083516/7323c942_9532490.png" />
+				<text class="self-center text" :style="{'color': styles.laborTextColor}">啊哦！暂无数据哦~</text>
+				<text class="self-center text_2">下拉也可以刷新</text>
+				<view class="flex-col justify-start items-center relative group_2">
+					<view class="flex-col justify-start items-center text-wrapper pos" @click="getLaborList()"><text class="text_3">刷新</text></view>
+				</view>
 			</view>
-		</view>
 
-		<!-- 劳动课列表 -->
-		<em-scroller v-if="laborList.length != 0" class="scroller" :style="[$em.$getThemeStyle(['bg-color--1'])]">
-			<view :style="{'padding-bottom': '80px','margin-top': headerHeight + 'px'}">
+			<!-- 劳动课信息列表 -->
+			<view v-if="laborList.length != 0" :style="{'padding-bottom': '80px'}">
 				<!-- 一个显示框 -->
 				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList" :key="index">
 					<view class="flex-col justify-start items-center image-wrapper_1">
@@ -102,7 +103,7 @@
 						"jx0404id": "202220232019467", //不需要渲染但要保存，因为签到接口需要这个值
 						"wkcmk": "",
 						"kcbh": "N0007700",
-						"iskx": "0",
+						"iskx": "1",
 						"xnxq": "2022-2023-2", //学年学期
 						"xksjfw": "0"
 					},
@@ -150,7 +151,7 @@
 						"jx0404id": "202220232015786",
 						"wkcmk": "",
 						"kcbh": "N0007700",
-						"iskx": "0",
+						"iskx": "1",
 						"xnxq": "2022-2023-2",
 						"xksjfw": "0"
 					},
@@ -203,6 +204,7 @@
 						"xksjfw": "0"
 					}
 				],
+				isOnRefresh: false,
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',
 					laborTextColor: 'rgba(0,0,0,0)',
@@ -255,6 +257,12 @@
 			},
 			hide() {
 				console.log('index on hide')
+			},
+			async onRefresh() {
+				// 你的下拉刷新的逻辑代码
+				this.isOnRefresh = true
+				await this.getLaborList()
+				this.isOnRefresh = false
 			},
 			//报名函数
 			signUp() {
@@ -442,7 +450,7 @@
 		}
 
 		.view_2 {
-			margin-top: 10.22rpx;
+			margin-top: 10rpx;
 			margin-right: 20rpx;
 			padding: 6.13rpx 0;
 			background-color: #f5f5f5;

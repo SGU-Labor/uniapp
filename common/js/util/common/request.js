@@ -28,8 +28,6 @@ export default {
 
 	//加上了遮罩层误触处理的请求
 	commonRequest(config) {
-		//显示遮罩
-		store.state.isShowOverlay = true;
 		// 提示加载中
 		uni.showLoading({
 			title: "数据加载中..."
@@ -38,8 +36,6 @@ export default {
 			Util.request(config).then(response => {
 				// 关闭提示
 				uni.hideLoading();
-				// 隐藏遮罩层，恢复其他操作
-				store.state.isShowOverlay = false;
 				resolve(response.data)
 			})
 		}).catch(error => {
