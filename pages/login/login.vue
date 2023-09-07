@@ -153,7 +153,6 @@
 				while (true) {
 					let res = await uni.$api.getQrCodeStatus(this.qrCodeKey)
 					let status = res.data.status
-					console.log(res)
 					//登录超时 || 拒绝登录
 					if (this.qrCodeKey == "") {
 						//没有key的时候不进行监控
@@ -164,9 +163,7 @@
 					} else if (status == "QRCODE_SCAN_SUCC") {
 						//登录成功
 						let code = res.data.auth_code
-						console.log(code)
 						let isLogin = await uni.$api.qrCodeLogin(code)
-						console.log(isLogin)
 						//登录成功
 						if (isLogin) {
 							//跳转页面
