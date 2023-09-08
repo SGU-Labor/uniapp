@@ -275,18 +275,8 @@
 			//签到函数
 			async checkIn(rownums) {
 				let laborData = this.laborList[this.laborList.length - rownums]
-				let startTime = new Date(laborData.ldksksj).getTime() - 1 * 60 * 60 * 1000
 				let endTime = new Date(laborData.ldkxksj).getTime()
 				let nowTime = new Date().getTime()
-
-				if (nowTime < startTime) {
-					uni.showModal({
-						title: "提示",
-						content: "活动还没开始",
-						showCancel: false
-					});
-					return
-				}
 
 				if (nowTime > endTime) {
 					uni.showModal({

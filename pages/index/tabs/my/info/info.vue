@@ -1,9 +1,9 @@
 <template>
 	<em-page :em-styles="pageStyles">
 		<!-- 头部 -->
-		<em-header class="header" title="个人信息详情" :em-styles="headerStyles"></em-header>
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1'])]">
-			<view class="flex-col flex-auto group_2" :style="{'margin-top': headerHeight + 'px'}">
+		<em-header class="header" title="个人信息" :em-styles="headerStyles"></em-header>
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]">
+			<view class="flex-col flex-auto group_2">
 				<!-- 姓名 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">姓名</text>

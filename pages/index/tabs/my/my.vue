@@ -1,8 +1,8 @@
 <template>
 	<em-page class="tab-my" :em-styles="pageStyles">
 		<em-header class="header" title="个人中心" :em-styles="headerStyles"></em-header>
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1'])]">
-			<view class="flex-col page" :style="{'margin-top': headerHeight + 'px'}">
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]">
+			<view class="flex-col page">
 				<!-- 卡片 -->
 				<view class="flex-col section">
 					<view class="flex-row relative group_4">
@@ -20,21 +20,21 @@
 					<text class="self-start text_5" :style="{'color': styles.textColor}">Available Service</text>
 					<view class="flex-col">
 						<!-- 四个跳转框 -->
-						<view class="flex-col justify-start items-start group_7" @click="navigateToInfo()">
+						<view class="flex-col justify-start items-start group_7" @click="navigateTo('/pages/index/tabs/my/info/info')">
 							<view class="flex-row items-center group_11 space-x-32">
 								<image class="shrink-0 image_10" src="https://foruda.gitee.com/images/1693382550834449628/5bed21fa_9532490.png" />
-								<text class="font_1 text_7" :style="{'color': styles.textColor}">个人信息详情</text>
+								<text class="font_1 text_7" :style="{'color': styles.textColor}">个人信息</text>
 							</view>
 						</view>
 
-						<view class="flex-col justify-start items-start group_7">
+						<view class="flex-col justify-start items-start group_7" @click="navigateTo('/pages/index/tabs/my/privacy/privacy')">
 							<view class="flex-row items-center group_11 space-x-32">
 								<image class="shrink-0 image_10" src="https://foruda.gitee.com/images/1693382558110830083/392ae342_9532490.png" />
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">隐私政策</text>
 							</view>
 						</view>
 
-						<view class="flex-col justify-start items-start group_7">
+						<view class="flex-col justify-start items-start group_7" @click="navigateTo('/pages/index/tabs/my/about/about')">
 							<view class="flex-row items-center group_11 space-x-32">
 								<image class="shrink-0 image_10" src="https://foruda.gitee.com/images/1693382565148351222/0584cf3a_9532490.png" />
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">关于我们</text>
@@ -143,7 +143,7 @@
 					}
 				})
 			},
-			navigateToInfo() {
+			navigateTo(pagePath) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
 				wx.vibrateShort({
@@ -151,7 +151,7 @@
 				})
 				// #endif
 				uni.navigateTo({
-					url: '/pages/index/tabs/my/info/info'
+					url: pagePath
 				});
 			}
 		}

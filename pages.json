@@ -29,6 +29,12 @@
 		},
 		{
 			"path": "pages/index/tabs/my/info/info"
+		},
+		{
+			"path": "pages/index/tabs/my/privacy/privacy"
+		},
+		{
+			"path": "pages/index/tabs/my/about/about"
 		}
 	],
 	"globalStyle": {
