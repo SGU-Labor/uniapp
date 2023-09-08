@@ -4,7 +4,7 @@
 		<em-header class="header" title="关于我们" :em-styles="headerStyles"></em-header>
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]">
 			<view :style="{'margin-top': headerHeight + 'px'}">
-				<!-- !!!写在这里 -->
+				<!-- 写在这里 -->
 			</view>
 		</em-scroller>
 	</em-page>
