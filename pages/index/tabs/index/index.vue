@@ -278,14 +278,14 @@
 				let endTime = new Date(laborData.ldkxksj).getTime()
 				let nowTime = new Date().getTime()
 
-				if (nowTime > endTime) {
-					uni.showModal({
-						title: "提示",
-						content: "活动已经结束",
-						showCancel: false
-					});
-					return
-				}
+				// if (nowTime > endTime) {
+				// 	uni.showModal({
+				// 		title: "提示",
+				// 		content: "活动已经结束",
+				// 		showCancel: false
+				// 	});
+				// 	return
+				// }
 
 				uni.showModal({
 					title: '提示',
@@ -309,23 +309,23 @@
 				let endTime = new Date(laborData.ldkxksj).getTime() + 1 * 60 * 60 * 1000
 				let nowTime = new Date().getTime()
 
-				if (nowTime < startTime) {
-					uni.showModal({
-						title: "提示",
-						content: "活动还没开始",
-						showCancel: false
-					});
-					return
-				}
+				// if (nowTime < startTime) {
+				// 	uni.showModal({
+				// 		title: "提示",
+				// 		content: "活动还没开始",
+				// 		showCancel: false
+				// 	});
+				// 	return
+				// }
 
-				if (nowTime > endTime) {
-					uni.showModal({
-						title: "提示",
-						content: "活动已经结束",
-						showCancel: false
-					});
-					return
-				}
+				// if (nowTime > endTime) {
+				// 	uni.showModal({
+				// 		title: "提示",
+				// 		content: "活动已经结束",
+				// 		showCancel: false
+				// 	});
+				// 	return
+				// }
 
 				uni.showModal({
 					title: '提示',

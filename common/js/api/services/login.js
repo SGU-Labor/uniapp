@@ -45,7 +45,8 @@ export default {
 				header: {
 					'Referer': 'https://login.work.weixin.qq.com/'
 				},
-				data: '{"webKey":"' + key + '"}'
+				data: '{"webKey":"' + key + '"}',
+				showLoading: false
 			}).then(response => {
 				resolve(response)
 			})

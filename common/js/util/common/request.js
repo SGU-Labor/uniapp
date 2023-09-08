@@ -1,18 +1,23 @@
 import store from '@/store'
 import Util from '@/common/js/util'
-
-//默认超时时间
-var defaultTimeout = 1 * 60 * 1000
+import Config from '@/common/js/config'
 
 export default {
 	//通用底层请求
 	request(config) {
-		//如果没有设置超时时间，默认1分钟
-		if (!config.timeout) {
-			config.timeout = defaultTimeout;
+		if (config.showLoading == undefined || config.showLoading) {
+			//提示加载中
+			uni.showLoading({
+				title: "数据加载中...",
+				mask: true
+			})
 		}
 		return new Promise(function(resolve, reject) {
 			uni.request(config).then(response => {
+				if (config.showLoading == undefined || config.showLoading) {
+					// 关闭提示
+					uni.hideLoading();
+				}
 				//请求失败
 				if (response[0]) {
 					uni.showModal({
@@ -26,16 +31,12 @@ export default {
 		})
 	},
 
-	//加上了遮罩层误触处理的请求
+	//普通请求，过滤请求详细信息，只取响应体，并显示加载中弹窗
 	commonRequest(config) {
-		// 提示加载中
-		uni.showLoading({
-			title: "数据加载中..."
-		})
+		//如果没有设置超时时间，默认1分钟
+		config.timeout = config.timeout == undefined ? Config.defaultRequestTimeout : config.timeout
 		return new Promise(function(resolve, reject) {
 			Util.request(config).then(response => {
-				// 关闭提示
-				uni.hideLoading();
 				resolve(response.data)
 			})
 		}).catch(error => {
@@ -46,9 +47,7 @@ export default {
 	//https请求，使用apifox的网络代理绕过
 	apiFoxRequest(config) {
 		//如果没有设置超时时间，默认1分钟
-		if (!config.timeout) {
-			config.timeout = defaultTimeout;
-		}
+		config.timeout = config.timeout == undefined ? Config.defaultRequestTimeout : config.timeout
 		return new Promise(function(resolve, reject) {
 			Util.request({
 				url: 'https://web-proxy.apifox.cn/api/v1/request',
@@ -58,7 +57,8 @@ export default {
 					'Api-H0': config.header ? Object.entries(config.header).map(([key, value]) => `${key}=${value}`).toString() : '',
 					'Api-O0': 'method=' + config.method + ', timeout=' + config.timeout,
 				},
-				data: config.data
+				data: config.data,
+				showLoading: config.showLoading
 			}).then(response => {
 				resolve(response.data)
 			})

@@ -17,19 +17,18 @@ agconnect.instance().configInstance(Config.agConnectConfig);
 export default {
 	//华为云函数调用接口
 	async agcRequest(config) {
-		//显示遮罩
-		store.state.isShowOverlay = true;
-		//提示加载中
-		uni.showLoading({
-			title: "数据加载中..."
-		})
+		if (config.showLoading == undefined || config.showLoading) {
+			//提示加载中
+			uni.showLoading({
+				title: "数据加载中...",
+				mask: true
+			})
+		}
 		return new Promise(function(resolve, reject) {
 			//设置请求方法名
 			let functionCallable = agconnect.function().wrap(config.function);
 			//如果没有设置超时时间，默认1分钟
-			if (!config.timeout) {
-				config.timeout = 1 * 60 * 1000;
-			}
+			config.timeout = config.timeout == undefined ? Config.defaultRequestTimeout : config.timeout
 			//设置超时时间
 			functionCallable.timeout = config.timeout;
 			//发送请求
@@ -46,10 +45,10 @@ export default {
 					});
 				}
 			}).finally(() => {
-				// 关闭提示
-				uni.hideLoading();
-				// 隐藏遮罩层，恢复其他操作
-				store.state.isShowOverlay = false;
+				if (config.showLoading == undefined || config.showLoading) {
+					// 关闭提示
+					uni.hideLoading();
+				}
 			});
 		})
 	}

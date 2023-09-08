@@ -1,7 +1,5 @@
 <template>
 	<em-page class="index">
-		<!-- 遮罩层 -->
-		<em-overlay />
 		<em-tab class="tab" ref="tab" :em-styles="tabStyles" :list="tabs" :current="currentTabIndex" @change="changeTab">
 			<template v-slot="{tab}">
 				<index v-if="tab.name === 'index'" :ref="tab.name" @loaded="loadedTab($event, tab)"></index>
