@@ -31,7 +31,7 @@ export default {
 		})
 	},
 
-	//普通请求，过滤请求详细信息，只取响应体，并显示加载中弹窗
+	//普通请求，过滤请求详细信息，只取响应体
 	commonRequest(config) {
 		//如果没有设置超时时间，默认1分钟
 		config.timeout = config.timeout == undefined ? Config.defaultRequestTimeout : config.timeout
