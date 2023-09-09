@@ -1,52 +1,76 @@
 <template>
 	<em-page class="tab-index" :em-styles="pageStyles">
 		<!-- 头部 -->
-		<em-header class="header" title="韶关学院劳动课" :showFilterButton=true :em-styles="headerStyles"></em-header>
+		<em-header class="header" title="韶关学院劳动课" :showFilterButton=true :em-styles="headerStyles"
+			@tabChange="tabChange"></em-header>
 
 		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]"
+			:refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<!-- 缺省页 -->
 			<view v-if="laborList.length == 0" class="flex-col group">
-				<image class="shrink-0 self-center image" src="https://foruda.gitee.com/images/1693404113791083516/7323c942_9532490.png" />
+				<image class="shrink-0 self-center image"
+					src="https://foruda.gitee.com/images/1693404113791083516/7323c942_9532490.png" />
 				<text class="self-center text" :style="{'color': styles.laborTextColor}">啊哦！暂无数据哦~</text>
 				<text class="self-center text_2">下拉也可以刷新</text>
 				<view class="flex-col justify-start items-center relative group_2">
-					<view class="flex-col justify-start items-center text-wrapper pos" @click="getLaborList()"><text class="text_3">刷新</text></view>
+					<view class="flex-col justify-start items-center text-wrapper pos" @click="getLaborList()"><text
+							class="text_3">刷新</text></view>
 				</view>
 			</view>
 
 			<!-- 劳动课信息列表 -->
 			<view v-if="laborList.length != 0" :style="{'padding-bottom': '80px'}">
 				<!-- 一个显示框 -->
-				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList" :key="index">
+				<view class="flex-row items-center section_4 space-x-24"
+					:style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList"
+					:key="index">
 					<view class="flex-col justify-start items-center image-wrapper_1">
-						<image class="image_5" src="https://foruda.gitee.com/images/1693381962367239421/86339800_9532490.png" />
+						<image class="image_5"
+							src="https://foruda.gitee.com/images/1693381962367239421/86339800_9532490.png" />
 					</view>
 					<view class="flex-col items-start flex-auto">
 						<text class="text_4" :style="{'color': styles.laborTextColor}">{{data.ktzt}}</text>
 						<view class="flex-row justify-evenly view">
-							<view class="flex-col justify-start text-wrapper"><text class="font_7 text_5">{{data.skjs}}</text></view>
-							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text></view>
-							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
+							<view class="flex-col justify-start text-wrapper"><text
+									class="font_7 text_5">{{data.skjs}}</text></view>
+							<view class="flex-col justify-start text-wrapper-1"><text
+									class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text>
+							</view>
+							<view class="flex-col justify-start text-wrapper-1"><text
+									class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
 						</view>
-						<view class="flex-col justify-start view_2"><text class="font_7 text_6">{{data.ldkskdz}}</text></view>
+						<view class="flex-col justify-start view_2"><text class="font_7 text_6">{{data.ldkskdz}}</text>
+						</view>
 						<text class="font_2 text_13">报名时间: {{data.ldkxkkssj}} ~ {{data.ldkxkjssj.slice(6,)}}</text>
 						<text class="font_2 text_14">起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(6,)}}</text>
 						<view class="flex-row items-center view_1">
 							<!-- 是否已经报名 -->
 							<!-- iskx == 0 未报名 -->
-							<view v-if="data.iskx == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signUp(data.rownums)">
+							<view v-if="data.iskx == 0"
+								class="flex-col justify-start items-center text-wrapper_4 button"
+								:style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"
+								@click="signUp(data.rownums)">
 								<text class="font_6">报名</text>
 							</view>
 							<!-- xksjfw == 1 可以取消报名 -->
-							<view v-if="data.iskx == 1 && data.xksjfw == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signDown(data.jx0404id)">
+							<view v-if="data.iskx == 1 && data.xksjfw == 1"
+								class="flex-col justify-start items-center text-wrapper_4 button"
+								:style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"
+								@click="signDown(data.jx0404id)">
 								<text class="font_6">取消报名</text>
 							</view>
 							<!-- iskx == 1 已报名 -->
-							<view v-if="data.iskx == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkIn(data.rownums)">
+							<view v-if="data.iskx == 1"
+								class="flex-col justify-start items-center text-wrapper_4 button"
+								:style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"
+								@click="checkIn(data.rownums)">
 								<text class="font_6">签到</text>
 							</view>
-							<view v-if="data.iskx == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkOut(data.rownums)">
+							<view v-if="data.iskx == 1"
+								class="flex-col justify-start items-center text-wrapper_4 button"
+								:style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"
+								@click="checkOut(data.rownums)">
 								<text class="font_6">签退</text>
 							</view>
 						</view>
@@ -83,127 +107,7 @@
 		mixins: [mixin],
 		data() {
 			return {
-				laborList: [{
-						"zxs": "2", //学时
-						"isjs": "1",
-						"ldkxksj": "2023-04-29 10:08", //活动起止时间（结束）
-						"ldkskdz": "丁香苑文化长廊仅限20级", //活动地点及联系方式
-						"ldksksj": "2023-04-29 08:08", //活动起止时间（开始）
-						"bmsyrs": "0", //剩余报名人数
-						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
-						"skjs": "杨炜成", //授课老师
-						"kcmc": "劳动",
-						"cjsj": "2023-04-28 21:26:02",
-						"ldkxkjssj": "2023-04-28 22:25", //活动报名时间（结束）
-						"pkrs": "50", //限定人数
-						"ldkxkkssj": "2023-04-28 21:25", //活动报名时间（开始）
-						"rownums": "5",
-						"ktzt": "期末试卷归档整理",
-						"xf": "0.125", //学分
-						"jx0404id": "202220232019467", //不需要渲染但要保存，因为签到接口需要这个值
-						"wkcmk": "",
-						"kcbh": "N0007700",
-						"iskx": "1",
-						"xnxq": "2022-2023-2", //学年学期
-						"xksjfw": "0"
-					},
-					{
-						"zxs": "2",
-						"isjs": "1",
-						"ldkxksj": "2023-03-02 20:00",
-						"ldkskdz": "丁香苑(仅限20计科)",
-						"ldksksj": "2023-03-02 18:00",
-						"bmsyrs": "3",
-						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
-						"skjs": "杨炜成",
-						"kcmc": "劳动",
-						"cjsj": "2023-03-02 14:47:23",
-						"ldkxkjssj": "2023-03-02 17:59",
-						"pkrs": "100",
-						"ldkxkkssj": "2023-03-02 17:00",
-						"rownums": "4",
-						"ktzt": "期末试卷归档整理",
-						"xf": "0.125",
-						"jx0404id": "202220232015797",
-						"wkcmk": "",
-						"kcbh": "N0007700",
-						"iskx": "1",
-						"xnxq": "2022-2023-2",
-						"xksjfw": "0"
-					},
-					{
-						"zxs": "2",
-						"isjs": "1",
-						"ldkxksj": "2023-03-02 16:50",
-						"ldkskdz": "明德区丁香苑",
-						"ldksksj": "2023-03-02 14:50",
-						"bmsyrs": "0",
-						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
-						"skjs": "邓晓彤",
-						"kcmc": "劳动",
-						"cjsj": "2023-03-02 10:09:43",
-						"ldkxkjssj": "2023-03-02 12:08",
-						"pkrs": "40",
-						"ldkxkkssj": "2023-03-02 10:08",
-						"rownums": "3",
-						"ktzt": "后勤处:校园分片区保洁与维护工作(必选项目)",
-						"xf": "0.125",
-						"jx0404id": "202220232015786",
-						"wkcmk": "",
-						"kcbh": "N0007700",
-						"iskx": "1",
-						"xnxq": "2022-2023-2",
-						"xksjfw": "0"
-					},
-					{
-						"zxs": "2",
-						"isjs": "1",
-						"ldkxksj": "2023-02-28 14:00",
-						"ldkskdz": "善德楼原南1教学楼D203",
-						"ldksksj": "2023-02-28 12:00",
-						"bmsyrs": "0",
-						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
-						"skjs": "张海英",
-						"kcmc": "劳动",
-						"cjsj": "2023-02-28 09:55:00",
-						"ldkxkjssj": "2023-02-28 11:40",
-						"pkrs": "80",
-						"ldkxkkssj": "2023-02-28 09:52",
-						"rownums": "2",
-						"ktzt": "后勤处:校园分片区保洁与维护工作(必选项目)",
-						"xf": "0.125",
-						"jx0404id": "202220232015656",
-						"wkcmk": "",
-						"kcbh": "N0007700",
-						"iskx": "1",
-						"xnxq": "2022-2023-2",
-						"xksjfw": "0"
-					},
-					{
-						"zxs": "2",
-						"isjs": "1",
-						"ldkxksj": "2023-02-27 16:30",
-						"ldkskdz": "明德区蔷薇苑",
-						"ldksksj": "2023-02-27 14:30",
-						"bmsyrs": "0",
-						"jx02id": "FA4962D2702749D2BE0FB58B1C42D5BC",
-						"skjs": "邓晓彤",
-						"kcmc": "劳动",
-						"cjsj": "2023-02-27 10:41:26",
-						"ldkxkjssj": "2023-02-27 12:40",
-						"pkrs": "20",
-						"ldkxkkssj": "2023-02-27 10:40",
-						"rownums": "1",
-						"ktzt": "后勤处:校园分片区保洁与维护工作(必选项目)",
-						"xf": "0.125",
-						"jx0404id": "202220232015621",
-						"wkcmk": "",
-						"kcbh": "N0007700",
-						"iskx": "1",
-						"xnxq": "2022-2023-2",
-						"xksjfw": "0"
-					}
-				],
+				laborList: [],
 				isOnRefresh: false,
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',
@@ -212,7 +116,8 @@
 						'border-color': 'rgba(0,0,0,0)',
 						'background-color': 'rgba(0,0,0,0)',
 					}
-				}
+				},
+				tempList: [],
 			}
 		},
 
@@ -236,7 +141,8 @@
 				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background;
 				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color;
 				this.$data.styles.buttonStyles['border-color'] = app.$getThemeStyle(['labor-button'])['border-color'];
-				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color'];
+				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])[
+					'background-color'];
 			}
 		},
 		mounted() {
@@ -250,7 +156,7 @@
 		},
 		methods: {
 			async load() {
-				// await this.getLaborList()
+				await this.getLaborList()
 			},
 			show() {
 				console.log('index index on show')
@@ -345,6 +251,18 @@
 			async getLaborList() {
 				let res = await uni.$api.getLaborList()
 				this.laborList = res.data
+				this.tempList = res.data
+			},
+			tabChange(type) {
+
+				this.laborList = this.tempList.filter((item) => {
+					if (type === -1) {
+						return item
+					} else {
+						return item.iskx == type
+					}
+
+				})
 			}
 		}
 	}
