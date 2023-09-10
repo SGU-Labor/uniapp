@@ -4,7 +4,7 @@
 		<em-header class="header" title="关于我们" :em-styles="headerStyles"></em-header>
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]">
 			<view class="flex-col page">
-				<image class="self-center image" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16941715322236063768.png" />
+				<image class="self-center image" src="https://foruda.gitee.com/images/1694144058351057044/14779a9a_9532490.png" />
 				<view class="flex-col items-center group space-y-50">
 					<text class="text" :style="{'color': styles.textColor}">韶院劳动课助手</text>
 					<text class="font_1 text_2" :style="{'color': styles.textColor}">Version 1.0.0</text>
@@ -23,12 +23,19 @@
 				</view>
 				<view class="self-center group_2">
 					<text class="font_2 text_3" :style="{'color': styles.textColor}">
-						开发人员
+						主体开发人员
 					</text>
 					<text class="font_3">
 						IDeLoveYou
 						🐾H✨
 						Kitori
+					</text>
+					<text class="font_2 text_3" :style="{'color': styles.textColor, 'margin-top': '30rpx'}">
+						技术咨询
+					</text>
+					<text class="font_3">
+						explaincloud
+						Jt
 					</text>
 				</view>
 				<text class="self-center text_5">联系邮箱：rabig@foxmail.com</text>
@@ -141,7 +148,7 @@
 
 	//code-fun
 	.page {
-		padding: 105rpx 0 156.41rpx;
+		padding: 74rpx 0 156.41rpx;
 		width: 100%;
 		overflow-y: auto;
 		overflow-x: hidden;

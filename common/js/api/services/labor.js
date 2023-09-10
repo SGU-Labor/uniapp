@@ -18,13 +18,35 @@ export default {
 	},
 
 	//报名接口
-	signUp() {
-		return null;
+	signUp(class_id) {
+		return new Promise(function(resolve, reject) {
+			Api.sguRequest({
+				url: '/student/ldkxk_add?jx0404id=' + class_id,
+				method: 'POST',
+				dataType: 'json',
+				header: {
+					'token': uni.getStorageSync('token')[0]
+				}
+			}).then(response => {
+				resolve(response)
+			})
+		})
 	},
 
 	//取消报名接口
-	signDown() {
-		return null;
+	signDown(class_id) {
+		return new Promise(function(resolve, reject) {
+			Api.sguRequest({
+				url: '/student/ldkqxxk?jx0404id=' + class_id,
+				method: 'POST',
+				dataType: 'json',
+				header: {
+					'token': uni.getStorageSync('token')[0]
+				}
+			}).then(response => {
+				resolve(response)
+			})
+		})
 	},
 
 	//签到接口

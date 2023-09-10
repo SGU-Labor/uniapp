@@ -1,77 +1,58 @@
 <template>
 	<em-page class="tab-index" :em-styles="pageStyles">
 		<!-- 头部 -->
-		<em-header class="header" title="韶关学院劳动课" :showFilterButton=true :em-styles="headerStyles"
-			@tabChange="tabChange"></em-header>
+		<em-header class="header" title="韶关学院劳动课" :showFilterButton=true :em-styles="headerStyles" @tabChange="filterLaborList"></em-header>
 
 		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]"
-			:refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<!-- 缺省页 -->
 			<view v-if="laborList.length == 0" class="flex-col group">
-				<image class="shrink-0 self-center image"
-					src="https://foruda.gitee.com/images/1693404113791083516/7323c942_9532490.png" />
+				<image class="shrink-0 self-center image" src="https://foruda.gitee.com/images/1693404113791083516/7323c942_9532490.png" />
 				<text class="self-center text" :style="{'color': styles.laborTextColor}">啊哦！暂无数据哦~</text>
 				<text class="self-center text_2">下拉也可以刷新</text>
 				<view class="flex-col justify-start items-center relative group_2">
-					<view class="flex-col justify-start items-center text-wrapper pos" @click="getLaborList()"><text
-							class="text_3">刷新</text></view>
+					<view class="flex-col justify-start items-center text-wrapper pos" @click="getLaborList()"><text class="text_3">刷新</text></view>
 				</view>
 			</view>
 
 			<!-- 劳动课信息列表 -->
 			<view v-if="laborList.length != 0" :style="{'padding-bottom': '80px'}">
 				<!-- 一个显示框 -->
-				<view class="flex-row items-center section_4 space-x-24"
-					:style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList"
-					:key="index">
+				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList" :key="index">
 					<view class="flex-col justify-start items-center image-wrapper_1">
-						<image class="image_5"
-							src="https://foruda.gitee.com/images/1693381962367239421/86339800_9532490.png" />
+						<image class="image_5" src="https://foruda.gitee.com/images/1693381962367239421/86339800_9532490.png" />
 					</view>
 					<view class="flex-col items-start flex-auto">
 						<text class="text_4" :style="{'color': styles.laborTextColor}">{{data.ktzt}}</text>
 						<view class="flex-row justify-evenly view">
-							<view class="flex-col justify-start text-wrapper"><text
-									class="font_7 text_5">{{data.skjs}}</text></view>
-							<view class="flex-col justify-start text-wrapper-1"><text
-									class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text>
+							<view class="flex-col justify-start text-wrapper"><text class="font_7 text_5">{{data.skjs}}</text></view>
+							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text>
 							</view>
-							<view class="flex-col justify-start text-wrapper-1"><text
-									class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
+							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
 						</view>
-						<view class="flex-col justify-start view_2"><text class="font_7 text_6">{{data.ldkskdz}}</text>
-						</view>
+						<view class="flex-col justify-start view_2"><text class="font_7 text_6">{{data.ldkskdz}}</text></view>
 						<text class="font_2 text_13">报名时间: {{data.ldkxkkssj}} ~ {{data.ldkxkjssj.slice(6,)}}</text>
 						<text class="font_2 text_14">起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(6,)}}</text>
 						<view class="flex-row items-center view_1">
 							<!-- 是否已经报名 -->
 							<!-- iskx == 0 未报名 -->
-							<view v-if="data.iskx == 0"
-								class="flex-col justify-start items-center text-wrapper_4 button"
-								:style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"
-								@click="signUp(data.rownums)">
-								<text class="font_6">报名</text>
+							<view v-if="data.iskx == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signUp(data.rownums)">
+								<text class="font_6">未报名，请点击报名</text>
 							</view>
 							<!-- xksjfw == 1 可以取消报名 -->
-							<view v-if="data.iskx == 1 && data.xksjfw == 1"
-								class="flex-col justify-start items-center text-wrapper_4 button"
-								:style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"
-								@click="signDown(data.jx0404id)">
+							<view v-if="data.iskx == 1 && data.xksjfw == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signDown(data.rownums)">
 								<text class="font_6">取消报名</text>
 							</view>
 							<!-- iskx == 1 已报名 -->
-							<view v-if="data.iskx == 1"
-								class="flex-col justify-start items-center text-wrapper_4 button"
-								:style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"
-								@click="checkIn(data.rownums)">
+							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkIn(data.rownums)">
 								<text class="font_6">签到</text>
 							</view>
-							<view v-if="data.iskx == 1"
-								class="flex-col justify-start items-center text-wrapper_4 button"
-								:style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"
-								@click="checkOut(data.rownums)">
+							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkOut(data.rownums)">
 								<text class="font_6">签退</text>
+							</view>
+							<!-- isjs == 1 活动已经结束 -->
+							<view v-if="data.isjs == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}">
+								<text class="font_6" :style="{'font-weight': 'bold','color' : 'red'}">活动已结束</text>
 							</view>
 						</view>
 					</view>
@@ -108,6 +89,7 @@
 		data() {
 			return {
 				laborList: [],
+				allLaborList: [],
 				isOnRefresh: false,
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',
@@ -117,6 +99,7 @@
 						'background-color': 'rgba(0,0,0,0)',
 					}
 				},
+				type: -1,
 				tempList: [],
 			}
 		},
@@ -141,8 +124,7 @@
 				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background;
 				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color;
 				this.$data.styles.buttonStyles['border-color'] = app.$getThemeStyle(['labor-button'])['border-color'];
-				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])[
-					'background-color'];
+				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color'];
 			}
 		},
 		mounted() {
@@ -165,37 +147,94 @@
 				console.log('index on hide')
 			},
 			async onRefresh() {
-				// 你的下拉刷新的逻辑代码
+				// 下拉刷新的逻辑代码
 				this.isOnRefresh = true
 				await this.getLaborList()
 				this.isOnRefresh = false
 			},
 			//报名函数
-			signUp() {
+			async signUp(rownums) {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
 
+				let laborData = this.laborList[this.laborList.length - rownums]
+				uni.showModal({
+					title: '提示',
+					content: '是否报名',
+					success: async function(res) {
+						if (res.confirm) {
+							let res = await uni.$api.signUp(laborData.jx0404id)
+							uni.showModal({
+								title: "提示",
+								content: res.Msg,
+								showCancel: false
+							});
+							await this.getLaborList()
+						}
+					}.bind(this)
+				});
 			},
 			//取消报名函数
-			signDown() {
+			async signDown(rownums) {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
 
+				let laborData = this.laborList[this.laborList.length - rownums]
+				uni.showModal({
+					title: '提示',
+					content: '是否取消报名',
+					success: async function(res) {
+						if (res.confirm) {
+							let res = await uni.$api.signDown(laborData.jx0404id)
+							if (res.code) {
+								uni.showModal({
+									title: "提示",
+									content: "取消报名成功",
+									showCancel: false
+								})
+							} else {
+								uni.showModal({
+									title: "提示",
+									content: res.msg,
+									showCancel: false
+								})
+							}
+							await this.getLaborList()
+						}
+					}.bind(this)
+				})
 			},
 			//签到函数
 			async checkIn(rownums) {
-				let laborData = this.laborList[this.laborList.length - rownums]
-				let endTime = new Date(laborData.ldkxksj).getTime()
-				let nowTime = new Date().getTime()
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
 
-				// if (nowTime > endTime) {
-				// 	uni.showModal({
-				// 		title: "提示",
-				// 		content: "活动已经结束",
-				// 		showCancel: false
-				// 	});
-				// 	return
-				// }
+				let laborData = this.laborList[this.laborList.length - rownums]
+
+				if (laborData.isjs == 1) {
+					uni.showModal({
+						title: "提示",
+						content: "活动已经结束",
+						showCancel: false
+					});
+					return
+				}
 
 				uni.showModal({
 					title: '提示',
-					content: '是否进行签到',
+					content: '是否签到',
 					success: async function(res) {
 						if (res.confirm) {
 							let res = await uni.$api.checkIn(laborData.jx0404id)
@@ -204,38 +243,45 @@
 								content: res.msg,
 								showCancel: false
 							});
+							await this.getLaborList()
 						}
-					}
-				});
+					}.bind(this)
+				})
 			},
 			//签退函数
 			async checkOut(rownums) {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
+
 				let laborData = this.laborList[this.laborList.length - rownums]
 				let startTime = new Date(laborData.ldksksj).getTime()
-				let endTime = new Date(laborData.ldkxksj).getTime() + 1 * 60 * 60 * 1000
 				let nowTime = new Date().getTime()
 
-				// if (nowTime < startTime) {
-				// 	uni.showModal({
-				// 		title: "提示",
-				// 		content: "活动还没开始",
-				// 		showCancel: false
-				// 	});
-				// 	return
-				// }
+				if (startTime > nowTime) {
+					uni.showModal({
+						title: "提示",
+						content: "活动还没开始",
+						showCancel: false
+					});
+					return
+				}
 
-				// if (nowTime > endTime) {
-				// 	uni.showModal({
-				// 		title: "提示",
-				// 		content: "活动已经结束",
-				// 		showCancel: false
-				// 	});
-				// 	return
-				// }
+				if (laborData.isjs == 1) {
+					uni.showModal({
+						title: "提示",
+						content: "活动已经结束",
+						showCancel: false
+					});
+					return
+				}
 
 				uni.showModal({
 					title: '提示',
-					content: '是否进行签退',
+					content: '是否签退',
 					success: async function(res) {
 						if (res.confirm) {
 							let res = await uni.$api.checkOut(laborData.jx0404id)
@@ -244,24 +290,24 @@
 								content: res.msg,
 								showCancel: false
 							});
+							await this.getLaborList()
 						}
-					}
+					}.bind(this)
 				})
 			},
 			async getLaborList() {
 				let res = await uni.$api.getLaborList()
-				this.laborList = res.data
-				this.tempList = res.data
+				this.allLaborList = res.data
+				this.filterLaborList(this.type)
 			},
-			tabChange(type) {
-
-				this.laborList = this.tempList.filter((item) => {
-					if (type === -1) {
+			filterLaborList(type) {
+				this.type = type
+				this.laborList = this.allLaborList.filter((item) => {
+					if (this.type === -1) {
 						return item
 					} else {
-						return item.iskx == type
+						return item.iskx == this.type
 					}
-
 				})
 			}
 		}
