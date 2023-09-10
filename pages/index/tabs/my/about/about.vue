@@ -2,7 +2,7 @@
 	<em-page :em-styles="pageStyles">
 		<!-- 头部 -->
 		<em-header class="header" title="关于我们"></em-header>
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1'])]">
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]">
 			<view>
 				<!-- 写在这里 -->
 				<view class="block">
@@ -84,8 +84,7 @@
 				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background;
 				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color;
 				this.$data.styles.buttonStyles['border-color'] = app.$getThemeStyle(['labor-button'])['border-color'];
-				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])[
-					'background-color'];
+				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color'];
 			}
 		}
 	}
