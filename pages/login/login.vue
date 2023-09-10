@@ -23,24 +23,42 @@
 		<form @submit="login" :model="userForm">
 			<view class="flex-row items-center section_4">
 				<image class="shrink-0 image_9" src="https://foruda.gitee.com/images/1693381170245505992/86efa05b_9532490.png" />
-				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入账号">
+				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入学号">
 			</view>
 			<!-- 密码框 -->
 			<view class="flex-row items-center section_4">
 				<image class="shrink-0 image_9" src="https://foruda.gitee.com/images/1693381194916444895/46d34fcd_9532490.png" />
-				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入账号密码">
+				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入统一密码">
 				<image class="shrink-0 image_10" @click="showPwt()" :src="isShowPwd ? 'https://foruda.gitee.com/images/1693381204326140789/5951d676_9532490.png' : 'https://foruda.gitee.com/images/1693381215219310806/6c184847_9532490.png'" />
 			</view>
-			<view class="flex-row self-start group_6 space-x-16" @click="remPwt()">
-				<image class="shrink-0 image_11" :src="isRemPwd ? 'https://foruda.gitee.com/images/1693381223381785639/6a44e617_9532490.png' : 'https://foruda.gitee.com/images/1693381231076559943/6f33ffd0_9532490.png'" />
-				<text :style="{'color': isRemPwd ? '#2ac07c' : '#c4c4c4'}" class="text_4">记住密码</text>
+			<view class="flex-row self-start group_6 space-x-16">
+				<view class="remPwt" @click="remPwt()">
+					<image class="shrink-0 image_11" :src="isRemPwd ? 'https://foruda.gitee.com/images/1693381223381785639/6a44e617_9532490.png' : 'https://foruda.gitee.com/images/1693381231076559943/6f33ffd0_9532490.png'" />
+					<text :style="{'color': isRemPwd ? '#2ac07c' : '#c4c4c4'}" class="text_4">记住密码</text>
+				</view>
+				<view class="forgotPwt" @click="forgotPwt()">
+					<text :style="{'color': '#2ac07c'}" class="text_4">忘记密码</text>
+				</view>
 			</view>
 			<button ref="66666" form-type="submit" class="flex-col justify-start items-center text-wrapper"><text class="text_5">登录</text></button>
 		</form>
 		<text class="text">—— 第三方登录 ——</text>
 		<image class="image" src="https://foruda.gitee.com/images/1693903069205161025/c78bf723_9532490.png" @click="qrLogin()" />
-		<!-- 普通弹窗 -->
-		<uni-popup ref="popup" :safeArea="false" @maskClick="closePopup()">
+		<!-- 忘记密码弹窗 -->
+		<uni-popup ref="forgotPopup" :safeArea="false">
+			<view class="popup">
+				<text class="title">忘记密码</text>
+				<br />
+				<text class="forgotText">
+					由于韶关学院没有开放“密码重置”接口
+					因此无法进行密码找回，根据测试
+					“微课程”的密码是在某个时间段从“统一身份认证平台”批量导入的
+					您可以尝试使用“统一身份认证平台”中使用过的密码
+				</text>
+			</view>
+		</uni-popup>
+		<!-- 微信登录弹窗 -->
+		<uni-popup ref="qrPopup" :safeArea="false" @maskClick="closePopup()">
 			<view class="popup">
 				<text class="title">企业微信登录“微课程”</text>
 				<br />
@@ -108,10 +126,33 @@
 			},
 			//记住密码
 			remPwt() {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
 				this.isRemPwd = !this.isRemPwd;
+			},
+			//忘记密码
+			forgotPwt() {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
+				//弹出框
+				this.$refs.forgotPopup.open('bottom')
 			},
 			//账号密码登录验证
 			async login() {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
 				if (this.userForm.username == "" || this.userForm.password == "") {
 					uni.showModal({
 						content: "请输入用户名或密码",
@@ -143,10 +184,16 @@
 			},
 			//二维码登录验证
 			async qrLogin() {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
 				//请求二维码key
 				this.qrCodeKey = await uni.$api.getQrloginKey()
 				//弹出登录框
-				this.$refs.popup.open('bottom')
+				this.$refs.qrPopup.open('bottom')
 				//不断监控二维码状态
 				while (true) {
 					let res = await uni.$api.getQrCodeStatus(this.qrCodeKey)
@@ -228,13 +275,23 @@
 
 		.tip {
 			color: #8d8d9b;
-			margin: 100rpx 0;
+			margin-top: 60rpx;
+			margin-bottom: 90rpx;
 		}
 	}
 
 	.icon {
 		width: 40rpx;
 		height: 40rpx;
+	}
+	
+	.forgotText {
+		padding-top: 30rpx;
+		padding-bottom: 50rpx;
+		padding-left: 60rpx;
+		padding-right: 60rpx;
+		line-height: 1.75;
+		color: #8D8D9B;
 	}
 
 	.page {
@@ -388,20 +445,46 @@
 		}
 
 		.group_6 {
-			margin-left: 20rpx;
 			margin-top: 45rpx;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
 
-			.image_11 {
-				border-radius: 50%;
-				width: 26rpx;
-				height: 26rpx;
+			.remPwt {
+				margin-left: 20rpx;
+				display: flex;
+				/* 使子元素在竖直方向上居中 */
+				align-items: center;
+				/* 使子元素在水平方向上居中 */
+				justify-content: center;
+
+				.image_11 {
+					border-radius: 50%;
+					width: 26rpx;
+					height: 26rpx;
+				}
+
+				.text_4 {
+					margin-left: 20rpx;
+					font-size: 26rpx;
+					font-family: SourceHanSansCN;
+					line-height: 24rpx;
+				}
 			}
 
-			.text_4 {
-				margin-top: 2rpx;
-				font-size: 26rpx;
-				font-family: SourceHanSansCN;
-				line-height: 24rpx;
+			.forgotPwt {
+				margin-right: 20rpx;
+				display: flex;
+				/* 使子元素在竖直方向上居中 */
+				align-items: center;
+				/* 使子元素在水平方向上居中 */
+				justify-content: center;
+
+				.text_4 {
+					font-size: 26rpx;
+					font-family: SourceHanSansCN;
+					line-height: 24rpx;
+				}
 			}
 		}
 

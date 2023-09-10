@@ -7,7 +7,7 @@
 				<!-- 姓名 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">姓名</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.name}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.name == "" ? "未录入" : userInfo.name}}</text></view>
 				</view>
 
 				<!-- 性别 -->
@@ -15,11 +15,11 @@
 					<text class="self-start font_2">性别</text>
 					<view class="flex-row group_3 space-x-46">
 						<view class="flex-row space-x-10">
-							<view class="shrink-0 section" :style="{'border': userInfo.gender == '男' ? '4px solid #d4d4d4' : '2rpx solid #d4d4d4'}"></view>
+							<view class="shrink-0 section" :style="{'border': userInfo.gender == '男' ? '6rpx solid #d4d4d4' : '2rpx solid #d4d4d4'}"></view>
 							<text class="font_3">男</text>
 						</view>
 						<view class="flex-row space-x-10">
-							<view class="shrink-0 section" :style="{'border': userInfo.gender == '女' ? '4px solid #d4d4d4' : '2rpx solid #d4d4d4'}"></view>
+							<view class="shrink-0 section" :style="{'border': userInfo.gender == '女' ? '6rpx solid #d4d4d4' : '2rpx solid #d4d4d4'}"></view>
 							<text class="font_3">女</text>
 						</view>
 					</view>
@@ -28,54 +28,51 @@
 				<!-- 生日 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">生日</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.dateBirth}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.dateBirth  == "" ? "未录入" : userInfo.dateBirth}}</text></view>
 				</view>
 
 				<!-- 学号 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">学号</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.studentID}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.studentID == "" ? "未录入" : userInfo.studentID}}</text></view>
 				</view>
 
 				<!-- 手机号 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">手机号</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.dh}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.dh == "" ? "未录入" : userInfo.dh}}</text></view>
 				</view>
 
 				<!-- 身份证 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">身份证</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.idno}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.idno == "" ? "未录入" : userInfo.idno}}</text></view>
 				</view>
 
 				<!-- 所在年级 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">所在年级</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.inGrade}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.inGrade == "" ? "未录入" : userInfo.inGrade}}</text></view>
 				</view>
 
 				<!-- 学院 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">学院</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.academy}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.academy == "" ? "未录入" : userInfo.academy}}</text></view>
 				</view>
 
 				<!-- 班级 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">班级</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.className}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.className == "" ? "未录入" : userInfo.className}}</text></view>
 				</view>
 
 				<!-- 学历 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">学历</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.trainingLevel}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.trainingLevel == "" ? "未录入" : userInfo.trainingLevel}}</text></view>
 				</view>
-
 			</view>
-
-
 		</em-scroller>
 	</em-page>
 </template>
@@ -183,7 +180,7 @@
 
 	//code-fun
 	.group_2 {
-		padding: 55rpx 48rpx 900rpx;
+		padding: 55rpx 48rpx 60rpx;
 		overflow-y: auto;
 
 		.space-y-36 {

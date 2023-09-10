@@ -15,10 +15,10 @@
 					</text>
 					<text class="font_3">
 						韶院劳动课助手
-						主要为了韶院学子
-						可以便捷的进行劳动课
-						而无需到指定的劳动课地点
-						也无需劳动课二维码
+						主要为了方便韶院学子
+						可以便捷的进行劳动课签到、签退
+						而无需抵达指定的劳动课地点
+						也无需扫描劳动课二维码
 					</text>
 				</view>
 				<view class="self-center group_2">
@@ -148,7 +148,7 @@
 
 	//code-fun
 	.page {
-		padding: 74rpx 0 156.41rpx;
+		padding: 60rpx 0 156.41rpx;
 		width: 100%;
 		overflow-y: auto;
 		overflow-x: hidden;

@@ -150,6 +150,12 @@
 				// 下拉刷新的逻辑代码
 				this.isOnRefresh = true
 				await this.getLaborList()
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
 				this.isOnRefresh = false
 			},
 			//报名函数
