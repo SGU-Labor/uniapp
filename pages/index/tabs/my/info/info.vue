@@ -183,7 +183,7 @@
 
 	//code-fun
 	.group_2 {
-		padding: 40rpx 48rpx 900rpx;
+		padding: 55rpx 48rpx 900rpx;
 		overflow-y: auto;
 
 		.space-y-36 {

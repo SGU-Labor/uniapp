@@ -1,35 +1,37 @@
 <template>
 	<em-page :em-styles="pageStyles">
 		<!-- 头部 -->
-		<em-header class="header" title="关于我们"></em-header>
+		<em-header class="header" title="关于我们" :em-styles="headerStyles"></em-header>
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]">
-			<view>
-				<!-- 写在这里 -->
-				<view class="block">
-					<image src="../../../../../static/logo.png" class="icon" mode=""></image>
-					<text class="title" :style="{'color': styles.laborTextColor}">韶院劳动课助手</text>
-					<text class="version">Version 1.0.0</text>
-					<view class="item">
-						<view class="title" :style="{'color': styles.laborTextColor}">功能说明</view>
-						<view class="content">
-							<view>韶院劳动课助手</view>
-							<view>主要为了韶院学子</view>
-							<view>可以便捷的进行劳动课</view>
-							<view>签到、签退</view>
-							<view>而无需到指定的劳动课地点</view>
-							<view>也无需劳动课二维码</view>
-						</view>
-					</view>
-					<view class="item">
-						<view class="title" :style="{'color': styles.laborTextColor}">开发人员</view>
-						<view class="content">
-							<view> IDeLoveYou </view>
-							<view> 🐾H✨</view>
-							<view> Kitori</view>
-						</view>
-					</view>
+			<view class="flex-col page">
+				<image class="self-center image" src="https://codefun-proj-user-res-1256085488.cos.ap-guangzhou.myqcloud.com/64ddc8e15a7e3f0310a8630e/64ddc91295f17d0011c57db7/16941715322236063768.png" />
+				<view class="flex-col items-center group space-y-50">
+					<text class="text" :style="{'color': styles.textColor}">韶院劳动课助手</text>
+					<text class="font_1 text_2" :style="{'color': styles.textColor}">Version 1.0.0</text>
 				</view>
-				<view class="concat" :style="{'color': styles.laborTextColor}">联系邮箱：rabig@foxmail.com</view>
+				<view class="self-center group_2">
+					<text class="font_2 text_3" :style="{'color': styles.textColor}">
+						功能说明
+					</text>
+					<text class="font_3">
+						韶院劳动课助手
+						主要为了韶院学子
+						可以便捷的进行劳动课
+						而无需到指定的劳动课地点
+						也无需劳动课二维码
+					</text>
+				</view>
+				<view class="self-center group_2">
+					<text class="font_2 text_3" :style="{'color': styles.textColor}">
+						开发人员
+					</text>
+					<text class="font_3">
+						IDeLoveYou
+						🐾H✨
+						Kitori
+					</text>
+				</view>
+				<text class="self-center text_5">联系邮箱：rabig@foxmail.com</text>
 			</view>
 		</em-scroller>
 	</em-page>
@@ -56,12 +58,7 @@
 		data() {
 			return {
 				styles: {
-					frameBackgroundColor: 'rgba(0,0,0,0)',
-					laborTextColor: 'rgba(0,0,0,0)',
-					buttonStyles: {
-						'border-color': 'rgba(0,0,0,0)',
-						'background-color': 'rgba(0,0,0,0)',
-					}
+					textColor: 'rgba(0,0,0,0)'
 				},
 			}
 		},
@@ -81,58 +78,15 @@
 				}
 			},
 			changeStyles() {
-				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background;
-				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color;
-				this.$data.styles.buttonStyles['border-color'] = app.$getThemeStyle(['labor-button'])['border-color'];
-				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color'];
+				this.$data.styles.textColor = app.$getThemeStyle(['color-1']).color
 			}
 		}
 	}
 </script>
 
 <style lang="scss">
-	.concat {
-		position: fixed;
-		bottom: 150rpx;
-		width: 100%;
-		text-align: center;
-		color: rgb(177, 177, 177);
-	}
-
-	.block {
-		display: flex;
-		align-items: center;
-		margin: 0 auto;
-		margin-top: 300rpx;
-		max-width: 600rpx;
-
-		.title {
-			margin-top: 40rpx;
-			font-size: 45rpx;
-			font-weight: 700;
-		}
-		.version{
-			margin-top: 20rpx;
-			font-size: 35rpx
-		}
-		.item{
-			.title{
-				margin: 40rpx;
-				color: #000000;
-				font-size: 30rpx;
-				text-align: center;
-			}
-			.content{
-					color: rgba(125, 125, 125, 1);
-				text-align: center;
-			}
-		}
-	}
-
-	.icon {
-		width: 150rpx;
-		height: 150rpx;
-	}
+	/* 引入全局样式 */
+	@import '@/common/css/app.css';
 
 	view,
 	label,
@@ -183,5 +137,79 @@
 		left: 0;
 		right: 0;
 		bottom: 0;
+	}
+
+	//code-fun
+	.page {
+		padding: 105rpx 0 156.41rpx;
+		width: 100%;
+		overflow-y: auto;
+		overflow-x: hidden;
+		height: 100%;
+
+		.image {
+			width: 121.79rpx;
+			height: 121.79rpx;
+		}
+
+		.group {
+			margin-top: 66.67rpx;
+
+			.text {
+				font-size: 40.06rpx;
+				font-family: 微软雅黑;
+				font-weight: 700;
+				line-height: 39.74rpx;
+			}
+
+			.text_2 {
+				line-height: 23.08rpx;
+			}
+		}
+
+		.space-y-50 {
+
+			&>view:not(:first-child),
+			&>text:not(:first-child),
+			&>image:not(:first-child) {
+				margin-top: 32.05rpx;
+			}
+		}
+
+		.group_2 {
+			margin-top: 111.54rpx;
+			text-align: center;
+
+			.text_3 {
+				line-height: 41.67rpx;
+			}
+
+			.font_3 {
+				margin-top: 23rpx;
+				font-size: 25.64rpx;
+				font-family: 微软雅黑;
+				line-height: 41.67rpx;
+				color: #7d7d7d;
+			}
+		}
+
+		.font_1 {
+			font-size: 28.85rpx;
+			font-family: 微软雅黑;
+		}
+
+		.font_2 {
+			font-weight: bold;
+			font-size: 28.85rpx;
+			font-family: 微软雅黑;
+		}
+
+		.text_5 {
+			margin-top: 106.41rpx;
+			color: #b1b1b1;
+			font-size: 24.04rpx;
+			font-family: 微软雅黑;
+			line-height: 25.96rpx;
+		}
 	}
 </style>

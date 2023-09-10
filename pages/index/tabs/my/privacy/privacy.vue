@@ -1,12 +1,12 @@
 <template>
 	<em-page :em-styles="pageStyles">
 		<!-- 头部 -->
-		<em-header class="header" title="隐私政策"></em-header>
+		<em-header class="header" title="隐私政策" :em-styles="headerStyles"></em-header>
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]">
 			<view class="flex-col page space-y-252">
 				<view class="flex-col">
 					<view>
-						<text class="font_2">
+						<text class="font_2" :style="{'color': styles.textColor}">
 							我们如何收集和使用您的个人信息
 						</text>
 						<text class="font_1">
@@ -16,7 +16,7 @@
 					</view>
 
 					<view class="group">
-						<text class="font_2">
+						<text class="font_2" :style="{'color': styles.textColor}">
 							您的信息从何而来
 						</text>
 						<text class="font_1">
@@ -26,7 +26,7 @@
 					</view>
 
 					<view class="group">
-						<text class="font_2">
+						<text class="font_2" :style="{'color': styles.textColor}">
 							责任说明
 						</text>
 						<text class="font_1">
@@ -63,12 +63,7 @@
 		data() {
 			return {
 				styles: {
-					frameBackgroundColor: 'rgba(0,0,0,0)',
-					laborTextColor: 'rgba(0,0,0,0)',
-					buttonStyles: {
-						'border-color': 'rgba(0,0,0,0)',
-						'background-color': 'rgba(0,0,0,0)',
-					}
+					textColor: 'rgba(0,0,0,0)'
 				},
 			}
 		},
@@ -89,10 +84,7 @@
 			},
 			//监听主题变化，改写data值
 			changeStyles() {
-				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background;
-				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color;
-				this.$data.styles.buttonStyles['border-color'] = app.$getThemeStyle(['labor-button'])['border-color'];
-				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color'];
+				this.$data.styles.textColor = app.$getThemeStyle(['color-1']).color
 			}
 		},
 	}
@@ -155,9 +147,7 @@
 
 	//code-fun
 	.page {
-		margin-top: 60rpx;
-		padding: 0 97.44rpx 155.13rpx;
-		background-color: #f9f9f9;
+		padding: 75rpx 97.44rpx 155.13rpx;
 		width: 100%;
 		overflow-y: auto;
 		overflow-x: hidden;
@@ -168,7 +158,6 @@
 			font-size: 33rpx;
 			font-family: 微软雅黑;
 			line-height: 41.67rpx;
-			color: #000000;
 		}
 
 		.font_1 {
