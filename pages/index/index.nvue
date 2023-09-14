@@ -134,6 +134,12 @@
 			this.isNotCurrentPage = true
 			// #endif
 		},
+		onShareAppMessage(){
+			return {
+				title:'韶院劳助',
+				imageUrl:'https://foruda.gitee.com/images/1694144058351057044/14779a9a_9532490.png',
+			}
+		},
 		methods: {
 			...mapMutations(['saveHeight']),
 			showTab(index) {
