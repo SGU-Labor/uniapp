@@ -4,7 +4,7 @@
 		<em-header class="header" title="关于我们" :em-styles="headerStyles"></em-header>
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]">
 			<view class="flex-col page">
-				<image class="self-center image" src="https://foruda.gitee.com/images/1694144058351057044/14779a9a_9532490.png" />
+				<image class="self-center image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/logo/logo.png" />
 				<view class="flex-col items-center group space-y-50">
 					<text class="text" :style="{'color': styles.textColor}">韶院劳动课助手</text>
 					<text class="font_1 text_2" :style="{'color': styles.textColor}">Version 1.0.0</text>

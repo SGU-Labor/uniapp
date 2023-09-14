@@ -3,17 +3,17 @@
 		<view class="flex-col justify-start group_2">
 			<view class="flex-col justify-start">
 				<view class="flex-col relative group_4">
-					<image class="self-start image_4" src="https://foruda.gitee.com/images/1693380607276976846/b3207b1b_9532490.png" />
+					<image class="self-start image_4" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/self-start image_4.png" />
 					<view class="flex-col justify-start items-end self-end image-wrapper_2">
-						<image class="image_8" src="https://foruda.gitee.com/images/1693381085003913975/78eab79c_9532490.png" />
+						<image class="image_8" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/image_8.png" />
 					</view>
 					<view class="self-start section"></view>
 					<view class="self-end section_2"></view>
-					<image class="image_7 pos_3" src="https://foruda.gitee.com/images/1693381136057588892/44ad7c79_9532490.png" />
+					<image class="image_7 pos_3" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/image_7 pos_3.png" />
 					<view class="flex-col justify-start items-start image-wrapper pos">
-						<image class="image_5" src="https://foruda.gitee.com/images/1693381144111623765/6936ce84_9532490.png" />
+						<image class="image_5" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/image_5.png" />
 					</view>
-					<image class="image_6 pos_2" src="https://foruda.gitee.com/images/1693381161636149138/c7948c59_9532490.png" />
+					<image class="image_6 pos_2" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/image_6 pos_2.png" />
 				</view>
 			</view>
 		</view>
@@ -22,18 +22,18 @@
 		<!-- 账号框 -->
 		<form @submit="login" :model="userForm">
 			<view class="flex-row items-center section_4">
-				<image class="shrink-0 image_9" src="https://foruda.gitee.com/images/1693381170245505992/86efa05b_9532490.png" />
+				<image class="shrink-0 image_9" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/shrink-0 image_9 1.png" />
 				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入学号">
 			</view>
 			<!-- 密码框 -->
 			<view class="flex-row items-center section_4">
-				<image class="shrink-0 image_9" src="https://foruda.gitee.com/images/1693381194916444895/46d34fcd_9532490.png" />
+				<image class="shrink-0 image_9" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/shrink-0 image_9 2.png" />
 				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入统一密码">
-				<image class="shrink-0 image_10" @click="showPwt()" :src="isShowPwd ? 'https://foruda.gitee.com/images/1693381204326140789/5951d676_9532490.png' : 'https://foruda.gitee.com/images/1693381215219310806/6c184847_9532490.png'" />
+				<image class="shrink-0 image_10" @click="showPwt()" :src="isShowPwd ? 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/shrink-0 image_10 1.png' : 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/shrink-0 image_10 2.png'" />
 			</view>
 			<view class="flex-row self-start group_6 space-x-16">
 				<view class="remPwt" @click="remPwt()">
-					<image class="shrink-0 image_11" :src="isRemPwd ? 'https://foruda.gitee.com/images/1693381223381785639/6a44e617_9532490.png' : 'https://foruda.gitee.com/images/1693381231076559943/6f33ffd0_9532490.png'" />
+					<image class="shrink-0 image_11" :src="isRemPwd ? 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/shrink-0 image_11 1.png' : 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/shrink-0 image_11 2.png'" />
 					<text :style="{'color': isRemPwd ? '#2ac07c' : '#c4c4c4'}" class="text_4">记住密码</text>
 				</view>
 				<view class="forgotPwt" @click="forgotPwt()">
@@ -43,7 +43,7 @@
 			<button ref="66666" form-type="submit" class="flex-col justify-start items-center text-wrapper"><text class="text_5">登录</text></button>
 		</form>
 		<text class="text">—— 第三方登录 ——</text>
-		<image class="image" src="https://foruda.gitee.com/images/1693903069205161025/c78bf723_9532490.png" @click="qrLogin()" />
+		<image class="image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/image.png" @click="qrLogin()" />
 		<!-- 忘记密码弹窗 -->
 		<uni-popup ref="forgotPopup" :safeArea="false">
 			<view class="popup">
@@ -63,7 +63,7 @@
 				<text class="title">企业微信登录“微课程”</text>
 				<br />
 				<view class="tips">
-					<image class="icon" src="https://foruda.gitee.com/images/1693903069205161025/c78bf723_9532490.png"></image>
+					<image class="icon" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/image.png"></image>
 					<text style="margin-left: 10rpx;">企业微信扫码登录</text>
 				</view>
 				<image show-menu-by-longpress class="qrcode" :src="'https://login.work.weixin.qq.com/wwlogin/sso/qrcode?key=' + qrCodeKey"></image>
@@ -316,7 +316,7 @@
 				.image-wrapper_2 {
 					margin-top: 40rpx;
 					padding: 44rpx 0 38rpx;
-					background-image: url('https://foruda.gitee.com/images/1693381608188095836/dabd0e86_9532490.png');
+					background-image: url('https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/image-wrapper_2.png');
 					background-size: 100% 100%;
 					background-repeat: no-repeat;
 					width: 160rpx;
@@ -361,7 +361,7 @@
 
 				.image-wrapper {
 					padding: 154rpx 0 354rpx;
-					background-image: url('https://foruda.gitee.com/images/1693381615778294546/bf3e204e_9532490.png');
+					background-image: url('https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/image-wrapper.png');
 					background-size: 100% 100%;
 					background-repeat: no-repeat;
 					width: 457rpx;

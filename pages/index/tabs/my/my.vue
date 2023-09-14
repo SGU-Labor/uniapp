@@ -13,7 +13,7 @@
 						<text class="font_2 pos_7">{{userInfo.dateBirth.slice(4,6)}} / {{userInfo.dateBirth.slice(6,8)}}</text>
 						<text class="font_2 pos_1">{{userInfo.trainingLevel}}</text>
 					</view>
-					<image class="self-end image_6" :src="userInfo.gender == '男' ? 'https://foruda.gitee.com/images/1693407213037484955/84cbc25b_9532490.png' : 'https://foruda.gitee.com/images/1693407220107894803/aebacc1a_9532490.png'" />
+					<image class="self-end image_6" :src="userInfo.gender == '男' ? 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/self-end image_6 1.png' : 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/self-end image_6 2.png'" />
 				</view>
 				<!-- 标题和四个跳转框 -->
 				<view class="flex-col group_3">
@@ -22,21 +22,21 @@
 						<!-- 四个跳转框 -->
 						<view class="flex-col justify-start items-start group_7" @click="navigateTo('/pages/index/tabs/my/info/info')">
 							<view class="flex-row items-center group_11 space-x-32">
-								<image class="shrink-0 image_10" src="https://foruda.gitee.com/images/1693382550834449628/5bed21fa_9532490.png" />
+								<image class="shrink-0 image_10" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/shrink-0 image_10 1.png" />
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">个人信息</text>
 							</view>
 						</view>
 
 						<view class="flex-col justify-start items-start group_7" @click="navigateTo('/pages/index/tabs/my/privacy/privacy')">
 							<view class="flex-row items-center group_11 space-x-32">
-								<image class="shrink-0 image_10" src="https://foruda.gitee.com/images/1693382558110830083/392ae342_9532490.png" />
+								<image class="shrink-0 image_10" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/shrink-0 image_10 2.png" />
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">隐私政策</text>
 							</view>
 						</view>
 
 						<view class="flex-col justify-start items-start group_7" @click="navigateTo('/pages/index/tabs/my/about/about')">
 							<view class="flex-row items-center group_11 space-x-32">
-								<image class="shrink-0 image_10" src="https://foruda.gitee.com/images/1693382565148351222/0584cf3a_9532490.png" />
+								<image class="shrink-0 image_10" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/shrink-0 image_10 3.png" />
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">关于我们</text>
 							</view>
 						</view>
@@ -187,7 +187,7 @@
 
 		.section {
 			padding-top: 40rpx;
-			background-image: url('https://foruda.gitee.com/images/1693406548898465886/debdf769_9532490.png');
+			background-image: url('https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/section.png');
 			background-size: 100% 100%;
 			background-repeat: no-repeat;
 			height: 390rpx;

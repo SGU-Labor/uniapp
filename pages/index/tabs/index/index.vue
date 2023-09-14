@@ -7,7 +7,7 @@
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<!-- 缺省页 -->
 			<view v-if="laborList.length == 0" class="flex-col group">
-				<image class="shrink-0 self-center image" src="https://foruda.gitee.com/images/1693404113791083516/7323c942_9532490.png" />
+				<image class="shrink-0 self-center image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/shrink-0 self-center image.png" />
 				<text class="self-center text" :style="{'color': styles.laborTextColor}">啊哦！暂无数据哦~</text>
 				<text class="self-center text_2">下拉也可以刷新</text>
 				<view class="flex-col justify-start items-center relative group_2">
@@ -20,7 +20,7 @@
 				<!-- 一个显示框 -->
 				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList" :key="index">
 					<view class="flex-col justify-start items-center image-wrapper_1">
-						<image class="image_5" src="https://foruda.gitee.com/images/1693381962367239421/86339800_9532490.png" />
+						<image class="image_5" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/image_5.png" />
 					</view>
 					<view class="flex-col items-start flex-auto">
 						<text class="text_4" :style="{'color': styles.laborTextColor}">{{data.ktzt}}</text>
