@@ -167,7 +167,7 @@
 				})
 				// #endif
 
-				let laborData = this.laborList[this.laborList.length - rownums]
+				let laborData = this.allLaborList[this.allLaborList.length - rownums]
 				uni.showModal({
 					title: '提示',
 					content: '是否报名',
@@ -193,7 +193,7 @@
 				})
 				// #endif
 
-				let laborData = this.laborList[this.laborList.length - rownums]
+				let laborData = this.allLaborList[this.allLaborList.length - rownums]
 				uni.showModal({
 					title: '提示',
 					content: '是否取消报名',
@@ -227,7 +227,7 @@
 				})
 				// #endif
 
-				let laborData = this.laborList[this.laborList.length - rownums]
+				let laborData = this.allLaborList[this.allLaborList.length - rownums]
 
 				if (laborData.isjs == 1) {
 					uni.showModal({
@@ -263,7 +263,7 @@
 				})
 				// #endif
 
-				let laborData = this.laborList[this.laborList.length - rownums]
+				let laborData = this.allLaborList[this.allLaborList.length - rownums]
 				let startTime = new Date(laborData.ldksksj).getTime()
 				let nowTime = new Date().getTime()
 

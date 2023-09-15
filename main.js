@@ -20,6 +20,9 @@ uni.onWindowResize(res => {
 uni.$api = Api
 Vue.prototype.$switchTab = Util.switchTab
 
+//添加分享功能
+Vue.mixin(Util.share)
+
 App.mpType = 'app'
 
 const app = new Vue({
