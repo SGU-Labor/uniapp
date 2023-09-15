@@ -244,11 +244,19 @@
 					success: async function(res) {
 						if (res.confirm) {
 							let res = await uni.$api.checkIn(laborData.jx0404id)
-							uni.showModal({
-								title: "提示",
-								content: res.msg,
-								showCancel: false
-							});
+							if (res.code == 200) {
+								uni.showModal({
+									title: "提示",
+									content: res.msg,
+									showCancel: false
+								});
+							} else {
+								uni.showModal({
+									title: "签到失败",
+									content: "当前系统繁忙，请稍后重试",
+									showCancel: false
+								});
+							}
 							await this.getLaborList()
 						}
 					}.bind(this)
@@ -291,11 +299,19 @@
 					success: async function(res) {
 						if (res.confirm) {
 							let res = await uni.$api.checkOut(laborData.jx0404id)
-							uni.showModal({
-								title: "提示",
-								content: res.msg,
-								showCancel: false
-							});
+							if (res.code == 200) {
+								uni.showModal({
+									title: "提示",
+									content: res.msg,
+									showCancel: false
+								});
+							} else {
+								uni.showModal({
+									title: "签到失败",
+									content: "当前系统繁忙，请稍后重试",
+									showCancel: false
+								});
+							}
 							await this.getLaborList()
 						}
 					}.bind(this)

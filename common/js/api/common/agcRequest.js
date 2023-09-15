@@ -40,7 +40,7 @@ export default {
 					// 根据错误码进行处理
 					uni.showModal({
 						title: "请求失败",
-						content: "华为云函数调用失败",
+						content: "华为云函数调用失败，请稍后重试",
 						showCancel: false
 					});
 				}
