@@ -26,17 +26,24 @@
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">个人信息</text>
 							</view>
 						</view>
+						
+						<view class="flex-col justify-start items-start group_7" @click="navigateTo('/pages/index/tabs/my/notice/notice')">
+							<view class="flex-row items-center group_11 space-x-32">
+								<image class="shrink-0 image_10" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/shrink-0 image_10 2.png" />
+								<text class="font_1 text_7" :style="{'color': styles.textColor}">通知说明</text>
+							</view>
+						</view>
 
 						<view class="flex-col justify-start items-start group_7" @click="navigateTo('/pages/index/tabs/my/privacy/privacy')">
 							<view class="flex-row items-center group_11 space-x-32">
-								<image class="shrink-0 image_10" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/shrink-0 image_10 2.png" />
+								<image class="shrink-0 image_10" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/shrink-0 image_10 3.png" />
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">隐私政策</text>
 							</view>
 						</view>
 
 						<view class="flex-col justify-start items-start group_7" @click="navigateTo('/pages/index/tabs/my/about/about')">
 							<view class="flex-row items-center group_11 space-x-32">
-								<image class="shrink-0 image_10" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/shrink-0 image_10 3.png" />
+								<image class="shrink-0 image_10" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/shrink-0 image_10 4.png" />
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">关于我们</text>
 							</view>
 						</view>

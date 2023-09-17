@@ -127,14 +127,8 @@
 				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color'];
 			}
 		},
-		mounted() {
-
-		},
 		created() {
 			this.$em = app.$em
-		},
-		onReady() {
-
 		},
 		methods: {
 			async load() {
