@@ -19,7 +19,7 @@
 			<view v-if="laborList.length != 0" :style="{'padding-bottom': '80px'}">
 				<!-- 一个显示框 -->
 				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList" :key="index">
-					<view class="flex-col justify-start items-center image-wrapper_1">
+					<view class="flex-col justify-start items-center image-wrapper_1" :style="{'background-color': styles.textFrameBackgroundColor}">
 						<image class="image_5" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/image_5.png" />
 					</view>
 					<view class="flex-col items-start flex-auto">
@@ -30,25 +30,25 @@
 							</view>
 							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
 						</view>
-						<view class="flex-col justify-start view_2"><text class="font_7 text_6">{{data.ldkskdz}}</text></view>
+						<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_7 text_6">{{data.ldkskdz}}</text></view>
 						<text class="font_2 text_13">报名时间: {{data.ldkxkkssj}} ~ {{data.ldkxkjssj.slice(6,)}}</text>
 						<text class="font_2 text_14">起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(6,)}}</text>
 						<view class="flex-row items-center view_1">
 							<!-- 是否已经报名 -->
 							<!-- iskx == 0 未报名 -->
 							<view v-if="data.iskx == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signUp(data.rownums)">
-								<text class="font_6">未报名，请点击报名</text>
+								<text class="font_6" :style="{'color': styles.laborTextColor}">未报名，请点击报名</text>
 							</view>
 							<!-- xksjfw == 1 可以取消报名 -->
 							<view v-if="data.iskx == 1 && data.xksjfw == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signDown(data.rownums)">
-								<text class="font_6">取消报名</text>
+								<text class="font_6" :style="{'color': styles.laborTextColor}">取消报名</text>
 							</view>
 							<!-- iskx == 1 已报名 -->
 							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkIn(data.rownums)">
-								<text class="font_6">签到</text>
+								<text class="font_6" :style="{'color': styles.laborTextColor}">签到</text>
 							</view>
 							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkOut(data.rownums)">
-								<text class="font_6">签退</text>
+								<text class="font_6" :style="{'color': styles.laborTextColor}">签退</text>
 							</view>
 							<!-- isjs == 1 活动已经结束 -->
 							<view v-if="data.isjs == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}">
@@ -88,19 +88,19 @@
 		mixins: [mixin],
 		data() {
 			return {
+				type: -1,//-1全部,0未报名,1已报名
 				laborList: [],
 				allLaborList: [],
 				isOnRefresh: false,
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',
+					textFrameBackgroundColor: 'rgba(0,0,0,0)',
 					laborTextColor: 'rgba(0,0,0,0)',
 					buttonStyles: {
 						'border-color': 'rgba(0,0,0,0)',
 						'background-color': 'rgba(0,0,0,0)',
 					}
-				},
-				type: -1,
-				tempList: [],
+				}
 			}
 		},
 
@@ -122,6 +122,7 @@
 			//监听主题变化，改写data值
 			changeStyles() {
 				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background;
+				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['frame-2']).background;
 				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color;
 				this.$data.styles.buttonStyles['border-color'] = app.$getThemeStyle(['labor-button'])['border-color'];
 				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color'];
@@ -357,7 +358,6 @@
 
 		.image-wrapper_1 {
 			padding: 24.52rpx 0;
-			background-color: #f5f5f5;
 			border-radius: 31.68rpx;
 			width: 111.89rpx;
 			height: 96.05rpx;
@@ -423,7 +423,6 @@
 			margin-top: 10rpx;
 			margin-right: 20rpx;
 			padding: 6.13rpx 0;
-			background-color: #f5f5f5;
 			border-radius: 4.09rpx;
 
 			.text_6 {

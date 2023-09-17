@@ -30,22 +30,27 @@ module.exports = {
   /* 劳动课信息框体颜色 */
   'frame-1': {
     'background': '#292929'
+  },
+  
+  /* 劳动课信息背景框体颜色 */
+  'frame-2': {
+    'background': '#474747'
   },  
   
   /* 劳动课按钮样式 */
   'labor-button': {
-	'border-color': '#ffffff',
-    'background-color': '#f5f5f5'
+	'border-color': '#5e5e5e',
+    'background-color': '#474747'
   },
 
   /* 筛选按钮被选中外框颜色 */
   'frame-isSelect-out': {
-    'background': '#ffffff'
+    'background': '#474747'
   },  
   
   /* 筛选按钮被选中内部颜色 */
   'frame-isSelect-in': {
-    'background': 'rgba(255, 142, 34, 1)'
+    'background': '#232323'
   },
 
   /* 筛选按钮没被选中外框颜色 */
@@ -63,4 +68,8 @@ module.exports = {
     'shadow': '0 2px 4px rgba(255, 255, 255, 0.7)'
   },
   
+  /* 个人信息背景框体颜色 */
+  'info-frame-1': {
+    'background': '#474747'
+  }
 }

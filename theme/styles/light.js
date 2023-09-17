@@ -32,6 +32,11 @@ module.exports = {
     'background': '#ffffff'
   },
   
+  /* 劳动课信息背景框体颜色 */
+  'frame-2': {
+    'background': '#f5f5f5'
+  },  
+  
   /* 劳动课按钮样式 */
   'labor-button': {
 	'border-color': '#cacaca',
@@ -63,4 +68,8 @@ module.exports = {
     'shadow': '0 2px 4px rgba(0, 0, 0, 0.7)'
   },
   
+  /* 个人信息背景框体颜色 */
+  'info-frame-1': {
+    'background': '#ffffff'
+  }
 }

@@ -7,7 +7,7 @@
 				<!-- 姓名 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">姓名</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.name == "" ? "未录入" : userInfo.name}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.name == "" ? "未录入" : userInfo.name}}</text></view>
 				</view>
 
 				<!-- 性别 -->
@@ -28,49 +28,49 @@
 				<!-- 生日 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">生日</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.dateBirth  == "" ? "未录入" : userInfo.dateBirth}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.dateBirth  == "" ? "未录入" : userInfo.dateBirth}}</text></view>
 				</view>
 
 				<!-- 学号 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">学号</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.studentID == "" ? "未录入" : userInfo.studentID}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.studentID == "" ? "未录入" : userInfo.studentID}}</text></view>
 				</view>
 
 				<!-- 手机号 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">手机号</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.dh == "" ? "未录入" : userInfo.dh}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.dh == "" ? "未录入" : userInfo.dh}}</text></view>
 				</view>
 
 				<!-- 身份证 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">身份证</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.idno == "" ? "未录入" : userInfo.idno}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.idno == "" ? "未录入" : userInfo.idno}}</text></view>
 				</view>
 
 				<!-- 所在年级 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">所在年级</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.inGrade == "" ? "未录入" : userInfo.inGrade}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.inGrade == "" ? "未录入" : userInfo.inGrade}}</text></view>
 				</view>
 
 				<!-- 学院 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">学院</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.academy == "" ? "未录入" : userInfo.academy}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.academy == "" ? "未录入" : userInfo.academy}}</text></view>
 				</view>
 
 				<!-- 班级 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">班级</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.className == "" ? "未录入" : userInfo.className}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.className == "" ? "未录入" : userInfo.className}}</text></view>
 				</view>
 
 				<!-- 学历 -->
 				<view class="flex-col group_4 space-y-18">
 					<text class="self-start font_2">学历</text>
-					<view class="flex-col justify-start items-start text-wrapper"><text class="font_3 text_2">{{userInfo.trainingLevel == "" ? "未录入" : userInfo.trainingLevel}}</text></view>
+					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.trainingLevel == "" ? "未录入" : userInfo.trainingLevel}}</text></view>
 				</view>
 			</view>
 		</em-scroller>
@@ -98,6 +98,10 @@
 		data() {
 			return {
 				userInfo: [],
+				styles: {
+					textFrameBackgroundColor: 'rgba(0,0,0,0)',
+					textColor: 'rgba(0,0,0,0)',
+				}
 			}
 		},
 		computed: {
@@ -119,6 +123,11 @@
 					title: app.$getThemeStyle(['color-1'])
 				}
 			},
+			//监听主题变化，改写data值
+			changeStyles() {
+				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['info-frame-1']).background;
+				this.$data.styles.textColor = app.$getThemeStyle(['color-1']).color;
+			}
 		}
 	}
 </script>
