@@ -22,21 +22,28 @@
 					<view class="flex-col justify-start items-center image-wrapper_1" :style="{'background-color': styles.textFrameBackgroundColor}">
 						<image class="image_5" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/image_5.png" />
 					</view>
+					
+					<!-- 一个消息框 -->
 					<view class="flex-col items-start flex-auto">
+						<!-- 课程标题 -->
 						<text class="text_4" :style="{'color': styles.laborTextColor}">{{data.ktzt}}</text>
+						<!-- 授课老师、人数、学分- -->
 						<view class="flex-row justify-evenly view">
 							<view class="flex-col justify-start text-wrapper"><text class="font_7 text_5">{{data.skjs}}</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text>
 							</view>
 							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
 						</view>
+						<!-- 地点 -->
 						<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}">
 							<text class="font_7 text_6">
 								{{data.ldkskdz}}
 							</text>
 						</view>
+						<!-- 时间 -->
 						<text class="font_2 text_13">报名时间: {{data.ldkxkkssj}} ~ {{data.ldkxkjssj.slice(6,)}}</text>
-						<text class="font_2 text_14">起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(6,)}}</text>
+						<text class="font_2 text_13">起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(6,)}}</text>
+						<!-- 按钮 -->
 						<view class="flex-row items-center view_1">
 							<!-- 是否已经报名 -->
 							<!-- iskx == 0 未报名 -->
@@ -380,7 +387,7 @@
 		}
 
 		.view {
-			margin-top: 10.22rpx;
+			margin-top: 10rpx;
 			padding: 6.13rpx 0;
 
 			.text-wrapper {
@@ -452,18 +459,13 @@
 		}
 
 		.text_13 {
-			margin-top: 16.35rpx;
-			line-height: 21.97rpx;
-			white-space: nowrap;
-		}
-
-		.text_14 {
-			margin-top: 22.48rpx;
+			margin-top: 10rpx;
+			padding: 6.13rpx 0;
 			white-space: nowrap;
 		}
 
 		.view_1 {
-			margin-top: 18rpx;
+			margin-top: 20rpx;
 			width: 346.39rpx;
 
 			.button {
@@ -476,8 +478,8 @@
 			}
 
 			.text-wrapper_4 {
-				flex: 1 1 108.31rpx;
-				margin: auto;
+				flex: auto;
+				margin-right: 22.5rpx;
 			}
 
 			.font_6 {
