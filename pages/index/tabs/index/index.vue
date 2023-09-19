@@ -20,9 +20,9 @@
 				<!-- 一个显示框 -->
 				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList" :key="index">
 					<view class="flex-col justify-start items-center image-wrapper_1" :style="{'background-color': styles.textFrameBackgroundColor}">
-						<image class="image_5" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/image_5.png" />
+						<image class="image_5" :src="data.iskx == 0 ? 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/image_5 1.png' : 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/image_5 2.png'" />
 					</view>
-					
+
 					<!-- 一个消息框 -->
 					<view class="flex-col items-start flex-auto">
 						<!-- 课程标题 -->
@@ -30,8 +30,7 @@
 						<!-- 授课老师、人数、学分- -->
 						<view class="flex-row justify-evenly view">
 							<view class="flex-col justify-start text-wrapper"><text class="font_7 text_5">{{data.skjs}}</text></view>
-							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text>
-							</view>
+							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
 						</view>
 						<!-- 地点 -->

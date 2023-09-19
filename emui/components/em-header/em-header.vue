@@ -122,12 +122,12 @@
 				}, {
 					tabname: "未报名",
 					iconName: 'remixicon',
-					iconUnicode: '\uEB23',
+					iconUnicode: '\uF117',
 					isSelect: false
 				}, {
 					tabname: "已报名",
 					iconName: 'remixicon',
-					iconUnicode: '\uF117',
+					iconUnicode: '\uEB23',
 					isSelect: false
 				}],
 			}
