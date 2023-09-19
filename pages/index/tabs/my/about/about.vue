@@ -2,7 +2,9 @@
 	<em-page :em-styles="pageStyles">
 		<!-- 头部 -->
 		<em-header class="header" title="关于我们" :em-styles="headerStyles"></em-header>
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]">
+
+		<!-- 滑动列表 -->
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<view class="flex-col page">
 				<image class="self-center image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/logo/logo.png" />
 				<view class="flex-col items-center group space-y-50">
@@ -11,31 +13,24 @@
 				</view>
 				<view class="self-center group_2">
 					<text class="font_2 text_3" :style="{'color': styles.textColor}">
-						功能说明
+						{{about.description.title}}
 					</text>
 					<text class="font_3">
-						韶院劳动课助手
-						主要为了方便韶院学子
-						可以便捷的进行劳动课签到、签退
-						而无需抵达指定的劳动课地点
-						也无需扫描劳动课二维码
+						{{about.description.content}}
 					</text>
 				</view>
 				<view class="self-center group_2">
 					<text class="font_2 text_3" :style="{'color': styles.textColor}">
-						主体开发人员
+						{{about.developer.title}}
 					</text>
 					<text class="font_3">
-						IDeLoveYou
-						🐾H✨
-						Kitori
+						{{about.developer.content}}
 					</text>
 					<text class="font_2 text_3" :style="{'color': styles.textColor, 'margin-top': '30rpx'}">
-						技术咨询
+						{{about.counselor.title}}
 					</text>
 					<text class="font_3">
-						explaincloud
-						Jt
+						{{about.counselor.content}}
 					</text>
 				</view>
 				<text class="self-center text_5">联系邮箱：rabig@foxmail.com</text>
@@ -67,6 +62,8 @@
 				styles: {
 					textColor: 'rgba(0,0,0,0)'
 				},
+				about: {},
+				isOnRefresh: false
 			}
 		},
 		computed: {
@@ -86,6 +83,27 @@
 			},
 			changeStyles() {
 				this.$data.styles.textColor = app.$getThemeStyle(['color-1']).color
+			}
+		},
+		async onLoad() {
+			await this.getAbout()
+		},
+		methods: {
+			async getAbout() {
+				let about = await uni.$api.getAbout()
+				this.about = about
+			},
+			async onRefresh() {
+				// 下拉刷新的逻辑代码
+				this.isOnRefresh = true
+				await this.getAbout()
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
+				this.isOnRefresh = false
 			}
 		}
 	}

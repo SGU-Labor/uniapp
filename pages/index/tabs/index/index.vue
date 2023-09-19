@@ -30,7 +30,11 @@
 							</view>
 							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
 						</view>
-						<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_7 text_6">{{data.ldkskdz}}</text></view>
+						<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}">
+							<text class="font_7 text_6">
+								{{data.ldkskdz}}
+							</text>
+						</view>
 						<text class="font_2 text_13">报名时间: {{data.ldkxkkssj}} ~ {{data.ldkxkjssj.slice(6,)}}</text>
 						<text class="font_2 text_14">起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(6,)}}</text>
 						<view class="flex-row items-center view_1">
@@ -88,7 +92,7 @@
 		mixins: [mixin],
 		data() {
 			return {
-				type: -1,//-1全部,0未报名,1已报名
+				type: -1, //-1全部,0未报名,1已报名
 				laborList: [],
 				allLaborList: [],
 				isOnRefresh: false,
@@ -426,6 +430,7 @@
 			border-radius: 4.09rpx;
 
 			.text_6 {
+				width: 100%;
 				margin-left: 10rpx;
 				margin-right: 10rpx;
 				line-height: 1.2;
@@ -458,28 +463,27 @@
 		}
 
 		.view_1 {
-			margin-top: 14.31rpx;
+			margin-top: 18rpx;
 			width: 346.39rpx;
 
 			.button {
 				border-style: solid;
-				border-width: 0.8px;
-				padding: 14.31rpx 0;
+				border-width: 0.5px;
 				border-radius: 50rpx;
 				overflow: hidden;
-				width: 108.31rpx;
-				height: 43.43rpx;
+				width: 100rpx;
+				height: 40rpx;
 			}
 
 			.text-wrapper_4 {
 				flex: 1 1 108.31rpx;
-				margin-left: 6.13rpx;
+				margin: auto;
 			}
 
 			.font_6 {
 				font-size: 17.37rpx;
 				font-family: SourceHanSansCN;
-				line-height: 15.84rpx;
+				margin: auto;
 				color: #000000;
 			}
 		}

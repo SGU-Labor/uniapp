@@ -50,7 +50,7 @@ module.exports = {
   
   /* 筛选按钮被选中内部颜色 */
   'frame-isSelect-in': {
-    'background': '#232323'
+    'background': '#292929'
   },
 
   /* 筛选按钮没被选中外框颜色 */

@@ -2,7 +2,9 @@
 	<em-page :em-styles="pageStyles">
 		<!-- 头部 -->
 		<em-header class="header" title="通知说明" :em-styles="headerStyles"></em-header>
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': 99 + 'px'}]">
+
+		<!-- 滑动列表 -->
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<view class="flex-col justify-start items-center page">
 				<view class="flex-col list space-y-91">
 					<!-- 公告 -->
@@ -13,7 +15,7 @@
 						</view>
 						<view class="flex-col list_2 space-y-68">
 							<view class="flex-col list-item_2" v-for="(item, index) in adminNotice" :key="index">
-								<text class="self-start font_2 text_2" :style="{'color': styles.textColor}">{{item.date}}</text>
+								<text class="self-start font_2 text_2" :style="{'color': styles.textColor}">{{item.title}}</text>
 								<text class="font_3 text_3" :style="{'color': styles.textColor}">
 									{{item.content}}
 								</text>
@@ -29,7 +31,7 @@
 						</view>
 						<view class="flex-col list_2 space-y-68">
 							<view class="flex-col list-item_2" v-for="(item, index) in updateNotice" :key="index">
-								<text class="self-start font_2 text_2" :style="{'color': styles.textColor}">{{item.date}}</text>
+								<text class="self-start font_2 text_2" :style="{'color': styles.textColor}">{{item.title}}</text>
 								<text class="font_3 text_3" :style="{'color': styles.textColor}">
 									{{item.content}}
 								</text>
@@ -67,7 +69,8 @@
 					frameBackgroundColor: 'rgba(0,0,0,0)'
 				},
 				adminNotice: [],
-				updateNotice: []
+				updateNotice: [],
+				isOnRefresh: false
 			}
 		},
 		computed: {
@@ -92,10 +95,26 @@
 			}
 		},
 		async onLoad() {
-			let adminNotice = await uni.$api.getAdminNotice()
-			this.adminNotice = adminNotice
-			let updateNotice = await uni.$api.getUpdateNotice()
-			this.updateNotice = updateNotice
+			await this.getNotice()
+		},
+		methods: {
+			async getNotice() {
+				let notice = await uni.$api.getNotice()
+				this.adminNotice = notice.adminNotice
+				this.updateNotice = notice.updateNotice
+			},
+			async onRefresh() {
+				// 下拉刷新的逻辑代码
+				this.isOnRefresh = true
+				await this.getNotice()
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
+				this.isOnRefresh = false
+			}
 		}
 	}
 </script>

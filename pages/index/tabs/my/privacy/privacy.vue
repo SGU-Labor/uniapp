@@ -2,39 +2,17 @@
 	<em-page :em-styles="pageStyles">
 		<!-- 头部 -->
 		<em-header class="header" title="隐私政策" :em-styles="headerStyles"></em-header>
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]">
+
+		<!-- 滑动列表 -->
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<view class="flex-col page space-y-252">
 				<view class="flex-col">
-					<view>
+					<view class="group" v-for="(item, index) in privacy" :key="index">
 						<text class="font_2" :style="{'color': styles.textColor}">
-							我们如何收集和使用您的个人信息
+							{{item.title}}
 						</text>
 						<text class="font_1">
-							1、您的账号密码将会保存在您的设备，韶院劳动课助手（以下简称"小程序"）不会收集和储存您的账号信息。
-							2、对于您的个人信息，小程序只负责请求学校的接口，并显示您的个人资料。
-						</text>
-					</view>
-
-					<view class="group">
-						<text class="font_2" :style="{'color': styles.textColor}">
-							您的信息从何而来
-						</text>
-						<text class="font_1">
-							1、小程序请求的所有数据全由韶关学院“微课程”抓包而来，我们并不具备您的信息所有权。
-							2、企业微信登录只调用了企业微信公众平台接口，是否授权本小程序全由您决定。
-						</text>
-					</view>
-
-					<view class="group">
-						<text class="font_2" :style="{'color': styles.textColor}">
-							功能与责任说明
-						</text>
-						<text class="font_1">
-							1、小程序签到、签退将会在系统中保存对应的信息，但有些老师依旧会手动核对劳动人员名单。
-							2、本小程序会伪造劳动签到的时间以及签退的时间，所以您并不需要等待间隔15分钟再签退。
-							3、如果您因为使用本小程序签到、签退，而没有得到应得的学分，很可能是老师手动核对了名单，小程序不负任何责任。
-							4、本小程序主要为了学习小程序的开发而做的实践，其次再是为了韶院学子的便利。
-							5、如您有任何异议请及时联系我。
+							{{item.content}}
 						</text>
 					</view>
 				</view>
@@ -67,6 +45,8 @@
 				styles: {
 					textColor: 'rgba(0,0,0,0)'
 				},
+				privacy: [],
+				isOnRefresh: false
 			}
 		},
 		computed: {
@@ -89,6 +69,27 @@
 				this.$data.styles.textColor = app.$getThemeStyle(['color-1']).color
 			}
 		},
+		async onLoad() {
+			await this.getPrivacy()
+		},
+		methods: {
+			async getPrivacy() {
+				let privacy = await uni.$api.getPrivacy()
+				this.privacy = privacy
+			},
+			async onRefresh() {
+				// 下拉刷新的逻辑代码
+				this.isOnRefresh = true
+				await this.getPrivacy()
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
+				this.isOnRefresh = false
+			}
+		}
 	}
 </script>
 
@@ -171,7 +172,7 @@
 		}
 
 		.group {
-			margin-top: 100rpx;
+			margin-bottom: 100rpx;
 		}
 
 		.text {
@@ -179,7 +180,6 @@
 			font-size: 24.04rpx;
 			font-family: 微软雅黑;
 			line-height: 25.64rpx;
-			margin-top: 100rpx;
 		}
 	}
 
