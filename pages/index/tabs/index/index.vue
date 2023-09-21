@@ -237,7 +237,6 @@
 				// #endif
 
 				const laborData = uni.getStorageSync("completedLabor:" + this.studentID).find((item) => item.jx0404id === id)
-
 				if (laborData.isjs == 1) {
 					uni.showModal({
 						title: "提示",
@@ -276,12 +275,11 @@
 								await this.getLaborList()
 							} else {
 								uni.showModal({
-									title: "签到失败",
-									content: "已签到，请勿重复签到"
+									title: "提示",
+									content: "已签到，请勿重复签到",
+									showCancel: false
 								})
 							}
-
-
 						}
 					}.bind(this)
 				})
@@ -344,6 +342,12 @@
 										showCancel: false
 									});
 								}
+							} else {
+								uni.showModal({
+									title: "提示",
+									content: "已签退，请勿重复签退",
+									showCancel: false
+								})
 							}
 							await this.getLaborList()
 						}
