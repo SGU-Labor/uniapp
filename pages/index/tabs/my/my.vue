@@ -140,6 +140,7 @@
 							uni.reLaunch({
 								url: '/pages/login/login',
 								success: function(res) {
+									uni.clearStorageSync();
 									uni.showModal({
 										content: "退出登录成功",
 										showCancel: false,

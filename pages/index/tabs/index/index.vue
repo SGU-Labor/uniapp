@@ -1,26 +1,34 @@
 <template>
 	<em-page class="tab-index" :em-styles="pageStyles">
 		<!-- 头部 -->
-		<em-header class="header" title="韶关学院劳动课" :showFilterButton=true :em-styles="headerStyles" @tabChange="filterLaborList"></em-header>
+		<em-header class="header" title="韶关学院劳动课" :showFilterButton=true :em-styles="headerStyles"
+			@tabChange="filterLaborList"></em-header>
 
 		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]"
+			:refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<!-- 缺省页 -->
 			<view v-if="laborList.length == 0" class="flex-col group">
-				<image class="shrink-0 self-center image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/shrink-0 self-center image.png" />
+				<image class="shrink-0 self-center image"
+					src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/shrink-0 self-center image.png" />
 				<text class="self-center text" :style="{'color': styles.laborTextColor}">啊哦！暂无数据哦~</text>
 				<text class="self-center text_2">下拉也可以刷新</text>
 				<view class="flex-col justify-start items-center relative group_2">
-					<view class="flex-col justify-start items-center text-wrapper pos" @click="getLaborList()"><text class="text_3">刷新</text></view>
+					<view class="flex-col justify-start items-center text-wrapper pos" @click="getLaborList()"><text
+							class="text_3">刷新</text></view>
 				</view>
 			</view>
 
 			<!-- 劳动课信息列表 -->
 			<view v-if="laborList.length != 0" :style="{'padding-bottom': '80px'}">
 				<!-- 一个显示框 -->
-				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList" :key="index">
-					<view class="flex-col justify-start items-center image-wrapper_1" :style="{'background-color': styles.textFrameBackgroundColor}">
-						<image class="image_5" :src="data.iskx == 0 ? 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/image_5 1.png' : 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/image_5 2.png'" />
+				<view class="flex-row items-center section_4 space-x-24"
+					:style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList"
+					:key="index">
+					<view class="flex-col justify-start items-center image-wrapper_1"
+						:style="{'background-color': styles.textFrameBackgroundColor}">
+						<image class="image_5"
+							:src="data.iskx == 0 ? 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/image_5 1.png' : 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/image_5 2.png'" />
 					</view>
 
 					<!-- 一个消息框 -->
@@ -29,12 +37,17 @@
 						<text class="text_4" :style="{'color': styles.laborTextColor}">{{data.ktzt}}</text>
 						<!-- 授课老师、人数、学分- -->
 						<view class="flex-row justify-evenly view">
-							<view class="flex-col justify-start text-wrapper"><text class="font_7 text_5">{{data.skjs}}</text></view>
-							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text></view>
-							<view class="flex-col justify-start text-wrapper-1"><text class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
+							<view class="flex-col justify-start text-wrapper"><text
+									class="font_7 text_5">{{data.skjs}}</text></view>
+							<view class="flex-col justify-start text-wrapper-1"><text
+									class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text>
+							</view>
+							<view class="flex-col justify-start text-wrapper-1"><text
+									class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
 						</view>
 						<!-- 地点 -->
-						<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}">
+						<view class="flex-col justify-start view_2"
+							:style="{'background-color': styles.textFrameBackgroundColor}">
 							<text class="font_7 text_6">
 								{{data.ldkskdz}}
 							</text>
@@ -46,22 +59,36 @@
 						<view class="flex-row items-center view_1">
 							<!-- 是否已经报名 -->
 							<!-- iskx == 0 未报名 -->
-							<view v-if="data.iskx == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signUp(data.rownums)">
+							<view v-if="data.iskx == 0"
+								class="flex-col justify-start items-center text-wrapper_4 button"
+								:style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"
+								@click="signUp(data.rownums)">
 								<text class="font_6" :style="{'color': styles.laborTextColor}">未报名，请点击报名</text>
 							</view>
 							<!-- xksjfw == 1 可以取消报名 -->
-							<view v-if="data.iskx == 1 && data.xksjfw == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signDown(data.rownums)">
+							<view v-if="data.iskx == 1 && data.xksjfw == 1"
+								class="flex-col justify-start items-center text-wrapper_4 button"
+								:style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"
+								@click="signDown(data.rownums)">
 								<text class="font_6" :style="{'color': styles.laborTextColor}">取消报名</text>
 							</view>
 							<!-- iskx == 1 已报名 -->
-							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkIn(data.rownums)">
+							<view v-if="data.iskx == 1 && data.isjs == 0"
+								class="flex-col justify-start items-center text-wrapper_4 button"
+								:style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"
+								@click="checkIn(data.jx0404id)">
 								<text class="font_6" :style="{'color': styles.laborTextColor}">签到</text>
 							</view>
-							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkOut(data.rownums)">
+							<view v-if="data.iskx == 1 && data.isjs == 0"
+								class="flex-col justify-start items-center text-wrapper_4 button"
+								:style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}"
+								@click="checkOut(data.jx0404id)">
 								<text class="font_6" :style="{'color': styles.laborTextColor}">签退</text>
 							</view>
 							<!-- isjs == 1 活动已经结束 -->
-							<view v-if="data.isjs == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}">
+							<view v-if="data.isjs == 1"
+								class="flex-col justify-start items-center text-wrapper_4 button"
+								:style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}">
 								<text class="font_6" :style="{'font-weight': 'bold','color' : 'red'}">活动已结束</text>
 							</view>
 						</view>
@@ -135,7 +162,8 @@
 				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['frame-2']).background;
 				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color;
 				this.$data.styles.buttonStyles['border-color'] = app.$getThemeStyle(['labor-button'])['border-color'];
-				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color'];
+				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])[
+					'background-color'];
 			}
 		},
 		created() {
@@ -224,7 +252,7 @@
 				})
 			},
 			//签到函数
-			async checkIn(rownums) {
+			async checkIn(id) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
 				wx.vibrateShort({
@@ -232,7 +260,7 @@
 				})
 				// #endif
 
-				let laborData = this.allLaborList[this.allLaborList.length - rownums]
+				const laborData = uni.getStorageSync("store").find((item) => item.jx0404id === id)
 
 				if (laborData.isjs == 1) {
 					uni.showModal({
@@ -242,33 +270,48 @@
 					});
 					return
 				}
-
 				uni.showModal({
 					title: '提示',
 					content: '是否签到',
 					success: async function(res) {
 						if (res.confirm) {
-							let res = await uni.$api.checkIn(laborData.jx0404id)
-							if (res.code == 200) {
-								uni.showModal({
-									title: "提示",
-									content: res.msg,
-									showCancel: false
-								});
+							if (!laborData.isSignIn) {
+								let res = await uni.$api.checkIn(laborData.jx0404id)
+								if (res.code == 200) {
+									const tempData = uni.getStorageSync("store")
+									tempData.forEach((item) => {
+										if (item.jx0404id === id) {
+											item.isSignIn = true
+										}
+									})
+									uni.setStorageSync("store", tempData)
+									uni.showModal({
+										title: "提示",
+										content: res.msg,
+										showCancel: false
+									});
+								} else {
+									uni.showModal({
+										title: "提示",
+										content: res.msg,
+										showCancel: false
+									});
+								}
+								await this.getLaborList()
 							} else {
 								uni.showModal({
 									title: "签到失败",
-									content: "当前系统繁忙，请稍后重试",
-									showCancel: false
-								});
+									content: "已签到，请勿重复签到"
+								})
 							}
-							await this.getLaborList()
+
+
 						}
 					}.bind(this)
 				})
 			},
 			//签退函数
-			async checkOut(rownums) {
+			async checkOut(id) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
 				wx.vibrateShort({
@@ -276,7 +319,7 @@
 				})
 				// #endif
 
-				let laborData = this.allLaborList[this.allLaborList.length - rownums]
+				const laborData = uni.getStorageSync("store").find((item) => item.jx0404id === id)
 				let startTime = new Date(laborData.ldksksj).getTime()
 				let nowTime = new Date().getTime()
 
@@ -303,19 +346,28 @@
 					content: '是否签退',
 					success: async function(res) {
 						if (res.confirm) {
-							let res = await uni.$api.checkOut(laborData.jx0404id)
-							if (res.code == 200) {
-								uni.showModal({
-									title: "提示",
+							if (!laborData.isSignOut) {
+								let res = await uni.$api.checkOut(laborData.jx0404id)
+								if (res.code == 200) {
+									const tempData = uni.getStorageSync("store")
+									tempData.forEach((item) => {
+										if (item.jx0404id === id) {
+											item.isSignOut = true
+										}
+									})
+									uni.setStorageSync("store", tempData)
+									uni.showModal({
+										title: "提示",
+										content: res.msg,
+										showCancel: false
+									});
+								} else {
+									uni.showModal({
+										title: "签到失败",
 									content: res.msg,
 									showCancel: false
-								});
-							} else {
-								uni.showModal({
-									title: "签到失败",
-									content: "当前系统繁忙，请稍后重试",
-									showCancel: false
-								});
+									});
+								}
 							}
 							await this.getLaborList()
 						}
@@ -324,6 +376,41 @@
 			},
 			async getLaborList() {
 				let res = await uni.$api.getLaborList()
+				try {
+					const storeArr = uni.getStorageSync("store")
+					if (storeArr) {
+						const newArr = []
+						 res.data.forEach((item) => {
+							for (let i = 0; i < storeArr.length; i++) {
+								if(storeArr[i].jx0404id === item.jx0404id && item.isjs === "0"){
+									newArr.push({
+										...item,
+										isSignIn:storeArr[i].isSignIn,
+										isSignOut:storeArr[i].isSignOut,
+									})
+								}
+							}
+						})
+						uni.setStorage({
+							key: 'store',
+							data: newArr
+						})
+					} else {
+						const storeData = res.data.filter((item) => item.isjs === "0").map((item) => {
+							return {
+								...item,
+								isSignIn: false,
+								isSignOut: false,
+							}
+						})
+						uni.setStorage({
+							key: "store",
+							data: storeData
+						})
+					}
+				} catch (e) {
+
+				}
 				this.allLaborList = res.data
 				this.filterLaborList(this.type)
 			},
