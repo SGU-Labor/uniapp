@@ -25,7 +25,6 @@
 				</view>
 			</view>
 		</view>
-
 	</view>
 </template>
 
@@ -88,6 +87,7 @@
 		},
 		data() {
 			return {
+				height: 0,
 				styles: {
 					wrap: {
 						'background-color': 'rgba(0,0,0,0)', // old:先暂时不给初始值，因为在微信小程序端会触发背景色过渡效果，new:不给值在微信小程序没有默认值会无法切换主题，所以给个透明值
@@ -183,6 +183,12 @@
 				})
 			},
 		},
+		created() {
+			//设置header的高度
+			uni.createSelectorQuery().in(this).select(".em-header-wrap").boundingClientRect(rect => {
+				this.height = rect.height
+			}).exec()
+		}
 	}
 </script>
 

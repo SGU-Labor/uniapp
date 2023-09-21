@@ -1,10 +1,10 @@
 <template>
 	<em-page class="tab-index" :em-styles="pageStyles">
 		<!-- 头部 -->
-		<em-header class="header" title="韶关学院劳动课" :showFilterButton=true :em-styles="headerStyles" @tabChange="filterLaborList"></em-header>
+		<em-header class="header" ref="header" title="韶关学院劳动课" :showFilterButton=true :em-styles="headerStyles" @tabChange="filterLaborList"></em-header>
 
 		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<!-- 缺省页 -->
 			<view v-if="laborList.length == 0" class="flex-col group">
 				<image class="shrink-0 self-center image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/shrink-0 self-center image.png" />
@@ -77,9 +77,6 @@
 <script>
 	import mixin from '../../mixins/tab'
 	import {
-		mapState
-	} from 'vuex'
-	import {
 		title
 	} from 'process'
 
@@ -117,9 +114,6 @@
 		},
 
 		computed: {
-			...mapState([
-				'headerHeight'
-			]),
 			pageStyles() {
 				return {
 					wrap: app.$getThemeStyle(['bg-color--1'])

@@ -1,7 +1,7 @@
 <template>
 	<em-page class="tab-my" :em-styles="pageStyles">
-		<em-header class="header" title="个人中心" :em-styles="headerStyles"></em-header>
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]">
+		<em-header class="header" ref="header" title="个人中心" :em-styles="headerStyles"></em-header>
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height + 'px'}]">
 			<view class="flex-col page">
 				<!-- 卡片 -->
 				<view class="flex-col section">
@@ -60,10 +60,6 @@
 
 <script>
 	import mixin from '../../mixins/tab'
-	import {
-		mapState,
-		mapMutations
-	} from 'vuex'
 
 	let app = {}
 	// #ifdef MP-WEIXIN
@@ -88,9 +84,6 @@
 			}
 		},
 		computed: {
-			...mapState([
-				'headerHeight'
-			]),
 			pageStyles() {
 				return {
 					wrap: app.$getThemeStyle(['bg-color--1'])

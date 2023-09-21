@@ -14,8 +14,7 @@
 	import Index from './tabs/index/index'
 	import My from './tabs/my/my'
 	import {
-		mapState,
-		mapMutations
+		mapState
 	} from 'vuex'
 
 	let app = {}
@@ -135,7 +134,6 @@
 			// #endif
 		},
 		methods: {
-			...mapMutations(['saveHeight']),
 			showTab(index) {
 				let tab = this.tabs[index]
 				if (!tab.loaded || tab.showed) {
@@ -146,10 +144,6 @@
 				let refCurr = this.$refs[tab.name]
 				refCurr && refCurr.show && refCurr.show()
 				this.$set(tab, 'showed', true)
-				//每次展示新的标签页，重新设置子组件中header的高度
-				uni.createSelectorQuery().in(refCurr).select(".header").boundingClientRect(rect => {
-					this.saveHeight(rect.height)
-				}).exec()
 			},
 			hideTab(index) {
 				let tab = this.tabs[index]

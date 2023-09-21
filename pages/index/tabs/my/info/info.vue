@@ -1,8 +1,8 @@
 <template>
 	<em-page :em-styles="pageStyles">
 		<!-- 头部 -->
-		<em-header class="header" title="个人信息" :em-styles="headerStyles"></em-header>
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]">
+		<em-header class="header" ref="header" title="个人信息" :em-styles="headerStyles"></em-header>
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height + 'px'}]">
 			<view class="flex-col flex-auto group_2">
 				<!-- 姓名 -->
 				<view class="flex-col group_4 space-y-18">
@@ -78,10 +78,6 @@
 </template>
 
 <script>
-	import {
-		mapState
-	} from 'vuex'
-
 	let app = {}
 	// #ifdef MP-WEIXIN
 	app = getApp({
@@ -105,9 +101,6 @@
 			}
 		},
 		computed: {
-			...mapState([
-				'headerHeight'
-			]),
 			async load() {
 				let res = await uni.$api.getUserInfo()
 				this.userInfo = res

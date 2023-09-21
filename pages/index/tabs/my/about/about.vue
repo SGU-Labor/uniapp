@@ -1,10 +1,10 @@
 <template>
 	<em-page :em-styles="pageStyles">
 		<!-- 头部 -->
-		<em-header class="header" title="关于我们" :em-styles="headerStyles"></em-header>
+		<em-header class="header" ref="header" title="关于我们" :em-styles="headerStyles"></em-header>
 
 		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': headerHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<view class="flex-col page">
 				<image class="self-center image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/logo/logo.png" />
 				<view class="flex-col items-center group space-y-50">
@@ -40,10 +40,6 @@
 </template>
 
 <script>
-	import {
-		mapState
-	} from 'vuex'
-
 	let app = {}
 	// #ifdef MP-WEIXIN
 	app = getApp({
@@ -67,9 +63,6 @@
 			}
 		},
 		computed: {
-			...mapState([
-				'headerHeight'
-			]),
 			pageStyles() {
 				return {
 					wrap: app.$getThemeStyle(['bg-color--1'])
