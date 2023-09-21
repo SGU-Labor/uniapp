@@ -55,10 +55,10 @@
 								<text class="font_6" :style="{'color': styles.laborTextColor}">取消报名</text>
 							</view>
 							<!-- iskx == 1 已报名 -->
-							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkIn(data.jx0404id)">
+							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkIn(data.rownums)">
 								<text class="font_6" :style="{'color': styles.laborTextColor}">签到</text>
 							</view>
-							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkOut(data.jx0404id)">
+							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkOut(data.rownums)">
 								<text class="font_6" :style="{'color': styles.laborTextColor}">签退</text>
 							</view>
 							<!-- isjs == 1 活动已经结束 -->
@@ -228,7 +228,7 @@
 				})
 			},
 			//签到函数
-			async checkIn(id) {
+			async checkIn(rownums) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
 				wx.vibrateShort({
@@ -236,7 +236,7 @@
 				})
 				// #endif
 
-				const laborData = uni.getStorageSync("completedLabor:" + this.studentID).find((item) => item.jx0404id === id)
+				let laborData = this.allLaborList[this.allLaborList.length - rownums]
 				if (laborData.isjs == 1) {
 					uni.showModal({
 						title: "提示",
@@ -245,47 +245,50 @@
 					});
 					return
 				}
+
+				const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)[laborData.jx0404id]
+				if (completedLabor.isCheckIn) {
+					uni.showModal({
+						title: "提示",
+						content: "已签到，请勿重复签到",
+						showCancel: false
+					})
+					return
+				}
+
 				uni.showModal({
 					title: '提示',
 					content: '是否签到',
 					success: async function(res) {
 						if (res.confirm) {
-							if (!laborData.isCheckIn) {
-								let res = await uni.$api.checkIn(laborData.jx0404id)
-								if (res.code == 200) {
-									const tempData = uni.getStorageSync("completedLabor:" + this.studentID)
-									tempData.forEach((item) => {
-										if (item.jx0404id === id) {
-											item.isCheckIn = true
-										}
-									})
-									uni.setStorageSync("completedLabor:" + this.studentID, tempData)
-									uni.showModal({
-										title: "提示",
-										content: res.msg,
-										showCancel: false
-									});
-								} else {
-									uni.showModal({
-										title: "提示",
-										content: res.msg,
-										showCancel: false
-									});
-								}
-								await this.getLaborList()
+							let res = await uni.$api.checkIn(laborData.jx0404id)
+							if (res.code == 200) {
+								//获取completedLabor
+								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
+								//将该行数据isCheckIn设置为true
+								completedLabor[laborData.jx0404id].isCheckIn = true
+								//重新存储completedLabor
+								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
+
+								uni.showModal({
+									title: "提示",
+									content: res.msg,
+									showCancel: false
+								});
 							} else {
 								uni.showModal({
 									title: "提示",
-									content: "已签到，请勿重复签到",
+									content: res.msg,
 									showCancel: false
-								})
+								});
 							}
+							await this.getLaborList()
 						}
 					}.bind(this)
 				})
 			},
 			//签退函数
-			async checkOut(id) {
+			async checkOut(rownums) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
 				wx.vibrateShort({
@@ -293,7 +296,7 @@
 				})
 				// #endif
 
-				const laborData = uni.getStorageSync("completedLabor:" + this.studentID).find((item) => item.jx0404id === id)
+				let laborData = this.allLaborList[this.allLaborList.length - rownums]
 				let startTime = new Date(laborData.ldksksj).getTime()
 				let nowTime = new Date().getTime()
 
@@ -315,39 +318,41 @@
 					return
 				}
 
+				const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)[laborData.jx0404id]
+				if (completedLabor.isCheckOut) {
+					uni.showModal({
+						title: "提示",
+						content: "已签退，请勿重复签退",
+						showCancel: false
+					})
+					return
+				}
+
 				uni.showModal({
 					title: '提示',
 					content: '是否签退',
 					success: async function(res) {
 						if (res.confirm) {
-							if (!laborData.isCheckOut) {
-								let res = await uni.$api.checkOut(laborData.jx0404id)
-								if (res.code == 200) {
-									const tempData = uni.getStorageSync("completedLabor:" + this.studentID)
-									tempData.forEach((item) => {
-										if (item.jx0404id === id) {
-											item.isCheckOut = true
-										}
-									})
-									uni.setStorageSync("completedLabor:" + this.studentID, tempData)
-									uni.showModal({
-										title: "提示",
-										content: res.msg,
-										showCancel: false
-									});
-								} else {
-									uni.showModal({
-										title: "签到失败",
-										content: res.msg,
-										showCancel: false
-									});
-								}
-							} else {
+							let res = await uni.$api.checkOut(laborData.jx0404id)
+							if (res.code == 200) {
+								//获取completedLabor
+								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
+								//将该行数据isCheckIn设置为true
+								completedLabor[laborData.jx0404id].isCheckOut = true
+								//重新存储completedLabor
+								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
+
 								uni.showModal({
 									title: "提示",
-									content: "已签退，请勿重复签退",
+									content: res.msg,
 									showCancel: false
-								})
+								});
+							} else {
+								uni.showModal({
+									title: "签到失败",
+									content: res.msg,
+									showCancel: false
+								});
 							}
 							await this.getLaborList()
 						}
@@ -355,41 +360,34 @@
 				})
 			},
 			upCompletedLabor() {
-				try {
-					const storeArr = uni.getStorageSync("completedLabor:" + this.studentID)
-					if (storeArr) {
-						const newArr = []
-						this.allLaborList.forEach((item) => {
-							for (let i = 0; i < storeArr.length; i++) {
-								if (storeArr[i].jx0404id === item.jx0404id && item.isjs === "0" && item.iskx == "1") {
-									newArr.push({
-										...item,
-										isCheckIn: storeArr[i].isCheckIn,
-										isCheckOut: storeArr[i].isCheckOut,
-									})
-								}
+				//新建一个空白的对象用于储存新的completedLabor
+				const newCompletedLabor = {}
+
+				//存储未结束且已报名的新活动
+				this.allLaborList.filter((item) => item.isjs === "0" && item.iskx == "1").map((item) => {
+					newCompletedLabor[item.jx0404id] = {
+						isCheckIn: false,
+						isCheckOut: false
+					}
+				})
+
+				//获取completedLabor
+				const oldCompletedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
+
+				//覆盖存储已有的已完成劳动课中（未结束的劳动课）
+				if (oldCompletedLabor) {
+					for (let key in oldCompletedLabor) {
+						this.allLaborList.forEach((allLaborItem) => {
+							//取出已完成列表中未结束的劳动课
+							if (key === allLaborItem.jx0404id && allLaborItem.isjs === "0") {
+								newCompletedLabor[key] = oldCompletedLabor[key]
 							}
-						})
-						uni.setStorage({
-							key: "completedLabor:" + this.studentID,
-							data: newArr
-						})
-					} else {
-						const storeData = this.allLaborList.filter((item) => item.isjs === "0" && item.iskx == "1").map((item) => {
-							return {
-								...item,
-								isCheckIn: false,
-								isCheckOut: false,
-							}
-						})
-						uni.setStorage({
-							key: "completedLabor:" + this.studentID,
-							data: storeData
 						})
 					}
-				} catch (e) {
-
 				}
+
+				//写入存储
+				uni.setStorageSync("completedLabor:" + this.studentID, newCompletedLabor)
 			},
 			async getStudentId() {
 				let res = await uni.$api.getUserInfo()
