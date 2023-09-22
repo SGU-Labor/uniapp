@@ -5,35 +5,37 @@
 
 		<!-- 滑动列表 -->
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
-			<view class="flex-col page">
-				<image class="self-center image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/logo/logo.png" />
-				<view class="flex-col items-center group space-y-50">
-					<text class="text" :style="{'color': styles.textColor}">韶院劳动课助手</text>
-					<text class="font_1 text_2" :style="{'color': styles.textColor}">Version 1.0.1</text>
+			<view>
+				<view class="flex-col page">
+					<image class="self-center image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/logo/logo.png" />
+					<view class="flex-col items-center group space-y-50">
+						<text class="text" :style="{'color': styles.textColor}">韶院劳动课助手</text>
+						<text class="font_1 text_2" :style="{'color': styles.textColor}">Version 1.0.1</text>
+					</view>
+					<view class="self-center group_2">
+						<text class="font_2 text_3" :style="{'color': styles.textColor}">
+							{{about.description.title}}
+						</text>
+						<text class="font_3">
+							{{about.description.content}}
+						</text>
+					</view>
+					<view class="self-center group_2">
+						<text class="font_2 text_3" :style="{'color': styles.textColor}">
+							{{about.developer.title}}
+						</text>
+						<text class="font_3">
+							{{about.developer.content}}
+						</text>
+						<text class="font_2 text_3" :style="{'color': styles.textColor, 'margin-top': '30rpx'}">
+							{{about.counselor.title}}
+						</text>
+						<text class="font_3">
+							{{about.counselor.content}}
+						</text>
+					</view>
+					<text class="self-center text_5">联系邮箱：rabig@foxmail.com</text>
 				</view>
-				<view class="self-center group_2">
-					<text class="font_2 text_3" :style="{'color': styles.textColor}">
-						{{about.description.title}}
-					</text>
-					<text class="font_3">
-						{{about.description.content}}
-					</text>
-				</view>
-				<view class="self-center group_2">
-					<text class="font_2 text_3" :style="{'color': styles.textColor}">
-						{{about.developer.title}}
-					</text>
-					<text class="font_3">
-						{{about.developer.content}}
-					</text>
-					<text class="font_2 text_3" :style="{'color': styles.textColor, 'margin-top': '30rpx'}">
-						{{about.counselor.title}}
-					</text>
-					<text class="font_3">
-						{{about.counselor.content}}
-					</text>
-				</view>
-				<text class="self-center text_5">联系邮箱：rabig@foxmail.com</text>
 			</view>
 		</em-scroller>
 	</em-page>

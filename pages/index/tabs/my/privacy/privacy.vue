@@ -5,18 +5,20 @@
 
 		<!-- 滑动列表 -->
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
-			<view class="flex-col page space-y-252">
-				<view class="flex-col">
-					<view class="group" v-for="(item, index) in privacy" :key="index">
-						<text class="font_2" :style="{'color': styles.textColor}">
-							{{item.title}}
-						</text>
-						<text class="font_1">
-							{{item.content}}
-						</text>
+			<view>
+				<view class="flex-col page space-y-252">
+					<view class="flex-col">
+						<view class="group" v-for="(item, index) in privacy" :key="index">
+							<text class="font_2" :style="{'color': styles.textColor}">
+								{{item.title}}
+							</text>
+							<text class="font_1">
+								{{item.content}}
+							</text>
+						</view>
 					</view>
+					<text class="self-center text">联系邮箱：rabig@foxmail.com</text>
 				</view>
-				<text class="self-center text">联系邮箱：rabig@foxmail.com</text>
 			</view>
 		</em-scroller>
 	</em-page>
