@@ -6,7 +6,7 @@
 		</scroller>
 		<!-- #endif -->
 		<!-- #ifndef APP-NVUE -->
-		<scroll-view class="em-scroller" scroll-y @scroll="scroll" :scroll-top="scrollTop" :refresher-enabled="refresherEnabled" :refresher-triggered="refresherTriggered" @refresherrefresh="onRefresh">
+		<scroll-view class="em-scroller" :refresher-default-style="styles.refresherDefaultStyle" scroll-y @scroll="scroll" :scroll-top="scrollTop" :refresher-enabled="refresherEnabled" :refresher-triggered="refresherTriggered" @refresherrefresh="onRefresh">
 			<slot />
 		</scroll-view>
 		<!-- #endif -->
@@ -14,6 +14,18 @@
 </template>
 
 <script>
+	let app = {}
+	// #ifdef MP-WEIXIN
+	app = getApp({
+		allowDefault: true
+	}).$vm
+	// #endif
+	// #ifndef MP-WEIXIN
+	app = getApp({
+		allowDefault: true
+	})
+	// #endif
+
 	// #ifdef APP-NVUE
 	const dom = uni.requireNativePlugin('dom')
 	// #endif
@@ -36,7 +48,15 @@
 		},
 		data() {
 			return {
-
+				styles: {
+					refresherDefaultStyle: "none"
+				}
+			}
+		},
+		computed: {
+			//监听主题变化，改写data值
+			changeStyles() {
+				this.$data.styles.refresherDefaultStyle = app.$getThemeStyle(['refresher']).refresherDefaultStyle
 			}
 		},
 		methods: {
