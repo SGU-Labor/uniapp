@@ -4,24 +4,18 @@
 			<view class="em-header-bg" :style="[{'background-color': styles.wrap['background-color']}]"></view>
 		</view>
 
-		<view class="em-header"
-			:style="[{'padding-top': styles.wrap['padding-top'], 'padding-bottom': styles.wrap['padding-bottom']}]">
+		<view class="em-header" :style="[{'padding-top': styles.wrap['padding-top'], 'padding-bottom': styles.wrap['padding-bottom']}]">
 			<view class="em-header-content" :style="[styles.content]">
 				<text class="em-header-title" :style="[styles.title]">{{title}}</text>
 			</view>
 		</view>
 
 		<!-- 三个选择框 -->
-		<view v-if="showFilterButton == true"
-			:style="[{'height': '80px','justify-content':'center'},{'margin-top': '10px'}]">
+		<view v-if="showFilterButton == true" :style="[{'height': '80px','justify-content':'center'},{'margin-top': '10px'}]">
 			<view class="tab-index-head">
-				<view class="tab-item" v-for="(item,index) in tabList" :key="index" @click="tabClick(item.tabname)"
-					:style="{'background-color':item.isSelect ? styles.tabSelectOut : styles.tabNoSelectOut,'box-shadow': item.isSelect ? styles.tabSelectShadow : ''}">
-					<em-icon
-						:style="{'font-size': '20px','color':item.isSelect ? styles.tabSelectIn : styles.tabNoSelectIn}"
-						:name="item.iconName" :unicode="item.iconUnicode"></em-icon>
-					<text
-						:style="{'font-size': '15px','color':item.isSelect ? styles.tabSelectIn : styles.tabNoSelectIn}">{{item.tabname}}</text>
+				<view class="tab-item" v-for="(item,index) in tabList" :key="index" @click="tabClick(item.tabname)" :style="{'background-color':item.isSelect ? styles.tabSelectOut : styles.tabNoSelectOut,'box-shadow': item.isSelect ? styles.tabSelectShadow : ''}">
+					<em-icon :style="{'font-size': '20px','color':item.isSelect ? styles.tabSelectIn : styles.tabNoSelectIn}" :name="item.iconName" :unicode="item.iconUnicode"></em-icon>
+					<text :style="{'font-size': '15px','color':item.isSelect ? styles.tabSelectIn : styles.tabNoSelectIn}">{{item.tabname}}</text>
 				</view>
 			</view>
 		</view>
@@ -171,7 +165,7 @@
 					this.$emit("tabChange", -1)
 				} else if (name === "未报名") {
 					this.$emit("tabChange", 0)
-				} else if(name==="已报名"){
+				} else if (name === "已报名") {
 					this.$emit("tabChange", 1)
 				}
 				this.tabList.filter(item => {

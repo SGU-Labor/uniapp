@@ -11,13 +11,13 @@
 						<!-- 公告 -->
 						<view class="flex-col list-item" :style="{'background-color': styles.frameBackgroundColor}">
 							<view class="flex-row items-center group space-x-42">
-								<image class="image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/notice/image.png" />
-								<text class="font_1 text" :style="{'color': styles.textColor}">公告</text>
+								<em-icon :style="{'font-size': '35rpx','color': styles.color}" :unicode="'\uef94'"></em-icon>
+								<text class="font_1 text" :style="{'color': styles.color}">公告</text>
 							</view>
 							<view class="flex-col list_2 space-y-68">
 								<view class="flex-col list-item_2" v-for="(item, index) in adminNotice" :key="index">
-									<text class="self-start font_2 text_2" :style="{'color': styles.textColor}">{{item.title}}</text>
-									<text class="font_3 text_3" :style="{'color': styles.textColor}">
+									<text class="self-start font_2 text_2" :style="{'color': styles.color}">{{item.title}}</text>
+									<text class="font_3 text_3" :style="{'color': styles.color}">
 										{{item.content}}
 									</text>
 								</view>
@@ -27,13 +27,13 @@
 						<!-- 更新详情 -->
 						<view class="flex-col list-item" :style="{'background-color': styles.frameBackgroundColor}">
 							<view class="flex-row items-center group space-x-42">
-								<image class="image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/notice/image.png" />
-								<text class="font_1 text" :style="{'color': styles.textColor}">更新详情</text>
+								<em-icon :style="{'font-size': '35rpx','color': styles.color}" :unicode="'\uef98'"></em-icon>
+								<text class="font_1 text" :style="{'color': styles.color}">更新详情</text>
 							</view>
 							<view class="flex-col list_2 space-y-68">
 								<view class="flex-col list-item_2" v-for="(item, index) in updateNotice" :key="index">
-									<text class="self-start font_2 text_2" :style="{'color': styles.textColor}">{{item.title}}</text>
-									<text class="font_3 text_3" :style="{'color': styles.textColor}">
+									<text class="self-start font_2 text_2" :style="{'color': styles.color}">{{item.title}}</text>
+									<text class="font_3 text_3" :style="{'color': styles.color}">
 										{{item.content}}
 									</text>
 								</view>
@@ -63,7 +63,7 @@
 		data() {
 			return {
 				styles: {
-					textColor: 'rgba(0,0,0,0)',
+					color: 'rgba(0,0,0,0)',
 					frameBackgroundColor: 'rgba(0,0,0,0)'
 				},
 				adminNotice: [],
@@ -86,7 +86,7 @@
 			//监听主题变化，改写data值
 			changeStyles() {
 				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background;
-				this.$data.styles.textColor = app.$getThemeStyle(['color-1']).color
+				this.$data.styles.color = app.$getThemeStyle(['color-1']).color
 			}
 		},
 		async onLoad() {
@@ -190,15 +190,9 @@
 					padding: 32.73rpx 7.12rpx 17.08rpx;
 					border-bottom: solid 0.91rpx #d8d8d8b3;
 
-					.image {
-						width: 36.29rpx;
-						height: 36.29rpx;
-					}
-
 					.font_1 {
-						font-size: 30.95rpx;
+						font-size: 35rpx;
 						font-family: 微软雅黑;
-						line-height: 29.89rpx;
 						color: #222831;
 					}
 
