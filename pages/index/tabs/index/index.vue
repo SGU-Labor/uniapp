@@ -479,7 +479,7 @@
 		}
 
 		.view {
-			margin-top: 10rpx;
+			margin-top: 7rpx;
 			padding: 6.13rpx 0;
 
 			.text-wrapper {
@@ -525,13 +525,12 @@
 		.view_2 {
 			margin-top: 10rpx;
 			margin-right: 20rpx;
-			padding: 6.13rpx 0;
 			border-radius: 4.09rpx;
 
 			.text_6 {
 				width: 100%;
-				margin-left: 10rpx;
-				margin-right: 10rpx;
+				height: 100;
+				padding: 6.13rpx 10rpx;
 				line-height: 1.2;
 				color: #999999;
 			}

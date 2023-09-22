@@ -10,7 +10,7 @@
 					<image class="self-center image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/logo/logo.png" />
 					<view class="flex-col items-center group space-y-50">
 						<text class="text" :style="{'color': styles.textColor}">韶院劳动课助手</text>
-						<text class="font_1 text_2" :style="{'color': styles.textColor}">Version 1.0.1</text>
+						<text class="font_1 text_2" :style="{'color': styles.textColor}">Version 1.0.2</text>
 					</view>
 					<view class="self-center group_2">
 						<text class="font_2 text_3" :style="{'color': styles.textColor}">
