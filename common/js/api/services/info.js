@@ -3,10 +3,11 @@ import CryptoJS from 'crypto-js';
 
 export default {
 	//获取通知说明
-	getNotice() {
+	getNotice(config) {
 		return new Promise(function(resolve, reject) {
 			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/info/notice'
+				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/info/notice',
+				...config
 			}).then(response => {
 				resolve(response)
 			})
