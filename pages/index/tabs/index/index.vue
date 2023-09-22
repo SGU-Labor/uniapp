@@ -4,7 +4,7 @@
 		<em-header class="header" ref="header" title="韶关学院劳动课" :showFilterButton=true :em-styles="headerStyles" @tabChange="filterLaborList"></em-header>
 
 		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<!-- 缺省页 -->
 			<view v-if="laborList.length == 0" class="flex-col group">
 				<image class="shrink-0 self-center image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/shrink-0 self-center image.png" />
@@ -131,8 +131,7 @@
 				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['frame-2']).background;
 				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color;
 				this.$data.styles.buttonStyles['border-color'] = app.$getThemeStyle(['labor-button'])['border-color'];
-				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])[
-					'background-color'];
+				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color'];
 			}
 		},
 		created() {
@@ -143,11 +142,36 @@
 				await this.getStudentId()
 				await this.getLaborList()
 			},
-			show() {
+			async show() {
 				console.log('index index on show')
+				await this.hasNewNotice()
 			},
 			hide() {
 				console.log('index on hide')
+			},
+			//是否有新公告
+			async hasNewNotice() {
+				let res = await uni.$api.hasNewNotice()
+				//有新公告
+				if (res) {
+					uni.showModal({
+						title: '有新公告',
+						content: '点击确认查看新通知',
+						success: function(res) {
+							if (res.confirm) {
+								// 仅在微信小程序中使用wx调用震动api
+								// #ifdef MP-WEIXIN
+								wx.vibrateShort({
+									type: 'medium'
+								})
+								// #endif
+								uni.navigateTo({
+									url: '/pages/index/tabs/my/notice/notice'
+								})
+							}
+						}
+					});
+				}
 			},
 			async onRefresh() {
 				// 下拉刷新的逻辑代码

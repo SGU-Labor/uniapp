@@ -1,7 +1,7 @@
 <template>
 	<em-page class="tab-my" :em-styles="pageStyles">
 		<em-header class="header" ref="header" title="个人中心" :em-styles="headerStyles"></em-header>
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height + 'px'}]">
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]">
 			<view class="flex-col page">
 				<!-- 卡片 -->
 				<view class="flex-col section">
@@ -128,7 +128,7 @@
 						//点击了确认按钮
 						if (res.confirm) {
 							//清除数据
-							uni.$api.exitLogin()
+							uni.$api.exitLogin(this.userInfo.studentID)
 							//跳转登录页面
 							uni.reLaunch({
 								url: '/pages/login/login',
@@ -140,7 +140,7 @@
 								}
 							})
 						}
-					}
+					}.bind(this)
 				})
 			},
 			navigateTo(pagePath) {

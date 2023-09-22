@@ -79,10 +79,16 @@ export default {
 	},
 
 	//退出登录
-	exitLogin() {
+	exitLogin(studentID) {
 		//清除存储
 		uni.removeStorageSync('token')
 		uni.removeStorageSync('accountInfo')
 		uni.removeStorageSync('userInfo')
+		
+		//清除不必要存储的信息
+		let completedLabor = uni.getStorageSync("completedLabor:" + studentID)
+		if (!JSON.stringify(completedLabor).includes("true")) {
+			uni.removeStorageSync("completedLabor:" + studentID)
+		}
 	}
 }
