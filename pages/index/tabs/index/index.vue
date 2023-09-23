@@ -144,34 +144,9 @@
 			},
 			async show() {
 				console.log('index index on show')
-				await this.hasNewNotice()
 			},
 			hide() {
 				console.log('index on hide')
-			},
-			//是否有新公告
-			async hasNewNotice() {
-				let res = await uni.$api.hasNewNotice()
-				//有新公告
-				if (res) {
-					uni.showModal({
-						title: '有新公告',
-						content: '点击确认查看新通知',
-						success: function(res) {
-							if (res.confirm) {
-								// 仅在微信小程序中使用wx调用震动api
-								// #ifdef MP-WEIXIN
-								wx.vibrateShort({
-									type: 'medium'
-								})
-								// #endif
-								uni.navigateTo({
-									url: '/pages/index/tabs/my/notice/notice'
-								})
-							}
-						}
-					});
-				}
 			},
 			async onRefresh() {
 				// 下拉刷新的逻辑代码
