@@ -111,12 +111,12 @@
 				tabList: [{
 					tabname: "全部",
 					iconName: 'remixicon',
-					iconUnicode: '\uef57',
+					iconUnicode: '\ued9e',
 					isSelect: true
 				}, {
 					tabname: "未报名",
 					iconName: 'remixicon',
-					iconUnicode: '\uF117',
+					iconUnicode: '\ueaf5',
 					isSelect: false
 				}, {
 					tabname: "已报名",
