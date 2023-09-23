@@ -11,7 +11,7 @@
 				<text class="self-center text" :style="{'color': styles.laborTextColor}">啊哦！暂无数据哦~</text>
 				<text class="self-center text_2">下拉也可以刷新</text>
 				<view class="flex-col justify-start items-center relative group_2">
-					<view class="flex-col justify-start items-center text-wrapper pos" @click="getLaborList()"><text class="text_3">刷新</text></view>
+					<view class="flex-col justify-start items-center text-wrapper pos" @click="buttonRefresh()"><text class="text_3">刷新</text></view>
 				</view>
 			</view>
 
@@ -159,6 +159,15 @@
 				})
 				// #endif
 				this.isOnRefresh = false
+			},
+			async buttonRefresh() {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
+				await this.getLaborList()
 			},
 			//报名函数
 			async signUp(rownums) {
