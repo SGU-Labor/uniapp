@@ -17,7 +17,7 @@
 				</view>
 			</view>
 		</view>
-		<text class="self-start font_1 text">你好 ~</text>
+		<text class="self-start font_1 text">Hi ~</text>
 		<text class="font_1 text_3">欢迎使用韶关学院劳动课签到助手</text>
 		<!-- 账号框 -->
 		<form @submit="login" :model="userForm">
@@ -29,11 +29,14 @@
 			<view class="flex-row items-center section_4">
 				<image class="shrink-0 image_9" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/shrink-0 image_9 2.png" />
 				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入统一密码">
-				<image class="shrink-0 image_10" @click="showPwt()" :src="isShowPwd ? 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/shrink-0 image_10 1.png' : 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/shrink-0 image_10 2.png'" />
+				<view :style="{'width': '60rpx','height': '100%'}" @click="showPwt()">
+					<em-icon v-if="isShowPwd" :style="{'font-size': '37.5rpx','color': '#989898' }" :unicode="'\uecb3'"></em-icon>
+					<em-icon v-else :style="{'font-size': '37.5rpx','color': '#989898' }" :unicode="'\uecb5'"></em-icon>
+				</view>
 			</view>
 			<view class="flex-row self-start group_6 space-x-16">
 				<view class="remPwt" @click="remPwt()">
-					<image class="shrink-0 image_11" :src="isRemPwd ? 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/shrink-0 image_11 1.png' : 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/shrink-0 image_11 2.png'" />
+					<em-icon :style="{'font-size': '30rpx','color': isRemPwd ? '#2ac07c' : '#c4c4c4' }" :unicode="'\uf050'"></em-icon>
 					<text :style="{'color': isRemPwd ? '#2ac07c' : '#c4c4c4'}" class="text_4">记住密码</text>
 				</view>
 				<view class="forgotPwt" @click="forgotPwt()">
@@ -44,6 +47,7 @@
 		</form>
 		<text class="text">—— 第三方登录 ——</text>
 		<image class="image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/login/image.png" @click="qrLogin()" />
+
 		<!-- 忘记密码弹窗 -->
 		<uni-popup ref="forgotPopup" :safeArea="false">
 			<view class="popup">
@@ -57,6 +61,7 @@
 				</text>
 			</view>
 		</uni-popup>
+
 		<!-- 微信登录弹窗 -->
 		<uni-popup ref="qrPopup" :safeArea="false" @maskClick="closePopup()">
 			<view class="popup">
@@ -122,7 +127,7 @@
 		methods: {
 			showPwt() {
 				//显示密码
-				this.isShowPwd = !this.isShowPwd;
+				this.isShowPwd = !this.isShowPwd
 			},
 			//记住密码
 			remPwt() {
@@ -430,12 +435,6 @@
 				height: 100%;
 				width: 100%
 			}
-
-			.image_10 {
-				scroll-margin-right: 0;
-				width: 40rpx;
-				height: 25rpx;
-			}
 		}
 
 		.image_9 {
@@ -463,12 +462,6 @@
 				align-items: center;
 				/* 使子元素在水平方向上居中 */
 				justify-content: center;
-
-				.image_11 {
-					border-radius: 50%;
-					width: 26rpx;
-					height: 26rpx;
-				}
 
 				.text_4 {
 					margin-left: 20rpx;
