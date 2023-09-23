@@ -15,10 +15,11 @@ export default {
 	},
 
 	//获取隐私政策
-	getPrivacy() {
+	getPrivacy(config) {
 		return new Promise(function(resolve, reject) {
 			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/info/privacy'
+				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/info/privacy',
+				...config
 			}).then(response => {
 				resolve(response)
 			})
@@ -26,10 +27,11 @@ export default {
 	},
 
 	//获取关于我们
-	getAbout() {
+	getAbout(config) {
 		return new Promise(function(resolve, reject) {
 			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/info/about'
+				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/info/about',
+				...config
 			}).then(response => {
 				resolve(response)
 			})
@@ -37,11 +39,9 @@ export default {
 	},
 
 	//是否有新的通知说明
-	hasNewNotice() {
+	hasNewNotice(config) {
 		//获取公告
-		return this.getNotice({
-			showLoading: false
-		}).then(result => {
+		return this.getNotice(config).then(result => {
 			//编码新noticeSHA256值
 			let newNoticeSHA256 = CryptoJS.SHA256(JSON.stringify(result)).toString()
 

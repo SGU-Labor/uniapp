@@ -2,7 +2,7 @@ import Api from '@/common/js/api'
 
 export default {
 	//获取用户信息
-	getUserInfo() {
+	getUserInfo(config) {
 		return new Promise(function(resolve, reject) {
 			//获取userInfo
 			let userInfo = uni.getStorageSync('userInfo')
@@ -16,7 +16,8 @@ export default {
 					method: 'POST',
 					header: {
 						'token': uni.getStorageSync('token')[0]
-					}
+					},
+					...config
 				}).then(response => {
 					//请求成功存储用户信息
 					if (response.code == 1) {

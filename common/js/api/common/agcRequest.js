@@ -37,19 +37,21 @@ export default {
 			}).catch(error => {
 				//运行云函数失败
 				if (error instanceof AGCFunctionException || error instanceof AGCError) {
-					// 根据错误码进行处理
-					uni.showModal({
-						title: "请求失败",
-						content: "华为云函数调用失败，请稍后重试",
-						showCancel: false
-					});
+					if (config.showFailed == undefined || config.showFailed) {
+						// 根据错误码进行处理
+						uni.showModal({
+							title: "请求失败",
+							content: "华为云函数调用失败，请稍后重试",
+							showCancel: false
+						})
+					}
 				}
 			}).finally(() => {
 				if (config.showLoading == undefined || config.showLoading) {
 					// 关闭提示
 					uni.hideLoading();
 				}
-			});
+			})
 		})
 	}
 }

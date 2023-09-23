@@ -9,11 +9,12 @@ export default {
 	},
 
 	//账号密码登录接口
-	passwordLogin(userForm) {
+	passwordLogin(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
-				url: '/login?userNo=' + userForm.username + "&pwd=" + userForm.password,
-				method: 'GET'
+				url: '/login?userNo=' + config.username + "&pwd=" + config.password,
+				method: 'GET',
+				...config
 			}).then(response => {
 				//登录成功存储token
 				if (response.code == 1) {
@@ -25,10 +26,11 @@ export default {
 	},
 
 	//获取二维码key
-	getQrloginKey() {
+	getQrloginKey(config) {
 		return new Promise(function(resolve, reject) {
 			Util.commonRequest({
-				url: 'https://login.work.weixin.qq.com/wwlogin/sso/login/?login_type=CorpApp&appid=wx17acc31323b811e0&redirect_uri=http://jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp&agentid=1000048'
+				url: 'https://login.work.weixin.qq.com/wwlogin/sso/login/?login_type=CorpApp&appid=wx17acc31323b811e0&redirect_uri=http://jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp&agentid=1000048',
+				...config
 			}).then(response => {
 				resolve(/key=([^"]*)"/.exec(response)[1])
 			})
@@ -36,7 +38,7 @@ export default {
 	},
 
 	//获取二维码状态
-	getQrCodeStatus(key) {
+	getQrCodeStatus(config) {
 		//由于微信公众平台会检查Referer值，于是通过httpsRequest来修改请求
 		return new Promise(function(resolve, reject) {
 			Util.apiFoxRequest({
@@ -45,8 +47,8 @@ export default {
 				header: {
 					'Referer': 'https://login.work.weixin.qq.com/'
 				},
-				data: '{"webKey":"' + key + '"}',
-				showLoading: false
+				data: '{"webKey":"' + config.key + '"}',
+				...config
 			}).then(response => {
 				resolve(response)
 			})
@@ -54,13 +56,14 @@ export default {
 	},
 
 	//二维码登录
-	qrCodeLogin(code) {
+	qrCodeLogin(config) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
 				function: 'sgu-common-https-proxy-$latest',
 				data: {
-					url: 'http://jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp?code=' + code,
+					url: 'http://jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp?code=' + config.code,
 					method: "GET",
+					...config
 				}
 			}).then(response => {
 				response = JSON.parse(response.replace('null', '"null"'))
@@ -79,16 +82,16 @@ export default {
 	},
 
 	//退出登录
-	exitLogin(studentID) {
+	exitLogin(config) {
 		//清除存储
 		uni.removeStorageSync('token')
 		uni.removeStorageSync('accountInfo')
 		uni.removeStorageSync('userInfo')
 		
 		//清除不必要存储的信息
-		let completedLabor = uni.getStorageSync("completedLabor:" + studentID)
+		let completedLabor = uni.getStorageSync("completedLabor:" + config.studentID)
 		if (!JSON.stringify(completedLabor).includes("true")) {
-			uni.removeStorageSync("completedLabor:" + studentID)
+			uni.removeStorageSync("completedLabor:" + config.studentID)
 		}
 	}
 }

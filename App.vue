@@ -45,7 +45,10 @@
 			async showNewNotice() {
 				const timer = setInterval(async () => {
 					// 某些定时器操作
-					let res = await uni.$api.hasNewNotice()
+					let res = await uni.$api.hasNewNotice({
+						showLoading: false,
+						showFailed: false
+					})
 					//有新公告
 					if (res) {
 						uni.showModal({

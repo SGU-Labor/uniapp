@@ -20,10 +20,12 @@ export default {
 				}
 				//请求失败
 				if (response[0]) {
-					uni.showModal({
-						content: "请求失败，请检查网络，稍后重试",
-						showCancel: false
-					})
+					if (config.showFailed == undefined || config.showFailed) {
+						uni.showModal({
+							content: "请求失败，请检查网络，稍后重试",
+							showCancel: false
+						})
+					}
 				} else {
 					resolve(response[1])
 				}

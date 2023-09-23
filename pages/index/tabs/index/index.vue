@@ -184,7 +184,9 @@
 					content: '是否报名',
 					success: async function(res) {
 						if (res.confirm) {
-							let res = await uni.$api.signUp(laborData.jx0404id)
+							let res = await uni.$api.signUp({
+								"class_id": laborData.jx0404id
+							})
 							uni.showModal({
 								title: "提示",
 								content: res.Msg,
@@ -210,7 +212,9 @@
 					content: '是否取消报名',
 					success: async function(res) {
 						if (res.confirm) {
-							let res = await uni.$api.signDown(laborData.jx0404id)
+							let res = await uni.$api.signDown({
+								"class_id": laborData.jx0404id
+							})
 							if (res.code) {
 								uni.showModal({
 									title: "提示",
@@ -263,7 +267,9 @@
 					content: '是否签到',
 					success: async function(res) {
 						if (res.confirm) {
-							let res = await uni.$api.checkIn(laborData.jx0404id)
+							let res = await uni.$api.checkIn({
+								"class_id": laborData.jx0404id
+							})
 							if (res.code == 200) {
 								//获取completedLabor
 								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
@@ -335,7 +341,9 @@
 					content: '是否签退',
 					success: async function(res) {
 						if (res.confirm) {
-							let res = await uni.$api.checkOut(laborData.jx0404id)
+							let res = await uni.$api.checkOut({
+								"class_id": laborData.jx0404id
+							})
 							if (res.code == 200) {
 								//获取completedLabor
 								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)

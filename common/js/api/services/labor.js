@@ -2,7 +2,7 @@ import Api from '@/common/js/api'
 
 export default {
 	//获取劳动课列表
-	getLaborList() {
+	getLaborList(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
 				url: '/student/ldkxk_list?type=0',
@@ -10,7 +10,8 @@ export default {
 				dataType: 'json',
 				header: {
 					'token': uni.getStorageSync('token')[0]
-				}
+				},
+				...config
 			}).then(response => {
 				resolve(response)
 			})
@@ -18,15 +19,16 @@ export default {
 	},
 
 	//报名接口
-	signUp(class_id) {
+	signUp(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
-				url: '/student/ldkxk_add?jx0404id=' + class_id,
+				url: '/student/ldkxk_add?jx0404id=' + config.class_id,
 				method: 'POST',
 				dataType: 'json',
 				header: {
 					'token': uni.getStorageSync('token')[0]
-				}
+				},
+				...config
 			}).then(response => {
 				resolve(response)
 			})
@@ -34,15 +36,16 @@ export default {
 	},
 
 	//取消报名接口
-	signDown(class_id) {
+	signDown(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
-				url: '/student/ldkqxxk?jx0404id=' + class_id,
+				url: '/student/ldkqxxk?jx0404id=' + config.class_id,
 				method: 'POST',
 				dataType: 'json',
 				header: {
 					'token': uni.getStorageSync('token')[0]
-				}
+				},
+				...config
 			}).then(response => {
 				resolve(response)
 			})
@@ -50,15 +53,16 @@ export default {
 	},
 
 	//签到接口
-	async checkIn(class_id) {
+	async checkIn(config) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
 				function: 'sgu-labor-check-labor-$latest',
 				data: {
 					token: uni.getStorageSync('token')[0],
-					class_id: class_id,
+					class_id: config.class_id,
 					check_type: 0
-				}
+				},
+				...config
 			}).then(response => {
 				resolve(response)
 			})
@@ -66,13 +70,13 @@ export default {
 	},
 
 	//签退接口
-	checkOut(class_id) {
+	checkOut(config) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
 				function: 'sgu-labor-check-labor-$latest',
 				data: {
 					token: uni.getStorageSync('token')[0],
-					class_id: class_id,
+					class_id: config.class_id,
 					check_type: 1
 				}
 			}).then(response => {

@@ -13,7 +13,8 @@
 						<text class="font_2 pos_7">{{userInfo.dateBirth.slice(4,6)}} / {{userInfo.dateBirth.slice(6,8)}}</text>
 						<text class="font_2 pos_1">{{userInfo.trainingLevel}}</text>
 					</view>
-					<image class="self-end image_6" :src="userInfo.gender == '男' ? 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/self-end image_6 1.png' : 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/self-end image_6 2.png'" />
+					<image class="self-end image_6"
+						:src="userInfo.gender == '男' ? 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/self-end image_6 1.png' : 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/self-end image_6 2.png'" />
 				</view>
 				<!-- 标题和四个跳转框 -->
 				<view class="flex-col group_3">
@@ -26,7 +27,7 @@
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">个人信息</text>
 							</view>
 						</view>
-						
+
 						<view class="flex-col justify-start items-start group_7" @click="navigateTo('/pages/index/tabs/my/notice/notice')">
 							<view class="flex-row items-center group_11 space-x-32">
 								<image class="shrink-0 image_10" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/my/shrink-0 image_10 2.png" />
@@ -128,7 +129,9 @@
 						//点击了确认按钮
 						if (res.confirm) {
 							//清除数据
-							uni.$api.exitLogin(this.userInfo.studentID)
+							uni.$api.exitLogin({
+								"studentID": this.userInfo.studentID
+							})
 							//跳转登录页面
 							uni.reLaunch({
 								url: '/pages/login/login',
