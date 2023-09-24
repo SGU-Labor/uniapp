@@ -14,9 +14,6 @@ export default {
 				Api.sguRequest({
 					url: '/student/my',
 					method: 'POST',
-					header: {
-						'token': uni.getStorageSync('token')[0]
-					},
 					...config
 				}).then(response => {
 					//请求成功存储用户信息

@@ -2,12 +2,6 @@ import Api from '@/common/js/api'
 import Util from '@/common/js/util'
 
 export default {
-	//登录成功后存储token
-	saveToken(token) {
-		//存储token，以及token过期时间戳(单个token有效期4小时 减去15分钟，增加容错时间)
-		uni.setStorageSync("token", [token, new Date().getTime() + 4 * 60 * 60 * 1000 - 15 * 60 * 1000])
-	},
-
 	//账号密码登录接口
 	passwordLogin(config) {
 		return new Promise(function(resolve, reject) {
@@ -18,7 +12,7 @@ export default {
 			}).then(response => {
 				//登录成功存储token
 				if (response.code == 1) {
-					Api.saveToken(response.data.token)
+					uni.setStorageSync("token", response.data.token)
 				}
 				resolve(response)
 			})
@@ -72,7 +66,7 @@ export default {
 				//截取token
 				let token = /token=([^&]+)&userType/.exec(redirectURL)[1];
 				//保存token
-				Api.saveToken(token)
+				uni.setStorageSync("token", token)
 				//返回true
 				resolve(true)
 			}).catch(error => {
@@ -87,7 +81,7 @@ export default {
 		uni.removeStorageSync('token')
 		uni.removeStorageSync('accountInfo')
 		uni.removeStorageSync('userInfo')
-		
+
 		//清除不必要存储的信息
 		let completedLabor = uni.getStorageSync("completedLabor:" + config.studentID)
 		if (!JSON.stringify(completedLabor).includes("true")) {

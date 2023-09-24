@@ -8,9 +8,6 @@ export default {
 				url: '/student/ldkxk_list?type=0',
 				method: 'POST',
 				dataType: 'json',
-				header: {
-					'token': uni.getStorageSync('token')[0]
-				},
 				...config
 			}).then(response => {
 				resolve(response)
@@ -25,9 +22,6 @@ export default {
 				url: '/student/ldkxk_add?jx0404id=' + config.class_id,
 				method: 'POST',
 				dataType: 'json',
-				header: {
-					'token': uni.getStorageSync('token')[0]
-				},
 				...config
 			}).then(response => {
 				resolve(response)
@@ -42,9 +36,6 @@ export default {
 				url: '/student/ldkqxxk?jx0404id=' + config.class_id,
 				method: 'POST',
 				dataType: 'json',
-				header: {
-					'token': uni.getStorageSync('token')[0]
-				},
 				...config
 			}).then(response => {
 				resolve(response)

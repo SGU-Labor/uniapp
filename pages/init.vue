@@ -36,7 +36,7 @@
 			this.$em = app.$em
 		},
 		methods: {
-			async tokenInterceptor() {
+			async interceptor() {
 				//获取token
 				let token = uni.getStorageSync('token')
 
@@ -47,39 +47,16 @@
 					return false
 				}
 
-				//token过期并且没有记住密码
-				let accountInfo = uni.getStorageSync('accountInfo')
-				if (new Date() > token[1] && !accountInfo) {
-					//移除token
-					uni.removeStorageSync('token')
-					//跳转登录页面
-					this.redirectTo('/pages/login/login', '登录信息已过期，请重新登录')
-					return false
-				}
-
-				//token过期并且记住了密码
-				if (new Date() > token[1] && accountInfo) {
-					//重新调用登录方法，刷新token
-					await uni.$api.passwordLogin({
-						username: accountInfo[0],
-						password: accountInfo[1]
-					})
-				}
-
 				//验证通过
 				return true
 			},
-			redirectTo(url, message) {
+			redirectTo(url) {
 				// 增加一个loading消除的过渡效果，让跳转看起来更生动
 				this.loading = false
 				// 配合过渡效果
 				setTimeout(() => {
 					// 在App-nvue使用预加载页面可以避免闪烁
-					if (!message) {
-						app.$reLaunch(decodeURIComponent(url))
-					} {
-						app.$reLaunchAndShowMessage(decodeURIComponent(url), message)
-					}
+					app.$reLaunch(decodeURIComponent(url))
 				}, 250)
 			}
 		},
@@ -88,7 +65,7 @@
 			await app.$threadSleep(500)
 
 			//处理拦截器
-			if (!await this.tokenInterceptor()) {
+			if (!await this.interceptor()) {
 				// 验证失败
 				return
 			}
