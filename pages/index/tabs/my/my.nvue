@@ -133,9 +133,9 @@
 								"studentID": this.userInfo.studentID
 							})
 							//跳转登录页面
-							uni.reLaunch({
+							app.$reLaunch({
 								url: '/pages/login/login',
-								success: function(res) {
+								success: function() {
 									uni.showModal({
 										content: "退出登录成功",
 										showCancel: false,

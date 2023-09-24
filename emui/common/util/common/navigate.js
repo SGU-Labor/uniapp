@@ -51,7 +51,12 @@ function navigateBack(indexPath = '/pages/index/index') {
 	}
 }
 
-function reLaunch(url) {
+function reLaunch({
+	url,
+	success,
+	fail,
+	complete
+}) {
 	if (isPreloadPageLock) return
 	if (!url) return
 
@@ -66,19 +71,22 @@ function reLaunch(url) {
 	}, 150)
 	// preloadPage会触发onShow
 	uni.preloadPage({
-		url,
+		url: decodeURIComponent(url),
 		complete: () => {
 			setTimeout(() => {
 				clearTimeout(preloadPageLoading)
 				uni.hideLoading()
 				uni.reLaunch({
-					url,
-					complete: () => {
+					url: decodeURIComponent(url),
+					success: success === undefined ? () => {} : success,
+					fail: fail === undefined ? () => {} : fail,
+					complete: function() {
 						// 页面成功打开后需要取消预载页面，不然后面每次打开页面都不再是预载页面，而是新页面，还会造成背景闪烁
 						uni.unPreloadPage({
-							url
+							url: decodeURIComponent(url)
 						})
 						isPreloadPageLock = false
+						complete === undefined ? () => {} : complete
 					}
 				})
 			}, 150) // 可接受打开新页面渲染最大延迟150ms，执行preloadPage多余的时间将显示loading
@@ -88,7 +96,10 @@ function reLaunch(url) {
 	// #ifndef APP-PLUS
 	// 跳转页面
 	uni.reLaunch({
-		url
+		url: decodeURIComponent(url),
+		success: success === undefined ? () => {} : success,
+		fail: fail === undefined ? () => {} : fail,
+		complete: complete === undefined ? () => {} : complete
 	})
 	// #endif
 }

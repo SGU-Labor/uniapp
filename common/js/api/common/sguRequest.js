@@ -1,6 +1,29 @@
 import Util from '@/common/js/util'
 
+let app = {}
+// #ifdef MP-WEIXIN
+app = getApp({
+	allowDefault: true
+}).$vm
+// #endif
+// #ifndef MP-WEIXIN
+app = getApp({
+	allowDefault: true
+})
+// #endif
+
 export default {
+	//验证token是否过期
+	isTokenExpired(token) {
+		const decoded = jwt_decode(token); // 使用一个JWT解码库，如 "jwt-simple"
+		if (!decoded) {
+			return true; // 如果无法解码，就认为已经过期
+		}
+
+		const now = Date.now();
+		return decoded.exp < now; // 如果过期时间小于当前时间，就认为已经过期
+	},
+
 	//环境判断，发送真实请求
 	async realRequest(config) {
 		//添加token
@@ -34,7 +57,7 @@ export default {
 	},
 
 	//token有效性校验
-	async tokenInterceptor(config) {
+	async interceptor(config) {
 		//不需要校验
 		if (config.url.includes("/login")) {
 			return await this.realRequest(config)
@@ -53,7 +76,7 @@ export default {
 			//移除token
 			uni.removeStorageSync('token')
 			//跳转登录页面
-			uni.reLaunch({
+			app.$uni.reLaunch({
 				url: '/pages/login/login',
 				success() {
 					uni.showModal({
@@ -91,6 +114,6 @@ export default {
 		// #endif
 
 		//校验token有效性
-		return this.tokenInterceptor(config)
+		return this.interceptor(config)
 	}
 }

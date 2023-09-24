@@ -56,7 +56,9 @@
 				// 配合过渡效果
 				setTimeout(() => {
 					// 在App-nvue使用预加载页面可以避免闪烁
-					app.$reLaunch(decodeURIComponent(url))
+					app.$reLaunch({
+						url: decodeURIComponent(url)
+					})
 				}, 250)
 			}
 		},
