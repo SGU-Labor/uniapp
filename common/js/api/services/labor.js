@@ -49,7 +49,7 @@ export default {
 			Api.agcRequest({
 				function: 'sgu-labor-check-labor-$latest',
 				data: {
-					token: uni.getStorageSync('token')[0],
+					token: uni.getStorageSync('token'),
 					class_id: config.class_id,
 					check_type: 0
 				},
@@ -66,7 +66,7 @@ export default {
 			Api.agcRequest({
 				function: 'sgu-labor-check-labor-$latest',
 				data: {
-					token: uni.getStorageSync('token')[0],
+					token: uni.getStorageSync('token'),
 					class_id: config.class_id,
 					check_type: 1
 				}

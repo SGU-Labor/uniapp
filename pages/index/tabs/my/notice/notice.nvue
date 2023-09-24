@@ -91,7 +91,6 @@
 		},
 		async onLoad() {
 			await this.getNotice()
-			console.log(this.$refs.header.height)
 		},
 		methods: {
 			async getNotice() {

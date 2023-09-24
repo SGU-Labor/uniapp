@@ -46,6 +46,9 @@
 					this.redirectTo('/pages/login/login')
 					return false
 				}
+				
+				//检查token是否过期
+				await uni.$api.isTokenEffective()
 
 				//验证通过
 				return true

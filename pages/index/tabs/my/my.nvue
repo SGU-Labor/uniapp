@@ -153,9 +153,7 @@
 					type: 'medium'
 				})
 				// #endif
-				uni.navigateTo({
-					url: pagePath
-				});
+				app.$navigateTo(pagePath);
 			}
 		}
 

@@ -1,5 +1,5 @@
 let isPreloadPageLock = false // 节流变量，防止点击过快重复打开页面
-function navigateTo(url, title) {
+function navigateTo(url) {
 	if (isPreloadPageLock) return
 	if (!url) return
 

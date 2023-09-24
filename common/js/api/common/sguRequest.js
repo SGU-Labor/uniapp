@@ -1,29 +1,7 @@
 import Util from '@/common/js/util'
-
-let app = {}
-// #ifdef MP-WEIXIN
-app = getApp({
-	allowDefault: true
-}).$vm
-// #endif
-// #ifndef MP-WEIXIN
-app = getApp({
-	allowDefault: true
-})
-// #endif
+import EmuiUtil from '@/emui/common/util/index.js'
 
 export default {
-	//验证token是否过期
-	isTokenExpired(token) {
-		const decoded = jwt_decode(token); // 使用一个JWT解码库，如 "jwt-simple"
-		if (!decoded) {
-			return true; // 如果无法解码，就认为已经过期
-		}
-
-		const now = Date.now();
-		return decoded.exp < now; // 如果过期时间小于当前时间，就认为已经过期
-	},
-
 	//环境判断，发送真实请求
 	async realRequest(config) {
 		//添加token
@@ -57,16 +35,15 @@ export default {
 	},
 
 	//token有效性校验
-	async interceptor(config) {
-		//不需要校验
-		if (config.url.includes("/login")) {
-			return await this.realRequest(config)
-		}
-
-		let res = await this.realRequest(config)
-		//token未过期
-		if (!res.Msg.includes("未授权访问")) {
-			return res
+	async isTokenEffective() {
+		//对token进行解码
+		try {
+			let tokenExpTime = atob(uni.getStorageSync('token').match(/\.(\S*)\./)[1]).match(/exp\":(\S*),/)[1]
+			if (tokenExpTime > new Date().getTime()) {
+				return //过期时间大于当前时间，token未过期
+			}
+		} catch (e) {
+			//解码失败，token过期，继续执行代码
 		}
 
 		//token过期
@@ -76,16 +53,16 @@ export default {
 			//移除token
 			uni.removeStorageSync('token')
 			//跳转登录页面
-			app.$uni.reLaunch({
+			EmuiUtil.reLaunch({
 				url: '/pages/login/login',
-				success() {
-					uni.showModal({
+				async success() {
+					await uni.showModal({
 						title: '提示',
 						content: '登录信息已过期，请重新登录',
 					})
 				}
 			})
-			return
+			throw new Error('登录信息已过期，请重新登录');
 		} else {
 			//token过期并且记住了密码
 			//重新调用登录方法，无感刷新token
@@ -94,8 +71,6 @@ export default {
 				password: accountInfo[1],
 				showLoading: false
 			})
-			//重新请求接口
-			return await this.realRequest(config)
 		}
 	},
 
@@ -113,7 +88,15 @@ export default {
 		config.url = "http://jwc.sgu.edu.cn:8001/bzb_njwhd" + config.url;
 		// #endif
 
-		//校验token有效性
-		return this.interceptor(config)
+		//不需要校验
+		if (config.url.includes("/login")) {
+			return await this.realRequest(config)
+		}
+
+		//检查token是否过期，未过期继续请求
+		await this.isTokenEffective()
+
+		//发送请求
+		return await this.realRequest(config)
 	}
 }
