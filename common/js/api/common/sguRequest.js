@@ -1,5 +1,6 @@
 import Util from '@/common/js/util'
 import EmuiUtil from '@/emui/common/util/index.js'
+import { atob } from 'js-base64'
 
 export default {
 	//环境判断，发送真实请求

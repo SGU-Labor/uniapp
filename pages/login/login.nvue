@@ -180,9 +180,7 @@
 							uni.setStorageSync("accountInfo", [this.userForm.username, this.userForm.password])
 						}
 						//跳转页面
-						uni.redirectTo({
-							url: '/pages/index/index'
-						})
+						app.$redirectTo('/pages/index/index')
 					}
 				}
 
@@ -223,9 +221,7 @@
 						//登录成功
 						if (isLogin) {
 							//跳转页面
-							uni.redirectTo({
-								url: '/pages/index/index'
-							})
+							app.$redirectTo('/pages/index/index')
 						} else {
 							uni.showModal({
 								title: '登录失败',
