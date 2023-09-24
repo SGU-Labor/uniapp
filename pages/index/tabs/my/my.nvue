@@ -10,7 +10,7 @@
 						<text class="font_3 text_3 pos_3">{{userInfo.studentID}}</text>
 						<text class="text_4 pos_4">{{userInfo.name}}</text>
 						<text class="font_2 pos_5">BIRTH DATE</text>
-						<text class="font_2 pos_7">{{userInfo.dateBirth.slice(4,6)}} / {{userInfo.dateBirth.slice(6,8)}}</text>
+						<text class="font_2 pos_7">{{userInfo.dateBirth === undefined ? "" : userInfo.dateBirth.slice(4,6)}} / {{userInfo.dateBirth === undefined ? "" : userInfo.dateBirth.slice(6,8)}}</text>
 						<text class="font_2 pos_1">{{userInfo.trainingLevel}}</text>
 					</view>
 					<image class="self-end image_6"
