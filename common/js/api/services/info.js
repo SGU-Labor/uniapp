@@ -1,5 +1,6 @@
 import Util from '@/common/js/util'
-import CryptoJS from 'crypto-js';
+import EmuiUtil from '@/emui/common/util/index.js'
+import CryptoJS from 'crypto-js'
 
 export default {
 	//获取通知说明
@@ -39,23 +40,38 @@ export default {
 	},
 
 	//是否有新的通知说明
-	hasNewNotice(config) {
+	async hasNewNotice(config) {
 		//获取公告
-		return this.getNotice(config).then(result => {
-			//编码新noticeSHA256值
-			let newNoticeSHA256 = CryptoJS.SHA256(JSON.stringify(result)).toString()
+		let result = await this.getNotice(config)
 
-			//获取旧noticeSHA256值
-			let oldNoticeSHA256 = uni.getStorageSync("noticeSHA256")
+		//编码新noticeSHA256值
+		let newNoticeSHA256 = CryptoJS.SHA256(JSON.stringify(result)).toString()
 
-			//判断新旧noticeSHA256值是否不同
-			if (oldNoticeSHA256 !== newNoticeSHA256) {
-				//存储新的noticeSHA256值
-				uni.setStorageSync("noticeSHA256", newNoticeSHA256)
-				return true
-			} else {
-				return false
-			}
-		})
+		//获取旧noticeSHA256值
+		let oldNoticeSHA256 = uni.getStorageSync("noticeSHA256")
+
+		//判断新旧noticeSHA256值是否不同
+		if (oldNoticeSHA256 !== newNoticeSHA256) {
+			//有新公告
+			//存储新的noticeSHA256值
+			uni.setStorageSync("noticeSHA256", newNoticeSHA256)
+			//显示模态弹窗
+			uni.showModal({
+				title: '有新公告',
+				content: '点击确认查看新通知',
+				success: function(res) {
+					if (res.confirm) {
+						// 仅在微信小程序中使用wx调用震动api
+						// #ifdef MP-WEIXIN
+						wx.vibrateShort({
+							type: 'medium'
+						})
+						// #endif
+
+						EmuiUtil.navigateTo('/pages/index/tabs/my/notice/notice')
+					}
+				}
+			})
+		}
 	}
 }
