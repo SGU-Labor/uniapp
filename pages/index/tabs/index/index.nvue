@@ -7,7 +7,7 @@
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<!-- 缺省页 -->
 			<view v-if="laborList.length == 0" class="flex-col group">
-				<image class="shrink-0 self-center image" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/shrink-0 self-center image.png" />
+				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
 				<text class="self-center text" :style="{'color': styles.laborTextColor}">啊哦！暂无数据哦~</text>
 				<text class="self-center text_2">下拉也可以刷新</text>
 				<view class="flex-col justify-start items-center relative group_2">
@@ -20,7 +20,7 @@
 				<!-- 一个显示框 -->
 				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList" :key="index">
 					<view class="flex-col justify-start items-center image-wrapper_1" :style="{'background-color': styles.textFrameBackgroundColor}">
-						<image class="image_5" :src="data.iskx == 0 ? 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/image_5 1.png' : 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/pages/index/tabs/index/image_5 2.png'" />
+						<image class="image_5" :src="data.iskx == 0 ? '/static/images/pages/index/tabs/index/image_5 1.png' : '/static/images/pages/index/tabs/index/image_5 2.png'" />
 					</view>
 
 					<!-- 一个消息框 -->
