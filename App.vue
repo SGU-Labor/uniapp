@@ -11,7 +11,6 @@
 		},
 		onShow: function() {
 			console.log('App Show')
-			console.log(getApp())
 		},
 		onHide: function() {
 			console.log('App Hide')

@@ -51,8 +51,9 @@ export default {
 		let accountInfo = await uni.getStorageSync('accountInfo')
 		//token过期并且没有记住密码
 		if (!accountInfo) {
-			//移除token
-			uni.removeStorageSync('token')
+			//清除数据
+			this.exitLogin()
+			
 			//跳转登录页面
 			EmuiUtil.reLaunch({
 				url: '/pages/login/login',

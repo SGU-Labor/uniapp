@@ -143,10 +143,10 @@
 				await this.getLaborList()
 			},
 			async show() {
-				console.log('index index on show')
+				console.log('tabs index on show')
 			},
 			hide() {
-				console.log('index on hide')
+				console.log('tabs index on hide')
 			},
 			async onRefresh() {
 				// 下拉刷新的逻辑代码

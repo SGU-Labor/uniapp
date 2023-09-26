@@ -129,9 +129,8 @@
 						//点击了确认按钮
 						if (res.confirm) {
 							//清除数据
-							uni.$api.exitLogin({
-								"studentID": this.userInfo.studentID
-							})
+							uni.$api.exitLogin()
+							
 							//跳转登录页面
 							app.$reLaunch({
 								url: '/pages/login/login',
