@@ -374,7 +374,7 @@
 				const newCompletedLabor = {}
 
 				//存储未结束且已报名的新活动
-				this.allLaborList.filter((item) => item.isjs === "0" && item.iskx == "1").map((item) => {
+				this.allLaborList.filter((item) => item.isjs == "0" && item.iskx == "1").map((item) => {
 					newCompletedLabor[item.jx0404id] = {
 						isCheckIn: false,
 						isCheckOut: false
@@ -389,7 +389,7 @@
 					for (let key in oldCompletedLabor) {
 						this.allLaborList.forEach((allLaborItem) => {
 							//取出已完成列表中未结束的劳动课
-							if (key === allLaborItem.jx0404id && allLaborItem.isjs === "0") {
+							if (key === allLaborItem.jx0404id && allLaborItem.isjs == "0" && allLaborItem.iskx == "1") {
 								newCompletedLabor[key] = oldCompletedLabor[key]
 							}
 						})
