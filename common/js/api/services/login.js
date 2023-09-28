@@ -82,7 +82,7 @@ export default {
 		uni.removeStorageSync('accountInfo')
 		
 		//清除userInfo
-		let userInfo = this.getUserInfo()
+		let userInfo = await this.getUserInfo()
 		uni.removeStorageSync('userInfo')
 
 		//清除不必要存储的信息
