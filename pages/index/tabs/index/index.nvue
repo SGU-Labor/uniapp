@@ -215,19 +215,11 @@
 							let res = await uni.$api.signDown({
 								"class_id": laborData.jx0404id
 							})
-							if (res.code) {
-								uni.showModal({
-									title: "提示",
-									content: "取消报名成功",
-									showCancel: false
-								})
-							} else {
-								uni.showModal({
-									title: "提示",
-									content: res.msg,
-									showCancel: false
-								})
-							}
+							uni.showModal({
+								title: "提示",
+								content: res.Msg,
+								showCancel: false
+							});
 							await this.getLaborList()
 						}
 					}.bind(this)
