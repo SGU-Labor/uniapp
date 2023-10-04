@@ -145,7 +145,7 @@
 
 	//code-fun
 	.page {
-		padding: 60rpx 97.44rpx 155.13rpx;
+		padding: 60rpx 97.44rpx 100rpx;
 		width: 100%;
 		overflow-y: auto;
 		overflow-x: hidden;
