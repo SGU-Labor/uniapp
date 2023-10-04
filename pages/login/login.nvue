@@ -67,11 +67,11 @@
 			<view class="popup">
 				<text class="title">企业微信登录“微课程”</text>
 				<br />
-				<view class="tips">
+				<view class="tips" style="margin-top: 50rpx">
 					<image class="icon" src="/static/images/pages/login/image.png" />
-					<text style="margin-left: 15rpx;">企业微信扫码登录</text>
+					<text style="margin-left: 15rpx">企业微信扫码登录</text>
 				</view>
-				<image show-menu-by-longpress class="qrcode" :src="'https://login.work.weixin.qq.com/wwlogin/sso/qrcode?key=' + qrCodeKey"></image>
+				<image show-menu-by-longpress class="qrcode" style="margin-top: 40rpx" :src="'https://login.work.weixin.qq.com/wwlogin/sso/qrcode?key=' + qrCodeKey"></image>
 				<text class="tip">请长按保存，使用企业微信扫描二维码登录</text>
 			</view>
 		</uni-popup>
@@ -272,7 +272,7 @@
 			justify-content: center;
 			align-items: center;
 			flex-direction: row;
-			height: 150rpx;
+			height: 100%;
 		}
 
 		.qrcode {
@@ -283,7 +283,7 @@
 
 		.tip {
 			color: #8d8d9b;
-			margin-top: 60rpx;
+			margin-top: 50rpx;
 			margin-bottom: 90rpx;
 		}
 	}
