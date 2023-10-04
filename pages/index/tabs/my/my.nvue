@@ -180,8 +180,12 @@
 	}
 
 	.page {
-		padding: 36rpx 64rpx 190rpx;
 		width: 100%;
+		height: 100%;
+		padding-top: 36rpx;
+		padding-bottom: 190rpx;
+		padding-left: 64rpx;
+		padding-right: 64rpx;
 		overflow-y: auto;
 		overflow-x: hidden;
 
