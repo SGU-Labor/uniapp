@@ -1,3 +1,3 @@
 export default {
-	defaultRequestTimeout: 1 * 60 * 1000
+	defaultRequestTimeout: 5 * 60 * 1000
 }

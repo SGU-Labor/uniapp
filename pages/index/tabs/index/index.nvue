@@ -279,13 +279,13 @@
 								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
 
 								uni.showModal({
-									title: "提示",
+									title: "签到成功",
 									content: res.msg,
 									showCancel: false
 								});
 							} else {
 								uni.showModal({
-									title: "提示",
+									title: "签到失败",
 									content: res.msg,
 									showCancel: false
 								});
@@ -353,7 +353,7 @@
 								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
 
 								uni.showModal({
-									title: "提示",
+									title: "签退成功",
 									content: res.msg,
 									showCancel: false
 								});
