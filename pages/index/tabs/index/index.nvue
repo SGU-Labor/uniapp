@@ -217,7 +217,7 @@
 							})
 							uni.showModal({
 								title: "提示",
-								content: res.Msg,
+								content: res.code ? "取消报名成功" : res.Msg,
 								showCancel: false
 							});
 							await this.getLaborList()
