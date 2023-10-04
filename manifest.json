@@ -57,7 +57,7 @@
     "mp-weixin" : {
         "appid" : "wxda829ca3cd19d5d8",
         "setting" : {
-            "urlCheck" : false,
+            "urlCheck" : true,
             "minified" : true,
             "postcss" : false
         },
@@ -90,5 +90,10 @@
             }
         },
         "title" : "劳动课助手"
+    },
+    "mp-qq" : {
+        "setting" : {
+            "minified" : true
+        }
     }
 }
