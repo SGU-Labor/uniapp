@@ -1,7 +1,7 @@
 {
     "name" : "SGU-Labor",
     "appid" : "__UNI__FC04674",
-    "description" : "",
+    "description" : "韶关学院劳动课助手",
     "versionName" : "1.0.3",
     "versionCode" : "100",
     "transformPx" : false,
@@ -95,5 +95,7 @@
         "setting" : {
             "minified" : true
         }
-    }
+    },
+    "locale" : "zh-Hans",
+    "fallbackLocale" : "zh-Hans"
 }
