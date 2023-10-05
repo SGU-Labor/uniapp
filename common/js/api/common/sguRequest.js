@@ -1,6 +1,6 @@
 import Util from '@/common/js/util'
 import EmuiUtil from '@/emui/common/util/index.js'
-import { atob } from 'js-base64'
+import CryptoJS from 'crypto-js'
 
 export default {
 	//环境判断，发送真实请求
@@ -39,7 +39,7 @@ export default {
 	async isTokenEffective() {
 		//对token进行解码
 		try {
-			let tokenExpTime = atob(uni.getStorageSync('token').match(/\.(\S*)\./)[1]).match(/exp\":(\S*),/)[1]
+			let tokenExpTime = CryptoJS.enc.Utf8.stringify(CryptoJS.enc.Base64.parse(uni.getStorageSync('token').match(/\.(\S*)\./)[1])).match(/exp\":(\S*),/)[1]
 			if (tokenExpTime > new Date().getTime()) {
 				return //过期时间大于当前时间，token未过期
 			}

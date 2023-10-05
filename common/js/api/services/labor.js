@@ -1,4 +1,5 @@
 import Api from '@/common/js/api'
+import Util from '@/common/js/util'
 
 export default {
 	//获取劳动课列表
@@ -43,11 +44,67 @@ export default {
 		})
 	},
 
-	//签到接口
-	async checkIn(config) {
+	//获取地点记录
+	async hasLaborLocation(config) {
+		return new Promise(function(resolve, reject) {
+			Util.commonRequest({
+				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/data/laborLocation',
+				...config
+			}).then(response => {
+				resolve(response[config.class_id])
+			})
+		})
+	},
+
+	//通过经纬度签到接口
+	async checkInWithLocation(config) {
+		return new Promise(function(resolve, reject) {
+			Api.sguRequest({
+				url: '/student/ldkxsqd',
+				method: 'POST',
+				dataType: 'json',
+				data: {
+					jx0404id: config.class_id,
+					longitude: config.longitude,
+					latitude: config.latitude,
+					qdsj: config.checkTime,
+					type: 0
+				},
+				...config
+			}).then(response => {
+				response.code = response.code == 1 ? 200 : 500
+				resolve(response)
+			})
+		})
+	},
+
+	//通过经纬度签退接口
+	async checkOutWithLocation(config) {
+		return new Promise(function(resolve, reject) {
+			Api.sguRequest({
+				url: '/student/ldkxsqd',
+				method: 'POST',
+				dataType: 'json',
+				data: {
+					jx0404id: config.class_id,
+					longitude: config.longitude,
+					latitude: config.latitude,
+					qdsj: config.checkTime,
+					type: 1
+				},
+				...config
+			}).then(response => {
+				response.code = response.code == 1 ? 200 : 500
+				resolve(response)
+			})
+		})
+	},
+
+	//华为云函数签到接口
+	async checkInWithoutLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
-				function: 'sgu-labor-check-labor-$latest',
+				function: 'sgu-labor-check-labor-test-$latest',
 				data: {
 					token: uni.getStorageSync('token'),
 					class_id: config.class_id,
@@ -60,11 +117,11 @@ export default {
 		})
 	},
 
-	//签退接口
-	checkOut(config) {
+	//华为云函数签退接口
+	async checkOutWithoutLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
-				function: 'sgu-labor-check-labor-$latest',
+				function: 'sgu-labor-check-labor-test-$latest',
 				data: {
 					token: uni.getStorageSync('token'),
 					class_id: config.class_id,

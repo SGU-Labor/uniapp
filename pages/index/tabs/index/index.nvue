@@ -44,6 +44,9 @@
 						<text class="font_2 text_13">报名时间: {{data.ldkxkkssj}} ~ {{data.ldkxkjssj.slice(5,)}}</text>
 						<text class="font_2 text_13">起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(5,)}}</text>
 						<!-- 按钮 -->
+						<view class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkIn(data.rownums)">
+							<text class="font_6" :style="{'color': styles.laborTextColor}">签到</text>
+						</view>
 						<view class="flex-row items-center view_1">
 							<!-- 是否已经报名 -->
 							<!-- iskx == 0 未报名 -->
@@ -76,6 +79,7 @@
 
 <script>
 	import mixin from '../../mixins/tab'
+	import moment from 'moment'
 	import {
 		title
 	} from 'process'
@@ -127,11 +131,11 @@
 			},
 			//监听主题变化，改写data值
 			changeStyles() {
-				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background;
-				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['frame-2']).background;
-				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color;
-				this.$data.styles.buttonStyles['border-color'] = app.$getThemeStyle(['labor-button'])['border-color'];
-				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color'];
+				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background
+				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['frame-2']).background
+				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color
+				this.$data.styles.buttonStyles['border-color'] = app.$getThemeStyle(['labor-button'])['border-color']
+				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color']
 			}
 		},
 		created() {
@@ -191,7 +195,7 @@
 								title: "提示",
 								content: res.Msg,
 								showCancel: false
-							});
+							})
 							await this.getLaborList()
 						}
 					}.bind(this)
@@ -219,7 +223,7 @@
 								title: "提示",
 								content: res.code ? "取消报名成功" : res.Msg,
 								showCancel: false
-							});
+							})
 							await this.getLaborList()
 						}
 					}.bind(this)
@@ -234,13 +238,18 @@
 				})
 				// #endif
 
+				//获取劳动课信息
 				let laborData = this.allLaborList[this.allLaborList.length - rownums]
+
+				//劳动课开始时间
+				let startTime = moment(laborData.ldksksj, "YYYY-MM-DD HH:mm")
+
 				if (laborData.isjs == 1) {
 					uni.showModal({
 						title: "提示",
 						content: "活动已经结束",
 						showCancel: false
-					});
+					})
 					return
 				}
 
@@ -259,10 +268,30 @@
 					content: '是否签到',
 					success: async function(res) {
 						if (res.confirm) {
-							let res = await uni.$api.checkIn({
-								"class_id": laborData.jx0404id
+							//检测是否有过地点记录
+							let location = await uni.$api.hasLaborLocation({
+								"class_id": laborData.jx0404id,
+								"showLoading": false,
+								"showFailed": false
 							})
-							if (res.code == 200) {
+							if (location) {
+								//有记录，直接发送签到请求
+								//签到时间(活动开始时间 + 5~15分钟)
+								let checkTime = startTime.clone().add(Math.floor(Math.random() * 11) + 5, 'minute')
+								let result = await uni.$api.checkInWithLocation({
+									"class_id": laborData.jx0404id,
+									"longitude": location.longitude,
+									"latitude": location.latitude,
+									"checkTime": checkTime.format('yyyy-MM-DD+HH:mm')
+								})
+							} else {
+								//没有记录，通过华为云函数发送请求
+								let result = await uni.$api.checkInWithoutLocation({
+									"class_id": laborData.jx0404id
+								})
+							}
+							//判断签到结果，本地记录状态，减轻云函数负担
+							if (result.code == 200) {
 								//获取completedLabor
 								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
 								//将该行数据isCheckIn设置为true
@@ -272,17 +301,15 @@
 
 								uni.showModal({
 									title: "签到成功",
-									content: res.msg,
+									content: result.msg,
 									showCancel: false
-								});
+								})
 							} else {
-								let startTime = new Date(laborData.ldksksj).getTime()
-								let nowTime = new Date().getTime()
 								uni.showModal({
 									title: "签到失败",
-									content: startTime > nowTime ? "请在活动开始后进行签到" : res.msg,
+									content: moment().isBefore(startTime) ? "请在活动开始后进行签到" : result.msg,
 									showCancel: false
-								});
+								})
 							}
 							await this.getLaborList()
 						}
@@ -298,16 +325,21 @@
 				})
 				// #endif
 
+				//获取劳动课信息
 				let laborData = this.allLaborList[this.allLaborList.length - rownums]
-				let startTime = new Date(laborData.ldksksj).getTime()
-				let nowTime = new Date().getTime()
 
-				if (startTime > nowTime) {
+				//劳动课开始时间
+				let startTime = moment(laborData.ldksksj, "YYYY-MM-DD HH:mm")
+
+				//劳动课结束时间
+				let endTime = moment(laborData.ldkxksj, "YYYY-MM-DD HH:mm")
+
+				if (startTime.isAfter(moment())) {
 					uni.showModal({
 						title: "提示",
 						content: "活动还没开始",
 						showCancel: false
-					});
+					})
 					return
 				}
 
@@ -316,7 +348,7 @@
 						title: "提示",
 						content: "活动已经结束",
 						showCancel: false
-					});
+					})
 					return
 				}
 
@@ -335,9 +367,29 @@
 					content: '是否签退',
 					success: async function(res) {
 						if (res.confirm) {
-							let res = await uni.$api.checkOut({
-								"class_id": laborData.jx0404id
+							//检测是否有过地点记录
+							let location = await uni.$api.hasLaborLocation({
+								"class_id": laborData.jx0404id,
+								"showLoading": false,
+								"showFailed": false
 							})
+							if (location) {
+								//有记录，直接发送签到请求
+								//签到时间(活动结束时间 - 5~20分钟)
+								let checkTime = endTime.clone().subtract(Math.floor(Math.random() * 11) + 5, 'minute')
+								let result = await uni.$api.checkOutWithLocation({
+									"class_id": laborData.jx0404id,
+									"longitude": location.longitude,
+									"latitude": location.latitude,
+									"checkTime": checkTime.format('yyyy-MM-DD+HH:mm')
+								})
+							} else {
+								//没有记录，通过华为云函数发送请求
+								let result = await uni.$api.checkOutWithoutLocation({
+									"class_id": laborData.jx0404id
+								})
+							}
+							//判断签退结果，本地记录状态，减轻云函数负担
 							if (res.code == 200) {
 								//获取completedLabor
 								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
@@ -350,13 +402,13 @@
 									title: "签退成功",
 									content: res.msg,
 									showCancel: false
-								});
+								})
 							} else {
 								uni.showModal({
-									title: "签到失败",
+									title: "签退失败",
 									content: res.msg,
 									showCancel: false
-								});
+								})
 							}
 							await this.getLaborList()
 						}
