@@ -76,7 +76,10 @@
 
 <script>
 	import mixin from '../../mixins/tab'
-	import moment from 'moment'
+	import dayjs from 'dayjs'
+	import customParseFormat from 'dayjs/plugin/customParseFormat'
+	dayjs.extend(customParseFormat)
+
 	import {
 		title
 	} from 'process'
@@ -239,7 +242,7 @@
 				let laborData = this.allLaborList[this.allLaborList.length - rownums]
 
 				//劳动课开始时间
-				let startTime = moment(laborData.ldksksj, "YYYY-MM-DD HH:mm")
+				let startTime = dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm")
 
 				if (laborData.isjs == 1) {
 					uni.showModal({
@@ -274,7 +277,7 @@
 							if (location) {
 								//有记录，直接发送签到请求
 								//签到时间(活动开始时间 + 5~15分钟)
-								let checkTime = startTime.clone().add(Math.floor(Math.random() * 11) + 5, 'minute')
+								let checkTime = startTime.add(Math.floor(Math.random() * 11) + 5, 'minute')
 								let result = await uni.$api.checkInWithLocation({
 									"class_id": laborData.jx0404id,
 									"longitude": location.longitude,
@@ -304,7 +307,7 @@
 							} else {
 								uni.showModal({
 									title: "签到失败",
-									content: moment().isBefore(startTime) ? "请在活动开始后进行签到" : result.msg,
+									content: dayjs().isBefore(startTime) ? "请在活动开始后进行签到" : result.msg,
 									showCancel: false
 								})
 							}
@@ -326,12 +329,12 @@
 				let laborData = this.allLaborList[this.allLaborList.length - rownums]
 
 				//劳动课开始时间
-				let startTime = moment(laborData.ldksksj, "YYYY-MM-DD HH:mm")
+				let startTime = dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm")
 
 				//劳动课结束时间
-				let endTime = moment(laborData.ldkxksj, "YYYY-MM-DD HH:mm")
+				let endTime = dayjs(laborData.ldkxksj, "YYYY-MM-DD HH:mm")
 
-				if (startTime.isAfter(moment())) {
+				if (startTime.isAfter(dayjs())) {
 					uni.showModal({
 						title: "提示",
 						content: "活动还没开始",
@@ -373,7 +376,7 @@
 							if (location) {
 								//有记录，直接发送签到请求
 								//签到时间(活动结束时间 - 5~20分钟)
-								let checkTime = endTime.clone().subtract(Math.floor(Math.random() * 11) + 5, 'minute')
+								let checkTime = endTime.subtract(Math.floor(Math.random() * 11) + 5, 'minute')
 								let result = await uni.$api.checkOutWithLocation({
 									"class_id": laborData.jx0404id,
 									"longitude": location.longitude,
