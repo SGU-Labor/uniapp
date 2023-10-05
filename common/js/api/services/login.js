@@ -63,14 +63,24 @@ export default {
 				response = JSON.parse(response.replace('null', '"null"'))
 				//获取重定向url
 				let redirectURL = response.header.Location[0]
-				//截取token
-				let token = /token=([^&]+)&userType/.exec(redirectURL)[1];
-				//保存token
-				uni.setStorageSync("token", token)
-				//返回true
-				resolve(true)
+				//截取userType
+				let userType = /userType=([^&]+)&/.exec(redirectURL)[1];
+				if (userType == 2) {
+					//是学生
+					//截取token
+					let token = /token=([^&]+)&userType/.exec(redirectURL)[1];
+					//保存token
+					uni.setStorageSync("token", token)
+					//返回1
+					resolve(1)
+				} else {
+					//不是学生，返回2
+					resolve(2)
+				}
+
 			}).catch(error => {
-				resolve(false)
+				//出错，返回0
+				resolve(0)
 			})
 		})
 	},
@@ -80,7 +90,7 @@ export default {
 		//清除存储
 		uni.removeStorageSync('token')
 		uni.removeStorageSync('accountInfo')
-		
+
 		//清除userInfo
 		let userInfo = await this.getUserInfo()
 		uni.removeStorageSync('userInfo')

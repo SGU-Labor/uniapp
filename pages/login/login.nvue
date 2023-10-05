@@ -206,10 +206,7 @@
 					})
 					let status = res.data.status
 					//登录超时 || 拒绝登录
-					if (this.qrCodeKey == "") {
-						//没有key的时候不进行监控
-						break;
-					} else if (status == "QRCODE_SCAN_ERR" || status == "QRCODE_SCAN_FAIL") {
+					if (status == "QRCODE_SCAN_ERR" || status == "QRCODE_SCAN_FAIL") {
 						//刷新二维码
 						this.qrCodeKey = await uni.$api.getQrloginKey()
 					} else if (status == "QRCODE_SCAN_SUCC") {
@@ -218,11 +215,8 @@
 						let isLogin = await uni.$api.qrCodeLogin({
 							"code": code
 						})
-						//登录成功
-						if (isLogin) {
-							//跳转页面
-							app.$redirectTo('/pages/index/index')
-						} else {
+						if (isLogin == 0) {
+							//登录失败
 							uni.showModal({
 								title: '登录失败',
 								content: '请重新扫码~~',
@@ -230,8 +224,20 @@
 							});
 							//刷新二维码
 							this.qrCodeKey = await uni.$api.getQrloginKey()
+						} else if (isLogin == 1) {
+							//登录成功且是学生，跳转页面
+							app.$redirectTo('/pages/index/index')
+							return
+						} else if (isLogin == 2) {
+							//登录成功但不是学生
+							uni.showModal({
+								title: '登录失败',
+								content: '抱歉哥们，这是给学生用哒~',
+								showCancel: false
+							});
+							//刷新二维码
+							this.qrCodeKey = await uni.$api.getQrloginKey()
 						}
-						break;
 					}
 					//睡眠1秒
 					await app.$threadSleep(1000)
