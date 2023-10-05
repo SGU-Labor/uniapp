@@ -276,9 +276,11 @@
 									showCancel: false
 								});
 							} else {
+								let startTime = new Date(laborData.ldksksj).getTime()
+								let nowTime = new Date().getTime()
 								uni.showModal({
 									title: "签到失败",
-									content: res.msg,
+									content: startTime > nowTime ? "请在活动开始后进行签到" : res.msg,
 									showCancel: false
 								});
 							}
