@@ -44,9 +44,6 @@
 						<text class="font_2 text_13">报名时间: {{data.ldkxkkssj}} ~ {{data.ldkxkjssj.slice(5,)}}</text>
 						<text class="font_2 text_13">起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(5,)}}</text>
 						<!-- 按钮 -->
-						<view class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkIn(data.rownums)">
-							<text class="font_6" :style="{'color': styles.laborTextColor}">签到</text>
-						</view>
 						<view class="flex-row items-center view_1">
 							<!-- 是否已经报名 -->
 							<!-- iskx == 0 未报名 -->
