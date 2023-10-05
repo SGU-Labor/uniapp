@@ -71,16 +71,23 @@ export default {
 					let token = /token=([^&]+)&userType/.exec(redirectURL)[1];
 					//保存token
 					uni.setStorageSync("token", token)
-					//返回1
-					resolve(1)
+					resolve({
+						"isSuccess": true,
+						"isStudent": true
+					})
 				} else {
-					//不是学生，返回2
-					resolve(2)
+					//不是学生
+					resolve({
+						"isSuccess": true,
+						"isStudent": false
+					})
 				}
 
 			}).catch(error => {
-				//出错，返回0
-				resolve(0)
+				//出错
+				resolve({
+					"isSuccess": false
+				})
 			})
 		})
 	},
