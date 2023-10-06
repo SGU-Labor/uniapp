@@ -291,13 +291,13 @@
 
 								uni.showModal({
 									title: "签到成功",
-									content: result.msg || result.Msg,
+									content: result.Msg,
 									showCancel: false
 								})
 							} else {
 								uni.showModal({
 									title: "签到失败",
-									content: dayjs().isBefore(startTime) ? "请在活动开始后进行签到" : result.msg || result.Msg,
+									content: dayjs().isBefore(startTime) ? "请在活动开始后进行签到" : result.Msg,
 									showCancel: false
 								})
 							}
@@ -380,13 +380,13 @@
 
 								uni.showModal({
 									title: "签退成功",
-									content: result.msg || result.Msg,
+									content: result.Msg,
 									showCancel: false
 								})
 							} else {
 								uni.showModal({
 									title: "签退失败",
-									content: result.msg || result.Msg,
+									content: result.Msg,
 									showCancel: false
 								})
 							}

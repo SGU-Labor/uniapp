@@ -87,11 +87,12 @@ export default {
 					check_type: config.type
 				}
 			}).then(response => {
+				response['Msg'] = response.msg
 				resolve(response)
 			})
 		})
 	},
-	
+
 	//签到、签退接口
 	async check(config) {
 		return new Promise(function(resolve, reject) {
