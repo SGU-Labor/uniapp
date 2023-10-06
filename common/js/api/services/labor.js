@@ -1,5 +1,4 @@
 import Api from '@/common/js/api'
-import Util from '@/common/js/util'
 
 export default {
 	//获取劳动课列表
@@ -47,8 +46,10 @@ export default {
 	//获取地点记录
 	async hasLaborLocation(config) {
 		return new Promise(function(resolve, reject) {
-			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/data/laborLocation',
+			Api.getRepoContents({
+				owner: 'ideloveyou',
+				repo: 'static',
+				path: 'SGU-Labor/data/laborLocation',
 				...config
 			}).then(response => {
 				resolve(response[config.class_id])
@@ -60,13 +61,13 @@ export default {
 	async checkInWithLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
+				method: 'POST',
 				url: '/student/ldkxsqd?' +
 					'jx0404id=' + config.class_id +
 					'&longitude=' + config.longitude +
 					'&latitude=' + config.latitude +
 					'&qdsj=' + config.checkTime +
 					'&type=0',
-				method: 'POST',
 				...config
 			}).then(response => {
 				response.code = (response.Msg.includes('成功') || response.Msg.includes('记录')) ? 200 : 500
@@ -79,13 +80,13 @@ export default {
 	async checkOutWithLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
+				method: 'POST',
 				url: '/student/ldkxsqd?' +
 					'jx0404id=' + config.class_id +
 					'&longitude=' + config.longitude +
 					'&latitude=' + config.latitude +
 					'&qdsj=' + config.checkTime +
 					'&type=1',
-				method: 'POST',
 				...config
 			}).then(response => {
 				response.code = (response.Msg.includes('成功') || response.Msg.includes('记录')) ? 200 : 500
