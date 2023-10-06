@@ -60,19 +60,16 @@ export default {
 	async checkInWithLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
-				url: '/student/ldkxsqd',
+				url: '/student/ldkxsqd?' +
+					'jx0404id=' + config.class_id +
+					'&longitude=' + config.longitude +
+					'&latitude=' + config.latitude +
+					'&qdsj=' + config.checkTime +
+					'&type=0',
 				method: 'POST',
-				dataType: 'json',
-				data: {
-					jx0404id: config.class_id,
-					longitude: config.longitude,
-					latitude: config.latitude,
-					qdsj: config.checkTime,
-					type: 0
-				},
 				...config
 			}).then(response => {
-				response.code = response.code == 1 ? 200 : 500
+				response.code = (response.Msg.includes('成功') || response.Msg.includes('记录')) ? 200 : 500
 				resolve(response)
 			})
 		})
@@ -82,19 +79,16 @@ export default {
 	async checkOutWithLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
-				url: '/student/ldkxsqd',
+				url: '/student/ldkxsqd?' +
+					'jx0404id=' + config.class_id +
+					'&longitude=' + config.longitude +
+					'&latitude=' + config.latitude +
+					'&qdsj=' + config.checkTime +
+					'&type=1',
 				method: 'POST',
-				dataType: 'json',
-				data: {
-					jx0404id: config.class_id,
-					longitude: config.longitude,
-					latitude: config.latitude,
-					qdsj: config.checkTime,
-					type: 1
-				},
 				...config
 			}).then(response => {
-				response.code = response.code == 1 ? 200 : 500
+				response.code = (response.Msg.includes('成功') || response.Msg.includes('记录')) ? 200 : 500
 				resolve(response)
 			})
 		})

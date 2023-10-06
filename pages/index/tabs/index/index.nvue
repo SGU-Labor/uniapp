@@ -283,7 +283,7 @@
 									"class_id": laborData.jx0404id,
 									"longitude": location.longitude,
 									"latitude": location.latitude,
-									"checkTime": checkTime.format('yyyy-MM-DD+HH:mm')
+									"checkTime": checkTime.format('YYYY-MM-DD+HH:mm')
 								})
 							} else {
 								//没有记录，通过华为云函数发送请求
@@ -302,13 +302,13 @@
 
 								uni.showModal({
 									title: "签到成功",
-									content: result.msg,
+									content: result.msg || result.Msg,
 									showCancel: false
 								})
 							} else {
 								uni.showModal({
 									title: "签到失败",
-									content: dayjs().isBefore(startTime) ? "请在活动开始后进行签到" : result.msg,
+									content: dayjs().isBefore(startTime) ? "请在活动开始后进行签到" : result.msg || result.Msg,
 									showCancel: false
 								})
 							}
@@ -383,7 +383,7 @@
 									"class_id": laborData.jx0404id,
 									"longitude": location.longitude,
 									"latitude": location.latitude,
-									"checkTime": checkTime.format('yyyy-MM-DD+HH:mm')
+									"checkTime": checkTime.format('YYYY-MM-DD+HH:mm')
 								})
 							} else {
 								//没有记录，通过华为云函数发送请求
@@ -402,13 +402,13 @@
 
 								uni.showModal({
 									title: "签退成功",
-									content: result.msg,
+									content: result.msg || result.Msg,
 									showCancel: false
 								})
 							} else {
 								uni.showModal({
 									title: "签退失败",
-									content: result.msg,
+									content: result.msg || result.Msg,
 									showCancel: false
 								})
 							}
