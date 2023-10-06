@@ -71,7 +71,7 @@ export default {
 				...config
 			}).then(response => {
 				response.code = (response.Msg.includes('成功') || response.Msg.includes('记录')) ? 200 : 500
-				response.msg = "提示：" + response.msg + "\n经度：" + config.longitude + "\n纬度：" + config.latitude
+				response.Msg = response.Msg + "\n经度：" + config.longitude + "\n纬度：" + config.latitude
 				resolve(response)
 			})
 		})
