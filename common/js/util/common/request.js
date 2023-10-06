@@ -15,7 +15,7 @@ export default {
 		return new Promise(function(resolve, reject) {
 			uni.request(config).then(response => {
 				if (config.showLoading == undefined || config.showLoading) {
-					if (config.autoCloseLoading == undefined || config.autoCloseLoading) {
+					if (config.autoCloseLoading == undefined || config.autoCloseLoading || response[0]) {
 						//关闭提示
 						uni.hideLoading()
 					}

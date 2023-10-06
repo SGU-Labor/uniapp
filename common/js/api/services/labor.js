@@ -43,38 +43,6 @@ export default {
 		})
 	},
 
-	//签到、签退接口
-	async check(config) {
-		return new Promise(function(resolve, reject) {
-			Api.hasLaborLocation({
-				"class_id": config.class_id,
-				...config
-			}).then(async (location) => {
-				let checkResult
-				if (location) {
-					//有记录，直接发送签到请求
-					//签到时间(活动开始时间 + 5~15分钟)
-					checkResult = await Api.checkWithLocation({
-						"type": config.type,
-						"class_id": config.class_id,
-						"longitude": location[config.class_id].longitude,
-						"latitude": location[config.class_id].latitude,
-						"checkTime": config.checkTime.format('YYYY-MM-DD+HH:mm'),
-						"showLoading": false
-					})
-				} else {
-					//没有记录，通过华为云函数发送请求
-					checkResult = await Api.checkWithoutLocation({
-						"type": config.type,
-						"class_id": config.class_id,
-						"showLoading": false
-					})
-				}
-				resolve(checkResult)
-			})
-		})
-	},
-
 	//获取地点记录
 	async hasLaborLocation(config) {
 		return new Promise(function(resolve, reject) {
@@ -112,7 +80,7 @@ export default {
 	async checkWithoutLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
-				function: 'sgu-labor-check-labor-test-$latest',
+				function: 'sgu-check-labor-ver104',
 				data: {
 					token: uni.getStorageSync('token'),
 					class_id: config.class_id,
@@ -120,6 +88,38 @@ export default {
 				}
 			}).then(response => {
 				resolve(response)
+			})
+		})
+	},
+	
+	//签到、签退接口
+	async check(config) {
+		return new Promise(function(resolve, reject) {
+			Api.hasLaborLocation({
+				"class_id": config.class_id,
+				...config
+			}).then(async (location) => {
+				let checkResult
+				if (location) {
+					//有记录，直接发送签到请求
+					//签到时间(活动开始时间 + 5~15分钟)
+					checkResult = await Api.checkWithLocation({
+						"type": config.type,
+						"class_id": config.class_id,
+						"longitude": location.longitude,
+						"latitude": location.latitude,
+						"checkTime": config.checkTime.format('YYYY-MM-DD+HH:mm'),
+						"showLoading": false
+					})
+				} else {
+					//没有记录，通过华为云函数发送请求
+					checkResult = await Api.checkWithoutLocation({
+						"type": config.type,
+						"class_id": config.class_id,
+						"showLoading": false
+					})
+				}
+				resolve(checkResult)
 			})
 		})
 	}

@@ -35,43 +35,12 @@
 		created() {
 			this.$em = app.$em
 		},
-		methods: {
-			async interceptor() {
-				//获取token
-				let token = uni.getStorageSync('token')
-
-				//token为空，从未登录过
-				if (!token) {
-					//跳转登录页面
-					this.redirectTo('/pages/login/login')
-					return false
-				}
-				
-				//检查token是否过期
-				await uni.$api.isTokenEffective()
-
-				//验证通过
-				return true
-			},
-			redirectTo(url) {
-				// 增加一个loading消除的过渡效果，让跳转看起来更生动
-				this.loading = false
-				// 配合过渡效果
-				setTimeout(() => {
-					// 在App-nvue使用预加载页面可以避免闪烁
-					app.$reLaunch({
-						url: decodeURIComponent(url)
-					})
-				}, 250)
-			}
-		},
 		async onLoad(options) {
 			//等待
 			await app.$threadSleep(500)
 
-			//处理拦截器
-			if (!await this.interceptor()) {
-				// 验证失败
+			//处理token拦截器
+			if (!await uni.$api.isTokenEffective()) {
 				return
 			}
 
@@ -80,7 +49,16 @@
 			let redirectPath = options.redirect || '/pages/index/index'
 
 			// 跳转页面
-			this.redirectTo(redirectPath)
+			// 增加一个loading消除的过渡效果，让跳转看起来更生动
+			this.loading = false
+
+			// 配合过渡效果
+			setTimeout(() => {
+				// 在App-nvue使用预加载页面可以避免闪烁
+				app.$reLaunch({
+					url: decodeURIComponent(redirectPath)
+				})
+			}, 250)
 		},
 	}
 </script>

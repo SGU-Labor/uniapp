@@ -37,11 +37,24 @@ export default {
 
 	//token有效性校验
 	async isTokenEffective() {
+		//获取token
+		let token = uni.getStorageSync('token')
+
+		//token为空，从未登录过
+		if (!token) {
+			//跳转登录页面
+			await EmuiUtil.reLaunch({
+				url: '/pages/login/login'
+			})
+			//结束函数
+			return false
+		}
+
 		//对token进行解码
 		try {
-			let tokenExpTime = CryptoJS.enc.Utf8.stringify(CryptoJS.enc.Base64.parse(uni.getStorageSync('token').match(/\.(\S*)\./)[1])).match(/exp\":(\S*),/)[1]
+			let tokenExpTime = CryptoJS.enc.Utf8.stringify(CryptoJS.enc.Base64.parse(token.match(/\.(\S*)\./)[1])).match(/exp\":(\S*),/)[1]
 			if (tokenExpTime > new Date().getTime()) {
-				return //过期时间大于当前时间，token未过期
+				return true //过期时间大于当前时间，token未过期
 			}
 		} catch (e) {
 			//解码失败，token过期，继续执行代码
@@ -53,9 +66,9 @@ export default {
 		if (!accountInfo) {
 			//清除数据
 			this.exitLogin()
-			
+
 			//跳转登录页面
-			EmuiUtil.reLaunch({
+			await EmuiUtil.reLaunch({
 				url: '/pages/login/login',
 				async success() {
 					await uni.showModal({
@@ -64,7 +77,7 @@ export default {
 					})
 				}
 			})
-			throw new Error('登录信息已过期，请重新登录');
+			return false
 		} else {
 			//token过期并且记住了密码
 			//重新调用登录方法，无感刷新token
@@ -73,6 +86,7 @@ export default {
 				password: accountInfo[1],
 				showLoading: false
 			})
+			return true
 		}
 	},
 
@@ -96,9 +110,11 @@ export default {
 		}
 
 		//检查token是否过期，未过期继续请求
-		await this.isTokenEffective()
+		if (!await uni.$api.isTokenEffective()) {
+			return
+		}
 
-		//发送请求
+		//验证通过，发送请求
 		return await this.realRequest(config)
 	}
 }
