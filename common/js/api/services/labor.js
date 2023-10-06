@@ -43,6 +43,38 @@ export default {
 		})
 	},
 
+	//签到、签退接口
+	async check(config) {
+		return new Promise(function(resolve, reject) {
+			Api.hasLaborLocation({
+				"class_id": config.class_id,
+				...config
+			}).then(async (location) => {
+				let checkResult
+				if (location) {
+					//有记录，直接发送签到请求
+					//签到时间(活动开始时间 + 5~15分钟)
+					checkResult = await Api.checkWithLocation({
+						"type": config.type,
+						"class_id": config.class_id,
+						"longitude": location[config.class_id].longitude,
+						"latitude": location[config.class_id].latitude,
+						"checkTime": config.checkTime.format('YYYY-MM-DD+HH:mm'),
+						"showLoading": false
+					})
+				} else {
+					//没有记录，通过华为云函数发送请求
+					checkResult = await Api.checkWithoutLocation({
+						"type": config.type,
+						"class_id": config.class_id,
+						"showLoading": false
+					})
+				}
+				resolve(checkResult)
+			})
+		})
+	},
+
 	//获取地点记录
 	async hasLaborLocation(config) {
 		return new Promise(function(resolve, reject) {
@@ -57,8 +89,8 @@ export default {
 		})
 	},
 
-	//通过经纬度签到接口
-	async checkInWithLocation(config) {
+	//通过经纬度签到、签退接口
+	async checkWithLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
 				method: 'POST',
@@ -67,7 +99,7 @@ export default {
 					'&longitude=' + config.longitude +
 					'&latitude=' + config.latitude +
 					'&qdsj=' + config.checkTime +
-					'&type=0',
+					'&type=' + config.type,
 				...config
 			}).then(response => {
 				response.code = (response.Msg.includes('成功') || response.Msg.includes('记录')) ? 200 : 500
@@ -76,51 +108,15 @@ export default {
 		})
 	},
 
-	//通过经纬度签退接口
-	async checkOutWithLocation(config) {
-		return new Promise(function(resolve, reject) {
-			Api.sguRequest({
-				method: 'POST',
-				url: '/student/ldkxsqd?' +
-					'jx0404id=' + config.class_id +
-					'&longitude=' + config.longitude +
-					'&latitude=' + config.latitude +
-					'&qdsj=' + config.checkTime +
-					'&type=1',
-				...config
-			}).then(response => {
-				response.code = (response.Msg.includes('成功') || response.Msg.includes('记录')) ? 200 : 500
-				resolve(response)
-			})
-		})
-	},
-
-	//华为云函数签到接口
-	async checkInWithoutLocation(config) {
+	//华为云函数签到、签退接口
+	async checkWithoutLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
 				function: 'sgu-labor-check-labor-test-$latest',
 				data: {
 					token: uni.getStorageSync('token'),
 					class_id: config.class_id,
-					check_type: 0
-				},
-				...config
-			}).then(response => {
-				resolve(response)
-			})
-		})
-	},
-
-	//华为云函数签退接口
-	async checkOutWithoutLocation(config) {
-		return new Promise(function(resolve, reject) {
-			Api.agcRequest({
-				function: 'sgu-labor-check-labor-test-$latest',
-				data: {
-					token: uni.getStorageSync('token'),
-					class_id: config.class_id,
-					check_type: 1
+					check_type: config.type
 				}
 			}).then(response => {
 				resolve(response)

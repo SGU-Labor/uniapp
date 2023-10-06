@@ -269,28 +269,17 @@
 					success: async function(res) {
 						if (res.confirm) {
 							//检测是否有过地点记录
-							let location = await uni.$api.hasLaborLocation({
+							//签到时间(活动开始时间 + 5~20分钟)
+							let checkTime = startTime.add(Math.floor(Math.random() * 11) + 5, 'minute')
+							let result = await uni.$api.check({
+								"type": 0,
 								"class_id": laborData.jx0404id,
-								"showLoading": false,
-								"showFailed": false
+								"checkTime": checkTime,
+								"autoCloseLoading": false
+							}).finally(async () => {
+								//关闭提示
+								await uni.hideLoading()
 							})
-							let result
-							if (location) {
-								//有记录，直接发送签到请求
-								//签到时间(活动开始时间 + 5~15分钟)
-								let checkTime = startTime.add(Math.floor(Math.random() * 11) + 5, 'minute')
-								result = await uni.$api.checkInWithLocation({
-									"class_id": laborData.jx0404id,
-									"longitude": location.longitude,
-									"latitude": location.latitude,
-									"checkTime": checkTime.format('YYYY-MM-DD+HH:mm')
-								})
-							} else {
-								//没有记录，通过华为云函数发送请求
-								result = await uni.$api.checkInWithoutLocation({
-									"class_id": laborData.jx0404id
-								})
-							}
 							//判断签到结果，本地记录状态，减轻云函数负担
 							if (result.code == 200) {
 								//获取completedLabor
@@ -369,28 +358,17 @@
 					success: async function(res) {
 						if (res.confirm) {
 							//检测是否有过地点记录
-							let location = await uni.$api.hasLaborLocation({
+							//签退时间(活动结束时间 - 5~20分钟)
+							let checkTime = endTime.subtract(Math.floor(Math.random() * 11) + 5, 'minute')
+							let result = await uni.$api.check({
+								"type": 1,
 								"class_id": laborData.jx0404id,
-								"showLoading": false,
-								"showFailed": false
+								"checkTime": checkTime,
+								"autoCloseLoading": false
+							}).finally(async () => {
+								//关闭提示
+								await uni.hideLoading()
 							})
-							let result
-							if (location) {
-								//有记录，直接发送签到请求
-								//签到时间(活动结束时间 - 5~20分钟)
-								let checkTime = endTime.subtract(Math.floor(Math.random() * 11) + 5, 'minute')
-								result = await uni.$api.checkOutWithLocation({
-									"class_id": laborData.jx0404id,
-									"longitude": location.longitude,
-									"latitude": location.latitude,
-									"checkTime": checkTime.format('YYYY-MM-DD+HH:mm')
-								})
-							} else {
-								//没有记录，通过华为云函数发送请求
-								result = await uni.$api.checkOutWithoutLocation({
-									"class_id": laborData.jx0404id
-								})
-							}
 							//判断签退结果，本地记录状态，减轻云函数负担
 							if (result.code == 200) {
 								//获取completedLabor

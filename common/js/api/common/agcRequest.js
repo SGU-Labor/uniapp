@@ -48,8 +48,10 @@ export default {
 				}
 			}).finally(() => {
 				if (config.showLoading == undefined || config.showLoading) {
-					// 关闭提示
-					uni.hideLoading();
+					if (config.autoCloseLoading == undefined || config.autoCloseLoading) {
+						//关闭提示
+						uni.hideLoading()
+					}
 				}
 			})
 		})

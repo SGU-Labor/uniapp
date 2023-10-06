@@ -15,8 +15,10 @@ export default {
 		return new Promise(function(resolve, reject) {
 			uni.request(config).then(response => {
 				if (config.showLoading == undefined || config.showLoading) {
-					// 关闭提示
-					uni.hideLoading();
+					if (config.autoCloseLoading == undefined || config.autoCloseLoading) {
+						//关闭提示
+						uni.hideLoading()
+					}
 				}
 				//请求失败
 				if (response[0]) {
@@ -60,7 +62,8 @@ export default {
 					'Api-O0': 'method=' + config.method + ', timeout=' + config.timeout,
 				},
 				data: config.data,
-				showLoading: config.showLoading
+				showLoading: config.showLoading,
+				autoCloseLoading: config.autoCloseLoading
 			}).then(response => {
 				resolve(response.data)
 			})
