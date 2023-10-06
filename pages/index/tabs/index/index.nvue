@@ -274,11 +274,12 @@
 								"showLoading": false,
 								"showFailed": false
 							})
+							let result
 							if (location) {
 								//有记录，直接发送签到请求
 								//签到时间(活动开始时间 + 5~15分钟)
 								let checkTime = startTime.add(Math.floor(Math.random() * 11) + 5, 'minute')
-								let result = await uni.$api.checkInWithLocation({
+								result = await uni.$api.checkInWithLocation({
 									"class_id": laborData.jx0404id,
 									"longitude": location.longitude,
 									"latitude": location.latitude,
@@ -286,7 +287,7 @@
 								})
 							} else {
 								//没有记录，通过华为云函数发送请求
-								let result = await uni.$api.checkInWithoutLocation({
+								result = await uni.$api.checkInWithoutLocation({
 									"class_id": laborData.jx0404id
 								})
 							}
@@ -373,11 +374,12 @@
 								"showLoading": false,
 								"showFailed": false
 							})
+							let result
 							if (location) {
 								//有记录，直接发送签到请求
 								//签到时间(活动结束时间 - 5~20分钟)
 								let checkTime = endTime.subtract(Math.floor(Math.random() * 11) + 5, 'minute')
-								let result = await uni.$api.checkOutWithLocation({
+								result = await uni.$api.checkOutWithLocation({
 									"class_id": laborData.jx0404id,
 									"longitude": location.longitude,
 									"latitude": location.latitude,
@@ -385,12 +387,12 @@
 								})
 							} else {
 								//没有记录，通过华为云函数发送请求
-								let result = await uni.$api.checkOutWithoutLocation({
+								result = await uni.$api.checkOutWithoutLocation({
 									"class_id": laborData.jx0404id
 								})
 							}
 							//判断签退结果，本地记录状态，减轻云函数负担
-							if (res.code == 200) {
+							if (result.code == 200) {
 								//获取completedLabor
 								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
 								//将该行数据isCheckIn设置为true
@@ -400,13 +402,13 @@
 
 								uni.showModal({
 									title: "签退成功",
-									content: res.msg,
+									content: result.msg,
 									showCancel: false
 								})
 							} else {
 								uni.showModal({
 									title: "签退失败",
-									content: res.msg,
+									content: result.msg,
 									showCancel: false
 								})
 							}
