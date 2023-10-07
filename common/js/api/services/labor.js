@@ -86,7 +86,8 @@ export default {
 					token: uni.getStorageSync('token'),
 					class_id: config.class_id,
 					check_type: config.type
-				}
+				},
+				...config
 			}).then(response => {
 				response['Msg'] = response.msg
 				resolve(response)
