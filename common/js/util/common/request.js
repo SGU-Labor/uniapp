@@ -28,9 +28,8 @@ export default {
 							showCancel: false
 						})
 					}
-				} else {
-					resolve(response[1])
 				}
+				resolve(response[1])
 			})
 		})
 	},
@@ -41,7 +40,7 @@ export default {
 		config.timeout = config.timeout == undefined ? Config.defaultRequestTimeout : config.timeout
 		return new Promise(function(resolve, reject) {
 			Util.request(config).then(response => {
-				resolve(response.data)
+				resolve(response ? response.data : response)
 			})
 		}).catch(error => {
 			reject(error)
@@ -63,13 +62,13 @@ export default {
 				},
 				data: config.data,
 				showLoading: config.showLoading,
+				showFailed: config.showFailed,
 				autoCloseLoading: config.autoCloseLoading
 			}).then(response => {
-				resolve(response.data)
+				resolve(response ? response.data : response)
 			})
 		}).catch(error => {
 			reject(error)
 		})
-	},
-
+	}
 }

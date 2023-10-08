@@ -197,7 +197,7 @@
 				this.qrCodeKey = await uni.$api.getQrloginKey()
 				//弹出登录框
 				this.$refs.qrPopup.open('bottom')
-				//不断监控二维码状态
+				// 不断监控二维码状态
 				while (true) {
 					//没有key的时候说明弹窗已被关掉，直接结束函数
 					if (this.qrCodeKey == "") {
@@ -210,12 +210,11 @@
 						"showLoading": false,
 						"showFailed": false
 					})
-					let status = res.data.status
 					//登录超时
-					if (status == "QRCODE_SCAN_ERR") {
+					if (res.status == "QRCODE_SCAN_ERR") {
 						//刷新二维码
 						this.qrCodeKey = await uni.$api.getQrloginKey()
-					} else if (status == "QRCODE_SCAN_FAIL") {
+					} else if (res.status == "QRCODE_SCAN_FAIL") {
 						//拒绝登录
 						uni.showModal({
 							title: '登录失败',
@@ -224,9 +223,9 @@
 						});
 						//刷新二维码
 						this.qrCodeKey = await uni.$api.getQrloginKey()
-					} else if (status == "QRCODE_SCAN_SUCC") {
+					} else if (res.status == "QRCODE_SCAN_SUCC") {
 						//二维码登录成功
-						let code = res.data.auth_code
+						let code = res.auth_code
 						let result = await uni.$api.qrCodeLogin({
 							"code": code
 						})
@@ -547,7 +546,7 @@
 	}
 
 	.image {
-		margin-top: 30rpx;
+		margin-top: 40rpx;
 		display: block;
 		margin-left: auto;
 		margin-right: auto;

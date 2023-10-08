@@ -43,8 +43,8 @@ export default {
 				},
 				data: '{"webKey":"' + config.key + '"}',
 				...config
-			}).then(response => {
-				resolve(response)
+			}).then((response) => {
+				resolve(response ? response.data : Api.getQrCodeStatus(config))
 			})
 		})
 	},
