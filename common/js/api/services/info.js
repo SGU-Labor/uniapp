@@ -1,4 +1,5 @@
 import Util from '@/common/js/util'
+import Api from '@/common/js/api'
 import EmuiUtil from '@/emui/common/util/index.js'
 import CryptoJS from 'crypto-js'
 
