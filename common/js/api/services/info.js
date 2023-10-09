@@ -11,7 +11,7 @@ export default {
 				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/info/notice',
 				...config
 			}).then(response => {
-				resolve(response)
+				resolve(response ? response : Api.getNotice(config))
 			})
 		})
 	},
@@ -23,7 +23,7 @@ export default {
 				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/info/privacy',
 				...config
 			}).then(response => {
-				resolve(response ? response : Api.getPrivacy(config))
+				resolve(response)
 			})
 		})
 	},
