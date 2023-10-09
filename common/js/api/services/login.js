@@ -1,5 +1,6 @@
 import Api from '@/common/js/api'
 import Util from '@/common/js/util'
+import EmuiUtil from '@/emui/common/util/index.js'
 
 export default {
 	//账号密码登录接口
@@ -43,8 +44,14 @@ export default {
 				},
 				data: '{"webKey":"' + config.key + '"}',
 				...config
-			}).then((response) => {
-				resolve(response ? response.data : Api.getQrCodeStatus(config))
+			}).then(async (response) => {
+				if (response) {
+					resolve(response.data)
+				} else {
+					//睡眠1秒
+					await EmuiUtil.threadSleep(1000)
+					resolve(Api.getQrCodeStatus(config))
+				}
 			})
 		})
 	},

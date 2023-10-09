@@ -1,5 +1,5 @@
 <template>
-	<em-page class="tab-index" :em-styles="pageStyles">
+	<em-page class="tab-index">
 		<!-- 头部 -->
 		<em-header class="header" ref="header" title="韶关学院劳动课" :showFilterButton=true @tabChange="filterLaborList"></em-header>
 

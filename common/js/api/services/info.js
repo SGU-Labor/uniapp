@@ -10,8 +10,8 @@ export default {
 			Util.commonRequest({
 				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/info/notice',
 				...config
-			}).then(response => {
-				resolve(response ? response : Api.getNotice(config))
+			}).then(async (response) => {
+				resolve(response)
 			})
 		})
 	},
@@ -44,6 +44,11 @@ export default {
 	async hasNewNotice(config) {
 		//获取公告
 		let result = await this.getNotice(config)
+
+		//获取失败
+		if (!result) {
+			return
+		}
 
 		//编码新noticeSHA256值
 		let newNoticeSHA256 = CryptoJS.SHA256(JSON.stringify(result)).toString()

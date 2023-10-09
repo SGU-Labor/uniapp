@@ -7,8 +7,9 @@
 		<view class="em-header" :style="[{'padding-top': styles.wrap['padding-top'], 'padding-bottom': styles.wrap['padding-bottom']}]">
 			<view class="em-header-content" :style="[styles.content]">
 				<text class="em-header-title" :style="[styles.title]">{{title}}</text>
-				<view class="em-header-left">
-					<view class="em-header-btn em-header-left-btn" :style="{'background-color': '#292929'}" @click="clickBtn()">
+				<!-- 返回按钮 -->
+				<view class="em-header-left" v-if="showBackButton == true" @click="clickBtn()">
+					<view class="em-header-btn em-header-left-btn" :style="{'background-color': '#F76842'}">
 						<em-icon class="em-header-btn-icon" :style="{'color':'#FFFFFF'}" :unicode="'\uea64'"></em-icon>
 					</view>
 				</view>
@@ -82,6 +83,7 @@
 				default: () => []
 			},
 			showFilterButton: Boolean,
+			showBackButton: Boolean,
 			title: String
 		},
 		data() {
@@ -153,6 +155,9 @@
 		},
 		emit: ["tabChange"],
 		methods: {
+			clickBtn() {
+				app.$navigateBack()
+			},
 			tabClick(name) {
 				// 按钮切换颜色
 				if (name === '全部') {
@@ -262,6 +267,7 @@
 		flex: 1;
 		justify-content: flex-start;
 		align-items: center;
+		border-bottom: 10px solid rgba(0, 0, 0, 0);
 	}
 
 	.em-header-btn {

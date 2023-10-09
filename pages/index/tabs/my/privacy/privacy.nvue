@@ -1,7 +1,7 @@
 <template>
-	<em-page :em-styles="pageStyles">
+	<em-page>
 		<!-- 头部 -->
-		<em-header class="header" ref="header" title="隐私政策"></em-header>
+		<em-header class="header" ref="header" :showBackButton=true title="隐私政策"></em-header>
 
 		<!-- 滑动列表 -->
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
