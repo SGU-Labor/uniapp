@@ -7,6 +7,11 @@
 		<view class="em-header" :style="[{'padding-top': styles.wrap['padding-top'], 'padding-bottom': styles.wrap['padding-bottom']}]">
 			<view class="em-header-content" :style="[styles.content]">
 				<text class="em-header-title" :style="[styles.title]">{{title}}</text>
+				<view class="em-header-left">
+					<view class="em-header-btn em-header-left-btn" :style="{'background-color': '#292929'}" @click="clickBtn()">
+						<em-icon class="em-header-btn-icon" :style="{'color':'#FFFFFF'}" :unicode="'\uea64'"></em-icon>
+					</view>
+				</view>
 			</view>
 		</view>
 
@@ -126,23 +131,12 @@
 				}],
 			}
 		},
-		watch: {
-			emStyles: {
-				handler(val) {
-					Object.keys(this.styles).forEach(key => {
-						var style = this.styles[key]
-						var emStyle = this.emStyles[key]
-						if (emStyle && typeof emStyle === 'object') {
-							this.styles[key] = Object.assign(style, emStyle)
-						}
-					})
-
-				},
-				immediate: true,
-				deep: true
-			}
-		},
 		computed: {
+			headerStyles() {
+				this.$data.styles.wrap['background-color'] = app.$getThemeStyle(['bg-color-1'])['background-color'];
+				this.$data.styles.wrap['box-shadow'] = app.$getThemeStyle(['shadow-1'])['box-shadow'];
+				this.$data.styles.title = app.$getThemeStyle(['color-1']);
+			},
 			//监听主题变化，改写data值
 			changeStyles() {
 				//筛选按钮被选中外框颜色
@@ -258,6 +252,41 @@
 		text-align: center;
 		font-size: 15px;
 		font-weight: 700;
+	}
+
+	.em-header-left {
+		position: absolute;
+		left: 0;
+		z-index: 10;
+		flex-direction: row;
+		flex: 1;
+		justify-content: flex-start;
+		align-items: center;
+	}
+
+	.em-header-btn {
+		position: relative;
+		justify-content: center;
+		align-items: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 9px;
+		/* 当前元素为overflow: hidden;时在iOS上，外层或同级元素如果是overflow: scroll;切换页面再回到页面，未显示的滚动区域的内容或暂时被高层的内容遮挡会出现被隐藏的情况 */
+		/* overflow: hidden; */
+	}
+
+	.em-header-left-btn {
+		margin-right: 16px;
+		/* background-color: #F76842; */
+		transition-property: background-color;
+		transition-duration: 0.25s;
+	}
+
+	.em-header-btn-icon {
+		display: flex;
+		align-items: center;
+		font-size: 17px;
+		// color: #FFFFFF;
 	}
 
 	.tab-index-head {

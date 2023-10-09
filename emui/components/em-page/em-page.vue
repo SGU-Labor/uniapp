@@ -7,6 +7,17 @@
 </template>
 
 <script>
+	let app = {}
+	// #ifdef MP-WEIXIN
+	app = getApp({
+		allowDefault: true
+	}).$vm
+	// #endif
+	// #ifndef MP-WEIXIN
+	app = getApp({
+		allowDefault: true
+	})
+	// #endif
 	export default {
 		name: 'em-page', // em全称，explain-mall，表示explain商城UI组件库
 		props: {
@@ -26,19 +37,9 @@
 				}
 			}
 		},
-		watch: {
-			emStyles: {
-				handler(val) {
-					Object.keys(this.styles).forEach(key => {
-						var style = this.styles[key]
-						var emStyle = this.emStyles[key]
-						if (emStyle && typeof emStyle === 'object') {
-							this.styles[key] = Object.assign(style, emStyle)
-						}
-					})
-				},
-				immediate: true,
-				deep: true
+		computed: {
+			pageStyles() {
+				this.$data.styles.wrap = app.$getThemeStyle(['bg-color--1'])
 			}
 		}
 	}

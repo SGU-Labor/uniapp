@@ -1,12 +1,12 @@
 <template>
 	<em-page class="index">
-		<em-tab class="tab" ref="tab" :em-styles="tabStyles" :list="tabs" :current="currentTabIndex" @change="changeTab">
+		<em-tab class="tab" ref="tab" :list="tabs" :current="currentTabIndex" @change="changeTab">
 			<template v-slot="{tab}">
 				<index v-if="tab.name === 'index'" :ref="tab.name" @loaded="loadedTab($event, tab)"></index>
 				<my v-else-if="tab.name === 'my'" :ref="tab.name" @loaded="loadedTab($event, tab)"></my>
 			</template>
 		</em-tab>
-		<em-tab-bar class="tab-bar" :em-styles="tabBarStyles" :list="tabs" :current="currentTabIndex" @click="clickTabBar" :enable-group="false" :each-group-quantity="4"></em-tab-bar>
+		<em-tab-bar class="tab-bar" :list="tabs" :current="currentTabIndex" @click="clickTabBar" :enable-group="false" :each-group-quantity="4"></em-tab-bar>
 	</em-page>
 </template>
 
@@ -54,6 +54,7 @@
 			}
 		},
 		watch: {
+			...mapState(['currentTabName']),
 			currentTabName(newVal, oldVal) {
 				let pages = getCurrentPages()
 				let currentPage = pages[pages.length - 1]
@@ -65,23 +66,6 @@
 					this.currentTabIndex = this.tabs.indexOf(tab)
 					this.isPageOnShow = false
 					this.isPageOnHide = false
-				}
-			}
-		},
-		computed: {
-			...mapState(['currentTabName']),
-			// 组件props给计算属性或属性内使用方法，微信小程序报警告 [Component] property received type-uncompatible value: expected <Object> but got non-object value. Used null instead.解决办法，要么切换调试基础库，要么忽略，这个不影响
-			tabStyles() {
-				return {
-					wrap: app.$getThemeStyle(['bg-color--1'])
-				}
-			},
-			tabBarStyles() {
-				return {
-					wrap: app.$getThemeStyle(['bg-color-1', 'shadow-1']),
-					itemIcon: app.$getThemeStyle(['color-1']),
-					itemTextActive: app.$getThemeStyle(['color-2']),
-					itemOvalActive: app.$getThemeStyle(['bg-color-2']),
 				}
 			}
 		},

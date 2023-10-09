@@ -1,7 +1,7 @@
 <template>
 	<em-page class="tab-index" :em-styles="pageStyles">
 		<!-- 头部 -->
-		<em-header class="header" ref="header" title="韶关学院劳动课" :showFilterButton=true :em-styles="headerStyles" @tabChange="filterLaborList"></em-header>
+		<em-header class="header" ref="header" title="韶关学院劳动课" :showFilterButton=true @tabChange="filterLaborList"></em-header>
 
 		<!-- 滑动列表 -->
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
@@ -118,17 +118,6 @@
 		},
 
 		computed: {
-			pageStyles() {
-				return {
-					wrap: app.$getThemeStyle(['bg-color--1'])
-				}
-			},
-			headerStyles() {
-				return {
-					wrap: app.$getThemeStyle(['bg-color-1', 'shadow-1']),
-					title: app.$getThemeStyle(['color-1'])
-				}
-			},
 			//监听主题变化，改写data值
 			changeStyles() {
 				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background
