@@ -156,6 +156,12 @@
 		emit: ["tabChange"],
 		methods: {
 			clickBtn() {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
 				app.$navigateBack()
 			},
 			tabClick(name) {
@@ -267,7 +273,6 @@
 		flex: 1;
 		justify-content: flex-start;
 		align-items: center;
-		border-bottom: 10px solid rgba(0, 0, 0, 0);
 	}
 
 	.em-header-btn {
@@ -279,11 +284,10 @@
 		border-radius: 9px;
 		/* 当前元素为overflow: hidden;时在iOS上，外层或同级元素如果是overflow: scroll;切换页面再回到页面，未显示的滚动区域的内容或暂时被高层的内容遮挡会出现被隐藏的情况 */
 		/* overflow: hidden; */
+		box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
 	}
 
 	.em-header-left-btn {
-		margin-right: 16px;
-		/* background-color: #F76842; */
 		transition-property: background-color;
 		transition-duration: 0.25s;
 	}
