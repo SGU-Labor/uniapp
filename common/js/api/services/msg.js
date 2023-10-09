@@ -8,7 +8,7 @@ export default {
 	getNotice(config) {
 		return new Promise(function(resolve, reject) {
 			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/info/notice',
+				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/notice',
 				...config
 			}).then(async (response) => {
 				resolve(response)
@@ -20,7 +20,7 @@ export default {
 	getPrivacy(config) {
 		return new Promise(function(resolve, reject) {
 			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/info/privacy',
+				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/privacy',
 				...config
 			}).then(response => {
 				resolve(response)
@@ -32,7 +32,7 @@ export default {
 	getAbout(config) {
 		return new Promise(function(resolve, reject) {
 			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/info/about',
+				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/about',
 				...config
 			}).then(response => {
 				resolve(response)
