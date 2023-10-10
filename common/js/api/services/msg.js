@@ -10,7 +10,7 @@ export default {
 			Util.commonRequest({
 				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/notice',
 				...config
-			}).then(async (response) => {
+			}).then(response => {
 				resolve(response)
 			})
 		})
@@ -33,6 +33,18 @@ export default {
 		return new Promise(function(resolve, reject) {
 			Util.commonRequest({
 				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/about',
+				...config
+			}).then(response => {
+				resolve(response)
+			})
+		})
+	},
+	
+	//获取审核状态
+	getAudit(config) {
+		return new Promise(function(resolve, reject) {
+			Util.commonRequest({
+				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/audit',
 				...config
 			}).then(response => {
 				resolve(response)

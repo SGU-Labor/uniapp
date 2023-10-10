@@ -6,7 +6,8 @@ Vue.use(Vuex)
 const store = new Vuex.Store({
 	state: {
 		systemInfo: uni.getSystemInfoSync(),
-		currentTabName: ''
+		currentTabName: '',
+		isAudit: true
 	},
 	actions: {
 		updateSystemInfo({

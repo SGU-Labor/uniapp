@@ -1,4 +1,5 @@
 <script>
+	import store from '@/store'
 	export default {
 		onLaunch: async function(options) {
 			console.log('App Launch')
@@ -7,6 +8,7 @@
 				appOptions: options
 			})
 			// #endif
+			await this.upAudit()
 			await this.showNewNotice()
 		},
 		onShow: function() {
@@ -54,6 +56,16 @@
 				this.$once('hook:beforeDestroy', () => {
 					clearInterval(timer);
 				})
+			},
+			//更新审核状态
+			async upAudit() {
+				let res = await uni.$api.getAudit({
+					showLoading: false,
+					showFailed: false
+				})
+				if (res) {
+					store.state.isAudit = res.isAudit != "false"
+				}
 			}
 		}
 	}
