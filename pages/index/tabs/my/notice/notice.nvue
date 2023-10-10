@@ -16,7 +16,7 @@
 							</view>
 							<view class="flex-col list_2 space-y-68">
 								<view class="flex-col list-item_2" v-for="(item, index) in adminNotice" :key="index">
-									<text class="self-start font_2 text_2" :style="{'color': styles.color}">{{item.title}}</text>
+									<text class="self-start font_2" :style="{'color': styles.color}">{{item.title}}</text>
 									<text class="font_3 text_3" :style="{'color': styles.color}">
 										{{item.content}}
 									</text>
@@ -32,7 +32,7 @@
 							</view>
 							<view class="flex-col list_2 space-y-68">
 								<view class="flex-col list-item_2" v-for="(item, index) in updateNotice" :key="index">
-									<text class="self-start font_2 text_2" :style="{'color': styles.color}">{{item.title}}</text>
+									<text class="self-start font_2" :style="{'color': styles.color}">{{item.title}}</text>
 									<text class="font_3 text_3" :style="{'color': styles.color}">
 										{{item.content}}
 									</text>
@@ -211,10 +211,6 @@
 							letter-spacing: 1.5rpx;
 							font-weight: bold;
 							color: #000000cc;
-						}
-
-						.text_2 {
-							text-transform: uppercase;
 						}
 
 						.font_3 {
