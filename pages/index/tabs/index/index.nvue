@@ -148,7 +148,7 @@
 			async show() {
 				console.log('tabs index on show')
 			},
-			hide() {
+			async hide() {
 				console.log('tabs index on hide')
 			},
 			async onRefresh() {
@@ -414,7 +414,7 @@
 					}.bind(this)
 				})
 			},
-			upCompletedLabor() {
+			async upCompletedLabor() {
 				//新建一个空白的对象用于储存新的completedLabor
 				const newCompletedLabor = {}
 
@@ -453,11 +453,11 @@
 				let res = await uni.$api.getLaborList()
 				this.allLaborList = res.data
 				//筛选劳动课
-				this.filterLaborList(this.type)
+				await this.filterLaborList(this.type)
 				//更新已完成签到、签退的劳动课
-				this.upCompletedLabor()
+				await this.upCompletedLabor()
 			},
-			filterLaborList(type) {
+			async filterLaborList(type) {
 				this.type = type
 				this.laborList = this.allLaborList.filter((item) => {
 					if (this.type === -1) {
