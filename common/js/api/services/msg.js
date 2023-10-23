@@ -39,18 +39,6 @@ export default {
 			})
 		})
 	},
-	
-	//获取审核状态
-	getAudit(config) {
-		return new Promise(function(resolve, reject) {
-			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/audit',
-				...config
-			}).then(response => {
-				resolve(response)
-			})
-		})
-	},
 
 	//是否有新的通知说明
 	async hasNewNotice(config) {

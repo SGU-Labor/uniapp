@@ -6,6 +6,7 @@ import ThemeConfig from './theme/config'
 import Store from './store'
 import Util from './common/js/util'
 import Api from './common/js/api'
+import Config from './common/js/config'
 
 Vue.config.productionTip = false
 
@@ -15,10 +16,16 @@ Vue.use(Theme, ThemeConfig) // 安装并使用主题配置
 Vue.prototype.$store = Store
 // 监听窗体变化
 uni.onWindowResize(res => {
-  Store.dispatch('updateSystemInfo')
+	Store.dispatch('updateSystemInfo')
 })
 uni.$api = Api
 Vue.prototype.$switchTab = Util.switchTab
+
+//更新设置配置
+Config.getSettingConfig({
+	showLoading: false,
+	showFailed: false
+})
 
 //添加分享功能
 Vue.mixin(Util.share)
@@ -26,6 +33,6 @@ Vue.mixin(Util.share)
 App.mpType = 'app'
 
 const app = new Vue({
-  ...App
+	...App
 })
 app.$mount()

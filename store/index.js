@@ -7,7 +7,17 @@ const store = new Vuex.Store({
 	state: {
 		systemInfo: uni.getSystemInfoSync(),
 		currentTabName: '',
-		isAudit: true
+		//默认开启的配置
+		settingConfig: {
+			"info": {
+				"showStudentID": true,
+				"showInGrade": true,
+				"showAcademy": true,
+				"showClassName": true
+			},
+			"enableCheckIn": true,
+			"enableCheckOut": true
+		}
 	},
 	actions: {
 		updateSystemInfo({
@@ -40,9 +50,7 @@ const store = new Vuex.Store({
 		}
 	},
 	mutations: {},
-	getters: {
-
-	}
+	getters: {}
 })
 
 export default store

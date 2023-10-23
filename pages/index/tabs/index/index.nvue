@@ -6,7 +6,7 @@
 		<!-- 滑动列表 -->
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<!-- 广告位 -->
-			<view v-show="showAd" class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor,'padding': '0 0 0 0','overflow': 'hidden'}">
+			<view v-if="enableAd" v-show="showAd" class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor,'padding': '0 0 0 0','overflow': 'hidden'}">
 				<!--  #ifdef  MP-WEIXIN -->
 				<ad unit-id="adunit-56e7cf2fae702b95" ad-intervals=30 @load="adLoad()" @close="adClose()" @error="adClose()"></ad>
 				<!--  #endif -->
@@ -112,7 +112,10 @@
 				allLaborList: [],
 				isOnRefresh: false,
 				studentID: '',
+				enableAd: this.$store.state.settingConfig.enableAd,
 				showAd: false,
+				enableCheckIn: this.$store.state.settingConfig.enableCheckIn,
+				enableCheckOut: this.$store.state.settingConfig.enableCheckOut,
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',
 					textFrameBackgroundColor: 'rgba(0,0,0,0)',
@@ -233,6 +236,16 @@
 					type: 'medium'
 				})
 				// #endif
+				
+				//是否开启签到功能
+				if(!this.enableCheckIn){
+					uni.showModal({
+						title: "提示",
+						content: "签到功能被禁用",
+						showCancel: false
+					})
+					return
+				}
 
 				//获取劳动课信息
 				let laborData = this.allLaborList[this.allLaborList.length - rownums]
@@ -310,6 +323,16 @@
 					type: 'medium'
 				})
 				// #endif
+				
+				//是否开启签退功能
+				if(!this.enableCheckOut){
+					uni.showModal({
+						title: "提示",
+						content: "签退功能被禁用",
+						showCancel: false
+					})
+					return
+				}
 
 				//获取劳动课信息
 				let laborData = this.allLaborList[this.allLaborList.length - rownums]

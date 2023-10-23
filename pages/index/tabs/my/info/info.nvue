@@ -7,13 +7,13 @@
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]">
 			<view class="flex-col flex-auto group_2">
 				<!-- 姓名 -->
-				<view class="flex-col group_4 space-y-18" v-if="userInfo.name != '' && !isAudit">
+				<view class="flex-col group_4 space-y-18" v-if="userInfo.name != '' && infoConfig.showName">
 					<text class="self-start font_2">姓名</text>
 					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.name}}</text></view>
 				</view>
 
 				<!-- 性别 -->
-				<view class="flex-col space-y-36 space-y-18" v-if="userInfo.gender != '' && !isAudit">
+				<view class="flex-col space-y-36 space-y-18" v-if="userInfo.gender != '' && infoConfig.showGender">
 					<text class="self-start font_2">性别</text>
 					<view class="flex-row group_3 space-x-46">
 						<view class="flex-row space-x-10">
@@ -28,49 +28,49 @@
 				</view>
 
 				<!-- 生日 -->
-				<view class="flex-col group_4 space-y-18" v-if="userInfo.dateBirth != '' && !isAudit">
+				<view class="flex-col group_4 space-y-18" v-if="userInfo.dateBirth != '' && infoConfig.showDateBirth">
 					<text class="self-start font_2">生日</text>
 					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.dateBirth}}</text></view>
 				</view>
 
 				<!-- 学号 -->
-				<view class="flex-col group_4 space-y-18" v-if="userInfo.studentID != ''">
+				<view class="flex-col group_4 space-y-18" v-if="userInfo.studentID != '' && infoConfig.showStudentID">
 					<text class="self-start font_2">学号</text>
 					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.studentID}}</text></view>
 				</view>
 
 				<!-- 手机号 -->
-				<view class="flex-col group_4 space-y-18" v-if="userInfo.dh != '' && !isAudit">
+				<view class="flex-col group_4 space-y-18" v-if="userInfo.dh != '' && infoConfig.showDh">
 					<text class="self-start font_2">手机号</text>
 					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.dh}}</text></view>
 				</view>
 
 				<!-- 身份证 -->
-				<view class="flex-col group_4 space-y-18" v-if="userInfo.idno != '' && !isAudit">
+				<view class="flex-col group_4 space-y-18" v-if="userInfo.idno != '' && infoConfig.showIdno">
 					<text class="self-start font_2">身份证</text>
 					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.idno}}</text></view>
 				</view>
 
 				<!-- 所在年级 -->
-				<view class="flex-col group_4 space-y-18" v-if="userInfo.inGrade != ''">
+				<view class="flex-col group_4 space-y-18" v-if="userInfo.inGrade != '' && infoConfig.showInGrade">
 					<text class="self-start font_2">所在年级</text>
 					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.inGrade}}</text></view>
 				</view>
 
 				<!-- 学院 -->
-				<view class="flex-col group_4 space-y-18" v-if="userInfo.academy != ''">
+				<view class="flex-col group_4 space-y-18" v-if="userInfo.academy != '' && infoConfig.showAcademy">
 					<text class="self-start font_2">学院</text>
 					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.academy}}</text></view>
 				</view>
 
 				<!-- 班级 -->
-				<view class="flex-col group_4 space-y-18" v-if="userInfo.className != ''">
+				<view class="flex-col group_4 space-y-18" v-if="userInfo.className != '' && infoConfig.showClassName">
 					<text class="self-start font_2">班级</text>
 					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.className}}</text></view>
 				</view>
 
 				<!-- 学历 -->
-				<view class="flex-col group_4 space-y-18" v-if="userInfo.trainingLevel != '' && !isAudit">
+				<view class="flex-col group_4 space-y-18" v-if="userInfo.trainingLevel != '' && infoConfig.showTrainingLevel">
 					<text class="self-start font_2">学历</text>
 					<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text class="font_3 text_2">{{userInfo.trainingLevel}}</text></view>
 				</view>
@@ -100,7 +100,7 @@
 					textFrameBackgroundColor: 'rgba(0,0,0,0)',
 					textColor: 'rgba(0,0,0,0)',
 				},
-				isAudit: this.$store.state.isAudit
+				infoConfig: this.$store.state.settingConfig.info
 			}
 		},
 		computed: {
