@@ -66,13 +66,24 @@ export default {
 					'jx0404id=' + config.class_id +
 					'&longitude=' + config.longitude +
 					'&latitude=' + config.latitude +
-					'&qdsj=' + config.checkTime +
+					'&qdsj=' + config.checkTime.format('YYYY-MM-DD+HH:mm') +
 					'&type=' + config.type,
 				...config
-			}).then(response => {
-				response.code = (response.Msg.includes('成功') || response.Msg.includes('记录')) ? 200 : 500
-				response.Msg = response.Msg + "\n经度：" + config.longitude + "\n纬度：" + config.latitude
-				resolve(response)
+			}).then(async (response) => {
+				//更改了劳动课地点
+				if (response.Msg == "未到上课地点，打卡失败！") {
+					//重新使用云函数获取地点
+					let checkResult = await Api.checkWithLocation({
+						"showLoading": false,
+						...config
+					})
+					resolve(checkResult)
+				} else {
+					//统一响应体
+					response.code = (response.Msg.includes('成功') || response.Msg.includes('记录')) ? 200 : 500
+					response.Msg = response.Msg + "\n经度：" + config.longitude + "\n纬度：" + config.latitude
+					resolve(response)
+				}
 			})
 		})
 	},
@@ -107,19 +118,14 @@ export default {
 					//有记录，直接发送签到请求
 					//签到时间(活动开始时间 + 5~15分钟)
 					checkResult = await Api.checkWithLocation({
-						"type": config.type,
-						"class_id": config.class_id,
-						"longitude": location.longitude,
-						"latitude": location.latitude,
-						"checkTime": config.checkTime.format('YYYY-MM-DD+HH:mm'),
-						"showLoading": false
+						"showLoading": false,
+						...config
 					})
 				} else {
 					//没有记录，通过华为云函数发送请求
 					checkResult = await Api.checkWithoutLocation({
-						"type": config.type,
-						"class_id": config.class_id,
-						"showLoading": false
+						"showLoading": false,
+						...config
 					})
 				}
 				resolve(checkResult)

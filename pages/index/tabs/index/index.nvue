@@ -5,6 +5,13 @@
 
 		<!-- 滑动列表 -->
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
+			<!-- 广告位 -->
+			<view v-show="showAd" class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor,'padding': '0 0 0 0','overflow': 'hidden'}">
+				<!--  #ifdef  MP-WEIXIN -->
+				<ad unit-id="adunit-56e7cf2fae702b95" ad-intervals=30 @load="adLoad()" @close="adClose()" @error="adClose()"></ad>
+				<!--  #endif -->
+			</view>
+
 			<!-- 缺省页 -->
 			<view v-if="laborList.length == 0" class="flex-col group">
 				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
@@ -105,6 +112,7 @@
 				allLaborList: [],
 				isOnRefresh: false,
 				studentID: '',
+				showAd: false,
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',
 					textFrameBackgroundColor: 'rgba(0,0,0,0)',
@@ -116,7 +124,6 @@
 				}
 			}
 		},
-
 		computed: {
 			//监听主题变化，改写data值
 			changeStyles() {
@@ -436,6 +443,12 @@
 						return item.iskx == this.type
 					}
 				})
+			},
+			async adLoad() {
+				this.showAd = true
+			},
+			async adClose() {
+				this.showAd = false
 			}
 		}
 	}
