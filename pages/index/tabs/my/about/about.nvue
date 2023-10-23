@@ -10,7 +10,7 @@
 					<image class="self-center image" src="/static/images/logo/logo.png" />
 					<view class="flex-col items-center group space-y-50">
 						<text class="text" :style="{'color': styles.textColor}">韶院劳动课助手</text>
-						<text class="font_1 text_2" :style="{'color': styles.textColor}">Version 1.1.0</text>
+						<text class="font_1 text_2" :style="{'color': styles.textColor}">Version 1.1.1</text>
 					</view>
 					<view class="self-center group_2">
 						<text class="font_2 text_3" :style="{'color': styles.textColor}">
