@@ -50,7 +50,6 @@ node_modules/
 ### HBuilder X ###
 /.hbuilderx
 /unpackage
-/uni_modules
 
 ### 部署文件 ###
 /deploy/
