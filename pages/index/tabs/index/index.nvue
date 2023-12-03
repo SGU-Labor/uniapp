@@ -485,20 +485,11 @@
 			async getLaborList() {
 				//获取劳动课列表
 				let res = await uni.$api.getLaborList()
-				//请求失败
-				if (!res.data) {
-					uni.showModal({
-						content: "获取劳动课列表失败，稍后重试",
-						showCancel: false
-					})
-				} else {
-					//保存所有劳动课
-					this.allLaborList = res.data
-					//筛选劳动课
-					await this.filterLaborList(this.type)
-					//更新已完成签到、签退的劳动课
-					await this.upCompletedLabor()
-				}
+				this.allLaborList = res.data
+				//筛选劳动课
+				await this.filterLaborList(this.type)
+				//更新已完成签到、签退的劳动课
+				await this.upCompletedLabor()
 			},
 			async filterLaborList(type) {
 				this.type = type

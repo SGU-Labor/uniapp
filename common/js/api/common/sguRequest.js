@@ -6,12 +6,9 @@ export default {
 	//环境判断，发送真实请求
 	async realRequest(config) {
 		//添加token
-		if (config.header) {
-			config.header.token = uni.getStorageSync('token')
-		} else {
-			config.header = {
-				"token": uni.getStorageSync('token')
-			}
+		config.header = {
+			...config.header,
+			"token": uni.getStorageSync('token')
 		}
 
 		//H5支持http请求，直接发送即可
@@ -96,7 +93,6 @@ export default {
 		//H5端为解决跨域使用代理，无需加上域名
 		// #ifdef H5
 		config.url = "/bzb_njwhd" + config.url
-		return Util.commonRequest(config)
 		// #endif
 
 		//除了H5端无需加上域名，其他端都需要

@@ -15,7 +15,8 @@ export default {
 		return new Promise(function(resolve, reject) {
 			uni.request(config).then(response => {
 				if (config.showLoading == undefined || config.showLoading) {
-					if (config.autoCloseLoading == undefined || config.autoCloseLoading || response[0]) {
+					if (config.autoCloseLoading == undefined || config.autoCloseLoading || response[
+							0]) {
 						//关闭提示
 						uni.hideLoading()
 					}
@@ -57,7 +58,8 @@ export default {
 				method: 'POST',
 				header: {
 					'Api-U': config.url,
-					'Api-H0': config.header ? Object.entries(config.header).map(([key, value]) => `${key}=${value}`).toString() : '',
+					'Api-H0': config.header ? Object.entries(config.header).map(([key, value]) =>
+						`${key}=${value}`).toString() : '',
 					'Api-O0': 'method=' + config.method + ', timeout=' + config.timeout,
 				},
 				data: config.data,
@@ -65,7 +67,17 @@ export default {
 				showFailed: config.showFailed,
 				autoCloseLoading: config.autoCloseLoading
 			}).then(response => {
-				resolve(response ? response.data : response)
+				//判断apifox网络代理所发出的请求是否成功
+				if (/statusCode=([^"]*),/.exec(response.header["api-o0"])[1] == 200) {
+					resolve(response ? response.data : response)
+				} else {
+					if (config.showFailed == undefined || config.showFailed) {
+						uni.showModal({
+							content: "请求失败，请检查网络，稍后重试",
+							showCancel: false
+						})
+					}
+				}
 			})
 		}).catch(error => {
 			reject(error)
