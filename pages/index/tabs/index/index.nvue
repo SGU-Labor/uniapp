@@ -44,7 +44,8 @@
 					<!-- 一个消息框 -->
 					<view class="flex-col items-start flex-auto">
 						<!-- 课程标题 -->
-						<text selectable class="text_4" :style="{'color': styles.laborTextColor}">{{data.ktzt}}</text>
+						<text selectable class="text_4"
+							:style="{'color': styles.laborTextColor}">{{data.ktzt}}</text>
 						<!-- 授课老师、人数、学分- -->
 						<view class="flex-row justify-evenly view">
 							<view class="flex-col justify-start text-wrapper"><text selectable
@@ -63,10 +64,8 @@
 							</text>
 						</view>
 						<!-- 时间 -->
-						<text selectable class="font_2 text_13">报名时间: {{data.ldkxkkssj}} ~
-							{{data.ldkxkjssj.slice(5,)}}</text>
-						<text selectable class="font_2 text_13">起止时间: {{data.ldksksj}} ~
-							{{data.ldkxksj.slice(5,)}}</text>
+						<text selectable class="font_2 text_13">报名时间: {{data.ldkxkkssj}} ~ {{data.ldkxkjssj.slice(5,)}}</text>
+						<text selectable class="font_2 text_13">起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(5,)}}</text>
 						<!-- 按钮 -->
 						<view class="flex-row items-center view_1">
 							<!-- 是否已经报名 -->
