@@ -34,7 +34,7 @@
 							{{about.counselor.content}}
 						</text>
 					</view>
-					<text class="self-center text_5">联系邮箱：rabig@foxmail.com</text>
+					<text selectable=true user-select=true class="self-center text_5">联系邮箱：rabig@foxmail.com</text>
 				</view>
 			</view>
 		</em-scroller>
