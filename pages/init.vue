@@ -3,8 +3,11 @@
 	<view class="loading" :style="[$em.$getThemeStyle(['bg-color-1'])]" @touchmove.stop.prevent>
 		<view class="loading-box" :class="{'loaded': !loading}">
 			<view class="square-gradient">
-				<view class="gradient" :style="[$em.$getThemeStyle(['bg-color-3'])]" v-for="(item, index) in 9" :key="index"></view>
+				<view class="gradient" :style="[$em.$getThemeStyle(['bg-color-3'])]" v-for="(item, index) in 9"
+					:key="index"></view>
 			</view>
+			<text class="tip-text"
+				:style="{'color': $em.$getThemeStyle(['bg-color-3'])['background-color']}">请勿在午夜使用小程序</text>
 		</view>
 	</view>
 </template>
@@ -59,7 +62,7 @@
 					url: decodeURIComponent(redirectPath)
 				})
 			}, 250)
-		},
+		}
 	}
 </script>
 
@@ -90,9 +93,7 @@
 	.loaded {
 		opacity: 0;
 	}
-</style>
 
-<style>
 	.square-gradient {
 		display: flex;
 		flex-wrap: wrap;
@@ -106,6 +107,11 @@
 		width: 20px;
 		height: 20px;
 		border-radius: 5px;
+	}
+
+	.tip-text {
+		margin-top: 40rpx;
+		font-size: 30rpx;
 	}
 
 	.gradient {
