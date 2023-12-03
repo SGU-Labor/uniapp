@@ -17,7 +17,7 @@
 							</text>
 						</view>
 					</view>
-					<text selectable class="self-center text">联系邮箱：rabig@foxmail.com</text>
+					<text selectable user-select class="self-center text">联系邮箱：rabig@foxmail.com</text>
 				</view>
 			</view>
 		</em-scroller>
