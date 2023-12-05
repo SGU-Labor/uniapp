@@ -3,11 +3,9 @@
 	<view class="loading" :style="[$em.$getThemeStyle(['bg-color-1'])]" @touchmove.stop.prevent>
 		<view class="loading-box" :class="{'loaded': !loading}">
 			<view class="square-gradient">
-				<view class="gradient" :style="[$em.$getThemeStyle(['bg-color-3'])]" v-for="(item, index) in 9"
-					:key="index"></view>
+				<view class="gradient" :style="[$em.$getThemeStyle(['bg-color-3'])]" v-for="(item, index) in 9" :key="index"></view>
 			</view>
-			<text class="tip-text"
-				:style="{'color': $em.$getThemeStyle(['bg-color-3'])['background-color']}">请勿在午夜使用小程序</text>
+			<text class="tip-text" :style="{'color': $em.$getThemeStyle(['bg-color-3'])['background-color']}">{{countDownInfo}}</text>
 		</view>
 	</view>
 </template>
@@ -32,15 +30,19 @@
 	export default {
 		data() {
 			return {
-				loading: true
+				loading: true,
+				countDownInfo: ""
 			}
 		},
 		created() {
 			this.$em = app.$em
 		},
 		async onLoad(options) {
-			//等待
-			await app.$threadSleep(500)
+			//午夜时间提示等待
+			for (let i = 3; i > 0; i--) {
+				this.countDownInfo = "请勿在午夜使用小程序\n" + i + "秒后进入~"
+				await app.$threadSleep(1000)
+			}
 
 			//处理token拦截器
 			if (!await uni.$api.isTokenEffective()) {
@@ -112,6 +114,7 @@
 	.tip-text {
 		margin-top: 40rpx;
 		font-size: 30rpx;
+		text-align: center;
 	}
 
 	.gradient {

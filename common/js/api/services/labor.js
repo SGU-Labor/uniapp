@@ -132,5 +132,33 @@ export default {
 				resolve(checkResult)
 			})
 		})
+	},
+
+	//获取学分学时接口
+	getLaborInfo(config) {
+		return new Promise(function(resolve, reject) {
+			Api.sguRequest({
+				url: '/student/ldkxk_hdlist',
+				method: 'POST',
+				dataType: 'json',
+				...config
+			}).then(response => {
+				resolve(response)
+			})
+		})
+	},
+
+	//取消详细学分学时接口
+	getLaborInfos(config) {
+		return new Promise(function(resolve, reject) {
+			Api.sguRequest({
+				url: '/student/yxxs_mxlist?xs0101id=20125015007&type=1&xnxq=' + config.time,
+				method: 'POST',
+				dataType: 'json',
+				...config
+			}).then(response => {
+				resolve(response)
+			})
+		})
 	}
 }
