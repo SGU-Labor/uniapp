@@ -148,11 +148,11 @@ export default {
 		})
 	},
 
-	//取消详细学分学时接口
+	//获取详细学分学时接口
 	getLaborInfos(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
-				url: '/student/yxxs_mxlist?xs0101id=20125015007&type=1&xnxq=' + config.time,
+				url: '/student/yxxs_mxlist?xs0101id=20125015007&type=0&xnxq=' + config.time,
 				method: 'POST',
 				dataType: 'json',
 				...config

@@ -39,7 +39,7 @@
 		},
 		async onLoad(options) {
 			//午夜时间提示等待
-			for (let i = 3; i > 0; i--) {
+			for (let i = 1; i > 0; i--) {
 				this.countDownInfo = "请勿在午夜使用小程序\n" + i + "秒后进入~"
 				await app.$threadSleep(1000)
 			}

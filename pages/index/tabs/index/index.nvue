@@ -39,7 +39,7 @@
 							<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.skjs}}</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
-							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">有</text></view>
+							<view v-if="data.iskx == 1" class="flex-col justify-start text-wrapper-2"><text selectable user-select class="font_7 text_5">{{data.hasOwnProperty('hasScore') ? (data.hasScore ? "有" : "无") : "待"}}</text></view>
 						</view>
 						<!-- 地点 -->
 						<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}">
@@ -134,8 +134,7 @@
 				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['frame-2']).background
 				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color
 				this.$data.styles.buttonStyles['border-color'] = app.$getThemeStyle(['labor-button'])['border-color']
-				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])[
-					'background-color']
+				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color']
 			}
 		},
 		created() {
@@ -438,8 +437,7 @@
 					for (let key in oldCompletedLabor) {
 						this.allLaborList.forEach((allLaborItem) => {
 							//取出已完成列表中未结束的劳动课
-							if (key === allLaborItem.jx0404id && allLaborItem.isjs == "0" && allLaborItem
-								.iskx == "1") {
+							if (key === allLaborItem.jx0404id && allLaborItem.isjs == "0" && allLaborItem.iskx == "1") {
 								newCompletedLabor[key] = oldCompletedLabor[key]
 							}
 						})
@@ -457,10 +455,45 @@
 				//获取劳动课列表
 				let res = await uni.$api.getLaborList()
 				this.allLaborList = res.data
+				//获取详细学分学时
+				await this.getLaborInfo()
 				//筛选劳动课
 				await this.filterLaborList(this.type)
 				//更新已完成签到、签退的劳动课
 				await this.upCompletedLabor()
+			},
+			//获取当前学期
+			getAcademicTerm() {
+				const currentYear = new Date().getFullYear();
+				const currentMonth = new Date().getMonth() + 1; // Months are zero-based, so we add 1
+
+				if (currentMonth >= 2 && currentMonth <= 8) {
+					return `${currentYear+1}-${currentYear+2}-2` // 下半学期
+				} else {
+					return `${currentYear}-${currentYear+1}-1` // 上半学期 
+				}
+			},
+			//获取详细学分学时
+			async getLaborInfo() {
+				//获取详细学分学时接口
+				let res = await uni.$api.getLaborInfos({
+					"time": this.getAcademicTerm(),
+					"showLoading": false,
+					"showFailed": false
+				})
+
+				//判断是否是正确的学期数据
+				for (let i = 0; i < res.data['list'].length; i++) {
+					if (this.allLaborList[this.allLaborList.length - i - 1]['ktzt'] != res.data['list'][i]['KCZT']) {
+						//判断失败，退出
+						return
+					}
+				}
+
+				//赋值数据
+				for (let i = 0; i < res.data['list'].length; i++) {
+					this.allLaborList[this.allLaborList.length - i - 1]['hasScore'] = res.data['list'][i]['XF'] == 0 ? false : true
+				}
 			},
 			async filterLaborList(type) {
 				this.type = type
@@ -554,6 +587,20 @@
 					margin-left: 8.17rpx;
 					margin-right: 6.13rpx;
 					color: #ff8e22;
+				}
+			}
+
+			.text-wrapper-2 {
+				padding: 6.13rpx 0;
+				margin-left: 10rpx;
+				border-radius: 4.09rpx;
+				height: 32.7rpx;
+				border: 1px solid rgba(85, 85, 255, 1.0);
+
+				.text_5 {
+					margin-left: 8.17rpx;
+					margin-right: 6.13rpx;
+					color: rgba(85, 85, 255, 1.0);
 				}
 			}
 
