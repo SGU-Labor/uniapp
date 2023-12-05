@@ -39,7 +39,7 @@
 							<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.skjs}}</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
-							<view v-if="data.iskx == 1" class="flex-col justify-start text-wrapper-2"><text selectable user-select class="font_7 text_5">{{data.hasOwnProperty('hasScore') ? (data.hasScore ? "有" : "无") : "待"}}</text></view>
+							<view v-if="data.hasOwnProperty('hasScore')" class="flex-col justify-start text-wrapper-2"><text selectable user-select class="font_7 text_5">{{data.hasScore}}</text></view>
 						</view>
 						<!-- 地点 -->
 						<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}">
@@ -292,23 +292,20 @@
 							//判断签到结果，本地记录状态，减轻云函数负担
 							if (result.code == 200) {
 								//获取completedLabor
-								const completedLabor = uni.getStorageSync("completedLabor:" + this
-									.studentID)
+								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
 								//将该行数据isCheckIn设置为true
 								completedLabor[laborData.jx0404id].isCheckIn = true
 								//重新存储completedLabor
 								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
-
 								uni.showModal({
-									title: "签到成功",
+									title: "提示",
 									content: result.Msg,
 									showCancel: false
 								})
 							} else {
 								uni.showModal({
-									title: "签到失败",
-									content: dayjs().isBefore(startTime) ? "请在活动开始后进行签到" : result
-										.Msg,
+									title: "提示",
+									content: dayjs().isBefore(startTime) ? "请在活动开始后进行签到" : result.Msg,
 									showCancel: false
 								})
 							}
@@ -393,21 +390,19 @@
 							//判断签退结果，本地记录状态，减轻云函数负担
 							if (result.code == 200) {
 								//获取completedLabor
-								const completedLabor = uni.getStorageSync("completedLabor:" + this
-									.studentID)
+								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
 								//将该行数据isCheckIn设置为true
 								completedLabor[laborData.jx0404id].isCheckOut = true
 								//重新存储completedLabor
 								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
-
 								uni.showModal({
-									title: "签退成功",
+									title: "提示",
 									content: result.Msg,
 									showCancel: false
 								})
 							} else {
 								uni.showModal({
-									title: "签退失败",
+									title: "提示",
 									content: result.Msg,
 									showCancel: false
 								})
@@ -491,8 +486,15 @@
 				}
 
 				//赋值数据
-				for (let i = 0; i < res.data['list'].length; i++) {
-					this.allLaborList[this.allLaborList.length - i - 1]['hasScore'] = res.data['list'][i]['XF'] == 0 ? false : true
+				let hasScoreIndex = 0
+				//已经审核有分数的数据
+				for (hasScoreIndex; hasScoreIndex < res.data['list'].length; hasScoreIndex++) {
+					this.allLaborList[this.allLaborList.length - hasScoreIndex - 1]['hasScore'] = res.data['list'][hasScoreIndex]['XF'] == 0 ? "无" : "有"
+				}
+
+				//还没有审核但活动已经结束的数据
+				for (hasScoreIndex; hasScoreIndex < this.allLaborList.filter((item) => item.isjs == "1").length; hasScoreIndex++) {
+					this.allLaborList[this.allLaborList.length - hasScoreIndex - 1]['hasScore'] = "审"
 				}
 			},
 			async filterLaborList(type) {

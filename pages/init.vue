@@ -114,6 +114,7 @@
 	.tip-text {
 		margin-top: 40rpx;
 		font-size: 30rpx;
+		line-height: 1.6;
 		text-align: center;
 	}
 
