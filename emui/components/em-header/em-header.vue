@@ -298,7 +298,7 @@
 		.tab-item {
 			width: 60px;
 			height: 70px;
-			border-radius: 12px;
+			border-radius: 10px;
 			justify-content: space-around;
 			align-items: center;
 		}
