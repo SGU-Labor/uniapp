@@ -649,7 +649,7 @@
 
 		.view_2 {
 			margin-top: 10rpx;
-			margin-right: 20rpx;
+			margin-right: 40rpx;
 			border-radius: 4.09rpx;
 
 			.text_6 {
