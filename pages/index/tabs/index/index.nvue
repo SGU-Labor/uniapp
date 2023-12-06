@@ -39,8 +39,22 @@
 							<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.skjs}}</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
-							<zb-tooltip content="Bottom Right" placement="bottom-end" ref="tooltips">
-								<view v-if="data.hasOwnProperty('hasScore')" class="flex-col justify-start text-wrapper-2"><text selectable user-select class="font_7 text_5">{{data.hasScore}}</text></view>
+							<zb-tooltip v-if="data.hasOwnProperty('hasScore')" placement="bottom-end" color="rgb(71,71,71)" ref="tooltips">
+								<view slot="content">
+									<view v-if="data.hasScore == '审'">
+										<view>该劳动课正在审核中</view>
+										<view>请耐心等待</view>
+									</view>
+									<view v-else-if="data.hasScore == '无'">
+										<view>很抱歉，该劳动课没有拿到分</view>
+										<view>请注意及时签到、签退</view>
+									</view>
+									<view v-else-if="data.hasScore == '有'">
+										<view>恭喜恭喜</view>
+										<view>你又完成了一次劳动课</view>
+									</view>
+								</view>
+								<view class="flex-col justify-start text-wrapper-2"><text selectable user-select class="font_7 text_5">{{data.hasScore}}</text></view>
 							</zb-tooltip>
 						</view>
 						<!-- 地点 -->
@@ -122,7 +136,6 @@
 					textFrameBackgroundColor: 'rgba(0,0,0,0)',
 					laborTextColor: 'rgba(0,0,0,0)',
 					buttonStyles: {
-
 						'border-color': 'rgba(0,0,0,0)',
 						'background-color': 'rgba(0,0,0,0)',
 					}
