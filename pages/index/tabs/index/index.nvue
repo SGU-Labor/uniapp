@@ -23,7 +23,7 @@
 			</view>
 
 			<!-- 劳动课信息列表 -->
-			<view v-if="laborList.length != 0" :style="{'padding-bottom': '80px'}" @touchstart="closeTooltips()">
+			<view v-if="laborList.length != 0" :style="{'padding-bottom': '80px'}">
 				<!-- 一个显示框 -->
 				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList" :key="index">
 					<view class="flex-col justify-start items-center image-wrapper_1" :style="{'background-color': styles.textFrameBackgroundColor}">
@@ -54,7 +54,7 @@
 										<view>你又完成了一次劳动课</view>
 									</view>
 								</view>
-								<view class="flex-col justify-start text-wrapper-2"><text selectable user-select class="font_7 text_5">{{data.hasScore}}</text></view>
+								<view class="flex-col justify-start text-wrapper-2" @click="showTooltips()"><text selectable user-select class="font_7 text_5">{{data.hasScore}}</text></view>
 							</zb-tooltip>
 						</view>
 						<!-- 地点 -->
@@ -527,6 +527,14 @@
 			},
 			async adClose() {
 				this.showAd = false
+			},
+			showTooltips() {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'light'
+				})
+				// #endif
 			},
 			closeTooltips() {
 				this.$refs.tooltips.forEach((tooltip) => {
