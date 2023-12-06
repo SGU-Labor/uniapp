@@ -12,27 +12,29 @@
 						<text class="text" :style="{'color': styles.textColor}">韶院劳动课助手</text>
 						<text class="font_1 text_2" :style="{'color': styles.textColor}">Version 1.1.1</text>
 					</view>
-					<view class="self-center group_2">
-						<text class="font_2 text_3" :style="{'color': styles.textColor}">
-							{{about.description.title}}
-						</text>
-						<text class="font_3">
-							{{about.description.content}}
-						</text>
-					</view>
-					<view class="self-center group_2">
-						<text class="font_2 text_3" :style="{'color': styles.textColor}">
-							{{about.developer.title}}
-						</text>
-						<text class="font_3">
-							{{about.developer.content}}
-						</text>
-						<text class="font_2 text_3" :style="{'color': styles.textColor, 'margin-top': '30rpx'}">
-							{{about.counselor.title}}
-						</text>
-						<text class="font_3">
-							{{about.counselor.content}}
-						</text>
+					<view v-if="Object.keys(this.about).length != 0">
+						<view class="self-center group_2">
+							<text class="font_2 text_3" :style="{'color': styles.textColor}">
+								{{about.description.title}}
+							</text>
+							<text class="font_3">
+								{{about.description.content}}
+							</text>
+						</view>
+						<view class="self-center group_2">
+							<text class="font_2 text_3" :style="{'color': styles.textColor}">
+								{{about.developer.title}}
+							</text>
+							<text class="font_3">
+								{{about.developer.content}}
+							</text>
+							<text class="font_2 text_3" :style="{'color': styles.textColor, 'margin-top': '30rpx'}">
+								{{about.counselor.title}}
+							</text>
+							<text class="font_3">
+								{{about.counselor.content}}
+							</text>
+						</view>
 					</view>
 					<text selectable user-select class="self-center text_5">联系邮箱：rabig@foxmail.com</text>
 				</view>
