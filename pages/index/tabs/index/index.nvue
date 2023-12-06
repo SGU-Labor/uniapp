@@ -1,5 +1,5 @@
 <template>
-	<em-page class="tab-index">
+	<em-page class="tab-index" @touchstart="closeTooltips">
 		<!-- 头部 -->
 		<em-header class="header" ref="header" title="韶关学院劳动课" :showFilterButton=true @tabChange="filterLaborList"></em-header>
 
@@ -23,7 +23,7 @@
 			</view>
 
 			<!-- 劳动课信息列表 -->
-			<view v-if="laborList.length != 0" :style="{'padding-bottom': '80px'}">
+			<view v-if="laborList.length != 0" :style="{'padding-bottom': '80px'}" @touchstart="closeTooltips()">
 				<!-- 一个显示框 -->
 				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in laborList" :key="index">
 					<view class="flex-col justify-start items-center image-wrapper_1" :style="{'background-color': styles.textFrameBackgroundColor}">
@@ -39,7 +39,9 @@
 							<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.skjs}}</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
-							<view v-if="data.hasOwnProperty('hasScore')" class="flex-col justify-start text-wrapper-2"><text selectable user-select class="font_7 text_5">{{data.hasScore}}</text></view>
+							<zb-tooltip content="Bottom Right" placement="bottom-end" ref="tooltips">
+								<view v-if="data.hasOwnProperty('hasScore')" class="flex-col justify-start text-wrapper-2"><text selectable user-select class="font_7 text_5">{{data.hasScore}}</text></view>
+							</zb-tooltip>
 						</view>
 						<!-- 地点 -->
 						<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}">
@@ -77,7 +79,6 @@
 				</view>
 			</view>
 		</em-scroller>
-
 	</em-page>
 </template>
 
@@ -112,8 +113,8 @@
 				allLaborList: [],
 				isOnRefresh: false,
 				studentID: '',
-				enableAd: this.$store.state.settingConfig.enableAd,
 				showAd: false,
+				enableAd: this.$store.state.settingConfig.enableAd,
 				enableCheckIn: this.$store.state.settingConfig.enableCheckIn,
 				enableCheckOut: this.$store.state.settingConfig.enableCheckOut,
 				styles: {
@@ -121,6 +122,7 @@
 					textFrameBackgroundColor: 'rgba(0,0,0,0)',
 					laborTextColor: 'rgba(0,0,0,0)',
 					buttonStyles: {
+
 						'border-color': 'rgba(0,0,0,0)',
 						'background-color': 'rgba(0,0,0,0)',
 					}
@@ -512,6 +514,11 @@
 			},
 			async adClose() {
 				this.showAd = false
+			},
+			closeTooltips() {
+				this.$refs.tooltips.forEach((tooltip) => {
+					tooltip.close()
+				})
 			}
 		}
 	}

@@ -68,20 +68,6 @@
 	export default {
 		name: 'em-header',
 		props: {
-			emStyles: {
-				type: Object,
-				default: () => {
-					return {}
-				}
-			},
-			leftBtns: {
-				type: Array,
-				default: () => []
-			},
-			rightBtns: {
-				type: Array,
-				default: () => []
-			},
 			showFilterButton: Boolean,
 			showBackButton: Boolean,
 			title: String

@@ -1,5 +1,5 @@
 <template>
-	<view class="em-page-wrap">
+	<view class="em-page-wrap" @touchstart="touchstart()">
 		<view class="em-page" :style="[styles.wrap]">
 			<slot></slot>
 		</view>
@@ -35,6 +35,12 @@
 						'background-color': 'rgba(0,0,0,0)'
 					}
 				}
+			}
+		},
+		emit: ["touchstart"],
+		methods: {
+			touchstart() {
+				this.$emit("touchstart")
 			}
 		},
 		computed: {
