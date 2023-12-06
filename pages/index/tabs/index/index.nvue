@@ -658,6 +658,7 @@
 				padding: 6.13rpx 10rpx;
 				line-height: 1.2;
 				color: #999999;
+				word-break: break-all;
 			}
 		}
 

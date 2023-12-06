@@ -217,6 +217,7 @@
 						}
 
 						.text_3 {
+							word-break: break-all;
 							margin: 14.23rpx 14.23rpx 0 9.96rpx;
 							text-shadow: 0px 1.49rpx 3.02rpx #00000040;
 						}
