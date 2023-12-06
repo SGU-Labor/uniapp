@@ -50,7 +50,7 @@
 										<view>请注意及时签到、签退</view>
 									</view>
 									<view v-else-if="data.hasScore == '有'">
-										<view>恭喜恭喜</view>
+										<view>恭喜恭喜，有分啦</view>
 										<view>你又完成了一次劳动课</view>
 									</view>
 								</view>
