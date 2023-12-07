@@ -152,7 +152,7 @@ export default {
 	getLaborInfos(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
-				url: '/student/yxxs_mxlist?xs0101id=20125015007&type=0&xnxq=' + config.time,
+				url: '/student/yxxs_mxlist?xs0101id=' + config.studentID + '&type=0&xnxq=' + config.time,
 				method: 'POST',
 				dataType: 'json',
 				...config

@@ -493,6 +493,7 @@
 			async getLaborInfo() {
 				//获取详细学分学时接口
 				let res = await uni.$api.getLaborInfos({
+					'studentID': this.studentID,
 					"time": this.getAcademicTerm(),
 					"showLoading": false,
 					"showFailed": false
