@@ -18,16 +18,12 @@ export default {
 
 		//微信端由于正式版不允许使用http，所以需要进行判断，是否使用apiFox的云端代理进行绕过
 		// #ifdef MP-WEIXIN
-		const envVersion = uni.getAccountInfoSync().miniProgram.envVersion;
-		if (envVersion === 'develop' || envVersion === 'trial') {
-			// 体验版环境与开发版环境
+		if (uni.getAccountInfoSync().miniProgram.envVersion === 'develop') {
+			// 开发版环境
 			return await Util.commonRequest(config)
-		} else if (envVersion === 'release') {
-			// 正式版环境
-			return await Util.apiFoxRequest(config)
 		} else {
-			// 无法确定环境
-			return await Util.commonRequest(config)
+			// 体验版环境、正式版环境以及无法确定环境
+			return await Util.apiFoxRequest(config)
 		}
 		// #endif
 	},
