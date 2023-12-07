@@ -659,6 +659,7 @@
 				line-height: 1.2;
 				color: #999999;
 				word-break: break-all;
+				white-space: pre-wrap;
 			}
 		}
 
