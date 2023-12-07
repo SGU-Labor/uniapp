@@ -15,8 +15,7 @@ export default {
 		return new Promise(function(resolve, reject) {
 			uni.request(config).then(response => {
 				if (config.showLoading == undefined || config.showLoading) {
-					if (config.autoCloseLoading == undefined || config.autoCloseLoading || response[
-							0]) {
+					if (config.autoCloseLoading == undefined || config.autoCloseLoading || response[0]) {
 						//关闭提示
 						uni.hideLoading()
 					}
@@ -29,8 +28,12 @@ export default {
 							showCancel: false
 						})
 					}
+					reject("request网络请求失败")
+				} else {
+					resolve(response[1])
 				}
-				resolve(response[1])
+			}).catch(error => {
+				reject("uni.request函数执行错误")
 			})
 		})
 	},
@@ -42,9 +45,11 @@ export default {
 		return new Promise(function(resolve, reject) {
 			Util.request(config).then(response => {
 				resolve(response ? response.data : response)
+			}).catch(error => {
+				reject(error)
 			})
 		}).catch(error => {
-			reject(error)
+			console.error(error)
 		})
 	},
 
@@ -58,8 +63,7 @@ export default {
 				method: 'POST',
 				header: {
 					'Api-U': config.url,
-					'Api-H0': config.header ? Object.entries(config.header).map(([key, value]) =>
-						`${key}=${value}`).toString() : '',
+					'Api-H0': config.header ? Object.entries(config.header).map(([key, value]) => `${key}=${value}`).toString() : '',
 					'Api-O0': 'method=' + config.method + ', timeout=' + config.timeout,
 				},
 				data: config.data,
@@ -68,19 +72,23 @@ export default {
 				autoCloseLoading: config.autoCloseLoading
 			}).then(response => {
 				//判断apifox网络代理所发出的请求是否成功
-				if (/statusCode=([^"]*),/.exec(response.header["api-o0"])[1] == 200) {
-					resolve(response ? response.data : response)
-				} else {
+				//请求失败
+				if (/statusCode=([^"]*),/.exec(response.header["api-o0"])[1] != 200) {
 					if (config.showFailed == undefined || config.showFailed) {
 						uni.showModal({
 							content: "请求失败，请检查网络，稍后重试",
 							showCancel: false
 						})
 					}
+					reject("api代理的网络请求失败")
+				} else {
+					resolve(response ? response.data : response)
 				}
+			}).catch(error => {
+				reject(error)
 			})
 		}).catch(error => {
-			reject(error)
+			console.error(error)
 		})
 	}
 }

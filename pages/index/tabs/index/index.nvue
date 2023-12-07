@@ -167,16 +167,19 @@
 				console.log('tabs index on hide')
 			},
 			async onRefresh() {
-				// 下拉刷新的逻辑代码
+				// 启用下拉刷新
 				this.isOnRefresh = true
-				await this.getLaborList()
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
 				wx.vibrateShort({
 					type: 'medium'
 				})
 				// #endif
-				this.isOnRefresh = false
+				//请求数据
+				await this.getLaborList().finally(() => {
+					// 收起下拉刷新
+					this.isOnRefresh = false
+				})
 			},
 			async buttonRefresh() {
 				// 仅在微信小程序中使用wx调用震动api
@@ -464,6 +467,9 @@
 			async getLaborList() {
 				//获取劳动课列表
 				let res = await uni.$api.getLaborList()
+				if (!res) {
+					return
+				}
 				this.allLaborList = res.data
 				//获取详细学分学时
 				await this.getLaborInfo()
@@ -537,9 +543,11 @@
 				// #endif
 			},
 			closeTooltips() {
-				this.$refs.tooltips.forEach((tooltip) => {
-					tooltip.close()
-				})
+				if (this.$refs.tooltips) {
+					this.$refs.tooltips.forEach((tooltip) => {
+						tooltip.close()
+					})
+				}
 			}
 		}
 	}
