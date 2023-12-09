@@ -33,7 +33,7 @@ export default {
 					resolve(response[1])
 				}
 			}).catch(error => {
-				reject("uni.request函数执行错误")
+				reject(error)
 			})
 		})
 	},
@@ -80,7 +80,7 @@ export default {
 							showCancel: false
 						})
 					}
-					reject("api代理的网络请求失败")
+					reject("apiFox代理的网络请求失败")
 				} else {
 					resolve(response ? response.data : response)
 				}
