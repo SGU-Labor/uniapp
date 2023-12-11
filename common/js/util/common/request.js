@@ -73,7 +73,7 @@ export default {
 			}).then(response => {
 				//判断apifox网络代理所发出的请求是否成功
 				//请求失败
-				if (!response.header["api-o0"] || /statusCode=([^"]*),/.exec(response.header["api-o0"])[1] != 200) {
+				if (!response.header["api-o0"] || response.header["api-o0"].match(/statusCode=(\d+)/)[1] != 200) {
 					if (config.showFailed == undefined || config.showFailed) {
 						uni.showModal({
 							content: "请求失败，请检查网络，稍后重试",
