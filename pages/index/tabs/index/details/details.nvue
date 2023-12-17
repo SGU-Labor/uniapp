@@ -16,10 +16,10 @@
 				</view>
 			</view>
 
-			<!-- 劳动课信息列表 -->
+			<!-- 报名信息列表 -->
 			<view v-if="detailList.length != 0" :style="{'padding-bottom': '80px'}">
 				<!-- 一个显示框 -->
-				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in detailList" :key="index">
+				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in sortedArray()" :key="index">
 					<zb-tooltip placement="bottom-start" color="rgb(71,71,71)" ref="tooltips">
 						<view class="flex-col justify-start items-center image-wrapper_1" :style="{'background-color': styles.textFrameBackgroundColor}">
 							<image class="image_5" @click="showTooltips()" :src="!data.lrsj ? '/static/images/pages/index/tabs/index/details/audit.png' : ( data.xf == '0' ? '/static/images/pages/index/tabs/index/details/unfinished.png' : '/static/images/pages/index/tabs/index/details/finished.png' )" />
@@ -41,21 +41,21 @@
 					</zb-tooltip>
 					<!-- 一个消息框 -->
 					<view class="flex-col items-start flex-auto">
-						<!-- 课程标题 -->
+						<!-- 姓名 -->
 						<text selectable user-select class="text_4" :style="{'color': styles.detailsTextColor}">{{data.xsxm}}</text>
-						<!-- 授课老师、人数、学分、是否有分- -->
-						<view class="flex-row justify-evenly view">
-							<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.xsxh}}</text></view>
-							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.bjmc}}</text></view>
-							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.lrsj ? ( data.xf == '0' ? '没有分哦' : '拿到分啦' ) : '待审核'}}</text></view>
-						</view>
-						<!-- 地点 -->
+						<!-- 班级 -->
 						<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}">
 							<text selectable user-select class="font_7 text_6">
-								{{data.lrsj ? '已' : '待'}}认定 {{data.xf}}学分 {{data.qrxs}}学时
+								{{data.bjmc}}
 							</text>
 						</view>
-						<!-- 时间 -->
+						<!-- 学号、认定学分学时、状态 -->
+						<view class="flex-row justify-evenly view">
+							<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.xsxh}}</text></view>
+							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.xf}}学分 {{data.qrxs}}学时</text></view>
+							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.lrsj ? ( data.xf == '0' ? '没有分哦' : '拿到分啦' ) : '待审核'}}</text></view>
+						</view>
+						<!-- 考勤时间 -->
 						<text selectable user-select class="font_2 text_13">考勤记录时间：{{ data.dksj ?  data.dkrq + data.dksj.slice(0,4) + ' ~ ' + (data.dksj.length > 6 ? data.dksj.slice(6,) : '未签退'): '请及时签到签退'}}</text>
 					</view>
 				</view>
@@ -80,6 +80,7 @@
 	export default {
 		data() {
 			return {
+				studentID: undefined,
 				classId: undefined,
 				detailList: [],
 				isOnRefresh: false,
@@ -103,9 +104,14 @@
 		},
 		async onLoad(option) {
 			this.classId = option.classId
+			await this.getStudentId()
 			await this.getLaborDetails()
 		},
 		methods: {
+			async getStudentId() {
+				let res = await uni.$api.getUserInfo()
+				this.studentID = res.studentID
+			},
 			async getLaborDetails() {
 				let res = await uni.$api.getLaborDetails({
 					'classId': this.classId
@@ -151,6 +157,17 @@
 				// #endif
 				await this.getLaborDetails()
 			},
+			sortedArray() {
+				return this.detailList.slice().sort((a, b) => {
+					if (a.xsxh == this.studentID) {
+						return -1; // 匹配对象排在前面
+					} else if (b.xsxh == this.studentID) {
+						return 1;
+					} else {
+						return 0;
+					}
+				});
+			}
 		}
 	}
 </script>

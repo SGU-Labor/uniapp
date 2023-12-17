@@ -34,7 +34,7 @@
 					<view class="flex-col items-start flex-auto">
 						<!-- 课程标题 -->
 						<text selectable user-select class="text_4" :style="{'color': styles.laborTextColor}">{{data.ktzt}}</text>
-						<!-- 授课老师、人数、学分、是否有分- -->
+						<!-- 授课老师、人数、学分、是否有分 -->
 						<view class="flex-row justify-evenly view">
 							<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.skjs}}</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text></view>
