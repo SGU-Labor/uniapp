@@ -1,10 +1,10 @@
 <template>
-	<em-page class="tab-index" @touchstart="closeTooltips">
+	<em-page>
 		<!-- 头部 -->
 		<em-header class="header" ref="header" title="韶关学院劳动课" :showFilterButton=true @tabChange="filterLaborList"></em-header>
 
 		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '190px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<!-- 广告位 -->
 			<view v-if="enableAd" v-show="showAd" class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor,'padding': '0 0 0 0','overflow': 'hidden'}">
 				<!--  #ifdef  MP-WEIXIN -->
@@ -13,7 +13,7 @@
 			</view>
 
 			<!-- 缺省页 -->
-			<view v-if="laborList.length == 0" class="flex-col group">
+			<view v-if="laborList.length == 0" class="flex-col group" >
 				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
 				<text class="self-center text" :style="{'color': styles.laborTextColor}">啊哦！暂无数据哦~</text>
 				<text class="self-center text_2">下拉也可以刷新</text>
@@ -39,23 +39,8 @@
 							<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.skjs}}</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
-							<zb-tooltip v-if="data.hasOwnProperty('hasScore')" placement="bottom-end" color="rgb(71,71,71)" ref="tooltips">
-								<view slot="content">
-									<view v-if="data.hasScore == '审'">
-										<view>该劳动课正在审核中</view>
-										<view>请耐心等待</view>
-									</view>
-									<view v-else-if="data.hasScore == '无'">
-										<view>很抱歉，该劳动课没有拿到分</view>
-										<view>请注意及时签到、签退</view>
-									</view>
-									<view v-else-if="data.hasScore == '有'">
-										<view>恭喜恭喜，有分啦</view>
-										<view>你又完成了一次劳动课</view>
-									</view>
-								</view>
-								<view class="flex-col justify-start text-wrapper-2" @click="showTooltips()"><text selectable user-select class="font_7 text_5">{{data.hasScore}}</text></view>
-							</zb-tooltip>
+							<view class="flex-col justify-start text-wrapper-2" @click="navigateToDetails(data.jx0404id)"><text selectable user-select class="font_7 text_5">查看详情</text></view>
+
 						</view>
 						<!-- 地点 -->
 						<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}">
@@ -101,10 +86,6 @@
 	import dayjs from 'dayjs'
 	import customParseFormat from 'dayjs/plugin/customParseFormat'
 	dayjs.extend(customParseFormat)
-
-	import {
-		title
-	} from 'process'
 
 	let app = {}
 	// #ifdef MP-WEIXIN
@@ -471,8 +452,6 @@
 					return
 				}
 				this.allLaborList = res.data
-				//获取详细学分学时
-				await this.getLaborInfo()
 				//筛选劳动课
 				await this.filterLaborList(this.type)
 				//更新已完成签到、签退的劳动课
@@ -487,36 +466,6 @@
 					return `${currentYear+1}-${currentYear+2}-2` // 下半学期
 				} else {
 					return `${currentYear}-${currentYear+1}-1` // 上半学期 
-				}
-			},
-			//获取详细学分学时
-			async getLaborInfo() {
-				//获取详细学分学时接口
-				let res = await uni.$api.getLaborInfos({
-					'studentID': this.studentID,
-					"time": this.getAcademicTerm(),
-					"showLoading": false,
-					"showFailed": false
-				})
-
-				//判断是否是正确的学期数据
-				for (let i = 0; i < res.data['list'].length; i++) {
-					if (this.allLaborList[this.allLaborList.length - i - 1]['ktzt'] != res.data['list'][i]['KCZT']) {
-						//判断失败，退出
-						return
-					}
-				}
-
-				//赋值数据
-				let hasScoreIndex = 0
-				//已经审核有分数的数据
-				for (hasScoreIndex; hasScoreIndex < res.data['list'].length; hasScoreIndex++) {
-					this.allLaborList[this.allLaborList.length - hasScoreIndex - 1]['hasScore'] = res.data['list'][hasScoreIndex]['XF'] == 0 ? "无" : "有"
-				}
-
-				//还没有审核但活动已经结束的数据
-				for (hasScoreIndex; hasScoreIndex < this.allLaborList.filter((item) => item.isjs == "1").length; hasScoreIndex++) {
-					this.allLaborList[this.allLaborList.length - hasScoreIndex - 1]['hasScore'] = "审"
 				}
 			},
 			async filterLaborList(type) {
@@ -535,20 +484,14 @@
 			async adClose() {
 				this.showAd = false
 			},
-			showTooltips() {
+			async navigateToDetails(jx0404id) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
 				wx.vibrateShort({
-					type: 'light'
+					type: 'medium'
 				})
 				// #endif
-			},
-			closeTooltips() {
-				if (this.$refs.tooltips) {
-					this.$refs.tooltips.forEach((tooltip) => {
-						tooltip.close()
-					})
-				}
+				app.$navigateTo('/pages/index/tabs/index/details/details?classId=' + jx0404id);
 			}
 		}
 	}
@@ -604,7 +547,7 @@
 
 			.text-wrapper {
 				padding: 6.13rpx 0;
-				background-color: #fff3e8;
+				background-color: rgba(255, 243, 232, 1.0);
 				border-radius: 4.09rpx;
 				height: 32.7rpx;
 
@@ -641,18 +584,6 @@
 					margin-right: 6.13rpx;
 					color: rgba(85, 85, 255, 1.0);
 				}
-			}
-
-			.image_6 {
-				border-radius: 4.09rpx;
-				width: 89.92rpx;
-				height: 31.68rpx;
-			}
-
-			.image_7 {
-				border-radius: 4.09rpx;
-				width: 177.79rpx;
-				height: 31.68rpx;
 			}
 		}
 
@@ -729,11 +660,10 @@
 
 	//缺省页样式
 	.group {
-		padding: 85.83rpx 40.87rpx;
 		border-radius: 70.5rpx;
 		overflow: hidden;
-		width: 500.68rpx;
-
+		height: 100%;
+		width: 100%;
 		margin: auto auto auto auto;
 
 		.image {

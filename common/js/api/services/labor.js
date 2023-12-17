@@ -160,5 +160,19 @@ export default {
 				resolve(response)
 			})
 		})
+	},
+
+	//获取劳动课报名列表
+	getLaborDetails(config) {
+		return new Promise(function(resolve, reject) {
+			Api.sguRequest({
+				url: '/teacher/ldksq_qrxs_mxlist?jx0404id=' + config.classId,
+				method: 'POST',
+				dataType: 'json',
+				...config
+			}).then(response => {
+				resolve(response)
+			})
+		})
 	}
 }
