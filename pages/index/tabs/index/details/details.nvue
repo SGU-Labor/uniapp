@@ -47,6 +47,7 @@
 						<view class="flex-row justify-evenly view">
 							<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.xsxh}}</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.bjmc}}</text></view>
+							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.lrsj ? ( data.xf == '0' ? '没有分哦' : '拿到分啦' ) : '待审核'}}</text></view>
 						</view>
 						<!-- 地点 -->
 						<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}">
@@ -283,6 +284,7 @@
 		height: 100%;
 		width: 100%;
 		margin: 30% auto auto auto;
+
 		.image {
 			width: 417.92rpx;
 			height: 417.92rpx;
