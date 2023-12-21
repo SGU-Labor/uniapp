@@ -236,10 +236,10 @@
 				let checkTime = dayjs(e.value.join(''), "YYYY年MM月DD日HH时mm分")
 				if (this.datetimePicker.checkType == 0) {
 					//签到
-					this.checkIn(this.datetimePicker.checkClassId, checkTime)
+					this.checkIn(this.datetimePicker.rownums, checkTime)
 				} else {
 					//签退
-					this.checkOut(this.datetimePicker.checkClassId, checkTime)
+					this.checkOut(this.datetimePicker.rownums, checkTime)
 				}
 			},
 			//设置签到时间
@@ -297,7 +297,7 @@
 					success: async function(res) {
 						if (res.confirm) {
 							//设置待签到课程id
-							this.datetimePicker.checkClassId = laborData.jx0404id
+							this.datetimePicker.rownums = rownums
 							//设置签到类型
 							this.datetimePicker.checkType = 0
 							//设置时间选择器的范围
@@ -309,13 +309,16 @@
 							//自动设置时间
 							//签到时间(活动开始时间 + 5~20分钟)
 							let checkTime = startTime.add(Math.floor(Math.random() * 11) + 5, 'minute')
-							this.checkIn(laborData.jx0404id, checkTime)
+							this.checkIn(rownums, checkTime)
 						}
 					}.bind(this)
 				})
 			},
 			//签到函数
-			async checkIn(checkClassId, checkTime) {
+			async checkIn(rownums, checkTime) {
+				//获取劳动课信息
+				let laborData = this.allLaborList[this.allLaborList.length - rownums]
+
 				uni.showModal({
 					title: '提示',
 					content: '是否开始签到',
@@ -323,7 +326,7 @@
 						if (res.confirm) {
 							let result = await uni.$api.check({
 								"type": 0,
-								"class_id": checkClassId,
+								"class_id": laborData.jx0404id,
 								"checkTime": checkTime,
 								"autoCloseLoading": false
 							}).finally(async () => {
@@ -335,7 +338,7 @@
 								//获取completedLabor
 								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
 								//将该行数据isCheckIn设置为true
-								completedLabor[checkClassId].isCheckIn = true
+								completedLabor[laborData.jx0404id].isCheckIn = true
 								//重新存储completedLabor
 								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
 								uni.showModal({
@@ -346,7 +349,7 @@
 							} else {
 								uni.showModal({
 									title: "提示",
-									content: dayjs().isBefore(startTime) ? "请在活动开始后进行签到" : result.Msg,
+									content: dayjs().isBefore(dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm")) ? "请在活动开始后进行签到" : result.Msg,
 									showCancel: false
 								})
 							}
@@ -419,7 +422,7 @@
 					success: async function(res) {
 						if (res.confirm) {
 							//设置待签退课程id
-							this.datetimePicker.checkClassId = laborData.jx0404id
+							this.datetimePicker.rownums = rownums
 							//设置签到类型
 							this.datetimePicker.checkType = 1
 							//设置时间选择器的范围
@@ -431,13 +434,16 @@
 							//自动设置时间
 							//签退时间(活动结束时间 - 5~20分钟)
 							let checkTime = endTime.subtract(Math.floor(Math.random() * 11) + 5, 'minute')
-							this.checkOut(laborData.jx0404id, checkTime)
+							this.checkOut(rownums, checkTime)
 						}
 					}.bind(this)
 				})
 			},
 			//签退函数
-			async checkOut(checkClassId, checkTime) {
+			async checkOut(rownums, checkTime) {
+				//获取劳动课信息
+				let laborData = this.allLaborList[this.allLaborList.length - rownums]
+
 				uni.showModal({
 					title: '提示',
 					content: '是否开始签退',
@@ -445,7 +451,7 @@
 						if (res.confirm) {
 							let result = await uni.$api.check({
 								"type": 1,
-								"class_id": checkClassId,
+								"class_id": laborData.jx0404id,
 								"checkTime": checkTime,
 								"autoCloseLoading": false
 							}).finally(async () => {
@@ -457,7 +463,7 @@
 								//获取completedLabor
 								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
 								//将该行数据isCheckIn设置为true
-								completedLabor[checkClassId].isCheckOut = true
+								completedLabor[laborData.jx0404id].isCheckOut = true
 								//重新存储completedLabor
 								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
 								uni.showModal({
