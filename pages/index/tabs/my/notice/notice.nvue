@@ -5,34 +5,32 @@
 
 		<!-- 滑动列表 -->
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '190px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
-			<view>
-				<view class="flex-col justify-start items-center page">
-					<view class="flex-col list space-y-91">
-						<!-- 公告 -->
-						<view class="flex-col list-item" :style="{'background-color': styles.frameBackgroundColor}">
-							<view class="flex-row items-center group space-x-42">
-								<em-icon :style="{'font-size': '35rpx','color': styles.color}" :unicode="'\uef94'"></em-icon>
-								<text class="font_1 text" :style="{'color': styles.color}">公告</text>
-							</view>
-							<view class="flex-col list_2 space-y-68">
-								<view class="flex-col list-item_2" v-for="(item, index) in adminNotice" :key="index">
-									<text selectable user-select class="self-start font_2" :style="{'color': styles.color}">{{item.title}}</text>
-									<mp-html selectable="force" container-style="white-space:pre-wrap" class="font_3 text_3" :style="{color: styles.color}" :content="item.content" />
-								</view>
+			<view class="flex-col justify-start items-center page">
+				<view class="flex-col list space-y-91">
+					<!-- 公告 -->
+					<view class="flex-col list-item" :style="{'background-color': styles.frameBackgroundColor}">
+						<view class="flex-row items-center group space-x-42">
+							<em-icon :style="{'font-size': '35rpx','color': styles.color}" :unicode="'\uef94'"></em-icon>
+							<text class="font_1 text" :style="{'color': styles.color}">公告</text>
+						</view>
+						<view class="flex-col list_2 space-y-68">
+							<view class="flex-col list-item_2" v-for="(item, index) in adminNotice" :key="index">
+								<text selectable user-select class="self-start font_2" :style="{'color': styles.color}">{{item.title}}</text>
+								<mp-html selectable="force" container-style="white-space:pre-wrap" class="font_3 text_3" :style="{color: styles.color}" :content="item.content" />
 							</view>
 						</view>
-
-						<!-- 更新详情 -->
-						<view class="flex-col list-item" :style="{'background-color': styles.frameBackgroundColor}">
-							<view class="flex-row items-center group space-x-42">
-								<em-icon :style="{'font-size': '35rpx','color': styles.color}" :unicode="'\uef98'"></em-icon>
-								<text class="font_1 text" :style="{'color': styles.color}">更新详情</text>
-							</view>
-							<view class="flex-col list_2 space-y-68">
-								<view class="flex-col list-item_2" v-for="(item, index) in updateNotice" :key="index">
-									<text selectable user-select class="self-start font_2" :style="{'color': styles.color}">{{item.title}}</text>
-									<mp-html selectable="force" container-style="white-space:pre-wrap" class="font_3 text_3" :style="{color: styles.color}" :content="item.content" />
-								</view>
+					</view>
+			
+					<!-- 更新详情 -->
+					<view class="flex-col list-item" :style="{'background-color': styles.frameBackgroundColor}">
+						<view class="flex-row items-center group space-x-42">
+							<em-icon :style="{'font-size': '35rpx','color': styles.color}" :unicode="'\uef98'"></em-icon>
+							<text class="font_1 text" :style="{'color': styles.color}">更新详情</text>
+						</view>
+						<view class="flex-col list_2 space-y-68">
+							<view class="flex-col list-item_2" v-for="(item, index) in updateNotice" :key="index">
+								<text selectable user-select class="self-start font_2" :style="{'color': styles.color}">{{item.title}}</text>
+								<mp-html selectable="force" container-style="white-space:pre-wrap" class="font_3 text_3" :style="{color: styles.color}" :content="item.content" />
 							</view>
 						</view>
 					</view>
@@ -156,11 +154,11 @@
 
 	//code-fun
 	.page {
-		padding: 55rpx 0 100rpx;
+		padding: 20rpx 0 100rpx;
 		width: 100%;
+		height: 100%;
 		overflow-y: auto;
 		overflow-x: auto;
-		height: 100%;
 
 		.list {
 			width: 90%;
