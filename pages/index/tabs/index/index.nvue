@@ -39,7 +39,7 @@
 							<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.skjs}}</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
-							<view class="flex-col justify-start text-wrapper-2" @click="navigateToDetails(data.jx0404id)"><text selectable user-select class="font_7 text_5">详情</text></view>
+							<view class="flex-col justify-start text-wrapper-2" @click="navigateToDetails(data.jx0404id)"><text selectable class="font_7 text_5">详情</text></view>
 
 						</view>
 						<!-- 地点 -->
@@ -529,17 +529,6 @@
 				//更新已完成签到、签退的劳动课
 				await this.upCompletedLabor()
 			},
-			//获取当前学期
-			getAcademicTerm() {
-				const currentYear = new Date().getFullYear();
-				const currentMonth = new Date().getMonth() + 1; // Months are zero-based, so we add 1
-
-				if (currentMonth >= 2 && currentMonth <= 8) {
-					return `${currentYear+1}-${currentYear+2}-2` // 下半学期
-				} else {
-					return `${currentYear}-${currentYear+1}-1` // 上半学期 
-				}
-			},
 			async filterLaborList(type) {
 				this.type = type
 				this.laborList = this.allLaborList.filter((item) => {
@@ -556,14 +545,14 @@
 			async adClose() {
 				this.showAd = false
 			},
-			async navigateToDetails(jx0404id) {
+			async navigateToDetails(classId) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
 				wx.vibrateShort({
 					type: 'medium'
 				})
 				// #endif
-				app.$navigateTo('/pages/index/tabs/index/details/details?classId=' + jx0404id);
+				app.$navigateTo('/pages/index/tabs/index/details/details?classId=' + classId);
 			}
 		}
 	}
