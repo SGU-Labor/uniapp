@@ -56,7 +56,7 @@
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.lrsj ? ( data.xf == '0' ? '没有分哦' : '拿到分啦' ) : '待审核'}}</text></view>
 						</view>
 						<!-- 考勤时间 -->
-						<text selectable user-select class="font_2 text_13">考勤记录时间：{{ data.dksj ?  data.dkrq + data.dksj.slice(0,4) + ' ~ ' + (data.dksj.length > 6 ? data.dksj.slice(6,) : '未签退'): '请及时签到签退'}}</text>
+						<text selectable user-select class="font_2 text_13">考勤记录时间：{{ data.dksj ?  data.dkrq + data.dksj.slice(0,5) + ' ~ ' + (data.dksj.length > 6 ? data.dksj.slice(6,) : '未签退'): '请及时签到签退'}}</text>
 					</view>
 				</view>
 			</view>
