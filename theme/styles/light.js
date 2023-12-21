@@ -40,7 +40,7 @@ module.exports = {
 	/* 劳动课按钮样式 */
 	'labor-button': {
 		'border-color': '#cacaca',
-		'background-color': '#ffffff'
+		'background-color': '#fdfdfd'
 	},
 
 	/* 筛选按钮被选中外框颜色 */
