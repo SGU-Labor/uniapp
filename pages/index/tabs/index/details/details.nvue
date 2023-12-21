@@ -116,7 +116,7 @@
 				let res = await uni.$api.getLaborDetails({
 					'classId': this.classId
 				})
-				this.detailList = res.data.list
+				this.detailList = res.data.list == undefined ? [] : res.data.list
 			},
 			async showTooltips() {
 				// 仅在微信小程序中使用wx调用震动api
