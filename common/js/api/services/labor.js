@@ -92,10 +92,11 @@ export default {
 	async checkWithoutLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
-				function: 'sgu-check-labor-ver112',
+				function: 'sgu-check-labor-ver120',
 				data: {
 					token: uni.getStorageSync('token'),
 					class_id: config.class_id,
+					check_time: config.checkTime.format('YYYY-MM-DD+HH:mm'),
 					check_type: config.type
 				},
 				...config

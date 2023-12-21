@@ -13,7 +13,7 @@
 			</view>
 
 			<!-- 缺省页 -->
-			<view v-if="laborList.length == 0" class="flex-col group" >
+			<view v-if="laborList.length == 0" class="flex-col group">
 				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
 				<text class="self-center text" :style="{'color': styles.laborTextColor}">啊哦！暂无数据哦~</text>
 				<text class="self-center text_2">下拉也可以刷新</text>
@@ -39,7 +39,7 @@
 							<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.skjs}}</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text></view>
 							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
-							<view class="flex-col justify-start text-wrapper-2" @click="navigateToDetails(data.jx0404id)"><text selectable user-select class="font_7 text_5">查看详情</text></view>
+							<view class="flex-col justify-start text-wrapper-2" @click="navigateToDetails(data.jx0404id)"><text selectable user-select class="font_7 text_5">详情</text></view>
 
 						</view>
 						<!-- 地点 -->
@@ -63,10 +63,10 @@
 								<text class="font_6" :style="{'color': styles.laborTextColor}">取消报名</text>
 							</view>
 							<!-- iskx == 1 已报名 -->
-							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkIn(data.rownums)">
+							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkInWithTime(data.rownums)">
 								<text class="font_6" :style="{'color': styles.laborTextColor}">签到</text>
 							</view>
-							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkOut(data.rownums)">
+							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkOutWithTime(data.rownums)">
 								<text class="font_6" :style="{'color': styles.laborTextColor}">签退</text>
 							</view>
 							<!-- isjs == 1 活动已经结束 -->
@@ -120,7 +120,8 @@
 						'border-color': 'rgba(0,0,0,0)',
 						'background-color': 'rgba(0,0,0,0)',
 					}
-				}
+				},
+				datetimePicker: this.$parent.$parent.$parent.$parent.$refs.datetimePicker
 			}
 		},
 		computed: {
@@ -135,6 +136,8 @@
 		},
 		created() {
 			this.$em = app.$em
+			//绑定uv-datetime-picker事件函数
+			this.datetimePicker.confirm = this.pickerConfirm
 		},
 		methods: {
 			async load() {
@@ -227,8 +230,20 @@
 					}.bind(this)
 				})
 			},
-			//签到函数
-			async checkIn(rownums) {
+			//选择自定义时间确认函数
+			async pickerConfirm(e) {
+				//获取自定义时间
+				let checkTime = dayjs(e.value.join(''), "YYYY年MM月DD日HH时mm分")
+				if (this.datetimePicker.checkType == 0) {
+					//签到
+					this.checkIn(this.datetimePicker.checkClassId, checkTime)
+				} else {
+					//签退
+					this.checkOut(this.datetimePicker.checkClassId, checkTime)
+				}
+			},
+			//设置签到时间
+			async checkInWithTime(rownums) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
 				wx.vibrateShort({
@@ -252,6 +267,9 @@
 				//劳动课开始时间
 				let startTime = dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm")
 
+				//劳动课结束时间
+				let endTime = dayjs(laborData.ldkxksj, "YYYY-MM-DD HH:mm")
+
 				if (laborData.isjs == 1) {
 					uni.showModal({
 						title: "提示",
@@ -272,16 +290,40 @@
 				}
 
 				uni.showModal({
-					title: '提示',
-					content: '是否签到',
+					title: '是否自定义签到时间',
+					content: '否的话将自动设置合理的时间段',
+					confirmText: '是',
+					cancelText: '否',
 					success: async function(res) {
 						if (res.confirm) {
-							//检测是否有过地点记录
+							//设置待签到课程id
+							this.datetimePicker.checkClassId = laborData.jx0404id
+							//设置签到类型
+							this.datetimePicker.checkType = 0
+							//设置时间选择器的范围
+							this.$parent.$parent.$parent.$parent.minDate = startTime.valueOf()
+							this.$parent.$parent.$parent.$parent.maxDate = endTime.valueOf()
+							//开启时间选择器
+							this.datetimePicker.open()
+						} else if (res.cancel) {
+							//自动设置时间
 							//签到时间(活动开始时间 + 5~20分钟)
 							let checkTime = startTime.add(Math.floor(Math.random() * 11) + 5, 'minute')
+							this.checkIn(laborData.jx0404id, checkTime)
+						}
+					}.bind(this)
+				})
+			},
+			//签到函数
+			async checkIn(checkClassId, checkTime) {
+				uni.showModal({
+					title: '提示',
+					content: '是否开始签到',
+					success: async function(res) {
+						if (res.confirm) {
 							let result = await uni.$api.check({
 								"type": 0,
-								"class_id": laborData.jx0404id,
+								"class_id": checkClassId,
 								"checkTime": checkTime,
 								"autoCloseLoading": false
 							}).finally(async () => {
@@ -293,7 +335,7 @@
 								//获取completedLabor
 								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
 								//将该行数据isCheckIn设置为true
-								completedLabor[laborData.jx0404id].isCheckIn = true
+								completedLabor[checkClassId].isCheckIn = true
 								//重新存储completedLabor
 								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
 								uni.showModal({
@@ -313,8 +355,8 @@
 					}.bind(this)
 				})
 			},
-			//签退函数
-			async checkOut(rownums) {
+			//设置签退时间
+			async checkOutWithTime(rownums) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
 				wx.vibrateShort({
@@ -370,16 +412,40 @@
 				}
 
 				uni.showModal({
-					title: '提示',
-					content: '是否签退',
+					title: '是否自定义签退时间',
+					content: '否的话将自动设置合理的时间段',
+					confirmText: '是',
+					cancelText: '否',
 					success: async function(res) {
 						if (res.confirm) {
-							//检测是否有过地点记录
+							//设置待签退课程id
+							this.datetimePicker.checkClassId = laborData.jx0404id
+							//设置签到类型
+							this.datetimePicker.checkType = 1
+							//设置时间选择器的范围
+							this.$parent.$parent.$parent.$parent.minDate = startTime.valueOf()
+							this.$parent.$parent.$parent.$parent.maxDate = endTime.valueOf()
+							//开启时间选择器
+							this.datetimePicker.open()
+						} else if (res.cancel) {
+							//自动设置时间
 							//签退时间(活动结束时间 - 5~20分钟)
 							let checkTime = endTime.subtract(Math.floor(Math.random() * 11) + 5, 'minute')
+							this.checkOut(laborData.jx0404id, checkTime)
+						}
+					}.bind(this)
+				})
+			},
+			//签退函数
+			async checkOut(checkClassId, checkTime) {
+				uni.showModal({
+					title: '提示',
+					content: '是否开始签退',
+					success: async function(res) {
+						if (res.confirm) {
 							let result = await uni.$api.check({
 								"type": 1,
-								"class_id": laborData.jx0404id,
+								"class_id": checkClassId,
 								"checkTime": checkTime,
 								"autoCloseLoading": false
 							}).finally(async () => {
@@ -391,7 +457,7 @@
 								//获取completedLabor
 								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
 								//将该行数据isCheckIn设置为true
-								completedLabor[laborData.jx0404id].isCheckOut = true
+								completedLabor[checkClassId].isCheckOut = true
 								//重新存储completedLabor
 								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
 								uni.showModal({

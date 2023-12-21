@@ -7,6 +7,7 @@
 			</template>
 		</em-tab>
 		<em-tab-bar class="tab-bar" :list="tabs" :current="currentTabIndex" @click="clickTabBar" :enable-group="false" :each-group-quantity="4"></em-tab-bar>
+		<uv-datetime-picker ref="datetimePicker" title="选择自定义时间" :minDate="minDate" :maxDate="maxDate" round="20" mode="datetime" :formatter="formatter" @cancel="cancel"></uv-datetime-picker>
 	</em-page>
 </template>
 
@@ -50,7 +51,11 @@
 				currentTabIndex: 0,
 				previousTabIndex: 0,
 				isPageOnShow: true,
-				isPageOnHide: true
+				isPageOnHide: true,
+
+				//picker时间范围
+				minDate: 0,
+				maxDate: 0
 			}
 		},
 		watch: {
@@ -118,6 +123,30 @@
 			// #endif
 		},
 		methods: {
+			cancel() {
+				uni.showToast({
+					icon: 'none',
+					title: '已取消操作'
+				})
+			},
+			formatter(type, value) {
+				if (type === 'year') {
+					return `${value}年`
+				}
+				if (type === 'month') {
+					return `${value}月`
+				}
+				if (type === 'day') {
+					return `${value}日`
+				}
+				if (type === 'hour') {
+					return `${value}时`
+				}
+				if (type === 'minute') {
+					return `${value}分`
+				}
+				return value
+			},
 			showTab(index) {
 				let tab = this.tabs[index]
 				if (!tab.loaded || tab.showed) {
