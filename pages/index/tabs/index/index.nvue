@@ -423,7 +423,7 @@
 						if (res.confirm) {
 							//设置待签退课程id
 							this.datetimePicker.rownums = rownums
-							//设置签到类型
+							//设置签退类型
 							this.datetimePicker.checkType = 1
 							//设置时间选择器的范围
 							this.$parent.$parent.$parent.$parent.minDate = startTime.valueOf()
@@ -696,7 +696,7 @@
 
 		.view_1 {
 			margin-top: 20rpx;
-			width: 346.39rpx;
+			width: 400rpx;
 
 			.button {
 				border-style: solid;
