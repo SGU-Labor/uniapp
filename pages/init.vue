@@ -48,6 +48,7 @@
 					this.countDownInfo = "请勿在午夜使用小程序\n" + i + "秒后进入~"
 					await app.$threadSleep(1000)
 				}
+				this.countDownInfo = "请勿在午夜使用小程序\n即将进入~"
 			} else {
 				//等待
 				await app.$threadSleep(500)
