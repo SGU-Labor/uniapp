@@ -8,7 +8,6 @@
 				appOptions: options
 			})
 			// #endif
-			await this.showNewNotice()
 		},
 		onShow: function() {
 			console.log('App Show')
@@ -41,20 +40,6 @@
 						url
 					})
 				}
-			},
-			//是否有新公告
-			async showNewNotice() {
-				const timer = setInterval(async () => {
-					// 某些定时器操作
-					await uni.$api.hasNewNotice({
-						showLoading: false,
-						showFailed: false
-					})
-				}, 5000);
-				// 通过$once来监听定时器，在beforeDestroy钩子可以被清除。
-				this.$once('hook:beforeDestroy', () => {
-					clearInterval(timer);
-				})
 			}
 		}
 	}

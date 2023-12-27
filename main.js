@@ -21,10 +21,21 @@ uni.onWindowResize(res => {
 uni.$api = Api
 Vue.prototype.$switchTab = Util.switchTab
 
-//更新设置配置
+//获取配置文件
 Config.getSettingConfig({
 	showLoading: false,
 	showFailed: false
+}).then(() => {
+	//添加监听器监控新公告
+	if (Store.state.settingConfig.enableNotice) {
+		setInterval(async () => {
+			// 某些定时器操作
+			await Api.hasNewNotice({
+				showLoading: false,
+				showFailed: false
+			})
+		}, 5000)
+	}
 })
 
 //添加分享功能

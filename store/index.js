@@ -16,7 +16,8 @@ const store = new Vuex.Store({
 				"showClassName": true
 			},
 			"enableCheckIn": true,
-			"enableCheckOut": true
+			"enableCheckOut": true,
+			"enableNotice": true
 		}
 	},
 	actions: {
