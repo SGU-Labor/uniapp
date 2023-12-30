@@ -6,7 +6,7 @@ export default {
 	//通用底层请求
 	request(config) {
 		//初始化重试计数器
-		config.retryCount = 0
+		config.retryCount = config.retryCount == undefined ? 0 : config.retryCount
 		if (config.showLoading == undefined || config.showLoading) {
 			//提示加载中
 			uni.showLoading({
@@ -65,7 +65,7 @@ export default {
 	//https请求，使用apifox的网络代理绕过
 	apiFoxRequest(config) {
 		//初始化重试计数器
-		config.retryCount = 0
+		config.retryCount = config.retryCount == undefined ? 0 : config.retryCount
 		//如果没有设置超时时间，默认1分钟
 		config.timeout = config.timeout == undefined ? Config.defaultTimeout : config.timeout
 		return new Promise(function(resolve, reject) {
