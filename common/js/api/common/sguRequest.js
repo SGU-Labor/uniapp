@@ -20,7 +20,7 @@ export default {
 		// #ifdef MP-WEIXIN
 		if (uni.getAccountInfoSync().miniProgram.envVersion === 'develop') {
 			// 开发版环境
-			return await Util.commonRequest(config)
+			return await Util.apiFoxRequest(config)
 		} else {
 			// 体验版环境、正式版环境以及无法确定环境
 			return await Util.apiFoxRequest(config)

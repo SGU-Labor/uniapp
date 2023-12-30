@@ -6,7 +6,7 @@ export default {
 	//通用底层请求
 	request(config) {
 		//初始化重试计数器
-		let retryCount = 0
+		config.retryCount = 0
 		if (config.showLoading == undefined || config.showLoading) {
 			//提示加载中
 			uni.showLoading({
@@ -25,8 +25,8 @@ export default {
 				//请求失败
 				if (response[0]) {
 					//请求失败，进行重试
-					if (retryCount < Config.defaultRetryCount) {
-						retryCount++
+					if (config.retryCount < Config.defaultRetryCount) {
+						config.retryCount++
 						resolve(Util.request(config))
 					} else {
 						//重试超过次数，抛出错误
@@ -65,7 +65,7 @@ export default {
 	//https请求，使用apifox的网络代理绕过
 	apiFoxRequest(config) {
 		//初始化重试计数器
-		let retryCount = 0
+		config.retryCount = 0
 		//如果没有设置超时时间，默认1分钟
 		config.timeout = config.timeout == undefined ? Config.defaultTimeout : config.timeout
 		return new Promise(function(resolve, reject) {
@@ -86,8 +86,8 @@ export default {
 				//请求失败
 				if (!response.header["api-o0"] || response.header["api-o0"].match(/statusCode=(\d+)/)[1] != 200) {
 					//请求失败，进行重试
-					if (retryCount < Config.defaultRetryCount) {
-						retryCount++
+					if (config.retryCount < Config.defaultRetryCount) {
+						config.retryCount++
 						resolve(Util.apiFoxRequest(config))
 					} else {
 						if (config.showFailed == undefined || config.showFailed) {
