@@ -24,7 +24,7 @@ export default {
 	// 获取审核状态
 	async getSettingConfig(config) {
 		await Util.commonRequest({
-			url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/setting/config2',
+			url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/setting/config',
 			...config
 		}).then(response => {
 			if (response) {
