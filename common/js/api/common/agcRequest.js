@@ -12,7 +12,7 @@ const {
 } = require('@agconnect/instance');
 
 // 初始化AGC
-agconnect.instance().configInstance(Config.agConnectConfig);
+agconnect.instance().configInstance(Config.agConnectConfig)
 
 export default {
 	// 华为云函数调用接口
@@ -38,6 +38,8 @@ export default {
 				// 运行云函数失败
 				if (error instanceof AGCFunctionException || error instanceof AGCError) {
 					if (config.showFailed == undefined || config.showFailed) {
+						// 关闭提示
+						uni.hideLoading()
 						// 根据错误码进行处理
 						uni.showModal({
 							title: "请求失败",
