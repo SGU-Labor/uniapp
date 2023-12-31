@@ -5,7 +5,7 @@ module.exports.share = {
 		return {
 			title: '韶院劳助',
 			path: '/pages/init?redirect=/' + curPage.route,
-			imageUrl: 'https:// gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/logo/share.png',
+			imageUrl: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/logo/share.png',
 		}
 	},
 }

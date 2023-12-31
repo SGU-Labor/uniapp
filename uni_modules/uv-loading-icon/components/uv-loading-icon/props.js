@@ -47,7 +47,7 @@ export default {
 			type: [String, Number],
 			default: ''
 		},
-		// 动画模式 https:// www.runoob.com/cssref/css3-pr-animation-timing-function.html
+		// 动画模式 https://www.runoob.com/cssref/css3-pr-animation-timing-function.html
 		timingFunction: {
 			type: String,
 			default: 'linear'

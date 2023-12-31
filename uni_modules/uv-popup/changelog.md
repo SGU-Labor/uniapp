@@ -1,5 +1,5 @@
 ## 1.0.7（2023-11-20）
-修复issues问题：https:// gitee.com/climblee/uv-ui/issues/I8HDLO
+修复issues问题：https://gitee.com/climblee/uv-ui/issues/I8HDLO
 ## 1.0.6（2023-10-13）
 1. 优化vue，内容有背景色，设置圆角被遮挡的情况
 ## 1.0.5（2023-09-10）
@@ -8,7 +8,7 @@
 ## 1.0.4（2023-08-08）
 1. 修复修改zIndex不生效的BUG
 ## 1.0.3（2023-07-02）
-uv-popup  弹出层，代码重构优化，性能翻倍，小程序体验性能更加，避免卡顿。打开和关闭方法更改，详情参考文档：https:// www.uvui.cn/components/popup.html
+uv-popup  弹出层，代码重构优化，性能翻倍，小程序体验性能更加，避免卡顿。打开和关闭方法更改，详情参考文档：https://www.uvui.cn/components/popup.html
 ## 1.0.2（2023-06-11）
 1. 修复zIndex层级问题
 ## 1.0.1（2023-05-16）

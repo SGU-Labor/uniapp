@@ -10,7 +10,7 @@
         "rich-text",
         "editor"
     ],
-    "repository": "https:// github.com/jin-yufeng/mp-html",
+    "repository": "https://github.com/jin-yufeng/mp-html",
     "dcloudext": {
         "sale": {
             "regular": {
@@ -28,7 +28,7 @@
             "data": "无",
             "permissions": "无"
         },
-        "npmurl": "https:// www.npmjs.com/package/mp-html",
+        "npmurl": "https://www.npmjs.com/package/mp-html",
         "type": "component-vue"
     },
     "uni_modules": {

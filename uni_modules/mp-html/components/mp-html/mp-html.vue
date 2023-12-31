@@ -14,7 +14,7 @@
 /**
  * mp-html v2.4.2
  * @description 富文本组件
- * @tutorial https:// github.com/jin-yufeng/mp-html
+ * @tutorial https://github.com/jin-yufeng/mp-html
  * @property {String} container-style 容器的样式
  * @property {String} content 用于渲染的 html 字符串
  * @property {Boolean} copy-link 是否允许外部链接被点击时自动复制
@@ -430,7 +430,7 @@ export default {
                   offset: message.offset
                 })
               }
-            } else if (href.includes(':// ')) {
+            } else if (href.includes('://')) {
               // 打开外链
               if (this.copyLink) {
                 plus.runtime.openWeb(href)

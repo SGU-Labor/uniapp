@@ -70,7 +70,7 @@ export default {
 		config.timeout = config.timeout == undefined ? Config.defaultTimeout : config.timeout
 		return new Promise(function(resolve, reject) {
 			Util.request({
-				url: 'https:// web-proxy.apifox.cn/api/v1/request',
+				url: 'https://web-proxy.apifox.cn/api/v1/request',
 				method: 'POST',
 				header: {
 					'Api-U': config.url,

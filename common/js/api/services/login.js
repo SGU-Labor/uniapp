@@ -24,7 +24,7 @@ export default {
 	getQrloginKey(config) {
 		return new Promise(function(resolve, reject) {
 			Util.commonRequest({
-				url: 'https:// login.work.weixin.qq.com/wwlogin/sso/login/?login_type=CorpApp&appid=wx17acc31323b811e0&redirect_uri=http:// jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp&agentid=1000048',
+				url: 'https://login.work.weixin.qq.com/wwlogin/sso/login/?login_type=CorpApp&appid=wx17acc31323b811e0&redirect_uri=http://jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp&agentid=1000048',
 				...config
 			}).then(response => {
 				resolve(/key=([^"]*)"/.exec(response)[1])
@@ -37,10 +37,10 @@ export default {
 		// 由于微信公众平台会检查Referer值，于是通过httpsRequest来修改请求
 		return new Promise(function(resolve, reject) {
 			Util.apiFoxRequest({
-				url: 'https:// login.work.weixin.qq.com/wwlogin/monoApi/sso/login/getWebQrCodeStatus?lang=zh_CN&ajax=1&f=json',
+				url: 'https://login.work.weixin.qq.com/wwlogin/monoApi/sso/login/getWebQrCodeStatus?lang=zh_CN&ajax=1&f=json',
 				method: 'POST',
 				header: {
-					'Referer': 'https:// login.work.weixin.qq.com/'
+					'Referer': 'https://login.work.weixin.qq.com/'
 				},
 				data: '{"webKey":"' + config.key + '"}',
 				...config
@@ -62,7 +62,7 @@ export default {
 			Api.agcRequest({
 				function: 'sgu-common-https-proxy-$latest',
 				data: {
-					url: 'http:// jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp?code=' + config.code,
+					url: 'http://jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp?code=' + config.code,
 					method: "GET",
 					...config
 				}

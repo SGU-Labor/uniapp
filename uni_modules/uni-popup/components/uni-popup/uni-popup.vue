@@ -24,7 +24,7 @@
 	/**
 	 * PopUp 弹出层
 	 * @description 弹出层组件，为了解决遮罩弹层的问题
-	 * @tutorial https:// ext.dcloud.net.cn/plugin?id=329
+	 * @tutorial https://ext.dcloud.net.cn/plugin?id=329
 	 * @property {String} type = [top|center|bottom|left|right|message|dialog|share] 弹出方式
 	 * 	@value top 顶部弹出
 	 * 	@value center 中间弹出

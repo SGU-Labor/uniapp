@@ -1,5 +1,5 @@
 ## 1.0.12（2023-11-20）
-1. 修复issues反馈的问题uv-picker在组合式API的自定义组件中，columns动态赋值无法显示选项：https:// gitee.com/climblee/uv-ui/issues/I8H0GQ
+1. 修复issues反馈的问题uv-picker在组合式API的自定义组件中，columns动态赋值无法显示选项：https://gitee.com/climblee/uv-ui/issues/I8H0GQ
 ## 1.0.11（2023-10-11）
 1. 将immediate-change默认值改为true，该值在于change回调的及时性，微信小程序生效
 ## 1.0.10（2023-08-25）
@@ -11,7 +11,7 @@
 ## 1.0.7（2023-08-02）
 1. 改组件中删除uv-toolbar组件，请单独下载uv-toolbar组件
 ## 1.0.6（2023-07-02）
-uv-picker  由于弹出层uv-popup的修改，打开和关闭方法更改，详情参考文档：https:// www.uvui.cn/components/picker.html
+uv-picker  由于弹出层uv-popup的修改，打开和关闭方法更改，详情参考文档：https://www.uvui.cn/components/picker.html
 ## 1.0.5（2023-06-26）
 1. 增加color参数
 2. 增加activeColor参数

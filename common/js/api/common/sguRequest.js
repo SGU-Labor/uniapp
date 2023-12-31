@@ -93,7 +93,7 @@ export default {
 
 		// 除了H5端无需加上域名，其他端都需要
 		// #ifndef H5
-		config.url = "http:// jwc.sgu.edu.cn:8001/bzb_njwhd" + config.url;
+		config.url = "http://jwc.sgu.edu.cn:8001/bzb_njwhd" + config.url;
 		// #endif
 
 		// 不需要校验

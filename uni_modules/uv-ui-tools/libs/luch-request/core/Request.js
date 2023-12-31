@@ -3,9 +3,9 @@
  * @description luch-request http请求插件
  * @Author lu-ch
  * @Email webwork.s@qq.com
- * 文档: https:// www.quanzhan.co/luch-request/
- * github: https:// github.com/lei-mu/luch-request
- * DCloud: http:// ext.dcloud.net.cn/plugin?id=392
+ * 文档: https://www.quanzhan.co/luch-request/
+ * github: https://github.com/lei-mu/luch-request
+ * DCloud: http://ext.dcloud.net.cn/plugin?id=392
  */
 
 
