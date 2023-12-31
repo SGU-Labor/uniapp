@@ -1,35 +1,37 @@
 import Util from '@/common/js/util'
 import Config from '@/common/js/config'
 import Store from '@/store'
-import commentJson from 'comment-json'
 
 export default {
 
-	// 解析json字符串
-	parseObject(obj) {
-		for (const key in commentJson.parse(JSON.stringify(obj))) {
-			if (typeof obj[key] === 'object') {
+	// 将字符串的布尔值转换成布尔类型
+	parseObject(JsonObj) {
+		for (const key in JsonObj) {
+			if (typeof JsonObj[key] === 'object') {
 				// 如果值是对象，则递归调用函数
-				Config.parseObject(obj[key]);
+				Config.parseObject(JsonObj[key]);
 			} else {
-				if (obj[key] == "true") {
-					obj[key] = true
-				} else if (obj[key] == "false") {
-					obj[key] = false
+				if (JsonObj[key] == "true") {
+					JsonObj[key] = true
+				} else if (JsonObj[key] == "false") {
+					JsonObj[key] = false
 				}
 			}
 		}
-		return obj
+		return JsonObj
 	},
 
 	// 获取审核状态
 	async getSettingConfig(config) {
 		await Util.commonRequest({
-			url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/setting/config',
+			url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/setting/config2',
 			...config
 		}).then(response => {
 			if (response) {
-				Store.state.settingConfig = Config.parseObject(response)
+				// 解析成json对象
+				let JsonObj = JSON.parse(response.replace(/\/\*[\s\S]*?\*\/|\/\/.*/gm, ''))
+				// 将字符串的布尔值转换成布尔类型
+				Store.state.settingConfig = Config.parseObject(JsonObj)
 			}
 		})
 	}
