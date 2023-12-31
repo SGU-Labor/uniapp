@@ -1,12 +1,13 @@
 import Util from '@/common/js/util'
 import Config from '@/common/js/config'
 import Store from '@/store'
+import commentJson from 'comment-json'
 
 export default {
 
 	// 解析json字符串
 	parseObject(obj) {
-		for (const key in obj) {
+		for (const key in commentJson.parse(JSON.stringify(obj))) {
 			if (typeof obj[key] === 'object') {
 				// 如果值是对象，则递归调用函数
 				Config.parseObject(obj[key]);
