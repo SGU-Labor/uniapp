@@ -10,7 +10,7 @@
 					<image class="self-center image" src="/static/images/logo/logo.png" />
 					<view class="flex-col items-center group space-y-50">
 						<text class="text" :style="{'color': styles.textColor}">韶院劳动课助手</text>
-						<text class="font_1 text_2" :style="{'color': styles.textColor}">Version 1.2.1</text>
+						<text class="font_1 text_2" :style="{'color': styles.textColor}">Version {{version}}</text>
 					</view>
 					<view v-if="Object.keys(this.about).length != 0">
 						<view class="self-center group_2">
@@ -55,6 +55,7 @@
 		allowDefault: true
 	})
 	// #endif
+	import Config from '@/common/js/config'
 
 	export default {
 		data() {
@@ -63,7 +64,8 @@
 					textColor: 'rgba(0,0,0,0)'
 				},
 				about: {},
-				isOnRefresh: false
+				isOnRefresh: false,
+				version: Config.manifestJsonConfig.versionName
 			}
 		},
 		computed: {
