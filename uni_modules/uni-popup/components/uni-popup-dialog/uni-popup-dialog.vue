@@ -35,7 +35,7 @@
 	/**
 	 * PopUp 弹出层-对话框样式
 	 * @description 弹出层-对话框样式
-	 * @tutorial https://ext.dcloud.net.cn/plugin?id=329
+	 * @tutorial https:// ext.dcloud.net.cn/plugin?id=329
 	 * @property {String} value input 模式下的默认值
 	 * @property {String} placeholder input 模式下输入提示
 	 * @property {String} type = [success|warning|info|error] 主题样式

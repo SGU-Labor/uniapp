@@ -4,7 +4,7 @@ import Store from '@/store'
 
 export default {
 
-	//解析json字符串
+	// 解析json字符串
 	parseObject(obj) {
 		for (const key in obj) {
 			if (typeof obj[key] === 'object') {
@@ -21,10 +21,10 @@ export default {
 		return obj
 	},
 
-	//获取审核状态
+	// 获取审核状态
 	async getSettingConfig(config) {
 		await Util.commonRequest({
-			url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/setting/config',
+			url: 'https:// gitee.com/ideloveyou/static/raw/main/SGU-Labor/setting/config',
 			...config
 		}).then(response => {
 			if (response) {

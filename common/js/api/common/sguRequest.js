@@ -3,20 +3,20 @@ import EmuiUtil from '@/emui/common/util/index.js'
 import CryptoJS from 'crypto-js'
 
 export default {
-	//环境判断，发送真实请求
+	// 环境判断，发送真实请求
 	async realRequest(config) {
-		//添加token
+		// 添加token
 		config.header = {
 			...config.header,
 			"token": uni.getStorageSync('token')
 		}
 
-		//H5支持http请求，直接发送即可
+		// H5支持http请求，直接发送即可
 		// #ifdef H5
 		return Util.commonRequest(config)
 		// #endif
 
-		//微信端由于正式版不允许使用http，所以需要进行判断，是否使用apiFox的云端代理进行绕过
+		// 微信端由于正式版不允许使用http，所以需要进行判断，是否使用apiFox的云端代理进行绕过
 		// #ifdef MP-WEIXIN
 		if (uni.getAccountInfoSync().miniProgram.envVersion === 'develop') {
 			// 开发版环境
@@ -28,39 +28,39 @@ export default {
 		// #endif
 	},
 
-	//token有效性校验
+	// token有效性校验
 	async isTokenEffective() {
-		//获取token
+		// 获取token
 		let token = uni.getStorageSync('token')
 
-		//token为空，从未登录过
+		// token为空，从未登录过
 		if (!token) {
-			//跳转登录页面
+			// 跳转登录页面
 			await EmuiUtil.reLaunch({
 				url: '/pages/login/login'
 			})
-			//结束函数
+			// 结束函数
 			return false
 		}
 
-		//对token进行解码
+		// 对token进行解码
 		try {
 			let tokenExpTime = CryptoJS.enc.Utf8.stringify(CryptoJS.enc.Base64.parse(token.match(/\.(\S*)\./)[1])).match(/exp\":(\S*),/)[1]
 			if (tokenExpTime > new Date().getTime()) {
-				return true //过期时间大于当前时间，token未过期
+				return true // 过期时间大于当前时间，token未过期
 			}
 		} catch (e) {
-			//解码失败，token过期，继续执行代码
+			// 解码失败，token过期，继续执行代码
 		}
 
-		//token过期
+		// token过期
 		let accountInfo = await uni.getStorageSync('accountInfo')
-		//token过期并且没有记住密码
+		// token过期并且没有记住密码
 		if (!accountInfo) {
-			//清除数据
+			// 清除数据
 			this.exitLogin()
 
-			//跳转登录页面
+			// 跳转登录页面
 			await EmuiUtil.reLaunch({
 				url: '/pages/login/login',
 				async success() {
@@ -72,8 +72,8 @@ export default {
 			})
 			return false
 		} else {
-			//token过期并且记住了密码
-			//重新调用登录方法，无感刷新token
+			// token过期并且记住了密码
+			// 重新调用登录方法，无感刷新token
 			await this.passwordLogin({
 				username: accountInfo[0],
 				password: accountInfo[1],
@@ -83,30 +83,30 @@ export default {
 		}
 	},
 
-	//韶关学院微课堂请求接口
+	// 韶关学院微课堂请求接口
 	async sguRequest(config) {
-		//初始化请求url
-		//H5端为解决跨域使用代理，无需加上域名
+		// 初始化请求url
+		// H5端为解决跨域使用代理，无需加上域名
 		// #ifdef H5
 		config.url = "/bzb_njwhd" + config.url
 		// #endif
 
-		//除了H5端无需加上域名，其他端都需要
+		// 除了H5端无需加上域名，其他端都需要
 		// #ifndef H5
-		config.url = "http://jwc.sgu.edu.cn:8001/bzb_njwhd" + config.url;
+		config.url = "http:// jwc.sgu.edu.cn:8001/bzb_njwhd" + config.url;
 		// #endif
 
-		//不需要校验
+		// 不需要校验
 		if (config.url.includes("/login")) {
 			return await this.realRequest(config)
 		}
 
-		//检查token是否过期，未过期继续请求
+		// 检查token是否过期，未过期继续请求
 		if (!await uni.$api.isTokenEffective()) {
 			return
 		}
 
-		//验证通过，发送请求
+		// 验证通过，发送请求
 		return await this.realRequest(config)
 	}
 }

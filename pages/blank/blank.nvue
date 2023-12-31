@@ -24,7 +24,7 @@
 			}
 		},
 		computed: {
-			//监听主题变化，改写data值
+			// 监听主题变化，改写data值
 			changeStyles() {
 			}
 		},

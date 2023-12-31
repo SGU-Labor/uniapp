@@ -54,7 +54,7 @@
 			}
 		},
 		computed: {
-			//监听主题变化，改写data值
+			// 监听主题变化，改写data值
 			changeStyles() {
 				this.$data.styles.refresherDefaultStyle = app.$getThemeStyle(['refresher']).refresherDefaultStyle
 			}

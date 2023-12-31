@@ -102,7 +102,7 @@
 		mixins: [mixin],
 		data() {
 			return {
-				type: -1, //-1全部,0未报名,1已报名
+				type: -1, // -1全部,0未报名,1已报名
 				laborList: [],
 				allLaborList: [],
 				isOnRefresh: false,
@@ -124,7 +124,7 @@
 			}
 		},
 		computed: {
-			//监听主题变化，改写data值
+			// 监听主题变化，改写data值
 			changeStyles() {
 				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background
 				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['frame-2']).background
@@ -135,7 +135,7 @@
 		},
 		created() {
 			this.$em = app.$em
-			//绑定uv-datetime-picker事件函数
+			// 绑定uv-datetime-picker事件函数
 			this.datetimePicker.confirm = this.pickerConfirm
 		},
 		methods: {
@@ -158,7 +158,7 @@
 					type: 'medium'
 				})
 				// #endif
-				//请求数据
+				// 请求数据
 				await this.getLaborList().finally(() => {
 					// 收起下拉刷新
 					this.isOnRefresh = false
@@ -173,7 +173,7 @@
 				// #endif
 				await this.getLaborList()
 			},
-			//报名函数
+			// 报名函数
 			async signUp(rownums) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
@@ -201,7 +201,7 @@
 					}.bind(this)
 				});
 			},
-			//取消报名函数
+			// 取消报名函数
 			async signDown(rownums) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
@@ -229,19 +229,19 @@
 					}.bind(this)
 				})
 			},
-			//选择自定义时间确认函数
+			// 选择自定义时间确认函数
 			async pickerConfirm(e) {
-				//获取自定义时间
+				// 获取自定义时间
 				let checkTime = dayjs(e.value.join(''), "YYYY年MM月DD日HH时mm分")
 				if (this.datetimePicker.checkType == 0) {
-					//签到
+					// 签到
 					this.checkIn(this.datetimePicker.rownums, checkTime)
 				} else {
-					//签退
+					// 签退
 					this.checkOut(this.datetimePicker.rownums, checkTime)
 				}
 			},
-			//设置签到时间
+			// 设置签到时间
 			async checkInWithTime(rownums) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
@@ -250,7 +250,7 @@
 				})
 				// #endif
 
-				//是否开启签到功能
+				// 是否开启签到功能
 				if (!this.enableCheckIn) {
 					uni.showModal({
 						title: "提示",
@@ -260,13 +260,13 @@
 					return
 				}
 
-				//获取劳动课信息
+				// 获取劳动课信息
 				let laborData = this.allLaborList[this.allLaborList.length - rownums]
 
-				//劳动课开始时间
+				// 劳动课开始时间
 				let startTime = dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm")
 
-				//劳动课结束时间
+				// 劳动课结束时间
 				let endTime = dayjs(laborData.ldkxksj, "YYYY-MM-DD HH:mm")
 
 				if (laborData.isjs == 1) {
@@ -295,27 +295,27 @@
 					cancelText: '否',
 					success: async function(res) {
 						if (res.confirm) {
-							//设置待签到课程id
+							// 设置待签到课程id
 							this.datetimePicker.rownums = rownums
-							//设置签到类型
+							// 设置签到类型
 							this.datetimePicker.checkType = 0
-							//设置时间选择器的范围
+							// 设置时间选择器的范围
 							this.$parent.$parent.$parent.$parent.minDate = startTime.valueOf()
 							this.$parent.$parent.$parent.$parent.maxDate = endTime.valueOf()
-							//开启时间选择器
+							// 开启时间选择器
 							this.datetimePicker.open()
 						} else if (res.cancel) {
-							//自动设置时间
-							//签到时间(活动开始时间 + 5~20分钟)
+							// 自动设置时间
+							// 签到时间(活动开始时间 + 5~20分钟)
 							let checkTime = startTime.add(Math.floor(Math.random() * 11) + 5, 'minute')
 							this.checkIn(rownums, checkTime)
 						}
 					}.bind(this)
 				})
 			},
-			//签到函数
+			// 签到函数
 			async checkIn(rownums, checkTime) {
-				//获取劳动课信息
+				// 获取劳动课信息
 				let laborData = this.allLaborList[this.allLaborList.length - rownums]
 
 				uni.showModal({
@@ -329,16 +329,16 @@
 								"checkTime": checkTime,
 								"autoCloseLoading": false
 							}).finally(async () => {
-								//关闭提示
+								// 关闭提示
 								await uni.hideLoading()
 							})
-							//判断签到结果，本地记录状态，减轻云函数负担
+							// 判断签到结果，本地记录状态，减轻云函数负担
 							if (result.code == 200) {
-								//获取completedLabor
+								// 获取completedLabor
 								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
-								//将该行数据isCheckIn设置为true
+								// 将该行数据isCheckIn设置为true
 								completedLabor[laborData.jx0404id].isCheckIn = true
-								//重新存储completedLabor
+								// 重新存储completedLabor
 								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
 								uni.showModal({
 									title: "提示",
@@ -357,7 +357,7 @@
 					}.bind(this)
 				})
 			},
-			//设置签退时间
+			// 设置签退时间
 			async checkOutWithTime(rownums) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
@@ -366,7 +366,7 @@
 				})
 				// #endif
 
-				//是否开启签退功能
+				// 是否开启签退功能
 				if (!this.enableCheckOut) {
 					uni.showModal({
 						title: "提示",
@@ -376,13 +376,13 @@
 					return
 				}
 
-				//获取劳动课信息
+				// 获取劳动课信息
 				let laborData = this.allLaborList[this.allLaborList.length - rownums]
 
-				//劳动课开始时间
+				// 劳动课开始时间
 				let startTime = dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm")
 
-				//劳动课结束时间
+				// 劳动课结束时间
 				let endTime = dayjs(laborData.ldkxksj, "YYYY-MM-DD HH:mm")
 
 				if (startTime.isAfter(dayjs())) {
@@ -420,27 +420,27 @@
 					cancelText: '否',
 					success: async function(res) {
 						if (res.confirm) {
-							//设置待签退课程id
+							// 设置待签退课程id
 							this.datetimePicker.rownums = rownums
-							//设置签退类型
+							// 设置签退类型
 							this.datetimePicker.checkType = 1
-							//设置时间选择器的范围
+							// 设置时间选择器的范围
 							this.$parent.$parent.$parent.$parent.minDate = startTime.valueOf()
 							this.$parent.$parent.$parent.$parent.maxDate = endTime.valueOf()
-							//开启时间选择器
+							// 开启时间选择器
 							this.datetimePicker.open()
 						} else if (res.cancel) {
-							//自动设置时间
-							//签退时间(活动结束时间 - 5~20分钟)
+							// 自动设置时间
+							// 签退时间(活动结束时间 - 5~20分钟)
 							let checkTime = endTime.subtract(Math.floor(Math.random() * 11) + 5, 'minute')
 							this.checkOut(rownums, checkTime)
 						}
 					}.bind(this)
 				})
 			},
-			//签退函数
+			// 签退函数
 			async checkOut(rownums, checkTime) {
-				//获取劳动课信息
+				// 获取劳动课信息
 				let laborData = this.allLaborList[this.allLaborList.length - rownums]
 
 				uni.showModal({
@@ -454,16 +454,16 @@
 								"checkTime": checkTime,
 								"autoCloseLoading": false
 							}).finally(async () => {
-								//关闭提示
+								// 关闭提示
 								await uni.hideLoading()
 							})
-							//判断签退结果，本地记录状态，减轻云函数负担
+							// 判断签退结果，本地记录状态，减轻云函数负担
 							if (result.code == 200) {
-								//获取completedLabor
+								// 获取completedLabor
 								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
-								//将该行数据isCheckIn设置为true
+								// 将该行数据isCheckIn设置为true
 								completedLabor[laborData.jx0404id].isCheckOut = true
-								//重新存储completedLabor
+								// 重新存储completedLabor
 								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
 								uni.showModal({
 									title: "提示",
@@ -483,10 +483,10 @@
 				})
 			},
 			async upCompletedLabor() {
-				//新建一个空白的对象用于储存新的completedLabor
+				// 新建一个空白的对象用于储存新的completedLabor
 				const newCompletedLabor = {}
 
-				//存储未结束且已报名的新活动
+				// 存储未结束且已报名的新活动
 				this.allLaborList.filter((item) => item.isjs == "0" && item.iskx == "1").map((item) => {
 					newCompletedLabor[item.jx0404id] = {
 						isCheckIn: false,
@@ -494,14 +494,14 @@
 					}
 				})
 
-				//获取completedLabor
+				// 获取completedLabor
 				const oldCompletedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
 
-				//覆盖存储已有的已完成劳动课中（未结束的劳动课）
+				// 覆盖存储已有的已完成劳动课中（未结束的劳动课）
 				if (oldCompletedLabor) {
 					for (let key in oldCompletedLabor) {
 						this.allLaborList.forEach((allLaborItem) => {
-							//取出已完成列表中未结束的劳动课
+							// 取出已完成列表中未结束的劳动课
 							if (key === allLaborItem.jx0404id && allLaborItem.isjs == "0" && allLaborItem.iskx == "1") {
 								newCompletedLabor[key] = oldCompletedLabor[key]
 							}
@@ -509,7 +509,7 @@
 					}
 				}
 
-				//写入存储
+				// 写入存储
 				uni.setStorageSync("completedLabor:" + this.studentID, newCompletedLabor)
 			},
 			async getStudentId() {
@@ -517,15 +517,15 @@
 				this.studentID = res.studentID
 			},
 			async getLaborList() {
-				//获取劳动课列表
+				// 获取劳动课列表
 				let res = await uni.$api.getLaborList()
 				if (!res) {
 					return
 				}
 				this.allLaborList = res.data
-				//筛选劳动课
+				// 筛选劳动课
 				await this.filterLaborList(this.type)
-				//更新已完成签到、签退的劳动课
+				// 更新已完成签到、签退的劳动课
 				await this.upCompletedLabor()
 			},
 			async filterLaborList(type) {
@@ -575,7 +575,7 @@
 
 	}
 
-	//code.fun
+	// code.fun
 	.section_4 {
 		margin: 0 32.7rpx;
 		margin-top: 20rpx;
@@ -718,7 +718,7 @@
 		}
 	}
 
-	//缺省页样式
+	// 缺省页样式
 	.group {
 		border-radius: 70.5rpx;
 		overflow: hidden;

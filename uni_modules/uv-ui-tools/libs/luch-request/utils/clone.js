@@ -170,7 +170,7 @@ var clone = (function() {
             // we can't do anything about this, other than inform the user that this property cannot be set.
             continue
           } else if (e instanceof ReferenceError) {
-            //this may happen in non strict mode
+            // this may happen in non strict mode
             continue
           }
         }

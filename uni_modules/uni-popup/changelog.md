@@ -29,14 +29,14 @@
 ## 1.7.1（2021-11-26）
 - 修复 vuedoc 文字错误
 ## 1.7.0（2021-11-19）
-- 优化 组件UI，并提供设计资源，详见:[https://uniapp.dcloud.io/component/uniui/resource](https://uniapp.dcloud.io/component/uniui/resource)
-- 文档迁移，详见:[https://uniapp.dcloud.io/component/uniui/uni-popup](https://uniapp.dcloud.io/component/uniui/uni-popup)
+- 优化 组件UI，并提供设计资源，详见:[https:// uniapp.dcloud.io/component/uniui/resource](https:// uniapp.dcloud.io/component/uniui/resource)
+- 文档迁移，详见:[https:// uniapp.dcloud.io/component/uniui/uni-popup](https:// uniapp.dcloud.io/component/uniui/uni-popup)
 ## 1.6.2（2021-08-24）
 - 新增 支持国际化
 ## 1.6.1（2021-07-30）
 - 优化 vue3下事件警告的问题
 ## 1.6.0（2021-07-13）
-- 组件兼容 vue3，如何创建vue3项目，详见 [uni-app 项目支持 vue3 介绍](https://ask.dcloud.net.cn/article/37834)
+- 组件兼容 vue3，如何创建vue3项目，详见 [uni-app 项目支持 vue3 介绍](https:// ask.dcloud.net.cn/article/37834)
 ## 1.5.0（2021-06-23）
 - 新增 mask-click 遮罩层点击事件
 ## 1.4.5（2021-06-22）

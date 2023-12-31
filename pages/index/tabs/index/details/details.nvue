@@ -104,7 +104,7 @@
 			}
 		},
 		computed: {
-			//监听主题变化，改写data值
+			// 监听主题变化，改写data值
 			changeStyles() {
 				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background
 				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['frame-2']).background
@@ -159,7 +159,7 @@
 					type: 'medium'
 				})
 				// #endif
-				//请求数据
+				// 请求数据
 				await this.getLaborDetails().finally(() => {
 					// 收起下拉刷新
 					this.isOnRefresh = false
@@ -207,7 +207,7 @@
 
 	}
 
-	//code.fun
+	// code.fun
 	.section_4 {
 		margin: 0 32.7rpx;
 		margin-top: 20rpx;
@@ -311,7 +311,7 @@
 		}
 	}
 
-	//缺省页样式
+	// 缺省页样式
 	.group {
 		border-radius: 70.5rpx;
 		overflow: hidden;

@@ -37,7 +37,7 @@
 	/**
 	 * DatetimePicker 时间日期选择器
 	 * @description 此选择器用于时间日期
-	 * @tutorial https://www.uvui.cn/components/datetimePicker.html
+	 * @tutorial https:// www.uvui.cn/components/datetimePicker.html
 	 * @property {Boolean}			showToolbar			是否显示顶部的操作栏  ( 默认 true )
 	 * @property {String | Number}	value				绑定值
 	 * @property {String}			title				顶部标题
@@ -127,14 +127,14 @@
 					this.$emit('update:modelValue', this.innerValue)
 				}
 			},
-			//用正则截取输出值,当出现多组数字时,抛出错误
+			// 用正则截取输出值,当出现多组数字时,抛出错误
 			intercept(e, type) {
 				let judge = e.match(/\d+/g)
-				//判断是否掺杂数字
+				// 判断是否掺杂数字
 				if (judge.length > 1) {
 					this.$uv.error("请勿在过滤或格式化函数时添加数字")
 					return 0
-				} else if (type && judge[0].length == 4) { //判断是否是年份
+				} else if (type && judge[0].length == 4) { // 判断是否是年份
 					return judge[0]
 				} else if (judge[0].length > 2) {
 					this.$uv.error("请勿在过滤或格式化函数时添加数字")

@@ -68,7 +68,7 @@
 	/**
 	* PopUp 弹出层
 	* @description 弹出层组件，为了解决遮罩弹层的问题
-	* @tutorial https://www.uvui.cn/components/popup.html
+	* @tutorial https:// www.uvui.cn/components/popup.html
 	* @property {String} mode = [top|center|bottom|left|right] 弹出方式
 	* 	@value top 顶部弹出
 	* 	@value center 中间弹出

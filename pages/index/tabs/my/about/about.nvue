@@ -150,7 +150,7 @@
 		bottom: 0;
 	}
 
-	//code-fun
+	// code-fun
 	.page {
 		padding: 55rpx 0 100rpx;
 		width: 100%;

@@ -53,7 +53,7 @@
 				isPageOnShow: true,
 				isPageOnHide: true,
 
-				//picker时间范围
+				// picker时间范围
 				minDate: 0,
 				maxDate: 0
 			}

@@ -108,7 +108,7 @@
 				let res = await uni.$api.getUserInfo()
 				this.userInfo = res
 			},
-			//监听主题变化，改写data值
+			// 监听主题变化，改写data值
 			changeStyles() {
 				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['info-frame-1']).background;
 				this.$data.styles.textColor = app.$getThemeStyle(['color-1']).color;
@@ -172,7 +172,7 @@
 		bottom: 0;
 	}
 
-	//code-fun
+	// code-fun
 	.group_2 {
 		padding: 40rpx 48rpx 60rpx;
 		overflow-y: auto;

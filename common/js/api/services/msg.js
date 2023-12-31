@@ -4,11 +4,11 @@ import EmuiUtil from '@/emui/common/util/index.js'
 import CryptoJS from 'crypto-js'
 
 export default {
-	//获取通知说明
+	// 获取通知说明
 	getNotice(config) {
 		return new Promise(function(resolve, reject) {
 			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/notice',
+				url: 'https:// gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/notice',
 				...config
 			}).then(response => {
 				resolve(response)
@@ -16,11 +16,11 @@ export default {
 		})
 	},
 
-	//获取隐私政策
+	// 获取隐私政策
 	getPrivacy(config) {
 		return new Promise(function(resolve, reject) {
 			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/privacy',
+				url: 'https:// gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/privacy',
 				...config
 			}).then(response => {
 				resolve(response)
@@ -28,11 +28,11 @@ export default {
 		})
 	},
 
-	//获取关于我们
+	// 获取关于我们
 	getAbout(config) {
 		return new Promise(function(resolve, reject) {
 			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/about',
+				url: 'https:// gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/about',
 				...config
 			}).then(response => {
 				resolve(response)
@@ -40,28 +40,28 @@ export default {
 		})
 	},
 
-	//是否有新的通知说明
+	// 是否有新的通知说明
 	async hasNewNotice(config) {
-		//获取公告
+		// 获取公告
 		let result = await this.getNotice(config)
 
-		//获取失败
+		// 获取失败
 		if (!result) {
 			return
 		}
 
-		//编码新noticeSHA256值
+		// 编码新noticeSHA256值
 		let newNoticeSHA256 = CryptoJS.SHA256(JSON.stringify(result)).toString()
 
-		//获取旧noticeSHA256值
+		// 获取旧noticeSHA256值
 		let oldNoticeSHA256 = uni.getStorageSync("noticeSHA256")
 
-		//判断新旧noticeSHA256值是否不同
+		// 判断新旧noticeSHA256值是否不同
 		if (oldNoticeSHA256 !== newNoticeSHA256) {
-			//有新公告
-			//存储新的noticeSHA256值
+			// 有新公告
+			// 存储新的noticeSHA256值
 			uni.setStorageSync("noticeSHA256", newNoticeSHA256)
-			//显示模态弹窗
+			// 显示模态弹窗
 			uni.showModal({
 				title: '有新公告',
 				content: '点击确认查看新通知',

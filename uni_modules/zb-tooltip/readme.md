@@ -3,8 +3,8 @@
 
 
 ## 友情链接
-#### vue-admin-perfect —— [企业级、通用型中后台前端解决方案 预览地址](http://182.61.5.190:8889/)
-#### vue-admin-perfect —— [企业级、通用型中后台前端解决方案（基于vue3.0+TS+Element-Plus  最新版，同时支持电脑，手机，平板)](https://github.com/zouzhibin/vue-admin-perfect)
+#### vue-admin-perfect —— [企业级、通用型中后台前端解决方案 预览地址](http:// 182.61.5.190:8889/)
+#### vue-admin-perfect —— [企业级、通用型中后台前端解决方案（基于vue3.0+TS+Element-Plus  最新版，同时支持电脑，手机，平板)](https:// github.com/zouzhibin/vue-admin-perfect)
 
 
 ## Tooltip 属性

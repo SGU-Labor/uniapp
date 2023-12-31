@@ -3,12 +3,12 @@ import Util from '@/common/js/util'
 import Config from '@/common/js/config'
 
 export default {
-	//通用底层请求
+	// 通用底层请求
 	request(config) {
-		//初始化重试计数器
+		// 初始化重试计数器
 		config.retryCount = config.retryCount == undefined ? 0 : config.retryCount
 		if (config.showLoading == undefined || config.showLoading) {
-			//提示加载中
+			// 提示加载中
 			uni.showLoading({
 				title: "数据加载中...",
 				mask: true
@@ -18,18 +18,18 @@ export default {
 			uni.request(config).then(response => {
 				if (config.showLoading == undefined || config.showLoading) {
 					if (config.autoCloseLoading == undefined || config.autoCloseLoading || response[0]) {
-						//关闭提示
+						// 关闭提示
 						uni.hideLoading()
 					}
 				}
-				//请求失败
+				// 请求失败
 				if (response[0]) {
-					//请求失败，进行重试
+					// 请求失败，进行重试
 					if (config.retryCount < Config.defaultRetryCount) {
 						config.retryCount++
 						resolve(Util.request(config))
 					} else {
-						//重试超过次数，抛出错误
+						// 重试超过次数，抛出错误
 						if (config.showFailed == undefined || config.showFailed) {
 							uni.showModal({
 								content: "请求失败，请检查网络，稍后重试",
@@ -47,9 +47,9 @@ export default {
 		})
 	},
 
-	//普通请求，过滤请求详细信息，只取响应体
+	// 普通请求，过滤请求详细信息，只取响应体
 	commonRequest(config) {
-		//如果没有设置超时时间，默认1分钟
+		// 如果没有设置超时时间，默认1分钟
 		config.timeout = config.timeout == undefined ? Config.defaultTimeout : config.timeout
 		return new Promise(function(resolve, reject) {
 			Util.request(config).then(response => {
@@ -62,15 +62,15 @@ export default {
 		})
 	},
 
-	//https请求，使用apifox的网络代理绕过
+	// https请求，使用apifox的网络代理绕过
 	apiFoxRequest(config) {
-		//初始化重试计数器
+		// 初始化重试计数器
 		config.retryCount = config.retryCount == undefined ? 0 : config.retryCount
-		//如果没有设置超时时间，默认1分钟
+		// 如果没有设置超时时间，默认1分钟
 		config.timeout = config.timeout == undefined ? Config.defaultTimeout : config.timeout
 		return new Promise(function(resolve, reject) {
 			Util.request({
-				url: 'https://web-proxy.apifox.cn/api/v1/request',
+				url: 'https:// web-proxy.apifox.cn/api/v1/request',
 				method: 'POST',
 				header: {
 					'Api-U': config.url,
@@ -82,10 +82,10 @@ export default {
 				showFailed: config.showFailed,
 				autoCloseLoading: config.autoCloseLoading
 			}).then(response => {
-				//判断apifox网络代理所发出的请求是否成功
-				//请求失败
+				// 判断apifox网络代理所发出的请求是否成功
+				// 请求失败
 				if (!response.header["api-o0"] || response.header["api-o0"].match(/statusCode=(\d+)/)[1] != 200) {
-					//请求失败，进行重试
+					// 请求失败，进行重试
 					if (config.retryCount < Config.defaultRetryCount) {
 						config.retryCount++
 						resolve(Util.apiFoxRequest(config))

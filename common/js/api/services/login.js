@@ -3,7 +3,7 @@ import Util from '@/common/js/util'
 import EmuiUtil from '@/emui/common/util/index.js'
 
 export default {
-	//账号密码登录接口
+	// 账号密码登录接口
 	passwordLogin(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
@@ -11,7 +11,7 @@ export default {
 				method: 'GET',
 				...config
 			}).then(response => {
-				//登录成功存储token
+				// 登录成功存储token
 				if (response.code == 1) {
 					uni.setStorageSync("token", response.data.token)
 				}
@@ -20,11 +20,11 @@ export default {
 		})
 	},
 
-	//获取二维码key
+	// 获取二维码key
 	getQrloginKey(config) {
 		return new Promise(function(resolve, reject) {
 			Util.commonRequest({
-				url: 'https://login.work.weixin.qq.com/wwlogin/sso/login/?login_type=CorpApp&appid=wx17acc31323b811e0&redirect_uri=http://jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp&agentid=1000048',
+				url: 'https:// login.work.weixin.qq.com/wwlogin/sso/login/?login_type=CorpApp&appid=wx17acc31323b811e0&redirect_uri=http:// jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp&agentid=1000048',
 				...config
 			}).then(response => {
 				resolve(/key=([^"]*)"/.exec(response)[1])
@@ -32,15 +32,15 @@ export default {
 		})
 	},
 
-	//获取二维码状态
+	// 获取二维码状态
 	getQrCodeStatus(config) {
-		//由于微信公众平台会检查Referer值，于是通过httpsRequest来修改请求
+		// 由于微信公众平台会检查Referer值，于是通过httpsRequest来修改请求
 		return new Promise(function(resolve, reject) {
 			Util.apiFoxRequest({
-				url: 'https://login.work.weixin.qq.com/wwlogin/monoApi/sso/login/getWebQrCodeStatus?lang=zh_CN&ajax=1&f=json',
+				url: 'https:// login.work.weixin.qq.com/wwlogin/monoApi/sso/login/getWebQrCodeStatus?lang=zh_CN&ajax=1&f=json',
 				method: 'POST',
 				header: {
-					'Referer': 'https://login.work.weixin.qq.com/'
+					'Referer': 'https:// login.work.weixin.qq.com/'
 				},
 				data: '{"webKey":"' + config.key + '"}',
 				...config
@@ -48,7 +48,7 @@ export default {
 				if (response) {
 					resolve(response.data)
 				} else {
-					//睡眠1秒
+					// 睡眠1秒
 					await EmuiUtil.threadSleep(1000)
 					resolve(Api.getQrCodeStatus(config))
 				}
@@ -56,34 +56,34 @@ export default {
 		})
 	},
 
-	//二维码登录
+	// 二维码登录
 	qrCodeLogin(config) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
 				function: 'sgu-common-https-proxy-$latest',
 				data: {
-					url: 'http://jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp?code=' + config.code,
+					url: 'http:// jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp?code=' + config.code,
 					method: "GET",
 					...config
 				}
 			}).then(response => {
 				response = JSON.parse(response.replace('null', '"null"'))
-				//获取重定向url
+				// 获取重定向url
 				let redirectURL = response.header.Location[0]
-				//截取userType
+				// 截取userType
 				let userType = /userType=([^&]+)&/.exec(redirectURL)[1];
 				if (userType == 2) {
-					//是学生
-					//截取token
+					// 是学生
+					// 截取token
 					let token = /token=([^&]+)&userType/.exec(redirectURL)[1];
-					//保存token
+					// 保存token
 					uni.setStorageSync("token", token)
 					resolve({
 						"isSuccess": true,
 						"isStudent": true
 					})
 				} else {
-					//不是学生
+					// 不是学生
 					resolve({
 						"isSuccess": true,
 						"isStudent": false
@@ -91,7 +91,7 @@ export default {
 				}
 
 			}).catch(error => {
-				//出错
+				// 出错
 				resolve({
 					"isSuccess": false
 				})
@@ -99,17 +99,17 @@ export default {
 		})
 	},
 
-	//退出登录
+	// 退出登录
 	async exitLogin(config) {
-		//清除存储
+		// 清除存储
 		uni.removeStorageSync('token')
 		uni.removeStorageSync('accountInfo')
 
-		//清除userInfo
+		// 清除userInfo
 		let userInfo = await this.getUserInfo()
 		uni.removeStorageSync('userInfo')
 
-		//清除不必要存储的信息
+		// 清除不必要存储的信息
 		let completedLabor = uni.getStorageSync("completedLabor:" + userInfo.studentID)
 		if (!JSON.stringify(completedLabor).includes("true")) {
 			uni.removeStorageSync("completedLabor:" + userInfo.studentID)

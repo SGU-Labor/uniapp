@@ -68,7 +68,7 @@
 			}
 		},
 		computed: {
-			//监听主题变化，改写data值
+			// 监听主题变化，改写data值
 			changeStyles() {
 				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background;
 				this.$data.styles.color = app.$getThemeStyle(['color-1']).color
@@ -154,7 +154,7 @@
 		bottom: 0;
 	}
 
-	//code-fun
+	// code-fun
 	.page {
 		padding: 20rpx 0 100rpx;
 		width: 100%;

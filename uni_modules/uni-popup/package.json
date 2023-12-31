@@ -10,7 +10,7 @@
         "popup",
         "弹框"
     ],
-	"repository": "https://github.com/dcloudio/uni-ui",
+	"repository": "https:// github.com/dcloudio/uni-ui",
 	"engines": {
 		"HBuilderX": ""
 	},
@@ -34,7 +34,7 @@
 			"data": "无",
 			"permissions": "无"
 		},
-        "npmurl": "https://www.npmjs.com/package/@dcloudio/uni-ui",
+        "npmurl": "https:// www.npmjs.com/package/@dcloudio/uni-ui",
         "type": "component-vue"
 	},
 	"uni_modules": {

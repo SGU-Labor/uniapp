@@ -234,14 +234,14 @@ Parser.prototype.getUrl = function (url) {
   if (url[0] === '/') {
     if (url[1] === '/') {
       // // 开头的补充协议名
-      url = (domain ? domain.split('://')[0] : 'http') + ':' + url
+      url = (domain ? domain.split(':// ')[0] : 'http') + ':' + url
     } else if (domain) {
       // 否则补充整个域名
       url = domain + url
     } /* #ifdef APP-PLUS */ else {
       url = plus.io.convertLocalFileSystemURL(url)
     } /* #endif */
-  } else if (!url.includes('data:') && !url.includes('://')) {
+  } else if (!url.includes('data:') && !url.includes(':// ')) {
     if (domain) {
       url = domain + '/' + url
     } /* #ifdef APP-PLUS */ else {
@@ -461,13 +461,13 @@ Parser.prototype.onOpenTag = function (selfClose) {
         if (attrs.src.includes('data:') && !attrs['original-src']) {
           attrs.ignore = 'T'
         }
-        if (!attrs.ignore || node.webp || attrs.src.includes('cloud://')) {
+        if (!attrs.ignore || node.webp || attrs.src.includes('cloud:// ')) {
           for (let i = this.stack.length; i--;) {
             const item = this.stack[i]
             if (item.name === 'a') {
               node.a = item.attrs
             }
-            if (item.name === 'table' && !node.webp && !attrs.src.includes('cloud://')) {
+            if (item.name === 'table' && !node.webp && !attrs.src.includes('cloud:// ')) {
               if (!styleObj.display || styleObj.display.includes('inline')) {
                 node.t = 'inline-block'
               } else {
@@ -507,7 +507,7 @@ Parser.prototype.onOpenTag = function (selfClose) {
           // #ifndef H5 || MP-ALIPAY || APP-PLUS || MP-360
           if (this.imgList.includes(src)) {
             // 如果有重复的链接则对域名进行随机大小写变换避免预览时错位
-            let i = src.indexOf('://')
+            let i = src.indexOf(':// ')
             if (i !== -1) {
               i += 3
               let newSrc = src.substr(0, i)
@@ -671,7 +671,7 @@ Parser.prototype.popNode = function () {
     let src = ''
     const style = attrs.style
     attrs.style = ''
-    attrs.xmlns = 'http://www.w3.org/2000/svg';
+    attrs.xmlns = 'http:// www.w3.org/2000/svg';
     (function traversal (node) {
       if (node.type === 'text') {
         src += node.text

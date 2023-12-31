@@ -125,17 +125,17 @@
 				this.$data.styles.wrap['box-shadow'] = app.$getThemeStyle(['shadow-1'])['box-shadow'];
 				this.$data.styles.title = app.$getThemeStyle(['color-1']);
 			},
-			//监听主题变化，改写data值
+			// 监听主题变化，改写data值
 			changeStyles() {
-				//筛选按钮被选中外框颜色
+				// 筛选按钮被选中外框颜色
 				this.$data.styles.tabSelectOut = app.$getThemeStyle(['frame-isSelect-out']).background;
-				//筛选按钮被选中内部颜色
+				// 筛选按钮被选中内部颜色
 				this.$data.styles.tabSelectIn = app.$getThemeStyle(['frame-isSelect-in']).background;
-				//筛选按钮没被选中外框颜色
+				// 筛选按钮没被选中外框颜色
 				this.$data.styles.tabNoSelectOut = app.$getThemeStyle(['frame-isNoSelect-out']).background;
-				//筛选按钮没被选中内部颜色
+				// 筛选按钮没被选中内部颜色
 				this.$data.styles.tabNoSelectIn = app.$getThemeStyle(['frame-isNoSelect-in']).background;
-				//筛选按钮被选中阴影部分颜色
+				// 筛选按钮被选中阴影部分颜色
 				this.$data.styles.tabSelectShadow = app.$getThemeStyle(['frame-isSelect-shadow']).shadow;
 			}
 		},
@@ -169,7 +169,7 @@
 			},
 		},
 		created() {
-			//设置header的高度
+			// 设置header的高度
 			uni.createSelectorQuery().in(this).select(".em-header-wrap").boundingClientRect(rect => {
 				this.height = rect.height
 			}).exec()

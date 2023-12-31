@@ -39,7 +39,7 @@
 	import mixin from '@/uni_modules/uv-ui-tools/libs/mixin/mixin.js'
 	// #ifdef APP-NVUE
 	// nvue通过weex的dom模块引入字体，相关文档地址如下：
-	// https://weex.apache.org/zh/docs/modules/dom.html#addrule
+	// https:// weex.apache.org/zh/docs/modules/dom.html#addrule
 	import iconUrl from './uvicons.ttf';
 	const domModule = weex.requireModule('dom')
 	domModule.addRule('fontFace', {
@@ -53,7 +53,7 @@
 	/**
 	 * icon 图标
 	 * @description 基于字体的图标集，包含了大多数常见场景的图标。
-	 * @tutorial https://www.uvui.cn/components/icon.html
+	 * @tutorial https:// www.uvui.cn/components/icon.html
 	 * @property {String}			name			图标名称，见示例图标集
 	 * @property {String}			color			图标颜色,可接受主题色 （默认 color['uv-content-color'] ）
 	 * @property {String | Number}	size			图标字体大小，单位px （默认 '16px' ）
@@ -100,9 +100,9 @@
 				if (this.color && this.colorType.includes(this.color)) classes.push('uv-icon__icon--' + this.color)
 				// 阿里，头条，百度小程序通过数组绑定类名时，无法直接使用[a, b, c]的形式，否则无法识别
 				// 故需将其拆成一个字符串的形式，通过空格隔开各个类名
-				//#ifdef MP-ALIPAY || MP-TOUTIAO || MP-BAIDU
+				// #ifdef MP-ALIPAY || MP-TOUTIAO || MP-BAIDU
 				classes = classes.join(' ')
-				//#endif
+				// #endif
 				return classes
 			},
 			iconStyle() {

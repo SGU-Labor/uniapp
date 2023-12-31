@@ -7,7 +7,7 @@ const store = new Vuex.Store({
 	state: {
 		systemInfo: uni.getSystemInfoSync(),
 		currentTabName: '',
-		//默认开启的配置
+		// 默认开启的配置
 		settingConfig: {
 			"info": {
 				"showStudentID": true,

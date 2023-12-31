@@ -1,7 +1,7 @@
 import Api from '@/common/js/api'
 
 export default {
-	//获取劳动课列表
+	// 获取劳动课列表
 	getLaborList(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
@@ -15,7 +15,7 @@ export default {
 		})
 	},
 
-	//报名接口
+	// 报名接口
 	signUp(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
@@ -29,7 +29,7 @@ export default {
 		})
 	},
 
-	//取消报名接口
+	// 取消报名接口
 	signDown(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
@@ -43,7 +43,7 @@ export default {
 		})
 	},
 
-	//获取地点记录
+	// 获取地点记录
 	async hasLaborLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.getRepoContents({
@@ -57,7 +57,7 @@ export default {
 		})
 	},
 
-	//通过经纬度签到、签退接口
+	// 通过经纬度签到、签退接口
 	async checkWithLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
@@ -70,16 +70,16 @@ export default {
 					'&type=' + config.type,
 				...config
 			}).then(async (response) => {
-				//更改了劳动课地点
+				// 更改了劳动课地点
 				if (response.Msg == "未到上课地点，打卡失败！") {
-					//重新使用云函数获取地点
+					// 重新使用云函数获取地点
 					let checkResult = await Api.checkWithoutLocation({
 						"showLoading": false,
 						...config
 					})
 					resolve(checkResult)
 				} else {
-					//统一响应体
+					// 统一响应体
 					response.code = (response.Msg.includes('成功') || response.Msg.includes('记录')) ? 200 : 500
 					response.Msg = response.Msg + "\n经度：" + config.longitude + "\n纬度：" + config.latitude
 					resolve(response)
@@ -88,7 +88,7 @@ export default {
 		})
 	},
 
-	//华为云函数签到、签退接口
+	// 华为云函数签到、签退接口
 	async checkWithoutLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.agcRequest({
@@ -107,7 +107,7 @@ export default {
 		})
 	},
 
-	//签到、签退接口
+	// 签到、签退接口
 	async check(config) {
 		return new Promise(function(resolve, reject) {
 			Api.hasLaborLocation({
@@ -116,7 +116,7 @@ export default {
 			}).then(async (location) => {
 				let checkResult
 				if (location) {
-					//有记录，直接发送签到请求
+					// 有记录，直接发送签到请求
 					checkResult = await Api.checkWithLocation({
 						"longitude": location.longitude,
 						"latitude": location.latitude,
@@ -124,7 +124,7 @@ export default {
 						...config
 					})
 				} else {
-					//没有记录，通过华为云函数发送请求
+					// 没有记录，通过华为云函数发送请求
 					checkResult = await Api.checkWithoutLocation({
 						"showLoading": false,
 						...config
@@ -135,7 +135,7 @@ export default {
 		})
 	},
 
-	//获取学分学时接口
+	// 获取学分学时接口
 	getLaborInfo(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
@@ -149,7 +149,7 @@ export default {
 		})
 	},
 
-	//获取详细学分学时接口
+	// 获取详细学分学时接口
 	getLaborInfos(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
@@ -163,7 +163,7 @@ export default {
 		})
 	},
 
-	//获取劳动课报名列表
+	// 获取劳动课报名列表
 	getLaborDetails(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
