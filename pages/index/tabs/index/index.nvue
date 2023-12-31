@@ -4,7 +4,7 @@
 		<em-header class="header" ref="header" title="韶关学院劳动课" :showFilterButton=true @tabChange="filterLaborList"></em-header>
 
 		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'margin-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '190px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '190px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<!-- 广告位 -->
 			<view v-if="enableAd" v-show="showAd" class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor,'padding': '0 0 0 0','overflow': 'hidden'}">
 				<!--  #ifdef  MP-WEIXIN -->
@@ -572,7 +572,6 @@
 		left: 0;
 		right: 0;
 		bottom: 0;
-
 	}
 
 	// code.fun
