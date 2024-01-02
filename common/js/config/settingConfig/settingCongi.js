@@ -1,6 +1,7 @@
 import Util from '@/common/js/util'
 import Config from '@/common/js/config'
 import Store from '@/store'
+import CommentJson from 'comment-json'
 
 export default {
 
@@ -29,7 +30,7 @@ export default {
 		}).then(response => {
 			if (response) {
 				// 解析成json对象，去除注释
-				let JsonObj = typeof response === 'object' ? response : JSON.parse(response.replace(/\/\*[\s\S]*?\*\/|\/\/.*/gm, ''))
+				let JsonObj = typeof response === 'object' ? response : CommentJson.parse(response)
 				// 将字符串的布尔值转换成布尔类型
 				Store.state.settingConfig = Config.parseObject(JsonObj)
 			}
