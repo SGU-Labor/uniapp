@@ -45,10 +45,10 @@
 			// 午夜时间提示等待（学校晚上0点到6点半断开外网访问）
 			if (currentTime >= 0 && currentTime <= 6 * 60 + 30) {
 				for (let i = 3; i > 0; i--) {
-					this.countDownInfo = "请勿在午夜使用小程序\n" + i + "秒后进入~"
+					this.countDownInfo = "请勿在午夜使用小程序\n" + i + " 秒后进入 ~"
 					await app.$threadSleep(1000)
 				}
-				this.countDownInfo = "请勿在午夜使用小程序\n即将进入~"
+				this.countDownInfo = "请勿在午夜使用小程序\n即将进入 ~"
 			} else {
 				// 等待
 				await app.$threadSleep(500)

@@ -39,6 +39,7 @@ module.exports = {
 
 	/* 劳动课按钮样式 */
 	'labor-button': {
+		'text-color': '#FFFFFF',
 		'border-color': '#5e5e5e',
 		'background-color': '#474747'
 	},

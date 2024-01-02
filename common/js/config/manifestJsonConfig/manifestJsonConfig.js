@@ -63,7 +63,8 @@ export default {
                 "postcss" : false
             },
             "usingComponents" : true,
-            "lazyCodeLoading" : "requiredComponents"
+            "lazyCodeLoading" : "requiredComponents",
+    		"libVersion": "latest"
         },
         "mp-alipay" : {
             "usingComponents" : true
