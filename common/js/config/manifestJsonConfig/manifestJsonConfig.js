@@ -64,7 +64,7 @@ export default {
             },
             "usingComponents" : true,
             "lazyCodeLoading" : "requiredComponents",
-    		"libVersion": "latest"
+            "libVersion" : "latest"
         },
         "mp-alipay" : {
             "usingComponents" : true
