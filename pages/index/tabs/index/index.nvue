@@ -688,7 +688,6 @@
 
 		.view_1 {
 			margin-top: 20rpx;
-			// width: 85%;
 
 			.button {
 				border-style: solid;
