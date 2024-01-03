@@ -54,23 +54,23 @@
 						<view class="flex-row items-center view_1">
 							<!-- 是否已经报名 -->
 							<!-- iskx == 0 未报名 -->
-							<view v-if="data.iskx == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signUp(data.rownums)">
-								<text class="font_6" :style="{'color': styles.buttonStyles['text-color']}">未报名，请点击报名</text>
+							<view v-if="data.iskx == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'background-color' : styles.buttonStyles['enable']['background-color']}" @click="signUp(data.rownums)">
+								<text class="font_6" :style="{'color': styles.buttonStyles['enable']['text-color']}">未报名，请点击报名</text>
 							</view>
 							<!-- xksjfw == 1 可以取消报名 -->
-							<view v-if="data.iskx == 1 && data.xksjfw == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="signDown(data.rownums)">
-								<text class="font_6" :style="{'color': styles.buttonStyles['text-color']}">取消报名</text>
+							<view v-if="data.iskx == 1 && data.xksjfw == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'background-color' : styles.buttonStyles['enable']['background-color']}" @click="signDown(data.rownums)">
+								<text class="font_6" :style="{'color': styles.buttonStyles['enable']['text-color']}">取消报名</text>
 							</view>
 							<!-- iskx == 1 已报名 -->
-							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkInWithTime(data.rownums)">
-								<text class="font_6" :style="{'color': styles.buttonStyles['text-color']}">签到</text>
+							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'background-color' : styles.buttonStyles['enable']['background-color']}" @click="checkInWithTime(data.rownums)">
+								<text class="font_6" :style="{'color': styles.buttonStyles['enable']['text-color']}">签到</text>
 							</view>
-							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}" @click="checkOutWithTime(data.rownums)">
-								<text class="font_6" :style="{'color': styles.buttonStyles['text-color']}">签退</text>
+							<view v-if="data.iskx == 1 && data.isjs == 0" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'background-color' : styles.buttonStyles['enable']['background-color']}" @click="checkOutWithTime(data.rownums)">
+								<text class="font_6" :style="{'color': styles.buttonStyles['enable']['text-color']}">签退</text>
 							</view>
 							<!-- isjs == 1 活动已经结束 -->
-							<view v-if="data.isjs == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'border-color': styles.buttonStyles['border-color'],'background-color' : styles.buttonStyles['background-color']}">
-								<text class="font_6" :style="{'font-weight': 'bold','color' : 'red'}">活动已结束</text>
+							<view v-if="data.isjs == 1" class="flex-col justify-start items-center text-wrapper_4 button" :style="{'background-color' : styles.buttonStyles['disable']['background-color']}">
+								<text class="font_6" :style="{'color': styles.buttonStyles['disable']['text-color']}">活动已结束</text>
 							</view>
 						</view>
 					</view>
@@ -116,9 +116,14 @@
 					textFrameBackgroundColor: 'rgba(0,0,0,0)',
 					laborTextColor: 'rgba(0,0,0,0)',
 					buttonStyles: {
-						'text-color': 'rgba(0,0,0,0)',
-						'border-color': 'rgba(0,0,0,0)',
-						'background-color': 'rgba(0,0,0,0)'
+						enable: {
+							'text-color': 'rgba(0,0,0,0)',
+							'background-color': 'rgba(0,0,0,0)'
+						},
+						disable: {
+							'text-color': 'rgba(0,0,0,0)',
+							'background-color': 'rgba(0,0,0,0)'
+						}
 					}
 				},
 				datetimePicker: this.$parent.$parent.$parent.$parent.$refs.datetimePicker
@@ -130,9 +135,7 @@
 				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background
 				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['frame-2']).background
 				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color
-				this.$data.styles.buttonStyles['text-color'] = app.$getThemeStyle(['labor-button'])['text-color']
-				this.$data.styles.buttonStyles['border-color'] = app.$getThemeStyle(['labor-button'])['border-color']
-				this.$data.styles.buttonStyles['background-color'] = app.$getThemeStyle(['labor-button'])['background-color']
+				this.$data.styles.buttonStyles = app.$getThemeStyle(['labor-button'])
 			}
 		},
 		created() {
@@ -685,25 +688,27 @@
 
 		.view_1 {
 			margin-top: 20rpx;
-			width: 88%;
+			// width: 85%;
 
 			.button {
 				border-style: solid;
-				border-width: 1.8rpx;
-				border-radius: 20rpx;
+				border-width: 0rpx;
+				border-radius: 7rpx;
 				overflow: hidden;
-				width: 100rpx;
-				height: 40rpx;
+				box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+				padding: 8rpx 18rpx 8rpx 18rpx;
+				margin-right: 35rpx;
+				width: auto;
+				height: auto;
 			}
 
 			.text-wrapper_4 {
 				flex: auto;
-				margin-right: 22.5rpx;
 			}
 
 			.font_6 {
-				font-size: 17.37rpx;
-				font-family: SourceHanSansCN;
+				font-size: 22rpx;
+				font-weight: 500;
 				margin: auto;
 				color: #000000;
 			}

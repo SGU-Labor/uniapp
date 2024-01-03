@@ -39,9 +39,14 @@ module.exports = {
 
 	/* 劳动课按钮样式 */
 	'labor-button': {
-		'text-color': '#FFFFFF',
-		'border-color': '#5e5e5e',
-		'background-color': '#474747'
+		enable: {
+			'text-color': '#FFFFFF',
+			'background-color': '#474747'
+		},
+		disable: {
+			'text-color': '#858585',
+			'background-color': '#4B4B4B'
+		}
 	},
 
 	/* 筛选按钮被选中外框颜色 */

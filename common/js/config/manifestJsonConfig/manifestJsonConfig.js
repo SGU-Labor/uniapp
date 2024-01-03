@@ -60,11 +60,15 @@ export default {
             "setting" : {
                 "urlCheck" : false,
                 "minified" : true,
-                "postcss" : false
+                "minifyWXSS" : true,
+                "minifyWXML" : true,
+                "postcss" : false,
+                "uglifyFileName" : true,
+                "compileHotReLoad" : true
             },
             "usingComponents" : true,
             "lazyCodeLoading" : "requiredComponents",
-            "libVersion" : "latest"
+            "libVersion" : "widelyUsed"
         },
         "mp-alipay" : {
             "usingComponents" : true
