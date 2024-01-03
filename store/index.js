@@ -9,15 +9,10 @@ const store = new Vuex.Store({
 		currentTabName: '',
 		// 默认开启的配置
 		settingConfig: {
-			"info": {
-				"showStudentID": true,
-				"showInGrade": true,
-				"showAcademy": true,
-				"showClassName": true
-			},
 			"enableCheckIn": true,
 			"enableCheckOut": true,
-			"enableNotice": true
+			"enableNotice": true,
+			"isAudit": true
 		}
 	},
 	actions: {

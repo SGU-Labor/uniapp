@@ -1,9 +1,6 @@
 import store from '@/store'
 import Config from '@/common/js/config'
 import agconnect from '@agconnect/api'
-import {
-	decode
-} from 'querystring';
 const {
 	AGCFunctionException
 } = require('@agconnect/function');
