@@ -18,11 +18,11 @@
 					<view class="flex-row group_3 space-x-46">
 						<view class="flex-row space-x-10">
 							<view class="shrink-0 section" :style="{'border': userInfo.gender == '男' ? '6rpx solid #d4d4d4' : '2rpx solid #d4d4d4'}"></view>
-							<text class="font_3">男</text>
+							<text :selectable="userInfo.gender == '男' ? true : false" :user-select="userInfo.gender == '男' ? true : false" class="font_3">男</text>
 						</view>
 						<view class="flex-row space-x-10">
 							<view class="shrink-0 section" :style="{'border': userInfo.gender == '女' ? '6rpx solid #d4d4d4' : '2rpx solid #d4d4d4'}"></view>
-							<text class="font_3">女</text>
+							<text :selectable="userInfo.gender == '女' ? true : false" :user-select="userInfo.gender == '女' ? true : false" class="font_3">女</text>
 						</view>
 					</view>
 				</view>
