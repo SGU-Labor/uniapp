@@ -4,7 +4,7 @@
 		<em-header class="header" ref="header" :showBackButton=true title="通知说明"></em-header>
 
 		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '190px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<view>
 				<view class="flex-col justify-start items-center page">
 					<view class="flex-col list space-y-91">
