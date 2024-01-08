@@ -7,7 +7,7 @@
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 
 			<!-- 缺省页 -->
-			<view v-if="detailList.length == 0" class="flex-col group">
+			<view v-if="detailList.length == 0" class="group">
 				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
 				<text class="self-center text" :style="{'color': styles.detailsTextColor}">啊哦！暂无数据哦~</text>
 				<text class="self-center text_2">下拉也可以刷新</text>
@@ -312,11 +312,13 @@
 
 	// 缺省页样式
 	.group {
-		border-radius: 70.5rpx;
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
 		overflow: hidden;
-		height: 100%;
-		width: 100%;
-		margin: 30% auto auto auto;
+		height: 800rpx;
+		width: 700rpx;
 
 		.image {
 			width: 417.92rpx;

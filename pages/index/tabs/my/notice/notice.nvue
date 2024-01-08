@@ -5,17 +5,27 @@
 
 		<!-- 滑动列表 -->
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
-			<view>
+			<!-- 缺省页 -->
+			<view v-if="Object.keys(this.notice).length == 0" class="group">
+				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
+				<text class="self-center text" :style="{'color': styles.detailsTextColor}">啊哦！暂无数据哦~</text>
+				<text class="self-center text_2">下拉也可以刷新</text>
+				<view class="flex-col justify-start items-center relative group_2">
+					<view class="flex-col justify-start items-center text-wrapper pos" @click="buttonRefresh()"><text class="text_3">刷新</text></view>
+				</view>
+			</view>
+
+			<view v-if="Object.keys(this.notice).length != 0">
 				<view class="flex-col justify-start items-center page">
 					<view class="flex-col list space-y-91">
 						<!-- 公告 -->
 						<view class="flex-col list-item" :style="{'background-color': styles.frameBackgroundColor}">
-							<view class="flex-row items-center group space-x-42">
+							<view class="flex-row items-center group_1 space-x-42">
 								<em-icon :style="{'font-size': '35rpx','color': styles.color}" :unicode="'\uef94'"></em-icon>
 								<text class="font_1 text" :style="{'color': styles.color}">公告</text>
 							</view>
 							<view class="flex-col list_2 space-y-68">
-								<view class="flex-col list-item_2" v-for="(item, index) in adminNotice" :key="index">
+								<view class="flex-col list-item_2" v-for="(item, index) in notice.adminNotice" :key="index">
 									<text selectable user-select class="self-start font_2" :style="{'color': styles.color}">{{item.title}}</text>
 									<mp-html selectable="force" container-style="white-space:pre-wrap" class="font_3 text_3" :style="{color: styles.color}" :content="item.content" />
 								</view>
@@ -24,12 +34,12 @@
 
 						<!-- 更新详情 -->
 						<view class="flex-col list-item" :style="{'background-color': styles.frameBackgroundColor}">
-							<view class="flex-row items-center group space-x-42">
+							<view class="flex-row items-center group_1 space-x-42">
 								<em-icon :style="{'font-size': '35rpx','color': styles.color}" :unicode="'\uef98'"></em-icon>
 								<text class="font_1 text" :style="{'color': styles.color}">更新详情</text>
 							</view>
 							<view class="flex-col list_2 space-y-68">
-								<view class="flex-col list-item_2" v-for="(item, index) in updateNotice" :key="index">
+								<view class="flex-col list-item_2" v-for="(item, index) in notice.updateNotice" :key="index">
 									<text selectable user-select class="self-start font_2" :style="{'color': styles.color}">{{item.title}}</text>
 									<mp-html selectable="force" container-style="white-space:pre-wrap" class="font_3 text_3" :style="{color: styles.color}" :content="item.content" />
 								</view>
@@ -62,8 +72,7 @@
 					color: 'rgba(0,0,0,0)',
 					frameBackgroundColor: 'rgba(0,0,0,0)'
 				},
-				adminNotice: [],
-				updateNotice: [],
+				notice: {},
 				isOnRefresh: false
 			}
 		},
@@ -80,20 +89,31 @@
 		methods: {
 			async getNotice() {
 				let notice = await uni.$api.getNotice()
-				this.adminNotice = notice.adminNotice
-				this.updateNotice = notice.updateNotice
+				this.notice = notice
 			},
 			async onRefresh() {
-				// 下拉刷新的逻辑代码
+				// 启用下拉刷新
 				this.isOnRefresh = true
-				await this.getNotice()
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
 				wx.vibrateShort({
 					type: 'medium'
 				})
 				// #endif
-				this.isOnRefresh = false
+				// 请求数据
+				await this.getNotice().finally(() => {
+					// 收起下拉刷新
+					this.isOnRefresh = false
+				})
+			},
+			async buttonRefresh() {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
+				await this.getNotice()
 			}
 		}
 	}
@@ -170,7 +190,7 @@
 				border-radius: 18.15rpx;
 				box-shadow: 1.49rpx 1.49rpx 0 #00000040;
 
-				.group {
+				.group_1 {
 					padding: 32.73rpx 7.12rpx 17.08rpx;
 					border-bottom: solid 0.91rpx #d8d8d8b3;
 
@@ -242,6 +262,64 @@
 			&>text:not(:first-child),
 			&>image:not(:first-child) {
 				margin-top: 64.75rpx;
+			}
+		}
+	}
+
+	// 缺省页样式
+	.group {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		overflow: hidden;
+		height: 800rpx;
+		width: 700rpx;
+
+		.image {
+			width: 417.92rpx;
+			height: 417.92rpx;
+		}
+
+		.text {
+			margin-top: 22.48rpx;
+			font-size: 23.5rpx;
+			font-family: SourceHanSansCN;
+			line-height: 21.97rpx;
+		}
+
+		.text_2 {
+			margin-top: 28.61rpx;
+			color: #999999;
+			font-size: 16.35rpx;
+			font-family: SourceHanSansCN;
+			line-height: 15.33rpx;
+		}
+
+		.group_2 {
+			margin-top: 49.05rpx;
+			padding-top: 32.7rpx;
+
+			.text-wrapper {
+				padding: 24.52rpx 0 20.44rpx;
+				background-color: #ff8f57;
+				border-radius: 32.19rpx;
+				width: 197.72rpx;
+
+				.text_3 {
+					color: #ffffff;
+					font-size: 20.95rpx;
+					font-family: SourceHanSansCN;
+					line-height: 19.41rpx;
+				}
+			}
+
+			.pos {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				box-shadow: 0 1px 4px #EEB4A3
 			}
 		}
 	}

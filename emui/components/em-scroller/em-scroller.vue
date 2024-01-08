@@ -6,7 +6,7 @@
 		</scroller>
 		<!-- #endif -->
 		<!-- #ifndef APP-NVUE -->
-		<scroll-view class="em-scroller" :refresher-default-style="styles.refresherDefaultStyle" scroll-y @scroll="scroll" :scroll-top="scrollTop" :refresher-enabled="refresherEnabled" :refresher-triggered="refresherTriggered" @refresherrefresh="onRefresh">
+		<scroll-view enable-flex class="em-scroller" :refresher-default-style="styles.refresherDefaultStyle" scroll-y @scroll="scroll" :scroll-top="scrollTop" :refresher-enabled="refresherEnabled" :refresher-triggered="refresherTriggered" @refresherrefresh="onRefresh">
 			<slot />
 		</scroll-view>
 		<!-- #endif -->

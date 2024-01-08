@@ -4,8 +4,18 @@
 		<em-header class="header" ref="header" :showBackButton=true title="个人信息"></em-header>
 
 		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]">
-			<view class="flex-col flex-auto group_2">
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
+			<!-- 缺省页 -->
+			<view v-if="this.userInfo.length == 0" class="group">
+				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
+				<text class="self-center text" :style="{'color': styles.detailsTextColor}">啊哦！暂无数据哦~</text>
+				<text class="self-center text_2">下拉也可以刷新</text>
+				<view class="flex-col justify-start items-center relative group_2">
+					<view class="flex-col justify-start items-center text-wrapper pos" @click="buttonRefresh()"><text class="text_3">刷新</text></view>
+				</view>
+			</view>
+
+			<view v-if="this.userInfo.length != 0" class="flex-col flex-auto group_2">
 				<!-- 姓名 -->
 				<view class="flex-col group_4 space-y-18" v-if="userInfo.name != '' && infoConfig.showName && !isAudit">
 					<text class="self-start font_2">姓名</text>
@@ -100,15 +110,45 @@
 					textFrameBackgroundColor: 'rgba(0,0,0,0)',
 					textColor: 'rgba(0,0,0,0)',
 				},
+				isOnRefresh: false,
 				infoConfig: this.$store.state.settingConfig.info,
 				isAudit: this.$store.state.settingConfig.isAudit
 			}
 		},
-		computed: {
-			async load() {
+		async onLoad() {
+			await this.getUserInfo()
+		},
+		methods: {
+			async getUserInfo() {
 				let res = await uni.$api.getUserInfo()
 				this.userInfo = res
 			},
+			async onRefresh() {
+				// 启用下拉刷新
+				this.isOnRefresh = true
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
+				// 请求数据
+				await this.getUserInfo().finally(() => {
+					// 收起下拉刷新
+					this.isOnRefresh = false
+				})
+			},
+			async buttonRefresh() {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
+				await this.getUserInfo()
+			},
+		},
+		computed: {
 			// 监听主题变化，改写data值
 			changeStyles() {
 				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['info-frame-1']).background;
@@ -247,6 +287,64 @@
 			font-family: Roboto;
 			line-height: 21rpx;
 			color: #999999;
+		}
+	}
+
+	// 缺省页样式
+	.group {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		overflow: hidden;
+		height: 800rpx;
+		width: 700rpx;
+
+		.image {
+			width: 417.92rpx;
+			height: 417.92rpx;
+		}
+
+		.text {
+			margin-top: 22.48rpx;
+			font-size: 23.5rpx;
+			font-family: SourceHanSansCN;
+			line-height: 21.97rpx;
+		}
+
+		.text_2 {
+			margin-top: 28.61rpx;
+			color: #999999;
+			font-size: 16.35rpx;
+			font-family: SourceHanSansCN;
+			line-height: 15.33rpx;
+		}
+
+		.group_2 {
+			margin-top: 49.05rpx;
+			padding-top: 32.7rpx;
+
+			.text-wrapper {
+				padding: 24.52rpx 0 20.44rpx;
+				background-color: #ff8f57;
+				border-radius: 32.19rpx;
+				width: 197.72rpx;
+
+				.text_3 {
+					color: #ffffff;
+					font-size: 20.95rpx;
+					font-family: SourceHanSansCN;
+					line-height: 19.41rpx;
+				}
+			}
+
+			.pos {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				box-shadow: 0 1px 4px #EEB4A3
+			}
 		}
 	}
 </style>
