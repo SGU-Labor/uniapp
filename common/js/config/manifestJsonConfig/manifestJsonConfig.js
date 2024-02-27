@@ -3,7 +3,7 @@ export default {
         "name" : "SGU-Labor",
         "appid" : "__UNI__FC04674",
         "description" : "韶关学院劳动课助手",
-        "versionName" : "1.2.1",
+        "versionName" : "1.2.2",
         "versionCode" : "",
         "transformPx" : false,
         /* 5+App特有相关 */
