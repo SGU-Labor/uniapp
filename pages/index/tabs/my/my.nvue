@@ -48,6 +48,13 @@
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">关于我们</text>
 							</view>
 						</view>
+						
+						<view class="flex-col justify-start items-start group_7" @click="navigateTo('/pages/index/tabs/my/sponsor/sponsor')">
+							<view class="flex-row items-center group_11 space-x-32">
+								<image class="shrink-0 image_10" src="/static/images/pages/index/tabs/my/shrink-0 image_10 5.png" />
+								<text class="font_1 text_7" :style="{'color': '#F29C90'}">买杯咖啡</text>
+							</view>
+						</view>
 					</view>
 				</view>
 				<!-- 按钮 -->
@@ -254,7 +261,7 @@
 		}
 
 		.group_3 {
-			margin-top: 90rpx;
+			margin-top: 60rpx;
 
 			.text_5 {
 				margin-left: 15rpx;
@@ -268,7 +275,7 @@
 		}
 
 		.button {
-			margin-top: 92rpx;
+			margin-top: 40rpx;
 
 			.text_10 {
 				font-size: 34rpx;

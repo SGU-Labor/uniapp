@@ -40,6 +40,9 @@
 			"path": "pages/index/tabs/my/about/about"
 		},
 		{
+			"path": "pages/index/tabs/my/sponsor/sponsor"
+		},
+		{
 			"path": "pages/index/tabs/index/details/details"
 		}
 	],
