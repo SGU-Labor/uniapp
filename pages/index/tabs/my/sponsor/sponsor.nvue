@@ -1,7 +1,40 @@
 <template>
 	<em-page>
 		<!-- 头部 -->
-		<em-header class="header" ref="header" :showBackButton=true title="空白页"></em-header>
+		<em-header class="header" ref="header" :showBackButton=true title="赞赏页"></em-header>
+		<em-scroller class="scroller"
+			:style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]">
+			<view class="flex-col page">
+				<image class="self-center image"
+					src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/sponsor/sponsor.jpg"
+					mode="heightFix" show-menu-by-longpress />
+				<text class="text">
+					感谢支持：
+					感谢您对我们小程序的支持！您的支持是我们前进的动力之一。
+
+					赞赏性质：
+					此赞赏页面旨在向您展示对我们工作的喜爱和鼓励。这并非购买或交换商品或服务的行为。
+
+					开放性赞赏：
+					此处的赞赏是开放性的，没有强制性质。您可以根据自己的意愿选择是否赞赏，以及赞赏的金额。
+
+					非强制性质：
+					赞赏是完全自愿的，与小程序的使用或功能无关。小程序的核心功能不受赞赏影响。
+
+					服务不变：
+					赞赏并不影响您在小程序中的服务或体验，我们仍然为所有用户提供相同的服务和功能。
+
+					合规声明：
+					此赞赏页面并非销售或购买，不涉及任何商业交易。赞赏款项将用于支持小程序的持续发展和改进。
+
+					无额外权益：
+					赞赏者不会因赞赏而获得小程序中其他用户所无的额外权益或特殊待遇。
+
+					法律免责声明：
+					此赞赏页面的存在并不构成法律上的购买协议，且我们保留在不事先通知的情况下更改赞赏页面的权利。
+				</text>
+			</view>
+		</em-scroller>
 	</em-page>
 </template>
 
@@ -20,18 +53,14 @@
 
 	export default {
 		data() {
-			return {
-			}
+			return {}
 		},
 		computed: {
 			// 监听主题变化，改写data值
-			changeStyles() {
-			}
+			changeStyles() {}
 		},
-		async onLoad() {
-		},
-		methods: {
-		}
+		async onLoad() {},
+		methods: {}
 	}
 </script>
 
@@ -82,4 +111,35 @@
 		z-index: 101;
 	}
 
+	.scroller {
+		position: absolute !important;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+	}
+
+	// code-fun
+	.page {
+		padding: 55rpx 40rpx;
+		width: 100%;
+		overflow-y: auto;
+		overflow-x: hidden;
+		height: 100%;
+
+		.image {
+			height: 400rpx;
+			box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+		}
+
+		.text {
+			font-family: 微软雅黑;
+			background-color: #fff;
+			padding: 30rpx 40rpx;
+			font-size: 28rpx;
+			border-radius: 50rpx;
+			margin-top: 50rpx;
+			box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+		}
+	}
 </style>
