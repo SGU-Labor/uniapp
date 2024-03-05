@@ -53,6 +53,8 @@
 </template>
 
 <script>
+	import CommentJson from 'comment-json'
+
 	let app = {}
 	// #ifdef MP-WEIXIN
 	app = getApp({
@@ -89,6 +91,8 @@
 		methods: {
 			async getNotice() {
 				let notice = await uni.$api.getNotice()
+				//为图片添加主题适配，原谅我用这么蠢的方式
+				notice = CommentJson.parse(JSON.stringify(notice).replace("{{THEME}}", app.$getTheme()))
 				this.notice = notice
 			},
 			async onRefresh() {

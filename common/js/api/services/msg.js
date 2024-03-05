@@ -2,6 +2,7 @@ import Util from '@/common/js/util'
 import Api from '@/common/js/api'
 import EmuiUtil from '@/emui/common/util/index.js'
 import CryptoJS from 'crypto-js'
+import CommentJson from 'comment-json'
 
 export default {
 	// 获取通知说明
@@ -11,7 +12,9 @@ export default {
 				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/notice',
 				...config
 			}).then(response => {
-				resolve(response)
+				// 解析成json对象，去除注释
+				let JsonObj = typeof response === 'object' ? response : CommentJson.parse(response)
+				resolve(JsonObj)
 			})
 		})
 	},
@@ -23,7 +26,9 @@ export default {
 				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/privacy',
 				...config
 			}).then(response => {
-				resolve(response)
+				// 解析成json对象，去除注释
+				let JsonObj = typeof response === 'object' ? response : CommentJson.parse(response)
+				resolve(JsonObj)
 			})
 		})
 	},
@@ -35,7 +40,9 @@ export default {
 				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/about',
 				...config
 			}).then(response => {
-				resolve(response)
+				// 解析成json对象，去除注释
+				let JsonObj = typeof response === 'object' ? response : CommentJson.parse(response)
+				resolve(JsonObj)
 			})
 		})
 	},
