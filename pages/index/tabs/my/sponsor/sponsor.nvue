@@ -1,40 +1,24 @@
 <template>
 	<em-page>
 		<!-- 头部 -->
-		<em-header class="header" ref="header" :showBackButton=true title="赞赏页"></em-header>
-		<em-scroller class="scroller"
-			:style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]">
-			<view class="flex-col page">
-				<image class="self-center image"
-					src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/sponsor/sponsor.jpg"
-					mode="heightFix" show-menu-by-longpress />
-				<text class="text">
-					感谢支持：
-					感谢您对我们小程序的支持！您的支持是我们前进的动力之一。
+		<em-header class="header" ref="header" :showBackButton=true title="空白页"></em-header>
 
-					赞赏性质：
-					此赞赏页面旨在向您展示对我们工作的喜爱和鼓励。这并非购买或交换商品或服务的行为。
-
-					开放性赞赏：
-					此处的赞赏是开放性的，没有强制性质。您可以根据自己的意愿选择是否赞赏，以及赞赏的金额。
-
-					非强制性质：
-					赞赏是完全自愿的，与小程序的使用或功能无关。小程序的核心功能不受赞赏影响。
-
-					服务不变：
-					赞赏并不影响您在小程序中的服务或体验，我们仍然为所有用户提供相同的服务和功能。
-
-					合规声明：
-					此赞赏页面并非销售或购买，不涉及任何商业交易。赞赏款项将用于支持小程序的持续发展和改进。
-
-					无额外权益：
-					赞赏者不会因赞赏而获得小程序中其他用户所无的额外权益或特殊待遇。
-
-					法律免责声明：
-					此赞赏页面的存在并不构成法律上的购买协议，且我们保留在不事先通知的情况下更改赞赏页面的权利。
-				</text>
+		<view class="flex-col items-start relative page" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]">
+			<text class="text">
+				至此，已成艺术
+			</text>
+			<text class="font text_2">
+				韶院劳助于23年9月上线以来，始终秉承着不收费原则，但是，我们开始发现
+				
+				right here, right now.
+			</text>
+			<view class="flex-col justify-start items-center text-wrapper"><text class="text_3">这就去 买咖啡</text></view>
+			<view class="flex-col group_2">
+				<text class="self-start font_2 text_4">2.5M +</text>
+				<text class="self-start font text_5">Users</text>
 			</view>
-		</em-scroller>
+			<image class="image pos" src="/static/images/pages/index/tabs/my/sponsor/background.png" />
+		</view>
 	</em-page>
 </template>
 
@@ -111,35 +95,84 @@
 		z-index: 101;
 	}
 
-	.scroller {
-		position: absolute !important;
-		top: 0;
-		left: 0;
-		right: 0;
-		bottom: 0;
-	}
-
-	// code-fun
 	.page {
-		padding: 55rpx 40rpx;
+		padding-left: 70rpx;
+		padding-right: 70rpx;
 		width: 100%;
+		height: 100%;
 		overflow-y: auto;
 		overflow-x: hidden;
-		height: 100%;
-
-		.image {
-			height: 400rpx;
-			box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-		}
 
 		.text {
-			font-family: 微软雅黑;
-			background-color: #fff;
-			padding: 30rpx 40rpx;
-			font-size: 28rpx;
-			border-radius: 50rpx;
+			padding-top: 50rpx;
+			color: #1a1a1a;
+			font-size: 49.07rpx;
+			font-family: Poppins;
+			font-weight: 700;
+			line-height: 59.58rpx;
+			width: 100%;
+		}
+
+		.font {
+			font-size: 30rpx;
+			font-family: Poppins;
+			line-height: 40rpx;
+			color: #585858;
+		}
+
+		.text_2 {
 			margin-top: 50rpx;
-			box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+			color: #232323;
+			width: 100%;
+		}
+
+		.text-wrapper {
+			margin-top: 100rpx;
+			padding: 33rpx 70rpx;
+			background-color: #9a00ff;
+			border-radius: 25rpx;
+			box-shadow: 0rpx 50rpx 100rpx #00000040;
+
+			.text_3 {
+				color: #f1f1f1;
+				font-size: 30rpx;
+				font-family: Raleway;
+				text-align: center;
+				letter-spacing: 2rpx;
+			}
+		}
+
+		.group_2 {
+			margin-top: 123.22rpx;
+			width: 184.91rpx;
+
+			.font_2 {
+				font-size: 42.06rpx;
+				font-family: Poppins;
+				line-height: 50.82rpx;
+				font-weight: 700;
+				color: #232323;
+			}
+
+			.text_4 {
+				width: 100%;
+			}
+
+			.text_5 {
+				margin-top: 22.59rpx;
+				line-height: 22.46rpx;
+			}
+		}
+
+		.image {
+			width: 500rpx;
+			height: 1000rpx;
+		}
+
+		.pos {
+			position: absolute;
+			right: 0;
+			bottom: 0;
 		}
 	}
 </style>
