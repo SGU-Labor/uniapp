@@ -1,8 +1,8 @@
 import tab from './common/tab'
 import request from './common/request'
-import share from './common/share'
+import aop from './common/aop'
 export default {
   ...tab,
   ...request,
-  ...share
+  ...aop
 }

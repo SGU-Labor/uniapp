@@ -38,8 +38,8 @@ Config.getSettingConfig({
 	}
 })
 
-// 添加分享功能
-Vue.mixin(Util.share)
+// 添加切面功能
+Vue.mixin(Util.aop)
 
 App.mpType = 'app'
 

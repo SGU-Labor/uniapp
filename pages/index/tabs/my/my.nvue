@@ -1,7 +1,7 @@
 <template>
 	<em-page class="tab-my">
-		<em-header class="header" ref="header" title="个人中心"></em-header>
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]">
+		<em-header class="header" title="个人中心"></em-header>
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headHeight + 'px'}]">
 			<view class="flex-col page">
 				<!-- 卡片 -->
 				<view class="flex-col section">
@@ -13,8 +13,7 @@
 						<text class="font_2 pos_7">{{userInfo.dateBirth === undefined ? "" : userInfo.dateBirth.slice(4,6)}} / {{userInfo.dateBirth === undefined ? "" : userInfo.dateBirth.slice(6,8)}}</text>
 						<text class="font_2 pos_1">{{userInfo.trainingLevel}}</text>
 					</view>
-					<image class="self-end image_6"
-						:src="userInfo.gender == '男' ? '/static/images/pages/index/tabs/my/self-end image_6 1.png' : '/static/images/pages/index/tabs/my/self-end image_6 2.png'" />
+					<image class="self-end image_6" :src="userInfo.gender == '男' ? '/static/images/pages/index/tabs/my/self-end image_6 1.png' : '/static/images/pages/index/tabs/my/self-end image_6 2.png'" />
 				</view>
 				<!-- 标题和四个跳转框 -->
 				<view class="flex-col group_3">
@@ -48,7 +47,7 @@
 								<text class="font_1 text_7" :style="{'color': styles.textColor}">关于我们</text>
 							</view>
 						</view>
-						
+
 						<view class="flex-col justify-start items-start group_7" @click="navigateTo('/pages/index/tabs/my/sponsor/sponsor')">
 							<view class="flex-row items-center group_11 space-x-32">
 								<image class="shrink-0 image_10" src="/static/images/pages/index/tabs/my/shrink-0 image_10 5.png" />
@@ -126,7 +125,7 @@
 						if (res.confirm) {
 							// 清除数据
 							uni.$api.exitLogin()
-							
+
 							// 跳转登录页面
 							app.$reLaunch({
 								url: '/pages/login/login',

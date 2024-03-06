@@ -2,8 +2,7 @@
 	<em-page class="index">
 		<!-- 头部 -->
 		<em-header class="header" ref="header" :showBackButton=true title="空白页"></em-header>
-
-		<view class="flex-col items-start relative page" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': this.$refs.header.height ? this.$refs.header.height + 'px' : '100px'}]">
+		<view class="flex-col items-start relative page" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headHeight + 'px'}]">
 			<text class="text">
 				至此，已成艺术
 			</text>
@@ -17,6 +16,9 @@
 				<text class="self-start font_2 text_4">2.5M +</text>
 				<text class="self-start font text_5">Users</text>
 			</view>
+
+			<button @click="test()">123</button>
+
 
 			<image class="image pos" src="/static/images/pages/index/tabs/my/sponsor/Group.png" />
 		</view>
@@ -41,18 +43,24 @@
 			return {}
 		},
 		computed: {
-			// 监听主题变化，改写data值
-			changeStyles() {}
+			
 		},
-		async onLoad() {},
-		methods: {}
+		async onLoad() {
+			
+		},
+		mounted() {},
+		methods: {
+			test() {
+				console.log(this.headHeight)
+			}
+		}
 	}
 </script>
 
 <style lang="scss">
 	/* 引入全局样式 */
 	@import '@/common/css/app.css';
-	
+
 	.index {
 		position: fixed;
 		top: 0;
@@ -112,7 +120,7 @@
 		overflow: hidden;
 
 		.text {
-			padding-top: 50rpx;
+			padding-top: 55rpx;
 			color: #1a1a1a;
 			font-size: 49.07rpx;
 			font-family: Poppins;
