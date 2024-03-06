@@ -1,4 +1,4 @@
-import util from '@/common/js/util'
+import Util from '@/common/js/util'
 import Emuiutil from '@/emui/common/util/index.js'
 import CryptoJS from 'crypto-js'
 import Store from '@/store'
@@ -14,20 +14,20 @@ export default {
 
 		// H5支持http请求，直接发送即可
 		// #ifdef H5
-		return util.commonRequest(config)
+		return Util.commonRequest(config)
 		// #endif
 
 		// 微信端由于正式版不允许使用http，所以需要进行判断，是否使用apiFox的云端代理进行绕过
 		// #ifdef MP-WEIXIN
 		if (Store.state.settingConfig.isAudit) {
 			// 审核环境
-			return await util.apiFoxRequest(config)
+			return await Util.apiFoxRequest(config)
 		} else if (uni.getAccountInfoSync().miniProgram.envVersion === 'develop') {
 			// 开发版环境
-			return await util.apiFoxRequest(config)
+			return await Util.commonRequest(config)
 		} else {
 			// 体验版环境、正式版环境以及无法确定环境
-			return await util.apiFoxRequest(config)
+			return await Util.apiFoxRequest(config)
 		}
 		// #endif
 	},

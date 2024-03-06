@@ -6,7 +6,7 @@ export default {
 	// 需要使用blob的接口来获取数据才能实时更新，raw有时延
 	async getRepoContents(config) {
 		return new Promise(function(resolve, reject) {
-			Util.apiFoxRequest({
+			Util.commonRequest({
 				method: 'GET',
 				url: 'https://gitee.com/' + config.owner + '/' + config.repo + '/blob/main/' + config.path,
 				...config

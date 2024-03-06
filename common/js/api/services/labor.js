@@ -111,6 +111,12 @@ export default {
 	// 签到、签退接口
 	async check(config) {
 		return new Promise(function(resolve, reject) {
+			//在开始之前检查一下服务器状态（有时候在活动开始前可以签到、有时候不行）
+			//wait。。。
+			
+			
+			
+			//可以签到、签退，判断是否有历史地点
 			Api.hasLaborLocation({
 				"class_id": config.class_id,
 				...config

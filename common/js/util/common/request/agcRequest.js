@@ -30,7 +30,7 @@ export default {
 			functionCallable.timeout = config.timeout;
 			// 发送请求
 			functionCallable.call(config.data).then(res => {
-				resolve(res ? res.responseBody : res)
+				resolve(res.responseBody ? res.responseBody : res)
 			}).catch(error => {
 				// 运行云函数失败
 				if (error instanceof AGCFunctionException || error instanceof AGCError) {

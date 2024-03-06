@@ -39,7 +39,7 @@ export default {
 						reject("apiFox代理的网络请求失败")
 					}
 				} else {
-					resolve(response ? response.data : response)
+					resolve(response.data ? response.data : response)
 				}
 			}).catch(error => {
 				reject(error)
