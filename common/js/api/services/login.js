@@ -59,7 +59,7 @@ export default {
 	// 二维码登录
 	qrCodeLogin(config) {
 		return new Promise(function(resolve, reject) {
-			Api.agcRequest({
+			Util.agcRequest({
 				function: 'sgu-common-https-proxy-$latest',
 				data: {
 					url: 'http://jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp?code=' + config.code,

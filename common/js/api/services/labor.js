@@ -1,4 +1,5 @@
 import Api from '@/common/js/api'
+import Util from '@/common/js/util'
 
 export default {
 	// 获取劳动课列表
@@ -91,7 +92,7 @@ export default {
 	// 华为云函数签到、签退接口
 	async checkWithoutLocation(config) {
 		return new Promise(function(resolve, reject) {
-			Api.agcRequest({
+			Util.agcRequest({
 				function: 'sgu-check-labor-ver121',
 				data: {
 					token: uni.getStorageSync('token'),
