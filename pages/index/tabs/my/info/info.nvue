@@ -1,5 +1,5 @@
 <template>
-	<em-page>
+	<em-page class="index">
 		<!-- 头部 -->
 		<em-header class="header" ref="header" :showBackButton=true title="个人信息"></em-header>
 
@@ -163,6 +163,14 @@
 <style lang="scss">
 	/* 引入全局样式 */
 	@import '@/common/css/app.css';
+
+	.index {
+		position: fixed;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+	}
 
 	view,
 	label,

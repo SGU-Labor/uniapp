@@ -1,5 +1,5 @@
 <template>
-	<em-page>
+	<em-page class="index">
 		<!-- 头部 -->
 		<em-header class="header" ref="header" :showBackButton=true title="空白页"></em-header>
 	</em-page>
@@ -20,24 +20,28 @@
 
 	export default {
 		data() {
-			return {
-			}
+			return {}
 		},
 		computed: {
 			// 监听主题变化，改写data值
-			changeStyles() {
-			}
+			changeStyles() {}
 		},
-		async onLoad() {
-		},
-		methods: {
-		}
+		async onLoad() {},
+		methods: {}
 	}
 </script>
 
 <style lang="scss">
 	/* 引入全局样式 */
 	@import '@/common/css/app.css';
+
+	.index {
+		position: fixed;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+	}
 
 	view,
 	label,
@@ -81,5 +85,4 @@
 		left: 0;
 		z-index: 101;
 	}
-
 </style>

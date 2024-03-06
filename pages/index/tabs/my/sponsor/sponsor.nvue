@@ -1,5 +1,5 @@
 <template>
-	<em-page>
+	<em-page class="index">
 		<!-- 头部 -->
 		<em-header class="header" ref="header" :showBackButton=true title="空白页"></em-header>
 
@@ -9,7 +9,7 @@
 			</text>
 			<text class="font text_2">
 				韶院劳助于23年9月上线以来，始终秉承着不收费原则，但是，我们开始发现
-				
+
 				right here, right now.
 			</text>
 			<view class="flex-col justify-start items-center text-wrapper"><text class="text_3">这就去 买咖啡</text></view>
@@ -18,7 +18,7 @@
 				<text class="self-start font text_5">Users</text>
 			</view>
 
-			<image class="image pos" src="/static/images/pages/index/tabs/my/sponsor/background.svg" />
+			<image class="image pos" src="/static/images/pages/index/tabs/my/sponsor/Group.png" />
 		</view>
 	</em-page>
 </template>
@@ -52,6 +52,14 @@
 <style lang="scss">
 	/* 引入全局样式 */
 	@import '@/common/css/app.css';
+	
+	.index {
+		position: fixed;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+	}
 
 	view,
 	label,
@@ -101,8 +109,7 @@
 		padding-right: 70rpx;
 		width: 100%;
 		height: 100%;
-		overflow-y: auto;
-		overflow-x: hidden;
+		overflow: hidden;
 
 		.text {
 			padding-top: 50rpx;
@@ -166,9 +173,11 @@
 		}
 
 		.image {
-			// width: 1000rpx;
-			// width: 80%;
-			// height: 100%;
+			width: 50%;
+			height: 50%;
+			position: relative;
+			margin-bottom: -5px;
+			/* 将元素向上移动5px，使其超出容器底部 */
 		}
 
 		.pos {
