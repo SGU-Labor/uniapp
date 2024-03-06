@@ -65,10 +65,8 @@ export default {
 				redirect: false,
 				...config
 			}).then(response => {
-				console.log(response)
 				// 获取重定向url
 				let redirectURL = response.header.Location
-				console.log(redirectURL)
 				// 截取userType
 				let userType = /userType=([^&]+)&/.exec(redirectURL)[1];
 				if (userType == 2) {
