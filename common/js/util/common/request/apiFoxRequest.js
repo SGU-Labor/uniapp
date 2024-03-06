@@ -1,0 +1,51 @@
+import Util from '@/common/js/util'
+import Config from '@/common/js/config'
+
+export default {
+	// https请求，使用apifox的网络代理绕过
+	apiFoxRequest(config) {
+		// 初始化重试计数器
+		config.retryCount = config.retryCount == undefined ? 0 : config.retryCount
+		// 如果没有设置超时时间，默认1分钟
+		config.timeout = config.timeout == undefined ? Config.defaultTimeout : config.timeout
+		return new Promise(function(resolve, reject) {
+			Util.request({
+				url: 'https://web-proxy.apifox.cn/api/v1/request',
+				method: 'POST',
+				header: {
+					'Api-U': config.url,
+					'Api-H0': config.header ? Object.entries(config.header).map(([key, value]) => `${key}=${value}`).toString() : '',
+					'Api-O0': 'method=' + config.method + ', timeout=' + config.timeout,
+				},
+				data: config.data,
+				showLoading: config.showLoading,
+				showFailed: config.showFailed,
+				autoCloseLoading: config.autoCloseLoading
+			}).then(response => {
+				// 判断apifox网络代理所发出的请求是否成功
+				// 请求失败
+				if (!response.header["api-o0"] || response.header["api-o0"].match(/statusCode=(\d+)/)[1] != 200) {
+					// 请求失败，进行重试
+					if (config.retryCount < Config.defaultRetryCount) {
+						config.retryCount++
+						resolve(Util.apiFoxRequest(config))
+					} else {
+						if (config.showFailed == undefined || config.showFailed) {
+							uni.showModal({
+								content: "请求失败，请检查网络，稍后重试",
+								showCancel: false
+							})
+						}
+						reject("apiFox代理的网络请求失败")
+					}
+				} else {
+					resolve(response ? response.data : response)
+				}
+			}).catch(error => {
+				reject(error)
+			})
+		}).catch(error => {
+			console.error(error)
+		})
+	}
+}
