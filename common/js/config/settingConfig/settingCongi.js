@@ -32,7 +32,7 @@ export default {
 				// 解析成json对象，去除注释
 				let JsonObj = typeof response === 'object' ? response : CommentJson.parse(response)
 				// 将字符串的布尔值转换成布尔类型
-				Store.state.settingConfig = Config.parseObject(JsonObj)
+				Store.commit('setSettingConfig', Config.parseObject(JsonObj));
 			}
 		})
 	}

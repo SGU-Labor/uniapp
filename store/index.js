@@ -45,7 +45,11 @@ const store = new Vuex.Store({
 			state.currentTabName = tabName
 		}
 	},
-	mutations: {},
+	mutations: {
+		setSettingConfig(state, newObj) {
+			state.settingConfig = newObj;
+		},
+	},
 	getters: {}
 })
 
