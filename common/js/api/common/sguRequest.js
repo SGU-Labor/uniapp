@@ -4,34 +4,6 @@ import CryptoJS from 'crypto-js'
 import Store from '@/store'
 
 export default {
-	// 环境判断，发送真实请求
-	async realRequest(config) {
-		// 添加token
-		config.header = {
-			...config.header,
-			"token": uni.getStorageSync('token')
-		}
-
-		// H5支持http请求，直接发送即可
-		// #ifdef H5
-		return Util.commonRequest(config)
-		// #endif
-
-		// 微信端由于正式版不允许使用http，所以需要进行判断，是否使用apiFox的云端代理进行绕过
-		// #ifdef MP-WEIXIN
-		if (Store.state.settingConfig.isAudit) {
-			// 审核环境
-			return await Util.apiFoxRequest(config)
-		} else if (uni.getAccountInfoSync().miniProgram.envVersion === 'develop') {
-			// 开发版环境
-			return await Util.commonRequest(config)
-		} else {
-			// 体验版环境、正式版环境以及无法确定环境
-			return await Util.apiFoxRequest(config)
-		}
-		// #endif
-	},
-
 	// token有效性校验
 	async isTokenEffective() {
 		// 获取token
@@ -102,7 +74,7 @@ export default {
 
 		// 不需要校验
 		if (config.url.includes("/login")) {
-			return await this.realRequest(config)
+			return await this.envRequest(config)
 		}
 
 		// 检查token是否过期，未过期继续请求
@@ -111,6 +83,45 @@ export default {
 		}
 
 		// 验证通过，发送请求
-		return await this.realRequest(config)
-	}
+		return await this.envRequest(config)
+	},
+
+	// 环境判断，发送对应请求
+	async envRequest(config) {
+		// 添加token
+		config.header = {
+			...config.header,
+			"token": uni.getStorageSync('token')
+		}
+
+		// H5支持http请求，直接发送即可
+		// #ifdef H5
+		return Util.commonRequest(config)
+		// #endif
+
+		// 微信端由于正式版不允许使用http，所以需要进行判断，是否使用apiFox的云端代理进行绕过
+		// #ifdef MP-WEIXIN
+		if (Store.state.settingConfig.isAudit) {
+			// 审核环境
+			return await this.agentRequest(config)
+		} else if (uni.getAccountInfoSync().miniProgram.envVersion === 'develop') {
+			// 开发版环境
+			return await this.commonRequest(config)
+		} else {
+			// 体验版环境、正式版环境以及无法确定环境
+			return await this.agentRequest(config)
+		}
+		// #endif
+	},
+
+	// 返回代理请求
+	async agentRequest(config) {
+		if (Store.state.settingConfig.requestAgent == "apifox") {
+			return Util.apiFoxRequest(config)
+		} else if (Store.state.settingConfig.requestAgent == "httpie") {
+			return Util.httpieRequest(config)
+		} else {
+			return Util.apiFoxRequest(config)
+		}
+	},
 }
