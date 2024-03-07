@@ -135,6 +135,12 @@ export default {
 	// 签到、签退接口
 	async check(config) {
 		return new Promise(async function(resolve, reject) {
+			// 提示加载中
+			uni.showLoading({
+				title: "数据加载中...",
+				mask: true
+			})
+			
 			// 在开始之前检查一下服务器状态
 			let serverStatus = await Api.checkServerStatus({
 				"class_id": config.class_id,
@@ -150,7 +156,6 @@ export default {
 			// 可以签到、签退，判断是否有历史地点
 			let location = await Api.hasLaborLocation({
 				"class_id": config.class_id,
-				"showLoading": false,
 				...config
 			})
 
@@ -162,13 +167,11 @@ export default {
 				checkResult = await Api.checkWithLocation({
 					"longitude": location.longitude,
 					"latitude": location.latitude,
-					"showLoading": false,
 					...config
 				})
 			} else {
 				// 没有记录，通过华为云函数发送请求
 				checkResult = await Api.checkWithoutLocation({
-					"showLoading": false,
 					...config
 				})
 			}

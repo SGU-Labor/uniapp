@@ -20,8 +20,7 @@ export default {
 				},
 				data: config.data,
 				showLoading: config.showLoading,
-				showFailed: config.showFailed,
-				autoCloseLoading: config.autoCloseLoading
+				showFailed: config.showFailed
 			}).then(response => {
 				// 判断apifox网络代理所发出的请求是否成功
 				// 请求失败

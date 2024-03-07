@@ -47,10 +47,8 @@ export default {
 				}
 			}).finally(() => {
 				if (config.showLoading == undefined || config.showLoading) {
-					if (config.autoCloseLoading == undefined || config.autoCloseLoading) {
-						// 关闭提示
-						uni.hideLoading()
-					}
+					// 关闭提示
+					uni.hideLoading()
 				}
 			})
 		})
