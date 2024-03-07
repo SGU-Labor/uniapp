@@ -2,6 +2,20 @@
 	<em-page class="index">
 		<!-- 头部 -->
 		<em-header class="header" :showBackButton=true title="买杯咖啡"></em-header>
+		
+		<!-- 赞赏码弹窗 -->
+		<uni-popup ref="rewardPopup">
+			<view class="popup">
+				<text class="title">企业微信登录“微课程”</text>
+				<br />
+				<view class="tips" style="margin-top: 50rpx">
+					<image class="icon" src="/static/images/pages/login/image.png" />
+					<text style="margin-left: 15rpx">企业微信扫码登录</text>
+				</view>
+				<image show-menu-by-longpress class="qrcode" style="margin-top: 40rpx" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/sponsor/sponsor.png"></image>
+				<text class="tip">请长按保存，并使用微信扫码</text>
+			</view>
+		</uni-popup>
 
 		<!-- 滑动列表 -->
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
@@ -24,7 +38,7 @@
 						{{sponsor.description}}
 					</text>
 
-					<view class="flex-col justify-start items-center text-wrapper" style="margin-bottom: 80rpx;"><text class="text_3">这就去 买咖啡</text></view>
+					<view class="flex-col justify-start items-center text-wrapper" @click="reward()" style="margin-bottom: 80rpx;"><text class="text_3">这就去 买咖啡</text></view>
 
 					<view v-for="(item, index) in sponsor.acknowledgment" :key="index" class="flex-col group_2">
 						<text class="self-start font_2 text_4" :style="{'color': styles.color}">{{item.title}}</text>
@@ -32,7 +46,7 @@
 					</view>
 				</view>
 			</view>
-			<image class="image" :src="backgroundImageSrc" />
+			<image v-if="Object.keys(sponsor).length != 0" class="backgroundImage" :src="backgroundImageSrc" />
 		</em-scroller>
 	</em-page>
 </template>
@@ -70,7 +84,6 @@
 		async onLoad() {
 			await this.getSponsor()
 		},
-		mounted() {},
 		methods: {
 			async getSponsor() {
 				let sponsor = await uni.$api.getSponsor()
@@ -99,6 +112,9 @@
 				})
 				// #endif
 				await this.getSponsor()
+			},
+			async reward() {
+				this.$refs.rewardPopup.open('center')
 			}
 		}
 	}
@@ -233,7 +249,7 @@
 		}
 	}
 
-	.image {
+	.backgroundImage {
 		width: 50%;
 		height: 50%;
 		position: absolute;
@@ -297,5 +313,52 @@
 				box-shadow: 0 1px 4px #EEB4A3
 			}
 		}
+	}
+
+	// 打赏弹窗
+	/deep/ .uni-popup__wrapper {
+		background-color: #fff !important;
+		border-radius: 20rpx !important;
+	}
+
+	.popup {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 600rpx;
+
+		.title {
+			display: inline-block;
+			width: 100%;
+			font-weight: 700;
+			font-size: 35rpx;
+			padding: 35rpx;
+			border-bottom: 1px solid #eef2ef;
+		}
+
+		.tips {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			flex-direction: row;
+			height: 100%;
+		}
+
+		.qrcode {
+			width: 300rpx;
+			height: 300rpx;
+			border-radius: 10rpx;
+		}
+
+		.tip {
+			color: #8d8d9b;
+			margin-top: 50rpx;
+			margin-bottom: 90rpx;
+		}
+	}
+
+	.icon {
+		width: 40rpx;
+		height: 40rpx;
 	}
 </style>
