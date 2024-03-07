@@ -86,7 +86,7 @@ module.exports = {
 	
 	/* 弹窗背景色 */
 	'popup-frame': {
-		'color': '#474747'
+		'color': '#1C1C1E'
 	},
 	
 	/* 输入框背景颜色 */

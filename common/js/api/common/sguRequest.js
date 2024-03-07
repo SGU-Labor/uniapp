@@ -16,7 +16,7 @@ export default {
 				url: '/pages/login/login'
 			})
 			// 结束函数
-			return false
+			throw new Error('未登录，跳转登录')
 		}
 
 		// 对token进行解码
@@ -46,7 +46,9 @@ export default {
 					})
 				}
 			})
-			return false
+
+			// 结束函数
+			throw new Error('token过期，跳转登录')
 		} else {
 			// token过期并且记住了密码
 			// 重新调用登录方法，无感刷新token
