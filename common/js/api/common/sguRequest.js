@@ -103,25 +103,14 @@ export default {
 		// #ifdef MP-WEIXIN
 		if (Store.state.settingConfig.isAudit) {
 			// 审核环境
-			return await this.agentRequest(config)
+			return await Util.agentRequest(config)
 		} else if (uni.getAccountInfoSync().miniProgram.envVersion === 'develop') {
 			// 开发版环境
 			return await Util.commonRequest(config)
 		} else {
 			// 体验版环境、正式版环境以及无法确定环境
-			return await this.agentRequest(config)
+			return await Util.agentRequest(config)
 		}
 		// #endif
-	},
-
-	// 返回代理请求
-	async agentRequest(config) {
-		if (Store.state.settingConfig.requestAgent == "apifox") {
-			return Util.apiFoxRequest(config)
-		} else if (Store.state.settingConfig.requestAgent == "httpie") {
-			return Util.httpieRequest(config)
-		} else {
-			return Util.apiFoxRequest(config)
-		}
-	},
+	}
 }

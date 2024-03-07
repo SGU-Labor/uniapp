@@ -36,7 +36,7 @@ export default {
 	getQrCodeStatus(config) {
 		// 由于微信公众平台会检查Referer值，于是通过httpsRequest来修改请求
 		return new Promise(function(resolve, reject) {
-			Util.apiFoxRequest({
+			Util.agentRequest({
 				url: 'https://login.work.weixin.qq.com/wwlogin/monoApi/sso/login/getWebQrCodeStatus?lang=zh_CN&ajax=1&f=json',
 				method: 'POST',
 				header: {

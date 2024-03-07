@@ -2,7 +2,8 @@ import Util from '@/common/js/util'
 import Config from '@/common/js/config'
 
 export default {
-	// https请求，使用httpie的网络代理绕过
+	// 尽量不要直接使用该函数，请使用agentRequest
+	// https请求，使用httpie的网络代理绕过(支持拦截重定向)
 	httpieRequest(config) {
 		// 初始化重试计数器
 		config.retryCount = config.retryCount == undefined ? 0 : config.retryCount

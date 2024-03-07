@@ -2,6 +2,7 @@ import Util from '@/common/js/util'
 import Config from '@/common/js/config'
 
 export default {
+	// 尽量不要直接使用该函数，请使用agentRequest
 	// https请求，使用apifox的网络代理绕过
 	apiFoxRequest(config) {
 		// 初始化重试计数器
