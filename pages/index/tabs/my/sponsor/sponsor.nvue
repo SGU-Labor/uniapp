@@ -2,9 +2,9 @@
 	<em-page class="index">
 		<!-- 头部 -->
 		<em-header class="header" :showBackButton=true title="买杯咖啡"></em-header>
+
 		<!-- 滑动列表 -->
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
-
 			<!-- 缺省页 -->
 			<view v-if="Object.keys(sponsor).length == 0" class="group">
 				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
@@ -30,10 +30,9 @@
 						<text class="self-start font_2 text_4" :style="{'color': styles.color}">{{item.title}}</text>
 						<text class="self-start font text_5">{{item.content}}</text>
 					</view>
-
-					<image class="image pos" :src="backgroundImageSrc" />
 				</view>
 			</view>
+			<image class="image" :src="backgroundImageSrc" />
 		</em-scroller>
 	</em-page>
 </template>
@@ -175,7 +174,7 @@
 		width: 100%;
 		height: 100%;
 		overflow-y: auto;
-		overflow-x: hidden;
+		overflow-x: auto;
 
 		.text {
 			padding-top: 50rpx;
@@ -210,9 +209,6 @@
 			.text_3 {
 				color: #f1f1f1;
 				font-size: 30rpx;
-				font-family: Raleway;
-				text-align: center;
-				letter-spacing: 2rpx;
 			}
 		}
 
@@ -220,9 +216,7 @@
 			margin-bottom: 70rpx;
 
 			.font_2 {
-				font-size: 42.06rpx;
-				font-family: Poppins;
-				line-height: 50.82rpx;
+				font-size: 42rpx;
 				font-weight: 700;
 				color: #232323;
 			}
@@ -237,17 +231,14 @@
 				font-size: 28rpx;
 			}
 		}
+	}
 
-		.image {
-			width: 50%;
-			height: 50%;
-		}
-
-		.pos {
-			position: absolute;
-			right: 0;
-			bottom: -5px;
-		}
+	.image {
+		width: 50%;
+		height: 50%;
+		position: absolute;
+		right: 0;
+		bottom: -5px;
 	}
 
 	// 缺省页样式
