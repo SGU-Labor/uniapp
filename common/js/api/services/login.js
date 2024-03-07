@@ -59,14 +59,18 @@ export default {
 	// 二维码登录
 	qrCodeLogin(config) {
 		return new Promise(function(resolve, reject) {
-			Util.httpieRequest({
-				url: 'http://jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp?code=' + config.code,
-				method: 'GET',
-				redirect: false,
+			Util.agentRequest({
+				url: 'https://httpie.io/app/api/proxy',
+				method: 'POST',
+				header: {
+					'X-Pie-Req-Meta-Url': 'http://jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp?code%3D' + config.code,
+					'X-Pie-Req-Meta-Method': 'GET',
+					'X-Pie-Req-Meta-Follow-Redirects': 'false'
+				},
 				...config
 			}).then(response => {
 				// 获取重定向url
-				let redirectURL = response.header.Location
+				let redirectURL = decodeURIComponent(response.header["api-h0"].match(/location=([^,]+)/)[1])
 				// 截取userType
 				let userType = /userType=([^&]+)&/.exec(redirectURL)[1];
 				if (userType == 2) {

@@ -15,7 +15,7 @@ export default {
 				method: 'POST',
 				header: {
 					'Api-U': config.url,
-					'Api-H0': config.header ? Object.entries(config.header).map(([key, value]) => `${key}=${value}`).toString() : '',
+					'Api-H0': config.header ? Object.entries(config.header).map(([key, value]) => `${key}=${value}`).join(', ') : '',
 					'Api-O0': 'method=' + config.method + ', timeout=' + config.timeout,
 				},
 				data: config.data,
