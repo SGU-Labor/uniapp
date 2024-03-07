@@ -46,6 +46,20 @@ export default {
 			})
 		})
 	},
+	
+	// 获取打赏页信息
+	getSponsor(config) {
+		return new Promise(function(resolve, reject) {
+			Util.commonRequest({
+				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/sponsor',
+				...config
+			}).then(response => {
+				// 解析成json对象，去除注释
+				let JsonObj = typeof response === 'object' ? response : CommentJson.parse(response)
+				resolve(JsonObj)
+			})
+		})
+	},
 
 	// 是否有新的通知说明
 	async hasNewNotice(config) {

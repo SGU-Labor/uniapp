@@ -1,27 +1,40 @@
 <template>
 	<em-page class="index">
 		<!-- 头部 -->
-		<em-header class="header" ref="header" :showBackButton=true title="空白页"></em-header>
-		<view class="flex-col items-start relative page" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headHeight + 'px'}]">
-			<text class="text">
-				至此，已成艺术
-			</text>
-			<text class="font text_2">
-				韶院劳助于23年9月上线以来，始终秉承着不收费原则，但是，我们开始发现
+		<em-header class="header" :showBackButton=true title="买杯咖啡"></em-header>
+		<!-- 滑动列表 -->
+		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 
-				right here, right now.
-			</text>
-			<view class="flex-col justify-start items-center text-wrapper"><text class="text_3">这就去 买咖啡</text></view>
-			<view class="flex-col group_2">
-				<text class="self-start font_2 text_4">2.5M +</text>
-				<text class="self-start font text_5">Users</text>
+			<!-- 缺省页 -->
+			<view v-if="Object.keys(sponsor).length == 0" class="group">
+				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
+				<text class="self-center text" :style="{'color': styles.detailsTextColor}">啊哦！暂无数据哦~</text>
+				<text class="self-center text_2">下拉也可以刷新</text>
+				<view class="flex-col justify-start items-center relative group_2">
+					<view class="flex-col justify-start items-center text-wrapper pos" @click="buttonRefresh()"><text class="text_3">刷新</text></view>
+				</view>
 			</view>
 
-			<button @click="test()">123</button>
+			<view v-if="Object.keys(sponsor).length != 0">
+				<view class="flex-col items-start relative page">
+					<text :style="{'color': styles.color}" class="text">
+						至此，已成艺术
+					</text>
+					<text class="font text_2">
+						{{sponsor.description}}
+					</text>
 
+					<view class="flex-col justify-start items-center text-wrapper" style="margin-bottom: 80rpx;"><text class="text_3">这就去 买咖啡</text></view>
 
-			<image class="image pos" src="/static/images/pages/index/tabs/my/sponsor/Group.png" />
-		</view>
+					<view v-for="(item, index) in sponsor.acknowledgment" :key="index" class="flex-col group_2">
+						<text class="self-start font_2 text_4" :style="{'color': styles.color}">{{item.title}}</text>
+						<text class="self-start font text_5">{{item.content}}</text>
+					</view>
+
+					<image class="image pos" :src="backgroundImageSrc" />
+				</view>
+			</view>
+		</em-scroller>
 	</em-page>
 </template>
 
@@ -40,18 +53,53 @@
 
 	export default {
 		data() {
-			return {}
+			return {
+				sponsor: {},
+				backgroundImageSrc: "/static/images/pages/index/tabs/my/sponsor/group " + Math.floor(Math.random() * 5).toString() + ".png",
+				isOnRefresh: false,
+				styles: {
+					color: 'rgba(0,0,0,0)'
+				}
+			}
 		},
 		computed: {
-			
+			// 监听主题变化，改写data值
+			changeStyles() {
+				this.$data.styles.color = app.$getThemeStyle(['color-1']).color
+			}
 		},
 		async onLoad() {
-			
+			await this.getSponsor()
 		},
 		mounted() {},
 		methods: {
-			test() {
-				console.log(this.headHeight)
+			async getSponsor() {
+				let sponsor = await uni.$api.getSponsor()
+				this.sponsor = sponsor
+			},
+			async onRefresh() {
+				// 启用下拉刷新
+				this.isOnRefresh = true
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
+				// 请求数据
+				await this.getSponsor().finally(() => {
+					// 收起下拉刷新
+					this.isOnRefresh = false
+				})
+			},
+			async buttonRefresh() {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
+				await this.getSponsor()
 			}
 		}
 	}
@@ -112,16 +160,25 @@
 		z-index: 101;
 	}
 
+	.scroller {
+		position: absolute !important;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+	}
+
 	.page {
 		padding-left: 70rpx;
 		padding-right: 70rpx;
+		padding-bottom: 50rpx;
 		width: 100%;
 		height: 100%;
-		overflow: hidden;
+		overflow-y: auto;
+		overflow-x: hidden;
 
 		.text {
-			padding-top: 55rpx;
-			color: #1a1a1a;
+			padding-top: 50rpx;
 			font-size: 49.07rpx;
 			font-family: Poppins;
 			font-weight: 700;
@@ -137,13 +194,14 @@
 		}
 
 		.text_2 {
-			margin-top: 50rpx;
-			color: #232323;
+			margin-top: 40rpx;
+			line-height: 1.5;
+			color: #585858;
 			width: 100%;
 		}
 
 		.text-wrapper {
-			margin-top: 100rpx;
+			margin-top: 50rpx;
 			padding: 33rpx 70rpx;
 			background-color: #9a00ff;
 			border-radius: 25rpx;
@@ -159,8 +217,7 @@
 		}
 
 		.group_2 {
-			margin-top: 123.22rpx;
-			width: 184.91rpx;
+			margin-bottom: 70rpx;
 
 			.font_2 {
 				font-size: 42.06rpx;
@@ -175,23 +232,79 @@
 			}
 
 			.text_5 {
-				margin-top: 22.59rpx;
-				line-height: 22.46rpx;
+				margin-top: 30rpx;
+				line-height: 1.5;
+				font-size: 28rpx;
 			}
 		}
 
 		.image {
 			width: 50%;
 			height: 50%;
-			position: relative;
-			margin-bottom: -5px;
-			/* 将元素向上移动5px，使其超出容器底部 */
 		}
 
 		.pos {
 			position: absolute;
 			right: 0;
-			bottom: 0;
+			bottom: -5px;
+		}
+	}
+
+	// 缺省页样式
+	.group {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		overflow: hidden;
+		height: 800rpx;
+		width: 700rpx;
+
+		.image {
+			width: 417.92rpx;
+			height: 417.92rpx;
+		}
+
+		.text {
+			margin-top: 22.48rpx;
+			font-size: 23.5rpx;
+			font-family: SourceHanSansCN;
+			line-height: 21.97rpx;
+		}
+
+		.text_2 {
+			margin-top: 28.61rpx;
+			color: #999999;
+			font-size: 16.35rpx;
+			font-family: SourceHanSansCN;
+			line-height: 15.33rpx;
+		}
+
+		.group_2 {
+			margin-top: 49.05rpx;
+			padding-top: 32.7rpx;
+
+			.text-wrapper {
+				padding: 24.52rpx 0 20.44rpx;
+				background-color: #ff8f57;
+				border-radius: 32.19rpx;
+				width: 197.72rpx;
+
+				.text_3 {
+					color: #ffffff;
+					font-size: 20.95rpx;
+					font-family: SourceHanSansCN;
+					line-height: 19.41rpx;
+				}
+			}
+
+			.pos {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				box-shadow: 0 1px 4px #EEB4A3
+			}
 		}
 	}
 </style>
