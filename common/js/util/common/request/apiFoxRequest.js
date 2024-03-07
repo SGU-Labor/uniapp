@@ -6,7 +6,7 @@ export default {
 	apiFoxRequest(config) {
 		// 初始化重试计数器
 		config.retryCount = config.retryCount == undefined ? 0 : config.retryCount
-		// 如果没有设置超时时间，默认1分钟
+		// 如果没有设置超时时间
 		config.timeout = config.timeout == undefined ? Config.defaultTimeout : config.timeout
 		return new Promise(function(resolve, reject) {
 			Util.request({

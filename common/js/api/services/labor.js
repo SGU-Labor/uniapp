@@ -81,9 +81,10 @@ export default {
 					resolve(checkResult)
 				} else {
 					// 统一响应体
-					response.code = (response.Msg.includes('成功') || response.Msg.includes('记录')) ? 200 : 500
-					response.Msg = response.Msg + "\n经度：" + config.longitude + "\n纬度：" + config.latitude
-					resolve(response)
+					let result = {}
+					result["Message"] = response.Msg + "\n经度：" + config.longitude + "\n纬度：" + config.latitude
+					result["isSuccess"] = (response.Msg.includes('成功') || response.Msg.includes('记录')) ? true : false
+					resolve(result)
 				}
 			})
 		})
@@ -102,43 +103,76 @@ export default {
 				},
 				...config
 			}).then(response => {
-				response['Msg'] = response.msg
-				resolve(response)
+				// 统一响应体
+				let result = {}
+				result["Message"] = response.msg
+				result["isSuccess"] = (response.msg.includes('成功') || response.msg.includes('记录')) ? true : false
+				resolve(result)
+			})
+		})
+	},
+
+	// 检查服务器是否接受签到（目前不知道判断条件，有时候在活动开始前可以签到、有时候不行）
+	async checkServerStatus(config) {
+		return new Promise(function(resolve, reject) {
+			Api.sguRequest({
+				method: 'POST',
+				url: '/student/ldkxsqd?' +
+					'jx0404id=' + config.class_id +
+					'&longitude=0' +
+					'&latitude=0',
+				...config
+			}).then(async (response) => {
+				// 统一响应体
+				let result = {}
+				result["Message"] = response.Msg
+				result["isSuccess"] = response.Msg == "error!服务器内部错误~" ? false : true
+				resolve(result)
 			})
 		})
 	},
 
 	// 签到、签退接口
 	async check(config) {
-		return new Promise(function(resolve, reject) {
-			//在开始之前检查一下服务器状态（有时候在活动开始前可以签到、有时候不行）
-			//wait。。。
-			
-			
-			
-			//可以签到、签退，判断是否有历史地点
-			Api.hasLaborLocation({
+		return new Promise(async function(resolve, reject) {
+			// 在开始之前检查一下服务器状态
+			let serverStatus = await Api.checkServerStatus({
 				"class_id": config.class_id,
 				...config
-			}).then(async (location) => {
-				let checkResult
-				if (location) {
-					// 有记录，直接发送签到请求
-					checkResult = await Api.checkWithLocation({
-						"longitude": location.longitude,
-						"latitude": location.latitude,
-						"showLoading": false,
-						...config
-					})
-				} else {
-					// 没有记录，通过华为云函数发送请求
-					checkResult = await Api.checkWithoutLocation({
-						"showLoading": false,
-						...config
-					})
-				}
-				resolve(checkResult)
 			})
+
+			if (!serverStatus.isSuccess) {
+				// 服务器状态异常
+				resolve(serverStatus)
+				return
+			}
+
+			// 可以签到、签退，判断是否有历史地点
+			let location = await Api.hasLaborLocation({
+				"class_id": config.class_id,
+				"showLoading": false,
+				...config
+			})
+
+			//存放签到退结果
+			let checkResult
+
+			if (location) {
+				// 有记录，直接发送签到请求
+				checkResult = await Api.checkWithLocation({
+					"longitude": location.longitude,
+					"latitude": location.latitude,
+					"showLoading": false,
+					...config
+				})
+			} else {
+				// 没有记录，通过华为云函数发送请求
+				checkResult = await Api.checkWithoutLocation({
+					"showLoading": false,
+					...config
+				})
+			}
+			resolve(checkResult)
 		})
 	},
 

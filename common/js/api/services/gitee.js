@@ -11,6 +11,7 @@ export default {
 				url: 'https://gitee.com/' + config.owner + '/' + config.repo + '/blob/main/' + config.path,
 				...config
 			}).then(response => {
+				console.log(response)
 				resolve(JSON.parse(he.decode(/<textarea name="blob_raw" id="blob_raw".*?>\n(.*?)<\/textarea>/s.exec(response)[1])))
 			})
 		})

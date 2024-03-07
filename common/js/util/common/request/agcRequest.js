@@ -24,7 +24,7 @@ export default {
 		return new Promise(function(resolve, reject) {
 			// 设置请求方法名
 			let functionCallable = agconnect.function().wrap(config.function);
-			// 如果没有设置超时时间，默认1分钟
+			// 如果没有设置超时时间
 			config.timeout = config.timeout == undefined ? Config.defaultTimeout : config.timeout
 			// 设置超时时间
 			functionCallable.timeout = config.timeout;
