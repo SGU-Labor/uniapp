@@ -8,7 +8,7 @@
 			<!-- 缺省页 -->
 			<view v-if="this.userInfo.length == 0" class="group">
 				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
-				<text class="self-center text" :style="{'color': styles.detailsTextColor}">啊哦！暂无数据哦~</text>
+				<text class="self-center text" :style="{'color': styles.textColor}">啊哦！暂无数据哦~</text>
 				<text class="self-center text_2">下拉也可以刷新</text>
 				<view class="flex-col justify-start items-center relative group_2">
 					<view class="flex-col justify-start items-center text-wrapper pos" @click="buttonRefresh()"><text class="text_3">刷新</text></view>

@@ -2,16 +2,12 @@
 	<em-page class="index">
 		<!-- 头部 -->
 		<em-header class="header" :showBackButton=true title="买杯咖啡"></em-header>
-		
+
 		<!-- 赞赏码弹窗 -->
 		<uni-popup ref="rewardPopup">
 			<view class="popup">
-				<text class="title">企业微信登录“微课程”</text>
+				<text class="title">感谢老板投喂~~~</text>
 				<br />
-				<view class="tips" style="margin-top: 50rpx">
-					<image class="icon" src="/static/images/pages/login/image.png" />
-					<text style="margin-left: 15rpx">企业微信扫码登录</text>
-				</view>
 				<image show-menu-by-longpress class="qrcode" style="margin-top: 40rpx" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/sponsor/sponsor.png"></image>
 				<text class="tip">请长按保存，并使用微信扫码</text>
 			</view>
@@ -22,7 +18,7 @@
 			<!-- 缺省页 -->
 			<view v-if="Object.keys(sponsor).length == 0" class="group">
 				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
-				<text class="self-center text" :style="{'color': styles.detailsTextColor}">啊哦！暂无数据哦~</text>
+				<text class="self-center text" :style="{'color': styles.textColor}">啊哦！暂无数据哦~</text>
 				<text class="self-center text_2">下拉也可以刷新</text>
 				<view class="flex-col justify-start items-center relative group_2">
 					<view class="flex-col justify-start items-center text-wrapper pos" @click="buttonRefresh()"><text class="text_3">刷新</text></view>
@@ -31,7 +27,7 @@
 
 			<view v-if="Object.keys(sponsor).length != 0">
 				<view class="flex-col items-start relative page">
-					<text :style="{'color': styles.color}" class="text">
+					<text :style="{'color': styles.textColor}" class="text">
 						至此，已成艺术
 					</text>
 					<text class="font text_2">
@@ -41,7 +37,7 @@
 					<view class="flex-col justify-start items-center text-wrapper" @click="reward()" style="margin-bottom: 80rpx;"><text class="text_3">这就去 买咖啡</text></view>
 
 					<view v-for="(item, index) in sponsor.acknowledgment" :key="index" class="flex-col group_2">
-						<text class="self-start font_2 text_4" :style="{'color': styles.color}">{{item.title}}</text>
+						<text class="self-start font_2 text_4" :style="{'color': styles.textColor}">{{item.title}}</text>
 						<text class="self-start font text_5">{{item.content}}</text>
 					</view>
 				</view>
@@ -71,18 +67,18 @@
 				backgroundImageSrc: "/static/images/pages/index/tabs/my/sponsor/group " + Math.floor(Math.random() * 5).toString() + ".png",
 				isOnRefresh: false,
 				styles: {
-					color: 'rgba(0,0,0,0)'
+					textColor: 'rgba(0,0,0,0)'
 				}
 			}
 		},
 		computed: {
 			// 监听主题变化，改写data值
 			changeStyles() {
-				this.$data.styles.color = app.$getThemeStyle(['color-1']).color
+				this.$data.styles.textColor = app.$getThemeStyle(['color-1']).color
 			}
 		},
 		async onLoad() {
-			await this.getSponsor()
+			// await this.getSponsor()
 		},
 		methods: {
 			async getSponsor() {
@@ -114,6 +110,12 @@
 				await this.getSponsor()
 			},
 			async reward() {
+				// 仅在微信小程序中使用wx调用震动api
+				// #ifdef MP-WEIXIN
+				wx.vibrateShort({
+					type: 'medium'
+				})
+				// #endif
 				this.$refs.rewardPopup.open('center')
 			}
 		}
@@ -205,13 +207,12 @@
 			font-size: 30rpx;
 			font-family: Poppins;
 			line-height: 40rpx;
-			color: #585858;
+			color: #7d7d7d;
 		}
 
 		.text_2 {
 			margin-top: 40rpx;
 			line-height: 1.5;
-			color: #585858;
 			width: 100%;
 		}
 
@@ -336,29 +337,16 @@
 			border-bottom: 1px solid #eef2ef;
 		}
 
-		.tips {
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			flex-direction: row;
-			height: 100%;
-		}
-
 		.qrcode {
-			width: 300rpx;
-			height: 300rpx;
-			border-radius: 10rpx;
+			width: 350rpx;
+			height: 350rpx;
+			border-radius: 20rpx;
 		}
 
 		.tip {
 			color: #8d8d9b;
 			margin-top: 50rpx;
-			margin-bottom: 90rpx;
+			margin-bottom: 50rpx;
 		}
-	}
-
-	.icon {
-		width: 40rpx;
-		height: 40rpx;
 	}
 </style>

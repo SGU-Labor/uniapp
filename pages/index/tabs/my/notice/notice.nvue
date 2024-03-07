@@ -8,7 +8,7 @@
 			<!-- 缺省页 -->
 			<view v-if="Object.keys(this.notice).length == 0" class="group">
 				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
-				<text class="self-center text" :style="{'color': styles.detailsTextColor}">啊哦！暂无数据哦~</text>
+				<text class="self-center text" :style="{'color': styles.textColor}">啊哦！暂无数据哦~</text>
 				<text class="self-center text_2">下拉也可以刷新</text>
 				<view class="flex-col justify-start items-center relative group_2">
 					<view class="flex-col justify-start items-center text-wrapper pos" @click="buttonRefresh()"><text class="text_3">刷新</text></view>
@@ -21,13 +21,13 @@
 						<!-- 公告 -->
 						<view class="flex-col list-item" :style="{'background-color': styles.frameBackgroundColor}">
 							<view class="flex-row items-center group_1 space-x-42">
-								<em-icon :style="{'font-size': '35rpx','color': styles.color}" :unicode="'\uef94'"></em-icon>
-								<text class="font_1 text" :style="{'color': styles.color}">公告</text>
+								<em-icon :style="{'font-size': '35rpx','color': styles.textColor}" :unicode="'\uef94'"></em-icon>
+								<text class="font_1 text" :style="{'color': styles.textColor}">公告</text>
 							</view>
 							<view class="flex-col list_2 space-y-68">
 								<view class="flex-col list-item_2" v-for="(item, index) in notice.adminNotice" :key="index">
-									<text selectable user-select class="self-start font_2" :style="{'color': styles.color}">{{item.title}}</text>
-									<mp-html selectable="force" container-style="white-space:pre-wrap" class="font_3 text_3" :style="{color: styles.color}" :content="item.content" />
+									<text selectable user-select class="self-start font_2" :style="{'color': styles.textColor}">{{item.title}}</text>
+									<mp-html selectable="force" container-style="white-space:pre-wrap" class="font_3 text_3" :style="{color: styles.textColor}" :content="item.content" />
 								</view>
 							</view>
 						</view>
@@ -35,13 +35,13 @@
 						<!-- 更新详情 -->
 						<view class="flex-col list-item" :style="{'background-color': styles.frameBackgroundColor}">
 							<view class="flex-row items-center group_1 space-x-42">
-								<em-icon :style="{'font-size': '35rpx','color': styles.color}" :unicode="'\uef98'"></em-icon>
-								<text class="font_1 text" :style="{'color': styles.color}">更新详情</text>
+								<em-icon :style="{'font-size': '35rpx','color': styles.textColor}" :unicode="'\uef98'"></em-icon>
+								<text class="font_1 text" :style="{'color': styles.textColor}">更新详情</text>
 							</view>
 							<view class="flex-col list_2 space-y-68">
 								<view class="flex-col list-item_2" v-for="(item, index) in notice.updateNotice" :key="index">
-									<text selectable user-select class="self-start font_2" :style="{'color': styles.color}">{{item.title}}</text>
-									<mp-html selectable="force" container-style="white-space:pre-wrap" class="font_3 text_3" :style="{color: styles.color}" :content="item.content" />
+									<text selectable user-select class="self-start font_2" :style="{'color': styles.textColor}">{{item.title}}</text>
+									<mp-html selectable="force" container-style="white-space:pre-wrap" class="font_3 text_3" :style="{color: styles.textColor}" :content="item.content" />
 								</view>
 							</view>
 						</view>
@@ -71,7 +71,7 @@
 		data() {
 			return {
 				styles: {
-					color: 'rgba(0,0,0,0)',
+					textColor: 'rgba(0,0,0,0)',
 					frameBackgroundColor: 'rgba(0,0,0,0)'
 				},
 				notice: {},
@@ -82,7 +82,7 @@
 			// 监听主题变化，改写data值
 			changeStyles() {
 				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background;
-				this.$data.styles.color = app.$getThemeStyle(['color-1']).color
+				this.$data.styles.textColor = app.$getThemeStyle(['color-1']).color
 			}
 		},
 		async onLoad() {
