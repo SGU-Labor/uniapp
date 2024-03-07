@@ -82,5 +82,15 @@ module.exports = {
 	/* 下拉刷新三个点样式 */
 	'refresher': {
 		'refresherDefaultStyle': 'black'
-	}
+	},
+	
+	/* 弹窗背景色 */
+	'popup-frame': {
+		'color': '#ffffff'
+	},
+	
+	/* 输入框背景颜色 */
+	'input-frame': {
+		'background': '#f5f5f5'
+	},
 }

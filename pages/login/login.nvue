@@ -1,5 +1,5 @@
 <template>
-	<view class="flex-col page" :style="{'padding-top': headerPaddingTop + 20 + 'px'}">
+	<view class="flex-col page" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headerPaddingTop + 20 + 'px'}]">
 		<view class="flex-col justify-start group_2">
 			<view class="flex-col justify-start">
 				<view class="flex-col relative group_4">
@@ -17,17 +17,17 @@
 				</view>
 			</view>
 		</view>
-		<text class="self-start font_1 text">Hi ~</text>
-		<text class="font_1 text_3">欢迎使用韶关学院劳动课签到助手</text>
+		<text class="self-start font_1 text" :style="{'color': styles.textColor}">Hi ~</text>
+		<text class="font_1 text_3" :style="{'color': styles.textColor}">欢迎使用韶关学院劳动课签到助手</text>
 		<!-- 账号框 -->
 		<form @submit="login" :model="userForm">
-			<view class="flex-row items-center section_4">
-				<image class="shrink-0 image_9" src="/static/images/pages/login/shrink-0 image_9 1.png" />
+			<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor}">
+				<em-icon :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\uf264'"></em-icon>
 				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入学号">
 			</view>
 			<!-- 密码框 -->
-			<view class="flex-row items-center section_4">
-				<image class="shrink-0 image_9" src="/static/images/pages/login/shrink-0 image_9 2.png" />
+			<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor}">
+				<em-icon :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\ueece'"></em-icon>
 				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入统一密码">
 				<view :style="{'width': '60rpx','height': '100%'}" @click="showPwt()">
 					<em-icon v-if="isShowPwd" :style="{'font-size': '36rpx','color': '#989898','higth':'10rpx'}" :unicode="'\uecb3'"></em-icon>
@@ -50,8 +50,8 @@
 
 		<!-- 忘记密码弹窗 -->
 		<uni-popup ref="forgotPopup" :safeArea="false">
-			<view class="popup">
-				<text class="title">忘记密码</text>
+			<view class="popup" :style="{'background-color': styles.popupFrameColor}">
+				<text class="title" :style="{'color': styles.textColor}">忘记密码</text>
 				<br />
 				<text class="forgotText">
 					由于韶关学院没有开放“密码重置”接口
@@ -64,12 +64,12 @@
 
 		<!-- 微信登录弹窗 -->
 		<uni-popup ref="qrPopup" :safeArea="false" @maskClick="closePopup()">
-			<view class="popup">
-				<text class="title">企业微信登录“微课程”</text>
+			<view class="popup" :style="{'background-color': styles.popupFrameColor}">
+				<text class="title" :style="{'color': styles.textColor}">企业微信登录“微课程”</text>
 				<br />
 				<view class="tips" style="margin-top: 50rpx">
 					<image class="icon" src="/static/images/pages/login/image.png" />
-					<text style="margin-left: 15rpx">企业微信扫码登录</text>
+					<text style="margin-left: 15rpx" :style="{'color': styles.textColor}">企业微信扫码登录</text>
 				</view>
 				<image show-menu-by-longpress class="qrcode" style="margin-top: 40rpx" :src="'https://login.work.weixin.qq.com/wwlogin/sso/qrcode?key=' + qrCodeKey"></image>
 				<text class="tip">请长按保存，使用企业微信扫描二维码登录</text>
@@ -122,6 +122,20 @@
 				isRemPwd: true,
 				// 二维码key
 				qrCodeKey: "",
+				// 主题适配
+				styles: {
+					textColor: 'rgba(0,0,0,0)',
+					popupFrameColor: 'rgba(0,0,0,0)',
+					inputFrameColor: 'rgba(0,0,0,0)'
+				}
+			}
+		},
+		computed: {
+			// 监听主题变化，改写data值
+			changeStyles() {
+				this.$data.styles.textColor = app.$getThemeStyle(['color-1']).color
+				this.$data.styles.popupFrameColor = app.$getThemeStyle(['popup-frame']).color
+				this.$data.styles.inputFrameColor = app.$getThemeStyle(['input-frame']).background
 			}
 		},
 		methods: {
@@ -270,16 +284,12 @@
 </script>
 
 <style lang="scss">
-	/deep/ .uni-popup__wrapper {
-		background-color: #fff !important;
-		border-radius: 20rpx !important;
-	}
-
 	.popup {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-
+		background-color: #fff;
+		border-radius: 20rpx;
 
 		.title {
 			display: inline-block;
@@ -458,11 +468,6 @@
 				height: 100%;
 				width: 100%
 			}
-		}
-
-		.image_9 {
-			width: 39rpx;
-			height: 39rpx;
 		}
 
 		.font_2 {
