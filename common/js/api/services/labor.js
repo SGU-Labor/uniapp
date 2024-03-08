@@ -94,7 +94,7 @@ export default {
 	async checkWithoutLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Util.agcRequest({
-				function: 'sgu-check-labor-ver121',
+				function: 'sgu-check-labor-ver130',
 				data: {
 					token: uni.getStorageSync('token'),
 					class_id: config.class_id,
