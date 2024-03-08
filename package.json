@@ -4,8 +4,8 @@
     "comment-json": "^4.2.3",
     "crypto-js": "^4.1.1",
     "dayjs": "^1.11.10",
-    "fs": "^0.0.1-security",
     "he": "^1.2.0",
+	"fs": "^0.0.1-security",
     "path": "^0.12.7"
   }
 }
