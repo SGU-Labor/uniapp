@@ -13,7 +13,10 @@
 						<text class="font_2 pos_7">{{userInfo.dateBirth === undefined ? "" : userInfo.dateBirth.slice(4,6)}} / {{userInfo.dateBirth === undefined ? "" : userInfo.dateBirth.slice(6,8)}}</text>
 						<text class="font_2 pos_1">{{userInfo.trainingLevel}}</text>
 					</view>
-					<image class="self-end image_6" :src="userInfo.gender == '男' ? '/static/images/pages/index/tabs/my/self-end image_6 1.png' : '/static/images/pages/index/tabs/my/self-end image_6 2.png'" />
+					<view class="self-end sex_view">
+						<em-icon v-if="userInfo.gender == '男'" :style="{'color': 'white', 'font-size': '27rpx'}" :unicode="'\uef2e'"></em-icon>
+						<em-icon v-else :style="{'color': 'white', 'font-size': '27rpx'}" :unicode="'\uf2ce'"></em-icon>
+					</view>
 				</view>
 				<!-- 标题和四个跳转框 -->
 				<view class="flex-col group_3">
@@ -252,10 +255,18 @@
 				}
 			}
 
-			.image_6 {
+			.sex_view {
 				margin: 24rpx 34rpx -22rpx 0;
 				width: 52rpx;
 				height: 52rpx;
+				border-radius: 50%;
+				border-width: 5rpx;
+				border-color: white;
+				background-color: #6979F8;
+
+				display: flex;
+				justify-content: center;
+				align-items: center;
 			}
 		}
 
