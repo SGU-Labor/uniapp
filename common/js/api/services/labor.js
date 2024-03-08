@@ -101,6 +101,7 @@ export default {
 					check_time: config.checkTime.format('YYYY-MM-DD+HH:mm'),
 					check_type: config.type
 				},
+				timeout: 1 * 60 * 1000,
 				...config
 			}).then(response => {
 				// 统一响应体
@@ -140,7 +141,7 @@ export default {
 				title: "数据加载中...",
 				mask: true
 			})
-			
+
 			// 在开始之前检查一下服务器状态
 			let serverStatus = await Api.checkServerStatus({
 				"class_id": config.class_id,
