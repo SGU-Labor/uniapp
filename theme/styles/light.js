@@ -84,9 +84,10 @@ module.exports = {
 		'refresherDefaultStyle': 'black'
 	},
 	
-	/* 弹窗背景色 */
+	/* 弹窗样式 */
 	'popup-frame': {
-		'color': '#ffffff'
+		'color': '#ffffff',
+		'line-color': '1px solid #eef2ef'
 	},
 	
 	/* 输入框背景颜色 */

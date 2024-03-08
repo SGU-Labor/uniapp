@@ -83,12 +83,13 @@ module.exports = {
 	'refresher': {
 		'refresherDefaultStyle': 'white'
 	},
-	
+
 	/* 弹窗背景色 */
 	'popup-frame': {
-		'color': '#1C1C1E'
+		'color': '#1C1C1E',
+		'line-color': '1px solid #474747'
 	},
-	
+
 	/* 输入框背景颜色 */
 	'input-frame': {
 		'background': '#474747'

@@ -6,7 +6,7 @@
 		<!-- 赞赏码弹窗 -->
 		<uni-popup ref="rewardPopup">
 			<view class="popup" :style="{'background-color': styles.popupFrameColor}">
-				<text class="title" :style="{'color': styles.textColor}">感谢老板投喂~~~</text>
+				<text class="title" :style="{'color': styles.textColor,'border-bottom': $em.$getThemeStyle(['popup-frame'])['line-color']}">感谢老板投喂~~~</text>
 				<br />
 				<image show-menu-by-longpress class="qrcode" style="margin-top: 40rpx" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/sponsor/sponsor.png"></image>
 				<text class="tip">请长按保存，并使用微信扫码</text>
@@ -331,13 +331,15 @@
 			font-weight: 700;
 			font-size: 35rpx;
 			padding: 35rpx;
-			border-bottom: 1px solid #eef2ef;
 		}
 
 		.qrcode {
 			width: 350rpx;
 			height: 350rpx;
-			border-radius: 20rpx;
+			border-radius: 8px;
+			background-color: white;
+			padding: 8px;
+			border: 1px solid rgba(6, 15, 26, .07);
 		}
 
 		.tip {
