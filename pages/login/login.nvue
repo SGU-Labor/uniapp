@@ -1,86 +1,83 @@
 <template>
-	<em-page class="index">
-		<view class="flex-col page" :style="{'padding-top': headerPaddingTop + 20 + 'px'}">
-			<view class="flex-col justify-start group_2">
-				<view class="flex-col justify-start">
-					<view class="flex-col relative group_4">
-						<image class="self-start image_4" src="/static/images/pages/login/self-start image_4.png" />
-						<view class="flex-col justify-start items-end self-end image-wrapper_2">
-							<image class="image_8" src="/static/images/pages/login/image_8.png" />
-						</view>
-						<view class="self-start section"></view>
-						<view class="self-end section_2"></view>
-						<image class="image_7 pos_3" src="/static/images/pages/login/image_7 pos_3.png" />
-						<view class="flex-col justify-start items-start image-wrapper pos">
-							<image class="image_5" src="/static/images/pages/login/image_5.png" />
-						</view>
-						<image class="image_6 pos_2" src="/static/images/pages/login/image_6 pos_2.png" />
+	<view class="flex-col page" :style="[$em.$getThemeStyle(['bg-color--1']), {'padding-top': headerPaddingTop + 20 + 'px'}]">
+		<view class="flex-col justify-start group_2">
+			<view class="flex-col justify-start">
+				<view class="flex-col relative group_4">
+					<image class="self-start image_4" src="/static/images/pages/login/self-start image_4.png" />
+					<view class="flex-col justify-start items-end self-end image-wrapper_2">
+						<image class="image_8" src="/static/images/pages/login/image_8.png" />
 					</view>
+					<view class="self-start section"></view>
+					<view class="self-end section_2"></view>
+					<image class="image_7 pos_3" src="/static/images/pages/login/image_7 pos_3.png" />
+					<view class="flex-col justify-start items-start image-wrapper pos">
+						<image class="image_5" src="/static/images/pages/login/image_5.png" />
+					</view>
+					<image class="image_6 pos_2" src="/static/images/pages/login/image_6 pos_2.png" />
 				</view>
 			</view>
-			<text class="self-start font_1 text" :style="{'color': styles.textColor}">Hi ~</text>
-			<text class="font_1 text_3" :style="{'color': styles.textColor}">欢迎使用韶关学院劳动课签到助手</text>
-			<!-- 登录框 -->
-			<form @submit="login" :model="userForm">
-				<!-- 账号框 -->
-				<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor}">
-					<em-icon :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\uf264'"></em-icon>
-					<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入学号">
-				</view>
-				<!-- 密码框 -->
-				<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor}">
-					<em-icon :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\ueece'"></em-icon>
-					<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入统一密码">
-					<view :style="{'width': '60rpx','height': '100%'}" @click="showPwt()">
-						<em-icon v-if="isShowPwd" :style="{'font-size': '36rpx','color': '#989898','higth':'10rpx'}" :unicode="'\uecb3'"></em-icon>
-						<em-icon v-else :style="{'font-size': '36rpx','color': '#989898','higth':'10rpx' }" :unicode="'\uecb5'"></em-icon>
-					</view>
-				</view>
-				<!-- 功能框 -->
-				<view class="flex-row self-start group_6 space-x-16">
-					<view class="remPwt" @click="remPwt()">
-						<em-icon :style="{'font-size': '30rpx','color': isRemPwd ? '#2ac07c' : '#c4c4c4' }" :unicode="'\uf050'"></em-icon>
-						<text :style="{'color': isRemPwd ? '#2ac07c' : '#c4c4c4'}" class="text_4">记住密码</text>
-					</view>
-					<view class="forgotPwt" @click="forgotPwt()">
-						<text :style="{'color': '#2ac07c'}" class="text_4">忘记密码</text>
-					</view>
-				</view>
-				<!-- 登录按钮 -->
-				<button ref="66666" form-type="submit" class="flex-col justify-start items-center text-wrapper"><text class="text_5">登录</text></button>
-			</form>
-			<text class="text">—— 第三方登录 ——</text>
-			<image class="image" src="/static/images/pages/login/image.png" @click="qrLogin()" />
-
-			<!-- 忘记密码弹窗 -->
-			<uni-popup ref="forgotPopup" :safeArea="false">
-				<view class="popup" :style="{'background-color': styles.popupFrameColor}">
-					<text class="title" :style="{'color': styles.textColor,'border-bottom': $em.$getThemeStyle(['popup-frame'])['line-color']}">忘记密码</text>
-					<br />
-					<text class="forgotText">
-						由于韶关学院没有开放“密码重置”接口
-						因此无法进行密码找回，根据测试
-						“微课程”的密码是在某个时间段从“统一身份认证平台”批量导入的
-						你可以尝试“统一身份认证平台”中所有使用过的密码
-					</text>
-				</view>
-			</uni-popup>
-
-			<!-- 微信登录弹窗 -->
-			<uni-popup ref="qrPopup" :safeArea="false" @maskClick="closePopup()">
-				<view class="popup" :style="{'background-color': styles.popupFrameColor}">
-					<text class="title" :style="{'color': styles.textColor,'border-bottom': $em.$getThemeStyle(['popup-frame'])['line-color']}">企业微信登录“微课程”</text>
-					<br />
-					<view class="tips" style="margin-top: 50rpx">
-						<image class="icon" src="/static/images/pages/login/image.png" />
-						<text style="margin-left: 15rpx" :style="{'color': styles.textColor}">企业微信扫码登录</text>
-					</view>
-					<image show-menu-by-longpress class="qrcode" style="margin-top: 40rpx" :src="'https://login.work.weixin.qq.com/wwlogin/sso/qrcode?key=' + qrCodeKey"></image>
-					<text class="tip">请长按保存，使用企业微信扫描二维码登录</text>
-				</view>
-			</uni-popup>
 		</view>
-	</em-page>
+		<text class="self-start font_1 text" :style="{'color': styles.textColor}">Hi ~</text>
+		<text class="font_1 text_3" :style="{'color': styles.textColor}">欢迎使用韶关学院劳动课签到助手</text>
+		<!-- 登录框 -->
+		<form @submit="login" :model="userForm">
+			<!-- 账号框 -->
+			<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor}">
+				<em-icon :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\uf264'"></em-icon>
+				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入学号">
+			</view>
+			<!-- 密码框 -->
+			<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor}">
+				<em-icon :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\ueece'"></em-icon>
+				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入统一密码">
+				<view :style="{'width': '60rpx','height': '100%'}" @click="showPwt()">
+					<em-icon v-if="isShowPwd" :style="{'font-size': '36rpx','color': '#989898','higth':'10rpx'}" :unicode="'\uecb3'"></em-icon>
+					<em-icon v-else :style="{'font-size': '36rpx','color': '#989898','higth':'10rpx' }" :unicode="'\uecb5'"></em-icon>
+				</view>
+			</view>
+			<!-- 功能框 -->
+			<view class="flex-row self-start group_6 space-x-16">
+				<view class="remPwt" @click="remPwt()">
+					<em-icon :style="{'font-size': '30rpx','color': isRemPwd ? '#2ac07c' : '#c4c4c4' }" :unicode="'\uf050'"></em-icon>
+					<text :style="{'color': isRemPwd ? '#2ac07c' : '#c4c4c4'}" class="text_4">记住密码</text>
+				</view>
+				<view class="forgotPwt" @click="forgotPwt()">
+					<text :style="{'color': '#2ac07c'}" class="text_4">忘记密码</text>
+				</view>
+			</view>
+			<button ref="66666" form-type="submit" class="flex-col justify-start items-center text-wrapper"><text class="text_5">登录</text></button>
+		</form>
+		<text class="text">—— 第三方登录 ——</text>
+		<image class="image" src="/static/images/pages/login/image.png" @click="qrLogin()" />
+
+		<!-- 忘记密码弹窗 -->
+		<uni-popup ref="forgotPopup" :safeArea="false">
+			<view class="popup" :style="{'background-color': styles.popupFrameColor}">
+				<text class="title" :style="{'color': styles.textColor,'border-bottom': $em.$getThemeStyle(['popup-frame'])['line-color']}">忘记密码</text>
+				<br />
+				<text class="forgotText">
+					由于韶关学院没有开放“密码重置”接口
+					因此无法进行密码找回，根据测试
+					“微课程”的密码是在某个时间段从“统一身份认证平台”批量导入的
+					你可以尝试“统一身份认证平台”中所有使用过的密码
+				</text>
+			</view>
+		</uni-popup>
+
+		<!-- 微信登录弹窗 -->
+		<uni-popup ref="qrPopup" :safeArea="false" @maskClick="closePopup()">
+			<view class="popup" :style="{'background-color': styles.popupFrameColor}">
+				<text class="title" :style="{'color': styles.textColor,'border-bottom': $em.$getThemeStyle(['popup-frame'])['line-color']}">企业微信登录“微课程”</text>
+				<br />
+				<view class="tips" style="margin-top: 50rpx">
+					<image class="icon" src="/static/images/pages/login/image.png" />
+					<text style="margin-left: 15rpx" :style="{'color': styles.textColor}">企业微信扫码登录</text>
+				</view>
+				<image show-menu-by-longpress class="qrcode" style="margin-top: 40rpx" :src="'https://login.work.weixin.qq.com/wwlogin/sso/qrcode?key=' + qrCodeKey"></image>
+				<text class="tip">请长按保存，使用企业微信扫描二维码登录</text>
+			</view>
+		</uni-popup>
+	</view>
 </template>
 
 <script>
@@ -289,71 +286,16 @@
 </script>
 
 <style lang="scss">
-	.index {
-		position: fixed;
+	.page {
+		position: absolute;
 		top: 0;
 		right: 0;
 		bottom: 0;
 		left: 0;
-	}
 
-	.popup {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		background-color: #fff;
-		border-radius: 20rpx;
-
-		.title {
-			display: inline-block;
-			width: 100%;
-			font-weight: 700;
-			font-size: 35rpx;
-			padding: 35rpx;
-		}
-
-		.tips {
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			flex-direction: row;
-			height: 100%;
-		}
-
-		.qrcode {
-			width: 320rpx;
-			height: 320rpx;
-			border-radius: 8px;
-			background-color: white;
-			padding: 8px;
-			border: 1px solid rgba(6, 15, 26, .07);
-		}
-
-		.tip {
-			color: #8d8d9b;
-			margin-top: 50rpx;
-			margin-bottom: 90rpx;
-		}
-	}
-
-	.icon {
-		width: 40rpx;
-		height: 40rpx;
-	}
-
-	.forgotText {
-		padding-top: 30rpx;
-		padding-bottom: 50rpx;
-		padding-left: 60rpx;
-		padding-right: 60rpx;
-		line-height: 1.75;
-		color: #8D8D9B;
-		font-size: 32.5rpx;
-	}
-
-	.page {
 		width: 100%;
 		height: 100%;
+		padding-top: 0;
 		padding-bottom: 60rpx;
 		padding-left: 48rpx;
 		padding-right: 48rpx;
@@ -473,8 +415,9 @@
 			margin-top: 63rpx;
 			padding: 24rpx 38rpx;
 			// 上右下左
-			border-radius: 52.5rpx;
-			box-shadow: 0px 0px 28rpx 7rpx #6e7b7542;
+			background-color: #ffffff;
+			border-radius: 30rpx;
+			box-shadow: 0px 0px 20rpx 0 #6e7b7542;
 
 			.text_1 {
 				margin-left: 20rpx;
@@ -570,5 +513,59 @@
 		margin-right: auto;
 		width: 96rpx;
 		height: 96rpx;
+	}
+
+	.popup {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		background-color: #fff;
+		border-radius: 20rpx;
+
+		.title {
+			display: inline-block;
+			width: 100%;
+			font-weight: 700;
+			font-size: 35rpx;
+			padding: 35rpx;
+		}
+
+		.tips {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			flex-direction: row;
+			height: 100%;
+		}
+
+		.qrcode {
+			width: 320rpx;
+			height: 320rpx;
+			border-radius: 8px;
+			background-color: white;
+			padding: 8px;
+			border: 1px solid rgba(6, 15, 26, .07);
+		}
+
+		.tip {
+			color: #8d8d9b;
+			margin-top: 50rpx;
+			margin-bottom: 90rpx;
+		}
+	}
+
+	.icon {
+		width: 40rpx;
+		height: 40rpx;
+	}
+
+	.forgotText {
+		padding-top: 30rpx;
+		padding-bottom: 50rpx;
+		padding-left: 60rpx;
+		padding-right: 60rpx;
+		line-height: 1.75;
+		color: #8D8D9B;
+		font-size: 32.5rpx;
 	}
 </style>

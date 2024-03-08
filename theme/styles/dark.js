@@ -5,7 +5,7 @@ module.exports = {
 		'background-color': '#292929'
 	},
 	'bg-color--1': { // -开头表示反差色
-		'background-color': '#191919'
+		'background-color': '#1C1C1E'
 	},
 	'bg-color-2': {
 		'background-color': '#60D6D1'
@@ -92,6 +92,6 @@ module.exports = {
 
 	/* 输入框背景颜色 */
 	'input-frame': {
-		'background': '#474747'
+		'background': '#3A3A3C'
 	},
 }
