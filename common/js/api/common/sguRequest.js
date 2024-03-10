@@ -15,6 +15,7 @@ export default {
 			await Emuiutil.reLaunch({
 				url: '/pages/login/login'
 			})
+
 			// 结束函数
 			throw new Error('未登录，跳转登录')
 		}
@@ -38,13 +39,12 @@ export default {
 
 			// 跳转登录页面
 			await Emuiutil.reLaunch({
-				url: '/pages/login/login',
-				async success() {
-					await uni.showModal({
-						title: '提示',
-						content: '登录信息已过期，请重新登录',
-					})
-				}
+				url: '/pages/login/login'
+			})
+
+			await uni.showModal({
+				title: '提示',
+				content: '登录信息已过期，请重新登录',
 			})
 
 			// 结束函数
