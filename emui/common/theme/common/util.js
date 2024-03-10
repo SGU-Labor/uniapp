@@ -18,7 +18,7 @@ function setTheme(themeName) {
  */
 function getTheme() {
   // 读取本地缓存，默认为light
-  let themeName = uni.getStorageSync(STORAGE_KEY) || uni.getSystemInfoSync()["theme"]
+  let themeName = uni.getStorageSync(STORAGE_KEY) || uni.getSystemInfoSync()["theme"] || 'light'
   store.dispatch('setTheme', themeName)
   return themeName
 }
