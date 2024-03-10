@@ -3,16 +3,6 @@
 		<!-- 头部 -->
 		<em-header class="header" :showBackButton=true title="买杯咖啡"></em-header>
 
-		<!-- 赞赏码弹窗 -->
-		<uni-popup ref="rewardPopup">
-			<view class="popup" :style="{'background-color': styles.popupFrameColor}">
-				<text class="title" :style="{'color': styles.textColor,'border-bottom': $em.$getThemeStyle(['popup-frame'])['line-color']}">感谢老板投喂~~~</text>
-				<br />
-				<image show-menu-by-longpress class="qrcode" style="margin-top: 40rpx" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/sponsor/sponsor.png"></image>
-				<text class="tip">请长按保存，再使用微信扫码</text>
-			</view>
-		</uni-popup>
-
 		<!-- 滑动列表 -->
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
 			<!-- 缺省页 -->
@@ -44,6 +34,16 @@
 			</view>
 			<image v-if="Object.keys(sponsor).length != 0" class="backgroundImage" :src="backgroundImageSrc" />
 		</em-scroller>
+
+		<!-- 赞赏码弹窗 -->
+		<uni-popup ref="rewardPopup">
+			<view class="popup" :style="{'background-color': styles.popupFrameColor}">
+				<text class="title" :style="{'color': styles.textColor,'border-bottom': $em.$getThemeStyle(['popup-frame'])['line-color']}">感谢老板投喂~~~</text>
+				<br />
+				<image show-menu-by-longpress class="qrcode" style="margin-top: 40rpx" @click="previewImage()" src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/sponsor/sponsor.png"></image>
+				<text class="tip">请长按保存，再使用微信扫码</text>
+			</view>
+		</uni-popup>
 	</em-page>
 </template>
 
@@ -119,6 +119,12 @@
 				})
 				// #endif
 				this.$refs.rewardPopup.open('center')
+			},
+			// 预览图片
+			async previewImage() {
+				uni.previewImage({
+					urls: ["https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/sponsor/sponsor.png"]
+				})
 			}
 		}
 	}
