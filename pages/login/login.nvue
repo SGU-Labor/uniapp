@@ -286,6 +286,11 @@
 			closePopup() {
 				// 移除二维码key
 				this.qrCodeKey = ""
+				// 提示
+				uni.showToast({
+					icon: 'none',
+					title: '已取消操作'
+				})
 			}
 		}
 	}
