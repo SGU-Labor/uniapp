@@ -11,13 +11,14 @@ export default {
 
 		// token为空，从未登录过
 		if (!token) {
-			// 跳转登录页面
-			await Emuiutil.reLaunch({
-				url: '/pages/login/login'
-			})
+			console.info("未登录，跳转登录")
 
-			// 结束函数
-			throw new Error('未登录，跳转登录')
+			// 跳转登录页面
+			await new Promise((resolve, reject) => {
+				Emuiutil.reLaunch({
+					url: '/pages/login/login'
+				})
+			})
 		}
 
 		// 对token进行解码
@@ -34,21 +35,23 @@ export default {
 		let accountInfo = await uni.getStorageSync('accountInfo')
 		// token过期并且没有记住密码
 		if (!accountInfo) {
+			console.info("token过期，跳转登录")
+
 			// 清除数据
 			this.exitLogin()
 
 			// 跳转登录页面
-			await Emuiutil.reLaunch({
-				url: '/pages/login/login'
+			await new Promise((resolve, reject) => {
+				Emuiutil.reLaunch({
+					url: '/pages/login/login',
+					success: async () => {
+						await uni.showModal({
+							title: '提示',
+							content: '登录信息已过期，请重新登录',
+						})
+					}
+				})
 			})
-
-			await uni.showModal({
-				title: '提示',
-				content: '登录信息已过期，请重新登录',
-			})
-
-			// 结束函数
-			throw new Error('token过期，跳转登录')
 		} else {
 			// token过期并且记住了密码
 			// 重新调用登录方法，无感刷新token

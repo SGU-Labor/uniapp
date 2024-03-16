@@ -108,10 +108,10 @@
 				this.userInfo = res
 			},
 			show() {
-				console.log('my on show')
+				console.log('tabs my on show')
 			},
 			hide() {
-				console.log('my on hide')
+				console.log('tabs my on hide')
 			},
 			exit() {
 				// 仅在微信小程序中使用wx调用震动api

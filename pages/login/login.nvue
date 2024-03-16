@@ -140,6 +140,12 @@
 				this.$data.styles.inputFrameColor = app.$getThemeStyle(['input-frame']).background
 			}
 		},
+		onShow() {
+			console.log('login on show')
+		},
+		onHide() {
+			console.log('login on hide')
+		},
 		methods: {
 			showPwt() {
 				// 显示密码
