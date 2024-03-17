@@ -26,6 +26,8 @@
 				<em-icon class="icon" :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\uf264'"></em-icon>
 				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入学号">
 			</view>
+			<!-- 定义一个小但能渲染且空的input，用于欺骗苹果手机，阻止弹出“存储密码框” -->
+			<input :style="{'min-width': '0','min-height': '0','width': '5rpx','height': '5rpx'}" disabled />
 			<!-- 密码框 -->
 			<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor,'padding': '0 38rpx'}">
 				<em-icon class="icon" :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\ueece'"></em-icon>
