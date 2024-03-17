@@ -24,14 +24,14 @@
 			<!-- 账号框 -->
 			<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor,'padding-left': '38rpx'}">
 				<em-icon class="icon" :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\uf264'"></em-icon>
-				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入学号">
+				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入学号" placeholder-style="color:#808080">
 			</view>
 			<!-- 定义一个小但能渲染且空的input，用于欺骗苹果手机，阻止弹出“存储密码框” -->
 			<input :style="{'min-width': '0','min-height': '0','width': '5rpx','height': '5rpx'}" disabled />
 			<!-- 密码框 -->
 			<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor,'padding': '0 38rpx'}">
 				<em-icon class="icon" :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\ueece'"></em-icon>
-				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入统一密码">
+				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入统一密码" placeholder-style="color:#808080">
 				<view :style="{'width': '60rpx','height': '100%'}" @click="showPwt()">
 					<em-icon v-if="isShowPwd" :style="{'font-size': '36rpx','color': '#989898','higth':'10rpx','margin': 'auto auto'}" :unicode="'\uecb3'"></em-icon>
 					<em-icon v-else :style="{'font-size': '36rpx','color': '#989898','higth':'10rpx','margin': 'auto auto'}" :unicode="'\uecb5'"></em-icon>
