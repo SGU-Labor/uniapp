@@ -22,17 +22,17 @@
 		<!-- 登录框 -->
 		<form @submit="login" :model="userForm">
 			<!-- 账号框 -->
-			<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor}">
-				<em-icon :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\uf264'"></em-icon>
+			<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor,'padding-left': '38rpx'}">
+				<em-icon class="icon" :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\uf264'"></em-icon>
 				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入学号">
 			</view>
 			<!-- 密码框 -->
-			<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor}">
-				<em-icon :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\ueece'"></em-icon>
+			<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor,'padding': '0 38rpx'}">
+				<em-icon class="icon" :style="{'font-size': '35rpx','color': styles.textColor }" :unicode="'\ueece'"></em-icon>
 				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入统一密码">
 				<view :style="{'width': '60rpx','height': '100%'}" @click="showPwt()">
-					<em-icon v-if="isShowPwd" :style="{'font-size': '36rpx','color': '#989898','higth':'10rpx'}" :unicode="'\uecb3'"></em-icon>
-					<em-icon v-else :style="{'font-size': '36rpx','color': '#989898','higth':'10rpx' }" :unicode="'\uecb5'"></em-icon>
+					<em-icon v-if="isShowPwd" :style="{'font-size': '36rpx','color': '#989898','higth':'10rpx','margin': 'auto auto'}" :unicode="'\uecb3'"></em-icon>
+					<em-icon v-else :style="{'font-size': '36rpx','color': '#989898','higth':'10rpx','margin': 'auto auto'}" :unicode="'\uecb5'"></em-icon>
 				</view>
 			</view>
 			<!-- 功能框 -->
@@ -423,7 +423,7 @@
 
 		.section_4 {
 			margin-top: 63rpx;
-			padding: 24rpx 38rpx;
+			height: 90rpx;
 			// 上右下左
 			background-color: #ffffff;
 			border-radius: 30rpx;
@@ -434,12 +434,16 @@
 				height: 100%;
 				width: 100%
 			}
+
+			.icon {
+				margin: 24rpx 0;
+			}
 		}
 
 		.font_2 {
 			font-size: 30rpx;
 			font-family: SourceHanSansCN;
-			line-height: 28rpx;
+			line-height: 50rpx;
 			color: #989898;
 		}
 
