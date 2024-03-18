@@ -65,7 +65,7 @@
 				},
 				about: {},
 				isOnRefresh: false,
-				version: Config.manifestJsonConfig.versionName
+				version: uni.getSystemInfoSync()["appVersion"]
 			}
 		},
 		computed: {
