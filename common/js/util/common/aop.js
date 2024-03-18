@@ -11,7 +11,7 @@ module.exports.aop = {
 		var pages = getCurrentPages();
 		var curPage = pages[pages.length - 1];
 		return {
-			title: '韶院劳助',
+			title: Store.state.settingConfig.shareMessage || "韶院劳助",
 			path: '/pages/init?redirect=/' + curPage.route,
 			imageUrl: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/logo/share.png',
 		}

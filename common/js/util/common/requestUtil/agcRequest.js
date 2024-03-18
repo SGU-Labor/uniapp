@@ -1,4 +1,3 @@
-import store from '@/store'
 import Config from '@/common/js/config'
 import agconnect from '@agconnect/api'
 const {

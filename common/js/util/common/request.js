@@ -1,4 +1,3 @@
-import store from '@/store'
 import Util from '@/common/js/util'
 import Config from '@/common/js/config'
 
