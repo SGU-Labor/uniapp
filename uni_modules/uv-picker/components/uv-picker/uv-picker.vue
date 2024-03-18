@@ -32,7 +32,8 @@
 			<!-- #ifndef MP-TOUTIAO -->
 			<picker-view
 				class="uv-picker__view"
-				:indicatorStyle="`height: ${$uv.addUnit(itemHeight)}`"
+				:indicatorStyle="`height: ${$uv.addUnit(itemHeight)};border-top:1px solid #000000;border-bottom:1px solid #000000`"
+				:mask-style="`background:#FFFFFF; z-index:0;`"
 				:value="innerIndex"
 				:immediateChange="immediateChange"
 				:style="{
