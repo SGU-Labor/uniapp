@@ -55,9 +55,7 @@
 			}
 
 			// 处理token拦截器
-			if (!await uni.$api.isTokenEffective()) {
-				return
-			}
+			await uni.$api.isTokenEffective()
 
 			// 验证通过，跳转页面
 			// 获取要跳转的页面路径，如果没有则返回首页路径

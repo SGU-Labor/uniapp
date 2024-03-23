@@ -44,11 +44,13 @@ export default {
 			await new Promise((resolve, reject) => {
 				Emuiutil.reLaunch({
 					url: '/pages/login/login',
-					success: async () => {
-						await uni.showModal({
-							title: '提示',
-							content: '登录信息已过期，请重新登录',
-						})
+					success: () => {
+						setTimeout(() => {
+							uni.showModal({
+								title: '提示',
+								content: '登录信息已过期，请重新登录',
+							})
+						}, 250)
 					}
 				})
 			})
@@ -83,9 +85,7 @@ export default {
 		}
 
 		// 检查token是否过期，未过期继续请求
-		if (!await uni.$api.isTokenEffective()) {
-			return
-		}
+		await uni.$api.isTokenEffective()
 
 		// 验证通过，发送请求
 		return await this.envRequest(config)
