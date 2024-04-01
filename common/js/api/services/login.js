@@ -11,10 +11,6 @@ export default {
 				method: 'GET',
 				...config
 			}).then(response => {
-				// 登录成功存储token
-				if (response.code == 1) {
-					uni.setStorageSync("token", response.data.token)
-				}
 				resolve(response)
 			})
 		})

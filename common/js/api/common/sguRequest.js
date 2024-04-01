@@ -57,11 +57,37 @@ export default {
 		} else {
 			// token过期并且记住了密码
 			// 重新调用登录方法，无感刷新token
-			await this.passwordLogin({
+			let res = await this.passwordLogin({
 				username: accountInfo[0],
 				password: accountInfo[1],
 				showLoading: false
 			})
+			// 尝试刷新token
+			if (res.code != 1) {
+				//用户名或密码错误
+				console.info("用户名或密码错误，请重新登录")
+
+				// 清除数据
+				this.exitLogin()
+
+				// 跳转登录页面
+				await new Promise((resolve, reject) => {
+					Emuiutil.reLaunch({
+						url: '/pages/login/login',
+						success: () => {
+							setTimeout(() => {
+								uni.showModal({
+									title: '提示',
+									content: '用户名或密码错误，请重新登录',
+								})
+							}, 250)
+						}
+					})
+				})
+			} else {
+				// 存放token
+				uni.setStorageSync("token", res.data.token)
+			}
 			return true
 		}
 	},

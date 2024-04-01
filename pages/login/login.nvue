@@ -199,6 +199,9 @@
 						// 重置密码框
 						this.userForm.password = this.$options.data().userForm.password
 					} else {
+						//存放token
+						uni.setStorageSync("token", res.data.token)
+						
 						// 记住账号密码
 						if (this.isRemPwd) {
 							uni.setStorageSync("accountInfo", [this.userForm.username, this.userForm.password])
