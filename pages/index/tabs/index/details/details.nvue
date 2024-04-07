@@ -1,11 +1,10 @@
 <template>
-	<em-page @touchstart="closeTooltips">
+	<em-page class="index" @touchstart="closeTooltips">
 		<!-- 头部 -->
 		<em-header class="header" :showBackButton=true title="报名详情"></em-header>
 
 		<!-- 滑动列表 -->
 		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
-
 			<!-- 缺省页 -->
 			<view v-if="detailList.length == 0" class="group">
 				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
@@ -190,6 +189,17 @@
 </script>
 
 <style lang="scss">
+	/* 引入全局样式 */
+	@import '@/common/css/app.css';
+	
+	.index {
+		position: fixed;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+	}
+	
 	.header {
 		position: absolute;
 		top: 0;
@@ -197,7 +207,7 @@
 		left: 0;
 		z-index: 101;
 	}
-
+	
 	.scroller {
 		position: absolute !important;
 		top: 0;
