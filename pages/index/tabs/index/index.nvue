@@ -52,7 +52,12 @@
 						<text selectable user-select class="font_2 text_13">起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(5,)}}</text>
 						<!-- 按钮 -->
 						<view class="view_1">
-							<!-- 是否已经报名 -->
+							<!-- 
+								没报名的:请报名
+								报名了的且可以取消报名的:取消报名
+								报名了的且没过了当天的:签到、签退
+								(没报名且已经结束) or (报名了的且已经过了当天):活动已结束 
+							-->
 							<!-- iskx == 0 未报名 -->
 							<view v-if="data.iskx == 0" class="button" :style="{'width' : '350rpx', 'background-color' : styles.buttonStyles['enable']['background-color']}" @click="signUp(data.rownums)">
 								<text class="font_6" :style="{'color': styles.buttonStyles['enable']['text-color']}">未报名，请点击报名</text>
@@ -61,15 +66,15 @@
 							<view v-if="data.iskx == 1 && data.xksjfw == 1" class="button" :style="{'background-color' : styles.buttonStyles['enable']['background-color']}" @click="signDown(data.rownums)">
 								<text class="font_6" :style="{'color': styles.buttonStyles['enable']['text-color']}">取消报名</text>
 							</view>
-							<!-- iskx == 1 已报名 -->
-							<view v-if="data.iskx == 1 && data.isjs == 0" class="button" :style="{'background-color' : styles.buttonStyles['enable']['background-color']}" @click="checkInWithTime(data.rownums)">
+							<!-- iskx == 1 已报名的且没过了当天的 -->
+							<view v-if="data.iskx == 1 && !isDayPast(data.ldkxksj)" class="button" :style="{'background-color' : styles.buttonStyles['enable']['background-color']}" @click="checkInWithTime(data.rownums)">
 								<text class="font_6" :style="{'color': styles.buttonStyles['enable']['text-color']}">签到</text>
 							</view>
-							<view v-if="data.iskx == 1 && data.isjs == 0" class="button" :style="{'background-color' : styles.buttonStyles['enable']['background-color']}" @click="checkOutWithTime(data.rownums)">
+							<view v-if="data.iskx == 1 && !isDayPast(data.ldkxksj)" class="button" :style="{'background-color' : styles.buttonStyles['enable']['background-color']}" @click="checkOutWithTime(data.rownums)">
 								<text class="font_6" :style="{'color': styles.buttonStyles['enable']['text-color']}">签退</text>
 							</view>
-							<!-- isjs == 1 活动已经结束 -->
-							<view v-if="data.isjs == 1" class="button" :style="{'width' : '350rpx', 'background-color' : styles.buttonStyles['disable']['background-color']}">
+							<!-- (没报名且已经结束) or (报名了的且已经过了当天) -->
+							<view v-if="(data.iskx == 0 && data.isjs == 1) || (data.iskx == 1 && isDayPast(data.ldkxksj))" class="button" :style="{'width' : '350rpx', 'background-color' : styles.buttonStyles['disable']['background-color']}">
 								<text class="font_6" :style="{'color': styles.buttonStyles['disable']['text-color']}">活动已结束</text>
 							</view>
 						</view>
@@ -274,7 +279,7 @@
 				// 劳动课结束时间
 				let endTime = dayjs(laborData.ldkxksj, "YYYY-MM-DD HH:mm")
 
-				if (laborData.isjs == 1) {
+				if (laborData.iskx == 1 && this.isDayPast(laborData.ldkxksj)) {
 					uni.showModal({
 						title: "提示",
 						content: "活动已经结束",
@@ -393,13 +398,13 @@
 				if (startTime.isAfter(dayjs())) {
 					uni.showModal({
 						title: "提示",
-						content: "活动还没开始",
+						content: "活动未开始时，无法签退",
 						showCancel: false
 					})
 					return
 				}
 
-				if (laborData.isjs == 1) {
+				if (laborData.iskx == 1 && this.isDayPast(laborData.ldkxksj)) {
 					uni.showModal({
 						title: "提示",
 						content: "活动已经结束",
@@ -491,8 +496,8 @@
 				// 新建一个空白的对象用于储存新的completedLabor
 				const newCompletedLabor = {}
 
-				// 存储未结束且已报名的新活动
-				this.allLaborList.filter((item) => item.isjs == "0" && item.iskx == "1").map((item) => {
+				// 存储报名了的且没过了当天的的新活动
+				this.allLaborList.filter((item) => item.iskx == 1 && !this.isDayPast(item.ldkxksj)).map((item) => {
 					newCompletedLabor[item.jx0404id] = {
 						isCheckIn: false,
 						isCheckOut: false
@@ -557,6 +562,14 @@
 				})
 				// #endif
 				app.$navigateTo('/pages/index/tabs/index/details/details?classId=' + classId);
+			},
+			isDayPast(date) {
+				// 使用 dayjs 将日期字符串转换为日期对象，并设置时间为当天的开始  
+				let targetDate = dayjs(date, "YYYY-MM-DD HH:mm").endOf('day')
+				// 获取当前日期并设置时间为当天的开始  
+				let currentDate = dayjs()
+				// 比较两个日期对象  
+				return targetDate.isBefore(currentDate)
 			}
 		}
 	}

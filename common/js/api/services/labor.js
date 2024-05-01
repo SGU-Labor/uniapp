@@ -94,7 +94,7 @@ export default {
 	async checkWithoutLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Util.agcRequest({
-				function: 'sgu-check-labor-ver131',
+				function: 'sgu-check-labor-ver132',
 				data: {
 					token: uni.getStorageSync('token'),
 					class_id: config.class_id,
@@ -126,7 +126,7 @@ export default {
 			}).then(async (response) => {
 				// 统一响应体
 				let result = {}
-				result["Message"] = response.Msg
+				result["Message"] = response.Msg == "error!服务器内部错误~" ? "微课程繁忙，请稍后重试" : response.Msg
 				result["isSuccess"] = response.Msg == "error!服务器内部错误~" ? false : true
 				resolve(result)
 			})

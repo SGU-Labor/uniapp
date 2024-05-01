@@ -7,7 +7,7 @@
 			</template>
 		</em-tab>
 		<em-tab-bar class="tab-bar" :list="tabs" :current="currentTabIndex" @click="clickTabBar" :enable-group="false" :each-group-quantity="4"></em-tab-bar>
-		<uv-datetime-picker ref="datetimePicker" title="选择自定义时间" :minDate="minDate" :maxDate="maxDate" round="20" mode="datetime" :formatter="formatter" @cancel="cancelOrClose" @close="cancelOrClose"></uv-datetime-picker>
+		<uv-datetime-picker ref="datetimePicker" title="选择自定义时间" :minDate="minDate" :maxDate="maxDate" round="20" mode="datetime" :formatter="formatter" @cancel="cancel"></uv-datetime-picker>
 	</em-page>
 </template>
 
@@ -123,7 +123,7 @@
 			// #endif
 		},
 		methods: {
-			cancelOrClose() {
+			cancel() {
 				uni.showToast({
 					icon: 'none',
 					title: '已取消操作'
