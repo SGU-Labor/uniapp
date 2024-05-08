@@ -559,14 +559,10 @@
 				})
 			},
 			async adLoad(adName) {
-				this.showAd[adName] = true
-				console.log("加载成功")
-				console.log(this.showAd)
+				this.$set(this.showAd, adName, true)
 			},
 			async adClose(adName) {
-				this.showAd[adName] = false
-				console.log("加载失败")
-				console.log(this.showAd)
+				this.$set(this.showAd, adName, false)
 			},
 			async navigateToDetails(classId) {
 				// 仅在微信小程序中使用wx调用震动api
