@@ -30,7 +30,7 @@
 						<!-- 特点条件下渲染中间Banner广告 -->
 						<view v-if="enableAd && laborList.length > 1 && (index + 1) % 4 == 0" v-show="showAd['banner-central-' + index]" class="flex-row items-center section_4 space-x-24" :style="{'padding': '0 0 0 0','overflow': 'hidden'}">
 							<!--  #ifdef  MP-WEIXIN -->
-							<ad unit-id="adunit-56e7cf2fae702b95" ad-intervals=30 @load="adLoad('banner-central-' + index)" @close="adClose('banner-central-' + index)" @error="adClose('banner-central-' + index)"></ad>
+							<ad unit-id="adunit-a1230435efb88ce8" ad-intervals=30 @load="adLoad('banner-central-' + index)" @close="adClose('banner-central-' + index)" @error="adClose('banner-central-' + index)"></ad>
 							<!--  #endif -->
 						</view>
 
