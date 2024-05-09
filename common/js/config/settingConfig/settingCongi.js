@@ -22,7 +22,7 @@ export default {
 		return JsonObj
 	},
 
-	// 获取审核状态
+	// 获取设置配置
 	async getSettingConfig(config) {
 		await Util.commonRequest({
 			url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/setting/config',
@@ -32,7 +32,7 @@ export default {
 				// 解析成json对象，去除注释
 				let JsonObj = typeof response === 'object' ? response : CommentJson.parse(response)
 				// 将字符串的布尔值转换成布尔类型
-				Store.commit('setSettingConfig', Config.parseObject(JsonObj));
+				Store.commit('setSettingConfig', Config.parseObject(JsonObj))
 			}
 		})
 	}

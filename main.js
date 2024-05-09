@@ -34,7 +34,7 @@ Config.getSettingConfig({
 				showLoading: false,
 				showFailed: false
 			})
-		}, 5000)
+		}, Store.state.settingConfig.noticeInterval)
 	}
 })
 
