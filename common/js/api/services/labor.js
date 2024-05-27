@@ -127,7 +127,7 @@ export default {
 				// 统一响应体
 				let result = {}
 				result["Message"] = response.Msg == "error!服务器内部错误~" ? "微课程繁忙，请稍后重试" : response.Msg
-				result["isSuccess"] = response.Msg == "error!服务器内部错误~" ? false : true
+				result["isSuccess"] = response.Msg == "未到上课地点，打卡失败！" ? true : false
 				resolve(result)
 			})
 		})
