@@ -47,10 +47,8 @@ export default {
 	// 获取地点记录
 	async hasLaborLocation(config) {
 		return new Promise(function(resolve, reject) {
-			Api.getRepoContents({
-				owner: 'ideloveyou',
-				repo: 'static',
-				path: 'SGU-Labor/data/laborLocation',
+			Util.commonRequest({
+				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/data/laborLocation',
 				...config
 			}).then(response => {
 				resolve(response[config.class_id])
@@ -94,7 +92,7 @@ export default {
 	async checkWithoutLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Util.agcRequest({
-				function: 'sgu-check-labor-ver132',
+				function: 'sgu-check-labor-ver' + uni.getSystemInfoSync()["appVersion"].replaceAll('.',''),
 				data: {
 					token: uni.getStorageSync('token'),
 					class_id: config.class_id,
