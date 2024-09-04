@@ -92,7 +92,7 @@
 			async getNotice() {
 				let notice = await uni.$api.getNotice()
 				//为图片添加主题适配，原谅我用这么蠢的方式
-				notice = CommentJson.parse(JSON.stringify(notice).replace("{{THEME}}", app.$getTheme()))
+				notice = CommentJson.parse(JSON.stringify(notice).replaceAll("{{THEME}}", app.$getTheme()))
 				this.notice = notice
 			},
 			async onRefresh() {
