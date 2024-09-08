@@ -30,7 +30,7 @@ export default {
 
 	// 获取二维码状态
 	getQrCodeStatus(config) {
-		// 由于微信公众平台会检查Referer值，于是通过httpsRequest来修改请求
+		// 由于微信公众平台会检查Referer值，于是通过agentRequest来修改请求
 		return new Promise(function(resolve, reject) {
 			Util.agentRequest({
 				url: 'https://login.work.weixin.qq.com/wwlogin/monoApi/sso/login/getWebQrCodeStatus?lang=zh_CN&ajax=1&f=json',
@@ -55,18 +55,16 @@ export default {
 	// 二维码登录
 	qrCodeLogin(config) {
 		return new Promise(function(resolve, reject) {
-			Util.agentRequest({
-				url: 'https://httpie.io/app/api/proxy',
-				method: 'POST',
-				header: {
-					'X-Pie-Req-Meta-Url': 'http://jwc.sgu.edu.cn:8001/bzb_njwhd/login/wechatcp?code%3D' + config.code,
-					'X-Pie-Req-Meta-Method': 'GET',
-					'X-Pie-Req-Meta-Follow-Redirects': 'false'
-				},
+			// 目前支持的代理方式只有httpie支持拦截重定向，直接使用该代理
+			Api.sguRequest({
+				url: '/login/wechatcp?code=' + config.code,
+				method: 'GET',
+				requestAgent: 'httpie',
+				redirect: 'manual',
 				...config
 			}).then(response => {
 				// 获取重定向url
-				let redirectURL = decodeURIComponent(response.header["api-h0"].match(/location=([^,]+)/)[1])
+				let redirectURL = response.header.Location
 				// 截取userType
 				let userType = /userType=([^&]+)&/.exec(redirectURL)[1];
 				if (userType == 2) {

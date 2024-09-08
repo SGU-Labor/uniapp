@@ -4,13 +4,17 @@ import Util from '@/common/js/util'
 export default {
 	// 返回代理请求
 	async agentRequest(config) {
-		if (Store.state.settingConfig.requestAgent == "apifox") {
+		// 如果没有定义请求requestAgent，则默认使用全局requestAgent
+		if (config.requestAgent == undefined) {
+			config.requestAgent = Store.state.settingConfig.requestAgent
+		}
+
+		if (config.requestAgent == "apifox") {
 			return Util.apiFoxRequest(config)
-		} else if (Store.state.settingConfig.requestAgent == "httpie") {
+		}
+
+		if (config.requestAgent == "httpie") {
 			return Util.httpieRequest(config)
-		} else {
-			//默认使用apiFoxRequest，在国内，比较快
-			return Util.apiFoxRequest(config)
 		}
 	}
 }

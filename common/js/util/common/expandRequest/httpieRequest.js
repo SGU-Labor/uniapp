@@ -17,7 +17,7 @@ export default {
 					'X-Pie-Req-Meta-Url': config.url,
 					'X-Pie-Req-Meta-Method': config.method,
 					'X-Pie-Req-Meta-Ssl-Verify': config.sslVerify == undefined ? "true" : config.sslVerify.toString(),
-					'X-Pie-Req-Meta-Follow-Redirects': config.redirect == undefined ? "true" : config.redirect.toString(),
+					'X-Pie-Req-Meta-Follow-Redirects': config.redirect == "manual" ? "false" : "true",
 					...(config.header && Object.keys(config.header).reduce((acc, key) => ({
 						...acc,
 						["X-Pie-Req-Header-" + key]: config.header[key]

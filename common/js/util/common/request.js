@@ -13,14 +13,24 @@ export default {
 				mask: true
 			})
 		}
+
 		return new Promise(function(resolve, reject) {
-			uni.request(config).then(response => {
-				if (config.showLoading == undefined || config.showLoading) {
-					// 关闭提示
-					uni.hideLoading()
-				}
-				// 请求失败
-				if (response[0]) {
+			wx.request({
+				useHighPerformanceMode: true,
+				...config,
+
+				complete(res) {
+					if (config.showLoading == undefined || config.showLoading) {
+						// 关闭提示
+						uni.hideLoading()
+					}
+				},
+
+				success(res) {
+					resolve(res)
+				},
+
+				fail(res) {
 					// 请求失败，进行重试
 					if (config.retryCount < Config.defaultRetryCount) {
 						config.retryCount++
@@ -35,12 +45,9 @@ export default {
 						}
 						reject("request网络请求失败")
 					}
-				} else {
-					resolve(response[1])
 				}
-			}).catch(error => {
-				reject(error)
 			})
 		})
+
 	}
 }
