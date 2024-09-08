@@ -64,7 +64,7 @@ export default {
 				...config
 			}).then(response => {
 				// 获取重定向url
-				let redirectURL = response.header.Location
+				let redirectURL = response.header.Location ? response.header.Location : response.header.location
 				// 截取userType
 				let userType = /userType=([^&]+)&/.exec(redirectURL)[1];
 				if (userType == 2) {
