@@ -19,35 +19,46 @@ export default {
 				useHighPerformanceMode: true,
 				...config,
 
-				complete(res) {
+				success(res) {
+					// 关闭提示
 					if (config.showLoading == undefined || config.showLoading) {
-						// 关闭提示
 						uni.hideLoading()
 					}
-				},
-
-				success(res) {
 					resolve(res)
 				},
 
 				fail(res) {
-					// 请求失败，进行重试
-					if (config.retryCount < Config.defaultRetryCount) {
-						config.retryCount++
-						resolve(Util.request(config))
-					} else {
-						// 重试超过次数，抛出错误
-						if (config.showFailed == undefined || config.showFailed) {
-							uni.showModal({
-								content: "请求失败，请检查网络，稍后重试",
-								showCancel: false
-							})
+					console.log("请求失败")
+				},
+
+				complete(res) {
+					// 请求失败
+					if (res.errMsg.includes('fail')) {
+						// 进行重试
+						if (config.retryCount < Config.defaultRetryCount) {
+							config.retryCount++
+							console.log("请求失败，开始第" + config.retryCount + "次重试")
+							resolve(Util.request(config))
+						} else {
+							// 关闭提示
+							if (config.showLoading == undefined || config.showLoading) {
+								uni.hideLoading()
+							}
+							// 重试超过次数，抛出错误
+							if (config.showFailed == undefined || config.showFailed) {
+								uni.showModal({
+									content: "请求失败，请检查网络，稍后重试",
+									showCancel: false
+								})
+							}
+							reject("网络请求失败")
 						}
-						reject("request网络请求失败")
 					}
+
 				}
 			})
 		})
+
 
 	}
 }

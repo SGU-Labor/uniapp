@@ -1,4 +1,4 @@
 export default {
-	defaultTimeout: 10 * 1000,
-	defaultRetryCount: 2
+	defaultTimeout: 5 * 1000,
+	defaultRetryCount: 3
 }

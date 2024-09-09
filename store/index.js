@@ -11,7 +11,7 @@ const store = new Vuex.Store({
 		settingConfig: {
 			"enableCheckIn": true,
 			"enableCheckOut": true,
-			"enableNotice": true,
+			"enableNotice": false,
 			"noticeInterval": 5000,
 			"isAudit": true,
 		}

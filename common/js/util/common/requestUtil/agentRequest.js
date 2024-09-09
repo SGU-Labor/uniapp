@@ -16,5 +16,8 @@ export default {
 		if (config.requestAgent == "httpie") {
 			return Util.httpieRequest(config)
 		}
+
+		// 默认使用apifox
+		return Util.apiFoxRequest(config)
 	}
 }
