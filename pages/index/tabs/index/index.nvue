@@ -125,7 +125,9 @@
 				allLaborList: [],
 				isOnRefresh: false,
 				studentID: '',
+				// #ifdef MP-WEIXIN
 				showAd: {},
+				// #endif
 				enableAd: this.$store.state.settingConfig.enableAd,
 				enableCheckIn: this.$store.state.settingConfig.enableCheckIn,
 				enableCheckOut: this.$store.state.settingConfig.enableCheckOut,
@@ -163,13 +165,17 @@
 		},
 		methods: {
 			async load() {
+				// #ifdef MP-WEIXIN
 				await this.createInterstitialAd()
+				// #endif
 				await this.getStudentId()
 				await this.getLaborList()
 			},
 			async show() {
 				console.log('tabs index on show')
+				// #ifdef MP-WEIXIN
 				await this.showInterstitialAd()
+				// #endif
 			},
 			async hide() {
 				console.log('tabs index on hide')
@@ -177,24 +183,15 @@
 			async createInterstitialAd() {
 				// 在页面onLoad回调事件中创建插屏广告实例
 				if (this.enableAd && wx.createInterstitialAd) {
-					this.showAd.interstitialAd = wx.createInterstitialAd({
+					this.showAd['interstitial-ad'] = wx.createInterstitialAd({
 						adUnitId: 'adunit-112d66b0c4e080e7'
-					})
-					this.showAd.interstitialAd.onLoad(() => {
-						this.adLoad('interstitial-ad')
-					})
-					this.showAd.interstitialAd.onError((err) => {
-						this.adClose('interstitial-ad')
-					})
-					this.showAd.interstitialAd.onClose(() => {
-						this.adClose('interstitial-ad')
 					})
 				}
 			},
 			async showInterstitialAd() {
 				// 在适合的场景显示插屏广告
-				if (this.showAd.interstitialAd) {
-					this.showAd.interstitialAd.show().catch((err) => {
+				if (this.showAd['interstitial-ad']) {
+					this.showAd['interstitial-ad'].show().catch((err) => {
 						console.error('插屏广告显示失败', err)
 					})
 				}
