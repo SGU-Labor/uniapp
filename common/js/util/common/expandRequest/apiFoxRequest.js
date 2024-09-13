@@ -4,7 +4,7 @@ import Config from '@/common/js/config'
 export default {
 	// 尽量不要直接使用该函数，请使用agentRequest
 	// https请求，使用apifox的网络代理绕过
-	apiFoxRequest(config) {
+	request(config) {
 		// 初始化重试计数器
 		config.retryCount = config.retryCount == undefined ? 0 : config.retryCount
 		// 如果没有设置超时时间
@@ -28,7 +28,7 @@ export default {
 					// 请求失败，进行重试
 					if (config.retryCount < Config.defaultRetryCount) {
 						config.retryCount++
-						resolve(Util.apiFoxRequest(config))
+						resolve(Util.expandRequest['apifox'](config))
 					} else {
 						if (config.showFailed == undefined || config.showFailed) {
 							uni.showModal({

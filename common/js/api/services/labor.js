@@ -8,7 +8,6 @@ export default {
 			Api.sguRequest({
 				url: '/student/ldkxk_list?type=0',
 				method: 'POST',
-				dataType: 'json',
 				...config
 			}).then(response => {
 				resolve(response)
@@ -22,7 +21,6 @@ export default {
 			Api.sguRequest({
 				url: '/student/ldkxk_add?jx0404id=' + config.class_id,
 				method: 'POST',
-				dataType: 'json',
 				...config
 			}).then(response => {
 				resolve(response)
@@ -36,7 +34,6 @@ export default {
 			Api.sguRequest({
 				url: '/student/ldkqxxk?jx0404id=' + config.class_id,
 				method: 'POST',
-				dataType: 'json',
 				...config
 			}).then(response => {
 				resolve(response)
@@ -186,7 +183,6 @@ export default {
 			Api.sguRequest({
 				url: '/student/ldkxk_hdlist',
 				method: 'POST',
-				dataType: 'json',
 				...config
 			}).then(response => {
 				resolve(response)
@@ -200,7 +196,6 @@ export default {
 			Api.sguRequest({
 				url: '/student/yxxs_mxlist?xs0101id=' + config.studentID + '&type=0&xnxq=' + config.time,
 				method: 'POST',
-				dataType: 'json',
 				...config
 			}).then(response => {
 				resolve(response)
@@ -214,7 +209,6 @@ export default {
 			Api.sguRequest({
 				url: '/teacher/ldksq_qrxs_mxlist?jx0404id=' + config.classId,
 				method: 'POST',
-				dataType: 'json',
 				...config
 			}).then(response => {
 				resolve(response)

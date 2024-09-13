@@ -13,7 +13,8 @@ const store = new Vuex.Store({
 			"enableCheckOut": true,
 			"enableNotice": false,
 			"noticeInterval": 5000,
-			"isAudit": true,
+			"requestAgent": "auto",
+			"isAudit": true
 		}
 	},
 	actions: {
