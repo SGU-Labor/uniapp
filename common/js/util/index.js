@@ -1,16 +1,12 @@
-import tab from './common/tab'
-import request from './common/request'
-import aop from './common/aop'
-import agcRequest from './common/requestUtil/agcRequest.js'
-import agentRequest from './common/requestUtil/agentRequest.js'
-import commonRequest from './common/requestUtil/commonRequest.js'
-import expandRequest from './common/expandRequest/index.js'
+import Tab from './common/tab'
+import Aop from './common/aop'
+import AgcRequest from './common/requestUtil/agcRequest.js'
+import AgentRequest from './common/requestUtil/agentRequest.js'
+import CommonRequest from './common/requestUtil/commonRequest.js'
 export default {
-	...tab,
-	...request,
-	...aop,
-	...agcRequest,
-	...agentRequest,
-	...commonRequest,
-	...expandRequest
+	...Tab,
+	...Aop,
+	agcRequest: AgcRequest.agcRequest,
+	agentRequest: AgentRequest.agentRequest,
+	commonRequest: CommonRequest.commonRequest
 }

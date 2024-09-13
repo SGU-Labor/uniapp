@@ -1,12 +1,13 @@
 import Store from '@/store'
-import Util from '@/common/js/util'
+import AgentRequest from '@/common/js/util/common/agentRequest'
 import Config from '@/common/js/config'
+import This from './agentRequest.js'
 
 export default {
 	// 检查第三方代理连通性
 	async checkAgentRequest() {
-		for (let agent in Util.expandRequest) {
-			let res = await Util.expandRequest[agent]({
+		for (let agent in AgentRequest) {
+			let res = await AgentRequest[agent]({
 				url: 'http://www.baidu.com',
 				method: 'GET',
 				retryCount: Config.defaultRetryCount,
@@ -29,7 +30,7 @@ export default {
 	async agentRequest(config) {
 		// 自动检测代理设置为全局代理
 		if (Store.state.settingConfig.requestAgent == 'auto') {
-			Store.state.settingConfig.requestAgent = await Util.checkAgentRequest()
+			Store.state.settingConfig.requestAgent = await This.checkAgentRequest()
 		}
 
 		// 如果没有指定请求代理，则默认使用全局代理
@@ -37,6 +38,6 @@ export default {
 			config.requestAgent = Store.state.settingConfig.requestAgent
 		}
 
-		return Util.expandRequest[config.requestAgent](config)
+		return AgentRequest[config.requestAgent](config)
 	}
 }

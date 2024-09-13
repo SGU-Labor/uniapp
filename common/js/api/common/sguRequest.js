@@ -2,6 +2,7 @@ import Util from '@/common/js/util'
 import Emuiutil from '@/emui/common/util/index.js'
 import CryptoJS from 'crypto-js'
 import Store from '@/store'
+import This from './sguRequest.js'
 
 export default {
 	// token有效性校验
@@ -107,14 +108,14 @@ export default {
 
 		// 不需要校验
 		if (config.url.includes("/login")) {
-			return await this.envRequest(config)
+			return await This.envRequest(config)
 		}
 
 		// 检查token是否过期，未过期继续请求
 		await uni.$api.isTokenEffective()
 
 		// 验证通过，发送请求
-		return await this.envRequest(config)
+		return await This.envRequest(config)
 	},
 
 	// 环境判断，发送对应请求

@@ -1,4 +1,4 @@
-import Util from '@/common/js/util'
+import Request from '@/common/js/util/common/request.js'
 import Config from '@/common/js/config'
 
 export default {
@@ -38,7 +38,7 @@ export default {
 						if (config.retryCount < Config.defaultRetryCount) {
 							config.retryCount++
 							console.log("请求失败，开始第" + config.retryCount + "次重试")
-							resolve(Util.request(config))
+							resolve(Request.request(config))
 						} else {
 							// 关闭提示
 							if (config.showLoading == undefined || config.showLoading) {
@@ -58,7 +58,5 @@ export default {
 				}
 			})
 		})
-
-
 	}
 }
