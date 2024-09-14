@@ -19,9 +19,9 @@
 			<view v-if="detailList.length != 0" :style="{'padding-bottom': '80px'}">
 				<view v-for="(data,index) in sortedArray()" :key="index">
 					<!-- 特点条件下渲染中间Banner广告 -->
-					<view v-if="enableAd && detailList.length > 1 && (index + 1) % 4 == 0" v-show="showAd['banner-central-' + index]" class="flex-row items-center section_4 space-x-24" :style="{'padding': '0 0 0 0','overflow': 'hidden'}">
+					<view v-if="enableAd && (index + 1) % 4 == 0" v-show="showAd['banner-central-' + index]" class="flex-row items-center section_4 space-x-24" :style="{'padding': '0 0 0 0','overflow': 'hidden'}">
 						<!--  #ifdef  MP-WEIXIN -->
-						<ad unit-id="adunit-01dd1e82bab4aebe" ad-intervals=30 @load="adLoad('banner-central-' + index)" @close="adClose('banner-central-' + index)" @error="adClose('banner-central-' + index)"></ad>
+						<ad unit-id="adunit-01dd1e82bab4aebe" ad-intervals="30" @load="adLoad('banner-central-' + index)" @close="adClose('banner-central-' + index)" @error="adClose('banner-central-' + index)"></ad>
 						<!--  #endif -->
 					</view>
 					<!-- 一个显示框 -->
