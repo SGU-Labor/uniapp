@@ -125,9 +125,7 @@
 				allLaborList: [],
 				isOnRefresh: false,
 				studentID: '',
-				// #ifdef MP-WEIXIN
 				showAd: {},
-				// #endif
 				enableAd: this.$store.state.settingConfig.enableAd,
 				enableCheckIn: this.$store.state.settingConfig.enableCheckIn,
 				enableCheckOut: this.$store.state.settingConfig.enableCheckOut,

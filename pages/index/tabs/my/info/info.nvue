@@ -85,6 +85,13 @@
 						<text class="self-start font_2">学历</text>
 						<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text selectable user-select class="font_3 text_2">{{userInfo.trainingLevel}}</text></view>
 					</view>
+
+					<view v-if="enableAd" v-show="showAd['banner-bottom']" class="flex-col group_4 space-y-18">
+						<text class="self-start font_2">广告</text>
+						<!--  #ifdef  MP-WEIXIN -->
+						<ad class="flex-col justify-start items-start text-wrapper" unit-id="adunit-56e7cf2fae702b95" ad-intervals=30 @load="adLoad('banner-bottom')" @close="adClose('banner-bottom')" @error="adClose('banner-bottom')" :style="{'padding': '0 0 0 0','overflow': 'hidden'}"></ad>
+						<!--  #endif -->
+					</view>
 				</view>
 			</view>
 		</em-scroller>
@@ -116,7 +123,9 @@
 					textFrameBackgroundColor: 'rgba(0,0,0,0)',
 					textColor: 'rgba(0,0,0,0)',
 				},
-				isOnRefresh: false
+				isOnRefresh: false,
+				showAd: {},
+				enableAd: this.$store.state.settingConfig.enableAd
 			}
 		},
 		async onLoad() {
@@ -151,6 +160,15 @@
 				// #endif
 				await this.getUserInfo()
 			},
+			async adLoad(adName) {
+				// 延迟开启视频广告，防止视频广告错位
+				setTimeout(() => {
+					this.$set(this.showAd, adName, true)
+				}, 100)
+			},
+			async adClose(adName) {
+				this.$set(this.showAd, adName, false)
+			}
 		},
 		computed: {
 			...mapState(['settingConfig']),
@@ -244,13 +262,7 @@
 		}
 
 		.space-y-18 {
-
-			&>view:not(:first-child),
-			&>text:not(:first-child),
-			&>image:not(:first-child) {
-				margin-top: 25rpx;
-				margin-bottom: 36rpx;
-			}
+			margin-bottom: 36rpx;
 		}
 
 		.font_2 {
@@ -258,6 +270,7 @@
 			font-family: Roboto;
 			line-height: 18rpx;
 			color: #999999;
+			margin-bottom: 25rpx;
 		}
 
 		.font_3 {

@@ -103,9 +103,7 @@
 				classId: undefined,
 				detailList: [],
 				isOnRefresh: false,
-				// #ifdef MP-WEIXIN
 				showAd: {},
-				// #endif
 				enableAd: this.$store.state.settingConfig.enableAd,
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',
