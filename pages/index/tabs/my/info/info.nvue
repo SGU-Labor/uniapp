@@ -87,7 +87,6 @@
 					</view>
 
 					<view v-if="enableAd" v-show="showAd['banner-bottom']" class="flex-col group_4 space-y-18">
-						<text class="self-start font_2">广告</text>
 						<!--  #ifdef  MP-WEIXIN -->
 						<ad class="flex-col justify-start items-start text-wrapper" unit-id="adunit-56e7cf2fae702b95" ad-intervals="30" @load="adLoad('banner-bottom')" @close="adClose('banner-bottom')" @error="adClose('banner-bottom')" :style="{'padding': '0 0 0 0','overflow': 'hidden'}"></ad>
 						<!--  #endif -->
