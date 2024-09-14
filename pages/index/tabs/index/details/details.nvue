@@ -17,57 +17,65 @@
 
 			<!-- 报名信息列表 -->
 			<view v-if="detailList.length != 0" :style="{'padding-bottom': '80px'}">
-				<!-- 一个显示框 -->
-				<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}" v-for="(data,index) in sortedArray()" :key="index">
-					<zb-tooltip placement="bottom-start" color="rgb(71,71,71)" ref="tooltips1">
-						<view class="flex-col justify-start items-center image-wrapper_1" @click="vibrate()" :style="{'background-color': styles.textFrameBackgroundColor}">
-							<image class="image_5" :src="!data.lrsj ? '/static/images/pages/index/tabs/index/details/audit.png' : ( data.xf == '0' ? '/static/images/pages/index/tabs/index/details/unfinished.png' : '/static/images/pages/index/tabs/index/details/finished.png' )" />
-						</view>
-						<view slot="content">
-							<view v-if="!data.lrsj">
-								<view>该劳动课正在审核中</view>
-								<view>请耐心等待</view>
+				<view v-for="(data,index) in sortedArray()" :key="index">
+					<!-- 特点条件下渲染中间Banner广告 -->
+					<view v-if="enableAd && detailList.length > 1 && (index + 1) % 5 == 0" v-show="showAd['banner-central-' + index]" class="flex-row items-center section_4 space-x-24" :style="{'padding': '0 0 0 0','overflow': 'hidden'}">
+						<!--  #ifdef  MP-WEIXIN -->
+						<ad unit-id="adunit-01dd1e82bab4aebe" ad-intervals=30 @load="adLoad('banner-central-' + index)" @close="adClose('banner-central-' + index)" @error="adClose('banner-central-' + index)"></ad>
+						<!--  #endif -->
+					</view>
+					<!-- 一个显示框 -->
+					<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}">
+						<zb-tooltip placement="bottom-start" color="rgb(71,71,71)" ref="tooltips1">
+							<view class="flex-col justify-start items-center image-wrapper_1" @click="vibrate()" :style="{'background-color': styles.textFrameBackgroundColor}">
+								<image class="image_5" :src="!data.lrsj ? '/static/images/pages/index/tabs/index/details/audit.png' : ( data.xf == '0' ? '/static/images/pages/index/tabs/index/details/unfinished.png' : '/static/images/pages/index/tabs/index/details/finished.png' )" />
 							</view>
-							<view v-else-if="data.xf == '0'">
-								<view>很抱歉，该劳动课没有拿到分</view>
-								<view>请注意及时签到、签退</view>
-							</view>
-							<view v-else>
-								<view>恭喜恭喜，有分啦</view>
-								<view>你又完成了一次劳动课</view>
-							</view>
-						</view>
-					</zb-tooltip>
-					<!-- 一个消息框 -->
-					<view class="flex-col items-start flex-auto">
-						<!-- 姓名 -->
-						<text selectable user-select class="text_4" :style="{'color': styles.detailsTextColor}">{{data.xsxm}}</text>
-						<!-- 班级 -->
-						<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}">
-							<text selectable user-select class="font_7 text_6">
-								{{data.bjmc}}
-							</text>
-						</view>
-						<!-- 学号、认定学分学时、状态 -->
-						<view class="flex-row justify-evenly view">
-							<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.xsxh}}</text></view>
-							<zb-tooltip placement="bottom" content="该分数" color="rgb(71,71,71)" ref="tooltips2">
-								<view class="flex-col justify-start text-wrapper-1" @click="vibrate()"><text selectable user-select class="font_7 text_5">{{data.xf}}学分 {{data.qrxs}}学时</text></view>
-								<view slot="content">
-									<view v-if="!data.lrsj">
-										<view>该劳动课正在审核中</view>
-										<view>此分数不是最终分数，请耐心等待</view>
-									</view>
-									<view v-else>
-										<view>该劳动课已被老师审核</view>
-										<view>此分数为最终分数</view>
-									</view>
+							<view slot="content">
+								<view v-if="!data.lrsj">
+									<view>该劳动课正在审核中</view>
+									<view>请耐心等待</view>
 								</view>
-							</zb-tooltip>
-							<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.lrsj ? ( data.xf == '0' ? '没有分哦' : '拿到分啦' ) : '待审核'}}</text></view>
+								<view v-else-if="data.xf == '0'">
+									<view>很抱歉，该劳动课没有拿到分</view>
+									<view>请注意及时签到、签退</view>
+								</view>
+								<view v-else>
+									<view>恭喜恭喜，有分啦</view>
+									<view>你又完成了一次劳动课</view>
+								</view>
+							</view>
+						</zb-tooltip>
+						<!-- 一个消息框 -->
+						<view class="flex-col items-start flex-auto">
+							<!-- 姓名 -->
+							<text selectable user-select class="text_4" :style="{'color': styles.detailsTextColor}">{{data.xsxm}}</text>
+							<!-- 班级 -->
+							<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}">
+								<text selectable user-select class="font_7 text_6">
+									{{data.bjmc}}
+								</text>
+							</view>
+							<!-- 学号、认定学分学时、状态 -->
+							<view class="flex-row justify-evenly view">
+								<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.xsxh}}</text></view>
+								<zb-tooltip placement="bottom" content="该分数" color="rgb(71,71,71)" ref="tooltips2">
+									<view class="flex-col justify-start text-wrapper-1" @click="vibrate()"><text selectable user-select class="font_7 text_5">{{data.xf}}学分 {{data.qrxs}}学时</text></view>
+									<view slot="content">
+										<view v-if="!data.lrsj">
+											<view>该劳动课正在审核中</view>
+											<view>此分数不是最终分数，请耐心等待</view>
+										</view>
+										<view v-else>
+											<view>该劳动课已被老师审核</view>
+											<view>此分数为最终分数</view>
+										</view>
+									</view>
+								</zb-tooltip>
+								<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.lrsj ? ( data.xf == '0' ? '没有分哦' : '拿到分啦' ) : '待审核'}}</text></view>
+							</view>
+							<!-- 考勤时间 -->
+							<text selectable user-select class="font_2 text_13">考勤记录时间：{{ data.dksj ?  data.dkrq + data.dksj.slice(0,5) + ' ~ ' + (data.dksj.length > 6 ? data.dksj.slice(6,) : '未签退'): '请及时签到签退'}}</text>
 						</view>
-						<!-- 考勤时间 -->
-						<text selectable user-select class="font_2 text_13">考勤记录时间：{{ data.dksj ?  data.dkrq + data.dksj.slice(0,5) + ' ~ ' + (data.dksj.length > 6 ? data.dksj.slice(6,) : '未签退'): '请及时签到签退'}}</text>
 					</view>
 				</view>
 			</view>
@@ -95,6 +103,10 @@
 				classId: undefined,
 				detailList: [],
 				isOnRefresh: false,
+				// #ifdef MP-WEIXIN
+				showAd: {},
+				// #endif
+				enableAd: this.$store.state.settingConfig.enableAd,
 				styles: {
 					frameBackgroundColor: 'rgba(0,0,0,0)',
 					textFrameBackgroundColor: 'rgba(0,0,0,0)',
@@ -183,6 +195,15 @@
 						return 0;
 					}
 				});
+			},
+			async adLoad(adName) {
+				// 延迟开启视频广告，防止视频广告错位
+				setTimeout(() => {
+					this.$set(this.showAd, adName, true)
+				}, 100)
+			},
+			async adClose(adName) {
+				this.$set(this.showAd, adName, false)
 			}
 		}
 	}
@@ -191,7 +212,7 @@
 <style lang="scss">
 	/* 引入全局样式 */
 	@import '@/common/css/app.css';
-	
+
 	.index {
 		position: fixed;
 		top: 0;
@@ -199,7 +220,7 @@
 		bottom: 0;
 		left: 0;
 	}
-	
+
 	.header {
 		position: absolute;
 		top: 0;
@@ -207,7 +228,7 @@
 		left: 0;
 		z-index: 101;
 	}
-	
+
 	.scroller {
 		position: absolute !important;
 		top: 0;
