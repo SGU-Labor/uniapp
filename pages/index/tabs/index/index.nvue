@@ -165,36 +165,14 @@
 		},
 		methods: {
 			async load() {
-				// #ifdef MP-WEIXIN
-				await this.createInterstitialAd()
-				// #endif
 				await this.getStudentId()
 				await this.getLaborList()
 			},
 			async show() {
 				console.log('tabs index on show')
-				// #ifdef MP-WEIXIN
-				await this.showInterstitialAd()
-				// #endif
 			},
 			async hide() {
 				console.log('tabs index on hide')
-			},
-			async createInterstitialAd() {
-				// 在页面onLoad回调事件中创建插屏广告实例
-				if (this.enableAd && wx.createInterstitialAd) {
-					this.showAd['interstitial-ad'] = wx.createInterstitialAd({
-						adUnitId: 'adunit-112d66b0c4e080e7'
-					})
-				}
-			},
-			async showInterstitialAd() {
-				// 在适合的场景显示插屏广告
-				if (this.showAd['interstitial-ad']) {
-					this.showAd['interstitial-ad'].show().catch((err) => {
-						console.error('插屏广告显示失败', err)
-					})
-				}
 			},
 			async onRefresh() {
 				// 启用下拉刷新
@@ -586,7 +564,10 @@
 				})
 			},
 			async adLoad(adName) {
-				this.$set(this.showAd, adName, true)
+				// 延迟开启视频广告，防止视频广告错位
+				setTimeout(() => {
+					this.$set(this.showAd, adName, true)
+				}, 100)
 			},
 			async adClose(adName) {
 				this.$set(this.showAd, adName, false)

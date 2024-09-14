@@ -55,7 +55,12 @@
 
 				// picker时间范围
 				minDate: 0,
-				maxDate: 0
+				maxDate: 0,
+
+				// 插屏广告
+				// #ifdef MP-WEIXIN
+				interstitialAd: null,
+				// #endif
 			}
 		},
 		watch: {
@@ -84,6 +89,9 @@
 				noSelect: true,
 				noPage: true
 			})
+		},
+		onReady() {
+			this.createInterstitialAd()
 		},
 		onLoad(options) {
 			let tab = this.tabs.filter(x => x.name === options.tab)[0]
@@ -229,6 +237,9 @@
 						})
 					}
 					// ...其他主题扩展
+				} else {
+					// 展示插屏广告
+					this.showInterstitialAd()
 				}
 			},
 			replaceRoute(tab) {
@@ -248,7 +259,24 @@
 				//   name
 				// }, '', `#/?tab=${name}`)
 				// #endif
-			}
+			},
+			async createInterstitialAd() {
+				// 在页面onLoad回调事件中创建插屏广告实例
+				if (this.$store.state.settingConfig.enableAd && wx.createInterstitialAd) {
+					this.interstitialAd = wx.createInterstitialAd({
+						adUnitId: 'adunit-112d66b0c4e080e7'
+					})
+					this.showInterstitialAd()
+				}
+			},
+			showInterstitialAd() {
+				// 在适合的场景显示插屏广告
+				if (this.interstitialAd) {
+					this.interstitialAd.show().catch((err) => {
+						console.error('插屏广告显示失败', err)
+					})
+				}
+			},
 		}
 	}
 </script>
