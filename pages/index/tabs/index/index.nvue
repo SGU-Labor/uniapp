@@ -18,9 +18,9 @@
 			<!-- 有劳动课信息 -->
 			<view v-if="laborList.length != 0">
 				<!-- 视频广告位 -->
-				<view v-if="enableAd" v-show="showAd['video-ad']" class="flex-row items-center section_4 space-x-24" :style="{'padding': '0 0 0 0','overflow': 'hidden'}">
+				<view v-if="enableAd" v-show="showAd['video-ad']">
 					<!--  #ifdef  MP-WEIXIN -->
-					<ad unit-id="adunit-032c75c536f19dca" @load="adLoad('video-ad')" @close="adClose('video-ad')" @error="adClose('video-ad')"></ad>
+					<ad-custom unit-id="adunit-032c75c536f19dca" ad-intervals="30" @load="adLoad('video-ad')" @close="adClose('video-ad')" @error="adClose('video-ad')" class="flex-row items-center section_4 space-x-24" :style="{'padding': '0 0 0 0','overflow': 'hidden'}" />
 					<!--  #endif -->
 				</view>
 
@@ -28,9 +28,9 @@
 				<view v-if="laborList.length != 0" :style="{'padding-bottom': '80px'}">
 					<view v-for="(data,index) in laborList" :key="index">
 						<!-- 特点条件下渲染中间Banner广告 -->
-						<view v-if="enableAd && (index + 1) % 4 == 0" v-show="showAd['banner-central-' + index]" class="flex-row items-center section_4 space-x-24" :style="{'padding': '0 0 0 0','overflow': 'hidden'}">
+						<view v-if="enableAd && (index + 1) % 4 == 0" v-show="showAd['banner-central-' + index]">
 							<!--  #ifdef  MP-WEIXIN -->
-							<ad unit-id="adunit-a1230435efb88ce8" ad-intervals=30 @load="adLoad('banner-central-' + index)" @close="adClose('banner-central-' + index)" @error="adClose('banner-central-' + index)"></ad>
+							<ad-custom unit-id="adunit-a1230435efb88ce8" ad-intervals="30" @load="adLoad('banner-central-' + index)" @close="adClose('banner-central-' + index)" @error="adClose('banner-central-' + index)" class="flex-row items-center section_4 space-x-24" :style="{'padding': '0 0 0 0','overflow': 'hidden'}" />
 							<!--  #endif -->
 						</view>
 
