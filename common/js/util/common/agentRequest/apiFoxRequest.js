@@ -24,8 +24,10 @@ export default {
 				showFailed: config.showFailed
 			}).then(response => {
 				// 判断apifox网络代理所发出的请求是否成功
-				// 请求失败
-				if (!response.header["api-o0"] || response.header["api-o0"].match(/statusCode=(\d+)/)[1] != 200) {
+				// 请求成功
+				if ((response.header["api-o0"] && response.header["api-o0"].match(/statusCode=(\d+)/)[1] == 200) || (response.header["Api-O0"] && response.header["Api-O0"].match(/statusCode=(\d+)/)[1] == 200)) {
+					resolve(response.data ? response.data : response)
+				} else {
 					// 请求失败，进行重试
 					if (config.retryCount < Config.defaultRetryCount) {
 						config.retryCount++
@@ -39,8 +41,6 @@ export default {
 						}
 						reject("apiFox代理的网络请求失败")
 					}
-				} else {
-					resolve(response.data ? response.data : response)
 				}
 			}).catch(error => {
 				reject(error)

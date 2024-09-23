@@ -8,9 +8,10 @@ export default {
 	async checkAgentRequest() {
 		for (let agent in AgentRequest) {
 			let res = await AgentRequest[agent]({
-				url: 'http://www.baidu.com',
+				url: Store.state.settingConfig.connectCheckUrl,
 				method: 'GET',
 				retryCount: Config.defaultRetryCount,
+				showLoading: false,
 				showFailed: false,
 				timeout: 1000
 			})
