@@ -29,8 +29,10 @@ export default {
 				showFailed: config.showFailed
 			}).then(response => {
 				// 判断httpie网络代理所发出的请求是否成功
-				// 请求失败
-				if (response.statusCode != 200) {
+				// 请求成功
+				if (response.statusCode == 200) {
+					resolve(response.data ? response.data : response)
+				} else {
 					// 请求失败，进行重试
 					if (config.retryCount < Config.defaultRetryCount) {
 						config.retryCount++
@@ -44,8 +46,6 @@ export default {
 						}
 						reject("httpie代理的网络请求失败")
 					}
-				} else {
-					resolve(response.data ? response.data : response)
 				}
 			}).catch(error => {
 				reject(error)
