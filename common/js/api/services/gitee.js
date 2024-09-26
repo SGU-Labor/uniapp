@@ -20,7 +20,7 @@ export default {
 						url: 'https://gitee.com/' + config.owner + '/' + config.repo + '/raw/main/' + config.path,
 						...config
 					}).then(response => {
-						resolve(response[config.class_id])
+						resolve(response)
 					})
 				}
 			})
