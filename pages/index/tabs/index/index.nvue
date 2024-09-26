@@ -292,7 +292,7 @@
 				// 劳动课结束时间
 				let endTime = dayjs(laborData.ldkxksj, "YYYY-MM-DD HH:mm")
 
-				if (laborData.iskx == 1 && this.isDayPast(laborData.ldkxksj)) {
+				if (this.isDayPast(laborData.ldkxksj)) {
 					uni.showModal({
 						title: "提示",
 						content: "活动已经结束",
@@ -417,7 +417,7 @@
 					return
 				}
 
-				if (laborData.iskx == 1 && this.isDayPast(laborData.ldkxksj)) {
+				if (this.isDayPast(laborData.ldkxksj)) {
 					uni.showModal({
 						title: "提示",
 						content: "活动已经结束",
