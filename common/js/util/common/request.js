@@ -37,7 +37,7 @@ export default {
 						// 进行重试
 						if (config.retryCount < Config.defaultRetryCount) {
 							config.retryCount++
-							console.log("请求失败，开始第" + config.retryCount + "次重试")
+							console.log("开始第" + config.retryCount + "次重试")
 							resolve(Request.request(config))
 						} else {
 							// 关闭提示
@@ -51,7 +51,7 @@ export default {
 									showCancel: false
 								})
 							}
-							reject("网络请求失败")
+							reject("所有网络请求均失败")
 						}
 					}
 
