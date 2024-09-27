@@ -6,7 +6,6 @@ import ThemeConfig from './theme/config'
 import Store from './store'
 import Util from './common/js/util'
 import Api from './common/js/api'
-import Config from './common/js/config'
 
 Vue.config.productionTip = false
 
@@ -20,23 +19,6 @@ uni.onWindowResize(res => {
 })
 uni.$api = Api
 Vue.prototype.$switchTab = Util.switchTab
-
-// 获取配置文件
-Config.getSettingConfig({
-	showLoading: false,
-	showFailed: false
-}).then(() => {
-	// 添加监听器监控新公告
-	if (Store.state.settingConfig.enableNotice) {
-		setInterval(async () => {
-			// 某些定时器操作
-			await Api.hasNewNotice({
-				showLoading: false,
-				showFailed: false
-			})
-		}, Store.state.settingConfig.noticeInterval)
-	}
-})
 
 // 添加切面功能
 Vue.mixin(Util.aop)

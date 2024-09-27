@@ -11,6 +11,9 @@
 </template>
 
 <script>
+	import dayjs from 'dayjs'
+	import Store from '@/store'
+	import Config from '@/common/js/config'
 	import {
 		mapMutations
 	} from 'vuex'
@@ -38,20 +41,43 @@
 			this.$em = app.$em
 		},
 		async onLoad(options) {
-			// 获取当前时间，单位分钟
-			const now = new Date()
-			const currentTime = now.getHours() * 60 + now.getMinutes()
+			// 获取配置文件
+			await Config.getSettingConfig({
+				showLoading: false,
+				showFailed: false
+			}).then(() => {
+				// 添加监听器监控新公告
+				if (Store.state.settingConfig.enableNotice) {
+					setInterval(async () => {
+						// 某些定时器操作
+						await Api.hasNewNotice({
+							showLoading: false,
+							showFailed: false
+						})
+					}, Store.state.settingConfig.noticeInterval)
+				}
+			})
+			
+			// 获取校园网开放时间范围
+			let campusNetOpenRange = Store.state.settingConfig.campusNetOpenRange
 
-			// 午夜时间提示等待（学校晚上0点到6点半断开外网访问）
-			if (currentTime >= 0 && currentTime <= 6 * 60 + 30) {
+			// 当前时间
+			let currentTime = dayjs()
+			// 校园网开放开始时间
+			let campusNetStartTime = dayjs(currentTime.format('YYYY-MM-DD ') + campusNetOpenRange.split("~")[0], "YYYY-MM-DD HH:mm")
+			// 校园网开放截止时间
+			let campusNetEndTime = dayjs(currentTime.format('YYYY-MM-DD ') + campusNetOpenRange.split("~")[1], "YYYY-MM-DD HH:mm")
+
+			// 在校园网时间范围内
+			if (currentTime.isAfter(campusNetStartTime) && currentTime.isBefore(campusNetEndTime)) {
+				// 显示过渡动画
+				await app.$threadSleep(500)
+			} else {
 				for (let i = 3; i > 0; i--) {
 					this.countDownInfo = "请勿在午夜使用小程序\n" + i + " 秒后进入 ~"
 					await app.$threadSleep(1000)
 				}
 				this.countDownInfo = "请勿在午夜使用小程序\n即将进入 ~"
-			} else {
-				// 等待
-				await app.$threadSleep(500)
 			}
 
 			// 处理token拦截器

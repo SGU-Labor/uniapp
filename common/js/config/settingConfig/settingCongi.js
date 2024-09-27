@@ -24,15 +24,18 @@ export default {
 
 	// 获取设置配置
 	async getSettingConfig(config) {
-		await Util.commonRequest({
+		Util.commonRequest({
 			url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/setting/config',
 			...config
 		}).then(response => {
-			if (response) {
+			try {
 				// 解析成json对象，去除注释
 				let JsonObj = typeof response === 'object' ? response : CommentJson.parse(response)
 				// 将字符串的布尔值转换成布尔类型
 				Store.commit('setSettingConfig', Config.parseObject(JsonObj))
+			} catch (e) {
+				// 解码失败，token过期，继续执行代码
+				console.error("获取配置文件失败，使用默认配置文件")
 			}
 		})
 	}

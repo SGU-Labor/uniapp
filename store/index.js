@@ -15,7 +15,8 @@ const store = new Vuex.Store({
 			"noticeInterval": 5000,
 			"requestAgent": "auto",
 			"connectCheckUrl": "http://www.baidu.com",
-			"isAudit": true
+			"isAudit": true,
+			"campusNetOpenRange": "06:30~23:59"
 		}
 	},
 	actions: {
