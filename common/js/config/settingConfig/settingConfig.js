@@ -37,7 +37,7 @@ export default {
 				Store.commit('setSettingConfig', Config.parseObject(JsonObj))
 			} catch (e) {
 				// 解码失败，token过期，继续执行代码
-				console.error("获取配置文件失败，使用默认配置文件")
+				console.error("配置文件解析失败，使用默认配置文件")
 			}
 			// 添加监听器监控新公告
 			if (Store.state.settingConfig.enableNotice) {
@@ -46,9 +46,9 @@ export default {
 					showLoading: false,
 					showFailed: false
 				})
-				setInterval(async () => {
+				setInterval(() => {
 					// 某些定时器操作
-					await Api.hasNewNotice({
+					Api.hasNewNotice({
 						showLoading: false,
 						showFailed: false
 					})
