@@ -16,8 +16,12 @@ export default {
 
 		return new Promise(function(resolve, reject) {
 			wx.request({
+				url: config.url,
+				method: config.method,
+				header: config.header,
+				data: config.data,
+				timeout: config.timeout || Config.defaultTimeout,
 				useHighPerformanceMode: true,
-				...config,
 
 				success(res) {
 					// 关闭提示

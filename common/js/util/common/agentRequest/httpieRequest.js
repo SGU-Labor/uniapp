@@ -4,12 +4,10 @@ import This from './httpieRequest.js'
 
 export default {
 	// 尽量不要直接使用该函数，请使用agentRequest
-	// https请求，使用httpie的网络代理绕过(支持拦截重定向)
+	// http->https请求，使用httpie的网络代理绕过(支持拦截重定向)
 	request(config) {
 		// 初始化重试计数器
 		config.retryCount = config.retryCount == undefined ? 0 : config.retryCount
-		// 如果没有设置超时时间
-		config.timeout = config.timeout == undefined ? Config.defaultTimeout : config.timeout
 		return new Promise(function(resolve, reject) {
 			Request.request({
 				url: 'https://httpie.io/app/api/proxy',
@@ -26,7 +24,8 @@ export default {
 				},
 				data: config.data,
 				showLoading: config.showLoading,
-				showFailed: config.showFailed
+				showFailed: config.showFailed,
+				timeout: config.timeout || Config.defaultTimeout
 			}).then(response => {
 				// 判断httpie网络代理所发出的请求是否成功
 				// 请求成功
