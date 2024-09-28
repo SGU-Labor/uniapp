@@ -39,6 +39,6 @@ export default {
 			Store.state.settingConfig.requestAgent = await This.checkAgentRequest()
 		}
 
-		return AgentRequest[config.requestAgent](config)
+		return AgentRequest[Store.state.settingConfig.requestAgent](config)
 	}
 }
