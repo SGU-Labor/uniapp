@@ -2,6 +2,7 @@ import Util from '@/common/js/util'
 import Config from '@/common/js/config'
 import Store from '@/store'
 import CommentJson from 'comment-json'
+import Api from '@/common/js/api'
 
 export default {
 
@@ -24,7 +25,7 @@ export default {
 
 	// 获取设置配置
 	async getSettingConfig(config) {
-		Util.commonRequest({
+		await Util.commonRequest({
 			url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/setting/config',
 			...config
 		}).then(response => {
@@ -36,6 +37,21 @@ export default {
 			} catch (e) {
 				// 解码失败，token过期，继续执行代码
 				console.error("获取配置文件失败，使用默认配置文件")
+			}
+			// 添加监听器监控新公告
+			if (Store.state.settingConfig.enableNotice) {
+				// 定时器前查询一遍
+				Api.hasNewNotice({
+					showLoading: false,
+					showFailed: false
+				})
+				setInterval(async () => {
+					// 某些定时器操作
+					await Api.hasNewNotice({
+						showLoading: false,
+						showFailed: false
+					})
+				}, Store.state.settingConfig.noticeInterval)
 			}
 		})
 	}

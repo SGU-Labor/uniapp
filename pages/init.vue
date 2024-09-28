@@ -45,19 +45,8 @@
 			await Config.getSettingConfig({
 				showLoading: false,
 				showFailed: false
-			}).then(() => {
-				// 添加监听器监控新公告
-				if (Store.state.settingConfig.enableNotice) {
-					setInterval(async () => {
-						// 某些定时器操作
-						await Api.hasNewNotice({
-							showLoading: false,
-							showFailed: false
-						})
-					}, Store.state.settingConfig.noticeInterval)
-				}
 			})
-			
+
 			// 获取校园网开放时间范围
 			let campusNetOpenRange = Store.state.settingConfig.campusNetOpenRange
 
@@ -71,9 +60,9 @@
 			// 在校园网时间范围内
 			if (currentTime.isAfter(campusNetStartTime) && currentTime.isBefore(campusNetEndTime)) {
 				// 显示过渡动画
-				await app.$threadSleep(500)
+				await app.$threadSleep(1000)
 			} else {
-				for (let i = 3; i > 0; i--) {
+				for (let i = 7; i > 0; i--) {
 					this.countDownInfo = "请勿在午夜使用小程序\n" + i + " 秒后进入 ~"
 					await app.$threadSleep(1000)
 				}
