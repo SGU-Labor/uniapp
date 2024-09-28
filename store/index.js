@@ -9,10 +9,19 @@ const store = new Vuex.Store({
 		currentTabName: '',
 		// 默认开启的配置
 		settingConfig: {
+			"info": {
+				// 显示学号
+				"showStudentID": "true",
+				// 显示年级
+				"showInGrade": "true",
+				// 显示学院
+				"showAcademy": "true",
+				// 显示班级
+				"showClassName": "true"
+			},
 			"enableCheckIn": true,
 			"enableCheckOut": true,
 			"enableNotice": false,
-			"noticeInterval": 5000,
 			"requestAgent": "auto",
 			"connectCheckUrl": "http://www.baidu.com",
 			"isAudit": true,

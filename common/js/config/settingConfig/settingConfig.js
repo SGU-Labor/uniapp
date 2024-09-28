@@ -27,6 +27,7 @@ export default {
 	async getSettingConfig(config) {
 		await Util.commonRequest({
 			url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/setting/config',
+			timeout: 3000,
 			...config
 		}).then(response => {
 			try {
