@@ -6,11 +6,17 @@ import This from './agentRequest.js'
 export default {
 	// 检查第三方代理连通性
 	async checkAgentRequest() {
+		// 提示加载中
+		uni.showLoading({
+			title: "数据加载中...",
+			mask: true
+		})
+
 		for (let agent in AgentRequest) {
 			let res = await AgentRequest[agent]({
 				url: Store.state.settingConfig.connectCheckUrl,
 				method: 'GET',
-				showLoading: true,
+				showLoading: false,
 				showFailed: false,
 				timeout: 1000,
 				retryCount: Config.defaultRetryCount
@@ -19,6 +25,9 @@ export default {
 				return agent
 			}
 		}
+
+		// 隐藏加载中
+		uni.hideLoading()
 
 		return new Promise((resolve, reject) => {
 			uni.showModal({
