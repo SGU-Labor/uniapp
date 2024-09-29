@@ -5,7 +5,7 @@ export default {
 	// 通用底层请求
 	request(config) {
 		// 初始化重试计数器
-		config.retryCount = config.retryCount == undefined ? 0 : config.retryCount
+		config.retryCount = config.retryCount ?? 0
 		if (config.showLoading == undefined || config.showLoading) {
 			// 提示加载中
 			uni.showLoading({
@@ -21,7 +21,7 @@ export default {
 				header: config.header,
 				data: config.data,
 				redirect: config.redirect,
-				timeout: config.timeout || Config.defaultTimeout,
+				timeout: (config.timeout ?? Config.defaultTimeout),
 				useHighPerformanceMode: true,
 
 				success(res) {

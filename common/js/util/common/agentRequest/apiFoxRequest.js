@@ -7,7 +7,7 @@ export default {
 	// http->https请求，使用apifox的网络代理绕过
 	request(config) {
 		// 初始化重试计数器
-		config.retryCount = config.retryCount == undefined ? 0 : config.retryCount
+		config.retryCount = config.retryCount ?? 0
 		return new Promise(function(resolve, reject) {
 			Request.request({
 				url: 'https://web-proxy.apifox.cn/api/v1/request',
@@ -15,12 +15,13 @@ export default {
 				header: {
 					'Api-U': config.url,
 					'Api-H0': config.header ? Object.entries(config.header).map(([key, value]) => `${key}=${value}`).join(', ') : '',
-					'Api-O0': 'method=' + config.method + ', timeout=' + config.timeout || Config.defaultTimeout,
+					'Api-O0': 'method=' + config.method + ', timeout=' + (config.timeout ?? Config.defaultTimeout),
 				},
 				data: config.data,
+				timeout: (config.timeout ?? Config.defaultTimeout),
 				showLoading: config.showLoading,
 				showFailed: config.showFailed,
-				timeout: config.timeout || Config.defaultTimeout
+				retryCount: config.retryCount
 			}).then(response => {
 				// 判断apifox网络代理所发出的请求是否成功
 				// 请求成功

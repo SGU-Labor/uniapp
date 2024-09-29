@@ -10,21 +10,26 @@ export default {
 			let res = await AgentRequest[agent]({
 				url: Store.state.settingConfig.connectCheckUrl,
 				method: 'GET',
-				retryCount: Config.defaultRetryCount,
 				showLoading: false,
 				showFailed: false,
-				timeout: 1000
+				timeout: 1000,
+				retryCount: Config.defaultRetryCount
 			})
 			if (res != undefined) {
 				return agent
 			}
 		}
-		uni.showModal({
-			content: "检测第三方代理连通性均失败，尝试使用默认代理",
-			showCancel: false
+
+		return new Promise((resolve, reject) => {
+			uni.showModal({
+				content: "检测第三方代理连通性均失败，尝试使用默认代理",
+				showCancel: false,
+				success: async function(res) {
+					// 都失败尝试使用apifox
+					resolve("apifox")
+				}
+			})
 		})
-		// 都失败尝试使用apifox
-		return "apifox"
 	},
 
 	// 返回代理请求
