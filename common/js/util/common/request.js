@@ -21,6 +21,7 @@ export default {
 				header: config.header,
 				data: config.data,
 				timeout: config.timeout || Config.defaultTimeout,
+				redirect: config.redirect,
 				useHighPerformanceMode: true,
 
 				success(res) {
