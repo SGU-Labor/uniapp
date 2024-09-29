@@ -59,7 +59,6 @@ export default {
 							reject("所有网络请求均失败")
 						}
 					}
-
 				}
 			})
 		})
