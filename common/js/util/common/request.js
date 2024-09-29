@@ -20,8 +20,8 @@ export default {
 				method: config.method,
 				header: config.header,
 				data: config.data,
-				timeout: config.timeout || Config.defaultTimeout,
 				redirect: config.redirect,
+				timeout: config.timeout || Config.defaultTimeout,
 				useHighPerformanceMode: true,
 
 				success(res) {
