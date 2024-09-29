@@ -41,11 +41,14 @@ export default {
 			}
 			// 添加监听器监控新公告
 			if (Store.state.settingConfig.enableNotice) {
-				// 定时器前查询一遍
-				Api.hasNewNotice({
-					showLoading: false,
-					showFailed: false
-				})
+				// 小程序启动后10s后查询一次通知
+				setTimeout(() => {
+					// 定时器前查询一遍
+					Api.hasNewNotice({
+						showLoading: false,
+						showFailed: false
+					})
+				}, 10000)
 				setInterval(() => {
 					// 某些定时器操作
 					Api.hasNewNotice({
