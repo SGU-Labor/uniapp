@@ -5,18 +5,23 @@ import This from './agentRequest.js'
 
 export default {
 	// 检查第三方代理连通性
-	async checkAgentRequest() {
+	async checkAgentRequest(config) {
 		// 提示加载中
-		uni.showLoading({
-			title: "数据加载中...",
-			mask: true
-		})
+		if (config.showLoading == undefined || config.showLoading) {
+			// 提示加载中
+			uni.showLoading({
+				title: "数据加载中...",
+				mask: true
+			})
+		}
 
 		for (let agent in AgentRequest) {
 			let res = await AgentRequest[agent]({
 				url: Store.state.settingConfig.connectCheckUrl,
 				method: 'GET',
+				// 已自定义处理showLoading
 				showLoading: false,
+				// 已自定义处理showFailed
 				showFailed: false,
 				timeout: 1000,
 				retryCount: Config.defaultRetryCount
@@ -25,9 +30,6 @@ export default {
 				return agent
 			}
 		}
-
-		// 隐藏加载中
-		uni.hideLoading()
 
 		return new Promise((resolve, reject) => {
 			uni.showModal({
@@ -50,7 +52,7 @@ export default {
 
 		// 如果没有则默认使用全局代理，自动检测代理设置为全局代理
 		if (Store.state.settingConfig.requestAgent == 'auto') {
-			Store.state.settingConfig.requestAgent = await This.checkAgentRequest()
+			Store.state.settingConfig.requestAgent = await This.checkAgentRequest(config)
 		}
 
 		return AgentRequest[Store.state.settingConfig.requestAgent](config)
