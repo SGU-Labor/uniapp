@@ -10,7 +10,7 @@ export default {
 			let res = await AgentRequest[agent]({
 				url: Store.state.settingConfig.connectCheckUrl,
 				method: 'GET',
-				showLoading: false,
+				showLoading: true,
 				showFailed: false,
 				timeout: 1000,
 				retryCount: Config.defaultRetryCount
