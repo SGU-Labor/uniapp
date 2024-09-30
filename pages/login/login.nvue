@@ -18,7 +18,7 @@
 			</view>
 		</view>
 		<text class="self-start font_1 text" :style="{'color': styles.textColor}">Hi ~</text>
-		<text class="font_1 text_3" :style="{'color': styles.textColor}">欢迎使用韶关学院劳动课签到助手</text>
+		<text class="font_1 text_3" :style="{'color': styles.textColor}">欢迎使用韶关学院劳动课助手</text>
 		<!-- 登录框 -->
 		<form @submit="login" :model="userForm">
 			<!-- 账号框 -->
@@ -201,7 +201,7 @@
 					} else {
 						//存放token
 						uni.setStorageSync("token", res.data.token)
-						
+
 						// 记住账号密码
 						if (this.isRemPwd) {
 							uni.setStorageSync("accountInfo", [this.userForm.username, this.userForm.password])
