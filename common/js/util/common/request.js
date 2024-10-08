@@ -22,7 +22,6 @@ export default {
 				data: config.data,
 				redirect: config.redirect,
 				timeout: (config.timeout ?? Config.defaultTimeout),
-				useHighPerformanceMode: true,
 
 				success(res) {
 					// 关闭提示
