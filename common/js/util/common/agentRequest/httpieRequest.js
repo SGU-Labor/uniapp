@@ -6,8 +6,10 @@ export default {
 	// 尽量不要直接使用该函数，请使用agentRequest
 	// http->https请求，使用httpie的网络代理绕过(支持拦截重定向)
 	request(config) {
+		// 初始化重试次数
+		config.retryCount = config.retryCount ?? Config.defaultRetryCount
 		// 初始化重试计数器
-		config.retryCount = config.retryCount ?? 0
+		config.retryCountIndex = config.retryCount ?? 0
 		return new Promise(function(resolve, reject) {
 			Request.request({
 				url: 'https://httpie.io/app/api/proxy',
@@ -26,7 +28,7 @@ export default {
 				timeout: (config.timeout ?? Config.defaultTimeout),
 				showLoading: config.showLoading,
 				showFailed: config.showFailed,
-				retryCount: config.retryCount
+				retryCount: 0
 			}).then(response => {
 				// 判断httpie网络代理所发出的请求是否成功
 				// 请求成功
@@ -34,8 +36,8 @@ export default {
 					resolve(response.data ? response.data : response)
 				} else {
 					// 请求失败，进行重试
-					if (config.retryCount < Config.defaultRetryCount) {
-						config.retryCount++
+					if (config.retryCountIndex < config.retryCount) {
+						config.retryCountIndex++
 						resolve(This.request(config))
 					} else {
 						if (config.showFailed == undefined || config.showFailed) {

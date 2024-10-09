@@ -4,8 +4,10 @@ import Config from '@/common/js/config'
 export default {
 	// 通用底层请求
 	request(config) {
+		// 初始化重试次数
+		config.retryCount = config.retryCount ?? Config.defaultRetryCount
 		// 初始化重试计数器
-		config.retryCount = config.retryCount ?? 0
+		config.retryCountIndex = config.retryCountIndex ?? 0
 		if (config.showLoading == undefined || config.showLoading) {
 			// 提示加载中
 			uni.showLoading({
@@ -39,9 +41,9 @@ export default {
 					// 请求失败
 					if (res.errMsg.includes('fail')) {
 						// 进行重试
-						if (config.retryCount < Config.defaultRetryCount) {
-							config.retryCount++
-							console.log("开始第" + config.retryCount + "次重试")
+						if (config.retryCountIndex < config.retryCount) {
+							config.retryCountIndex++
+							console.log("开始第" + config.retryCountIndex + "次重试")
 							resolve(Request.request(config))
 						} else {
 							// 关闭提示

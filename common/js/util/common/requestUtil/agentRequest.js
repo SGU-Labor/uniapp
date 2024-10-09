@@ -23,8 +23,8 @@ export default {
 				showLoading: false,
 				// 已自定义处理showFailed
 				showFailed: false,
-				timeout: 1000,
-				retryCount: Config.defaultRetryCount
+				timeout: 1500,
+				retryCount: 1
 			})
 			if (res != undefined) {
 				return agent
