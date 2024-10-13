@@ -1,17 +1,12 @@
 import Config from '@/common/js/config'
-import Request from '@/common/js/util/common/request.js'
 import This from './httpieRequest.js'
 
 export default {
-	// 尽量不要直接使用该函数，请使用agentRequest
-	// http->https请求，使用httpie的网络代理绕过(支持拦截重定向)
-	request(config) {
-		// 初始化重试次数
-		config.retryCount = config.retryCount ?? Config.defaultRetryCount
-		// 初始化重试计数器
-		config.retryCountIndex = config.retryCount ?? 0
-		return new Promise(function(resolve, reject) {
-			Request.request({
+	// 重试请求
+	async retryRequest(config, retryCountIndex) {
+		// 同步请求
+		let res = await new Promise(function(resolve, reject) {
+			wx.request({
 				url: 'https://httpie.io/app/api/proxy',
 				method: 'POST',
 				header: {
@@ -26,34 +21,60 @@ export default {
 				},
 				data: config.data,
 				timeout: (config.timeout ?? Config.defaultTimeout),
-				showLoading: config.showLoading,
-				showFailed: config.showFailed,
-				retryCount: 0
-			}).then(response => {
-				// 判断httpie网络代理所发出的请求是否成功
-				// 请求成功
-				if (response.statusCode == 200) {
-					resolve(response.data ? response.data : response)
-				} else {
-					// 请求失败，进行重试
-					if (config.retryCountIndex < config.retryCount) {
-						config.retryCountIndex++
-						resolve(This.request(config))
-					} else {
-						if (config.showFailed == undefined || config.showFailed) {
-							uni.showModal({
-								content: "请求失败，请检查网络，稍后重试",
-								showCancel: false
-							})
-						}
-						reject("httpie代理的网络请求失败")
-					}
+
+				complete(res) {
+					resolve(res)
 				}
-			}).catch(error => {
-				reject(error)
 			})
-		}).catch(error => {
-			console.error(error)
 		})
+
+		if (res.errMsg.includes('ok')) {
+			// httpie网络请求失败
+			if (res.statusCode == 200) {
+				return res
+			}
+		}
+
+		// 失败进行重试
+		if (retryCountIndex <= config.retryCount) {
+			console.log("httpie网络请求失败，开始第" + retryCountIndex + "次重试")
+			return await This.retryRequest(config, retryCountIndex + 1)
+		} else {
+			// 重试超过次数，抛出错误
+			if (config.showFailed == undefined || config.showFailed) {
+				uni.hideLoading()
+				uni.showModal({
+					content: "请求失败，请检查网络，稍后重试",
+					showCancel: false
+				})
+			}
+			throw "apiFox代理的网络请求均失败"
+		}
+	},
+
+	// 尽量不要直接使用该函数，请使用agentRequest
+	// http->https请求，使用httpie的网络代理绕过(支持拦截重定向)
+	async request(config) {
+		// 提示加载中
+		if (config.showLoading == undefined || config.showLoading) {
+			uni.showLoading({
+				title: "数据加载中...",
+				mask: true
+			})
+		}
+
+		// 初始化重试次数
+		config.retryCount = config.retryCount ?? Config.defaultRetryCount
+
+		let retryCountIndex = 1
+
+		let res = await This.retryRequest(config, retryCountIndex)
+
+		// 关闭提示
+		if (config.showLoading == undefined || config.showLoading) {
+			uni.hideLoading()
+		}
+
+		return res
 	}
 }

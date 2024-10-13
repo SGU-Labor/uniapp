@@ -4,14 +4,7 @@ import Request from '@/common/js/util/common/request.js'
 export default {
 	// 普通请求，过滤请求详细信息，只取响应体
 	async commonRequest(config) {
-		return new Promise(function(resolve, reject) {
-			Request.request(config).then(response => {
-				resolve(response.data ? response.data : response)
-			}).catch(error => {
-				reject(error)
-			})
-		}).catch(error => {
-			console.error(error)
-		})
+		let response = await Request.request(config)
+		return response.data ? response.data : response
 	}
 }

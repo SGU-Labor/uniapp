@@ -23,7 +23,7 @@ export default {
 				showLoading: false,
 				// 已自定义处理showFailed
 				showFailed: false,
-				timeout: 1500,
+				timeout: 3000,
 				retryCount: 1
 			})
 			if (res != undefined) {
@@ -55,6 +55,8 @@ export default {
 			Store.state.settingConfig.requestAgent = await This.checkAgentRequest(config)
 		}
 
-		return AgentRequest[Store.state.settingConfig.requestAgent](config)
+		let response = await AgentRequest[Store.state.settingConfig.requestAgent](config)
+
+		return response.data ? response.data : response
 	}
 }
