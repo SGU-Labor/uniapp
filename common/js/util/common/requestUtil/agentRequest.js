@@ -57,6 +57,7 @@ export default {
 
 		let response = await AgentRequest[Store.state.settingConfig.requestAgent](config)
 
+		// 代理请求，过滤请求详细信息，只取响应体
 		return response.data ? response.data : response
 	}
 }
