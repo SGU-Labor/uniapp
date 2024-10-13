@@ -1,4 +1,5 @@
 import Config from '@/common/js/config'
+import This from './request.js'
 
 export default {
 	// 重试请求
@@ -26,7 +27,7 @@ export default {
 		// 失败进行重试
 		if (retryCountIndex <= config.retryCount) {
 			console.log("网络请求失败，开始第" + retryCountIndex + "次重试")
-			return await this.retryRequest(config, retryCountIndex + 1)
+			return await This.retryRequest(config, retryCountIndex + 1)
 		} else {
 			// 重试超过次数，抛出错误
 			if (config.showFailed == undefined || config.showFailed) {
@@ -36,7 +37,7 @@ export default {
 					showCancel: false
 				})
 			}
-			throw "所有网络请求均失败"
+			console.error("所有网络请求均失败")
 		}
 	},
 
@@ -55,8 +56,8 @@ export default {
 
 		let retryCountIndex = 1
 
-		let res = await this.retryRequest(config, retryCountIndex)
-		
+		let res = await This.retryRequest(config, retryCountIndex)
+
 		// 关闭提示
 		if (config.showLoading == undefined || config.showLoading) {
 			uni.hideLoading()

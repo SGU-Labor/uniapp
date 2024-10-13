@@ -43,7 +43,7 @@ export default {
 					showCancel: false
 				})
 			}
-			throw "apiFox代理的网络请求均失败"
+			console.error("apiFox代理的网络请求均失败")
 		}
 	},
 
