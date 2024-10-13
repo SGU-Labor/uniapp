@@ -49,7 +49,6 @@ export default {
 				})
 			}
 			console.error("httpie代理的网络请求均失败")
-			return res
 		}
 	},
 
