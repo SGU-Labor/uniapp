@@ -8,6 +8,9 @@ const {
 	AGCError
 } = require('@agconnect/instance')
 
+// 初始化AGC
+Agconnect.instance().configInstance(Config.agConnectConfig)
+
 export default {
 	// 重试请求
 	async retryRequest(config, retryCountIndex) {
@@ -21,6 +24,8 @@ export default {
 		let res = await functionCallable.call(config.data).catch(err => {
 			return err
 		})
+
+		console.log(res)
 
 		if (!(res instanceof AGCFunctionException || res instanceof AGCError)) {
 			return res
