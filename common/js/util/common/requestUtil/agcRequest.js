@@ -25,9 +25,8 @@ export default {
 			return err
 		})
 
-		console.log(res)
-
 		if (!(res instanceof AGCFunctionException || res instanceof AGCError)) {
+			// 请求成功
 			return res
 		}
 
