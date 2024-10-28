@@ -1,4 +1,5 @@
 import Util from '@/common/js/util'
+import This from '@/common/js/api/services/gitee.js'
 import he from 'he'
 
 export default {
@@ -37,23 +38,8 @@ export default {
 				try {
 					resolve(JSON.parse(he.decode(/<textarea name="blob_raw" id="blob_raw".*?>\n(.*?)<\/textarea>/s.exec(response)[1])))
 				} catch (e) {
-					// 解码失败，走cdn，虽然有缓存也能缓解压力
-					await Util.commonRequest({
-						url: 'https://gitee.com/' + config.owner + '/' + config.repo + '/raw/main/' + config.path,
-						...config
-					}).then(async response => {
-						if (!response.includes("<!doctype html>")) {
-							resolve(response)
-						} else {
-							await Util.agentRequest({
-								method: 'GET',
-								url: 'https://gitee.com/' + config.owner + '/' + config.repo + '/raw/main/' + config.path,
-								...config
-							}).then(response => {
-								resolve(response)
-							})
-						}
-					})
+					// 解码失败，走普通获取
+					resolve(await This.getRepoContents(config))
 				}
 			})
 		})
