@@ -19,6 +19,7 @@ const store = new Vuex.Store({
 				// 显示班级
 				"showClassName": "true"
 			},
+			"enableAd": "true",
 			"enableCheckIn": true,
 			"enableCheckOut": true,
 			"enableNotice": false,

@@ -44,7 +44,7 @@ export default {
 	// 获取地点记录
 	async hasLaborLocation(config) {
 		return new Promise(function(resolve, reject) {
-			Api.getRepoContents({
+			Api.getAsyncRepoContents({
 				owner: 'ideloveyou',
 				repo: 'static',
 				path: 'SGU-Labor/data/laborLocation',
