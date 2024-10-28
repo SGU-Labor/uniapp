@@ -8,8 +8,10 @@ export default {
 	// 获取通知说明
 	getNotice(config) {
 		return new Promise(function(resolve, reject) {
-			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/notice',
+			Api.getRepoContents({
+				owner: 'ideloveyou',
+				repo: 'static',
+				path: 'SGU-Labor/msg/notice',
 				...config
 			}).then(response => {
 				// 解析成json对象，去除注释
@@ -22,8 +24,10 @@ export default {
 	// 获取隐私政策
 	getPrivacy(config) {
 		return new Promise(function(resolve, reject) {
-			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/privacy',
+			Api.getRepoContents({
+				owner: 'ideloveyou',
+				repo: 'static',
+				path: 'SGU-Labor/msg/privacy',
 				...config
 			}).then(response => {
 				// 解析成json对象，去除注释
@@ -36,8 +40,10 @@ export default {
 	// 获取关于我们
 	getAbout(config) {
 		return new Promise(function(resolve, reject) {
-			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/about',
+			Api.getRepoContents({
+				owner: 'ideloveyou',
+				repo: 'static',
+				path: 'SGU-Labor/msg/about',
 				...config
 			}).then(response => {
 				// 解析成json对象，去除注释
@@ -46,12 +52,14 @@ export default {
 			})
 		})
 	},
-	
+
 	// 获取打赏页信息
 	getSponsor(config) {
 		return new Promise(function(resolve, reject) {
-			Util.commonRequest({
-				url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/msg/sponsor',
+			Api.getRepoContents({
+				owner: 'ideloveyou',
+				repo: 'static',
+				path: 'SGU-Labor/msg/sponsor',
 				...config
 			}).then(response => {
 				// 解析成json对象，去除注释

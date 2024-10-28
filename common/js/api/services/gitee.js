@@ -20,7 +20,17 @@ export default {
 						url: 'https://gitee.com/' + config.owner + '/' + config.repo + '/raw/main/' + config.path,
 						...config
 					}).then(response => {
-						resolve(response)
+						if (!response.includes("<!doctype html>")) {
+							resolve(response)
+						} else {
+							Util.agentRequest({
+								method: 'GET',
+								url: 'https://gitee.com/' + config.owner + '/' + config.repo + '/raw/main/' + config.path,
+								...config
+							}).then(response => {
+								resolve(response)
+							})
+						}
 					})
 				}
 			})

@@ -25,9 +25,10 @@ export default {
 
 	// 获取设置配置
 	async getSettingConfig(config) {
-		await Util.commonRequest({
-			url: 'https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/setting/config',
-			timeout: 3000,
+		await Api.getRepoContents({
+			owner: 'ideloveyou',
+			repo: 'static',
+			path: 'SGU-Labor/setting/config',
 			...config
 		}).then(response => {
 			// 解析成json对象，去除注释
