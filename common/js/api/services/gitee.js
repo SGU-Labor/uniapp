@@ -10,8 +10,8 @@ export default {
 				url: 'https://gitee.com/' + config.owner + '/' + config.repo + '/raw/main/' + config.path,
 				...config
 			}).then(async response => {
-				if (!response.includes("<!doctype html>")) {
-					resolve(response)
+				if (!response.toString().includes("<!doctype html>")) {
+					resolve("response")
 				} else {
 					await Util.agentRequest({
 						method: 'GET',
