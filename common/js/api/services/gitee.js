@@ -10,9 +10,13 @@ export default {
 				url: 'https://gitee.com/' + config.owner + '/' + config.repo + '/raw/main/' + config.path,
 				...config
 			}).then(async response => {
-				if (!response.toString().includes("<!doctype html>")) {
-					resolve("response")
-				} else {
+				try {
+					if (response.toString().includes("<!doctype html>")) {
+						throw Error("gitee资源请求被雷池阻拦，走代理")
+					} else {
+						resolve(response)
+					}
+				} catch (e) {
 					await Util.agentRequest({
 						method: 'GET',
 						url: 'https://gitee.com/' + config.owner + '/' + config.repo + '/raw/main/' + config.path,
