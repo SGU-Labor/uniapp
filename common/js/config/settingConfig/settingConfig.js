@@ -31,10 +31,8 @@ export default {
 			path: 'SGU-Labor/setting/config',
 			...config
 		}).then(response => {
-			// 解析成json对象，去除注释
-			let JsonObj = typeof response === 'object' ? response : CommentJson.parse(response)
-			// 将字符串的布尔值转换成布尔类型
-			Store.commit('setSettingConfig', Config.parseObject(JsonObj))
+			// 存储配置文件
+			Store.commit('setSettingConfig', Config.parseObject(CommentJson.parse(response)))
 			// 添加监听器监控新公告
 			if (Store.state.settingConfig.enableNotice) {
 				// 小程序启动后10s后查询一次通知

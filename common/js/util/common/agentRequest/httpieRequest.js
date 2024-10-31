@@ -20,6 +20,7 @@ export default {
 					}), {}))
 				},
 				data: config.data,
+				dataType: config.dataType,
 				timeout: (config.timeout ?? Config.defaultTimeout),
 
 				complete(res) {

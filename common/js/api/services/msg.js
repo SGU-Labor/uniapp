@@ -15,8 +15,7 @@ export default {
 				...config
 			}).then(response => {
 				// 解析成json对象，去除注释
-				let JsonObj = typeof response === 'object' ? response : CommentJson.parse(response)
-				resolve(JsonObj)
+				resolve(CommentJson.parse(response))
 			})
 		})
 	},
@@ -31,8 +30,7 @@ export default {
 				...config
 			}).then(response => {
 				// 解析成json对象，去除注释
-				let JsonObj = typeof response === 'object' ? response : CommentJson.parse(response)
-				resolve(JsonObj)
+				resolve(CommentJson.parse(response))
 			})
 		})
 	},
@@ -47,8 +45,7 @@ export default {
 				...config
 			}).then(response => {
 				// 解析成json对象，去除注释
-				let JsonObj = typeof response === 'object' ? response : CommentJson.parse(response)
-				resolve(JsonObj)
+				resolve(CommentJson.parse(response))
 			})
 		})
 	},
@@ -63,8 +60,7 @@ export default {
 				...config
 			}).then(response => {
 				// 解析成json对象，去除注释
-				let JsonObj = typeof response === 'object' ? response : CommentJson.parse(response)
-				resolve(JsonObj)
+				resolve(CommentJson.parse(response))
 			})
 		})
 	},

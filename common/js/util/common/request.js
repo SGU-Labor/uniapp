@@ -13,6 +13,7 @@ export default {
 				data: config.data,
 				redirect: config.redirect,
 				timeout: (config.timeout ?? Config.defaultTimeout),
+				dataType: config.dataType,
 
 				complete(res) {
 					resolve(res)

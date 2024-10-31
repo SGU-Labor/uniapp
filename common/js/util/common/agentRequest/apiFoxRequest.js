@@ -15,6 +15,7 @@ export default {
 					'Api-O0': 'method=' + config.method + ', timeout=' + (config.timeout ?? Config.defaultTimeout),
 				},
 				data: config.data,
+				dataType: config.dataType,
 				timeout: (config.timeout ?? Config.defaultTimeout),
 
 				complete(res) {

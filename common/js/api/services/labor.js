@@ -1,5 +1,6 @@
 import Api from '@/common/js/api'
 import Util from '@/common/js/util'
+import CommentJson from 'comment-json'
 
 export default {
 	// 获取劳动课列表
@@ -50,7 +51,7 @@ export default {
 				path: 'SGU-Labor/data/laborLocation',
 				...config
 			}).then(response => {
-				resolve(response[config.class_id])
+				resolve(CommentJson.parse(response)[config.class_id])
 			})
 		})
 	},
