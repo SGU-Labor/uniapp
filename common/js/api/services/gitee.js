@@ -46,15 +46,8 @@ export default {
 					// 解析pre标签
 					let str = /<pre class=.*?>(.*?)<\/pre>/s.exec(response.data.content)[1]
 
-					// 循环解析内容层
-					let match
-					let result = ""
-					while ((match = /<div class='line' id=.*?>(.*?)<\/div>/s.exec(str)) !== null) {
-						result += match[1];
-						str = str.replace(match[0], '')
-					}
-
-					resolve(he.decode(result))
+					// 解析结果
+					resolve(he.decode(str.replace(/<\/?[^>]+(>|$)/g, "")))
 				} catch (e) {
 					// 解码失败，走普通获取
 					resolve(await This.getRepoContents(config))
