@@ -7,23 +7,7 @@ import Store from './store'
 import Util from './common/js/util'
 import Api from './common/js/api'
 
-Vue.config.productionTip = false
-
-Vue.use(Emui) // 安装emui库
-Vue.use(Theme, ThemeConfig) // 安装并使用主题配置
-
-Vue.prototype.$store = Store
-// 监听窗体变化
-uni.onWindowResize(res => {
-	Store.dispatch('updateSystemInfo')
-})
-uni.$api = Api
-Vue.prototype.$switchTab = Util.switchTab
-
-// 添加切面功能
-Vue.mixin(Util.aop)
-
-
+// 添加环境区分
 // #ifdef MP-WEIXIN
 function envGetFunction(getFunction) {
 	return (k) => {
@@ -42,6 +26,22 @@ uni.getStorageSync = envGetFunction(uni.getStorageSync)
 uni.setStorage = envSetFunction(uni.setStorage)
 uni.setStorageSync = envSetFunction(uni.setStorageSync)
 // #endif
+
+Vue.config.productionTip = false
+
+Vue.use(Emui) // 安装emui库
+Vue.use(Theme, ThemeConfig) // 安装并使用主题配置
+
+Vue.prototype.$store = Store
+// 监听窗体变化
+uni.onWindowResize(res => {
+	Store.dispatch('updateSystemInfo')
+})
+uni.$api = Api
+Vue.prototype.$switchTab = Util.switchTab
+
+// 添加切面功能
+Vue.mixin(Util.aop)
 
 App.mpType = 'app'
 
