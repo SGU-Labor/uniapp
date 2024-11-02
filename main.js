@@ -23,6 +23,26 @@ Vue.prototype.$switchTab = Util.switchTab
 // 添加切面功能
 Vue.mixin(Util.aop)
 
+
+// #ifdef MP-WEIXIN
+function envGetFunction(getFunction) {
+	return (k) => {
+		return getFunction('[' + uni.getAccountInfoSync().miniProgram.envVersion + '] ' + k)
+	}
+}
+
+function envSetFunction(setFunction) {
+	return (k, v) => {
+		return setFunction('[' + uni.getAccountInfoSync().miniProgram.envVersion + '] ' + k, v)
+	}
+}
+
+uni.getStorage = envGetFunction(uni.getStorage)
+uni.getStorageSync = envGetFunction(uni.getStorageSync)
+uni.setStorage = envSetFunction(uni.setStorage)
+uni.setStorageSync = envSetFunction(uni.setStorageSync)
+// #endif
+
 App.mpType = 'app'
 
 const app = new Vue({
