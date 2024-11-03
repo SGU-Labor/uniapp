@@ -301,16 +301,6 @@
 					return
 				}
 
-				const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)[laborData.jx0404id]
-				if (completedLabor.isCheckIn) {
-					uni.showModal({
-						title: "提示",
-						content: "已签到，请勿重复签到",
-						showCancel: false
-					})
-					return
-				}
-
 				uni.showModal({
 					title: '是否自定义签到时间',
 					content: '否的话将自动设置合理的时间段',
@@ -357,12 +347,6 @@
 							})
 							// 判断签到结果，本地记录状态，减轻云函数负担
 							if (result.isSuccess) {
-								// 获取completedLabor
-								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
-								// 将该行数据isCheckIn设置为true
-								completedLabor[laborData.jx0404id].isCheckIn = true
-								// 重新存储completedLabor
-								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
 								uni.showModal({
 									title: "提示",
 									content: result.Message,
@@ -426,16 +410,6 @@
 					return
 				}
 
-				const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)[laborData.jx0404id]
-				if (completedLabor.isCheckOut) {
-					uni.showModal({
-						title: "提示",
-						content: "已签退，请勿重复签退",
-						showCancel: false
-					})
-					return
-				}
-
 				uni.showModal({
 					title: '是否自定义签退时间',
 					content: '否的话将自动设置合理的时间段',
@@ -482,12 +456,6 @@
 							})
 							// 判断签退结果，本地记录状态，减轻云函数负担
 							if (result.isSuccess) {
-								// 获取completedLabor
-								const completedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
-								// 将该行数据isCheckIn设置为true
-								completedLabor[laborData.jx0404id].isCheckOut = true
-								// 重新存储completedLabor
-								uni.setStorageSync("completedLabor:" + this.studentID, completedLabor)
 								uni.showModal({
 									title: "提示",
 									content: result.Message,
@@ -505,36 +473,6 @@
 					}.bind(this)
 				})
 			},
-			async upCompletedLabor() {
-				// 新建一个空白的对象用于储存新的completedLabor
-				const newCompletedLabor = {}
-
-				// 存储报名了的且没过了当天的的新活动
-				this.allLaborList.filter((item) => item.iskx == 1 && !this.isDayPast(item.ldkxksj)).map((item) => {
-					newCompletedLabor[item.jx0404id] = {
-						isCheckIn: false,
-						isCheckOut: false
-					}
-				})
-
-				// 获取completedLabor
-				const oldCompletedLabor = uni.getStorageSync("completedLabor:" + this.studentID)
-
-				// 覆盖存储已有的已完成劳动课中（未结束的劳动课）
-				if (oldCompletedLabor) {
-					for (let key in oldCompletedLabor) {
-						this.allLaborList.forEach((allLaborItem) => {
-							// 取出已完成列表中未结束的劳动课
-							if (key === allLaborItem.jx0404id && allLaborItem.isjs == "0" && allLaborItem.iskx == "1") {
-								newCompletedLabor[key] = oldCompletedLabor[key]
-							}
-						})
-					}
-				}
-
-				// 写入存储
-				uni.setStorageSync("completedLabor:" + this.studentID, newCompletedLabor)
-			},
 			async getStudentId() {
 				let res = await uni.$api.getUserInfo()
 				this.studentID = res.studentID
@@ -548,8 +486,6 @@
 				this.allLaborList = res.data
 				// 筛选劳动课
 				await this.filterLaborList(this.type)
-				// 更新已完成签到、签退的劳动课
-				await this.upCompletedLabor()
 			},
 			async filterLaborList(type) {
 				this.type = type
