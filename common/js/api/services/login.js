@@ -62,9 +62,9 @@ export default {
 				requestAgent: 'httpie',
 				redirect: 'manual',
 				...config
-			}).then(response => {
+			}).then(async (response) => {
 				// 获取重定向url
-				let redirectURL = response.header.location
+				let redirectURL = await response.header.location
 				if (redirectURL.includes("link")) {
 					resolve({
 						"isSuccess": false,
