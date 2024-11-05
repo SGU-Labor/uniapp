@@ -64,7 +64,13 @@ export default {
 				...config
 			}).then(response => {
 				// 获取重定向url
-				let redirectURL = response.header.Location ? response.header.Location : response.header.location
+				let redirectURL = response.header.location
+				if (redirectURL.includes("link")) {
+					resolve({
+						"isSuccess": false,
+						"Message": "该企业微信并未绑定微课程账号，请联系微课程相关人员解决"
+					})
+				}
 				// 截取userType
 				let userType = /userType=([^&]+)&/.exec(redirectURL)[1];
 				if (userType == 2) {
@@ -74,21 +80,21 @@ export default {
 					// 保存token
 					uni.setStorageSync("token", token)
 					resolve({
-						"isSuccess": true,
-						"isStudent": true
+						"isSuccess": true
 					})
 				} else {
 					// 不是学生
 					resolve({
-						"isSuccess": true,
-						"isStudent": false
+						"isSuccess": false,
+						"Message": "十分抱歉，小程序暂且只提供给学生使用"
 					})
 				}
 
 			}).catch(error => {
 				// 出错
 				resolve({
-					"isSuccess": false
+					"isSuccess": false,
+					"Message": "出现不可预期的错误，请联系开发者"
 				})
 			})
 		})

@@ -30,7 +30,7 @@ export default {
 		})
 
 		if (res.errMsg.includes('ok')) {
-			// httpie网络请求失败
+			// httpie网络请求成功
 			if (res.statusCode == 200) {
 				return res
 			}

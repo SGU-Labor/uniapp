@@ -25,7 +25,7 @@ export default {
 		})
 
 		if (res.errMsg.includes('ok')) {
-			// apifox网络请求失败
+			// apifox网络请求成功
 			if ((res.header["api-o0"] && res.header["api-o0"].match(/statusCode=(\d+)/)[1] == 200) || (res.header["Api-O0"] && res.header["Api-O0"].match(/statusCode=(\d+)/)[1] == 200)) {
 				return res
 			}

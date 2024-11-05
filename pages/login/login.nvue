@@ -251,32 +251,21 @@
 						// 刷新二维码
 						this.qrCodeKey = await uni.$api.getQrloginKey()
 					} else if (res.status == "QRCODE_SCAN_SUCC") {
-						// 二维码登录成功
+						// 二维码扫码成功
 						let code = res.auth_code
 						let result = await uni.$api.qrCodeLogin({
 							"code": code
 						})
 						// 劳动课登录成功
 						if (result.isSuccess) {
-							if (result.isStudent) {
-								// 登录成功且是学生，跳转页面
-								app.$redirectTo('/pages/index/index')
-								return
-							} else {
-								// 登录成功但不是学生
-								uni.showModal({
-									title: '登录失败',
-									content: '抱歉哥们，这是给学生用哒~',
-									showCancel: false
-								});
-								// 刷新二维码
-								this.qrCodeKey = await uni.$api.getQrloginKey()
-							}
+							// 登录成功，跳转页面
+							app.$redirectTo('/pages/index/index')
+							return
 						} else {
 							// 登录失败
 							uni.showModal({
 								title: '登录失败',
-								content: '请重新扫码~',
+								content: result.Message,
 								showCancel: false
 							});
 							// 刷新二维码
