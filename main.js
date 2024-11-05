@@ -9,24 +9,23 @@ import Api from './common/js/api'
 
 // 添加环境区分
 // #ifdef MP-WEIXIN
-function oneParamFunction(assignFunction) {
-	return (k) => {
-		return assignFunction('[' + uni.getAccountInfoSync().miniProgram.envVersion + '] ' + k)
+function envStorageFunction(assignFunction) {
+	return (...args) => {
+		args[0] = '[' + uni.getAccountInfoSync().miniProgram.envVersion + '] ' + args[0]
+		return assignFunction(...args)
 	}
 }
 
-function twoParamFunction(assignFunction) {
-	return (k, v) => {
-		return assignFunction('[' + uni.getAccountInfoSync().miniProgram.envVersion + '] ' + k, v)
-	}
-}
-
-uni.getStorage = oneParamFunction(uni.getStorage)
-uni.getStorageSync = oneParamFunction(uni.getStorageSync)
-uni.removeStorage = oneParamFunction(uni.removeStorage)
-uni.removeStorageSync = oneParamFunction(uni.removeStorageSync)
-uni.setStorage = twoParamFunction(uni.setStorage)
-uni.setStorageSync = twoParamFunction(uni.setStorageSync)
+[
+	'getStorage',
+	'getStorageSync',
+	'removeStorage',
+	'removeStorageSync',
+	'setStorage',
+	'setStorageSync'
+].forEach(funcName => {
+	uni[funcName] = envStorageFunction(uni[funcName])
+})
 // #endif
 
 Vue.config.productionTip = false
