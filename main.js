@@ -7,24 +7,14 @@ import Store from './store'
 import Util from './common/js/util'
 import Api from './common/js/api'
 
-// 添加环境区分
+// 添加Storage环境区分
 // #ifdef MP-WEIXIN
-function envStorageFunction(assignFunction) {
-	return (...args) => {
+['getStorage', 'getStorageSync', 'setStorage', 'setStorageSync', 'removeStorage', 'removeStorageSync'].forEach(funcName => {
+	let original = uni[funcName]
+	uni[funcName] = (...args) => {
 		args[0] = '[' + uni.getAccountInfoSync().miniProgram.envVersion + '] ' + args[0]
-		return assignFunction(...args)
+		return original(...args)
 	}
-}
-
-[
-	'getStorage',
-	'getStorageSync',
-	'removeStorage',
-	'removeStorageSync',
-	'setStorage',
-	'setStorageSync'
-].forEach(funcName => {
-	uni[funcName] = envStorageFunction(uni[funcName])
 })
 // #endif
 
