@@ -64,7 +64,7 @@ export default {
 				...config
 			}).then(async (response) => {
 				// 获取重定向url
-				let redirectURL = await response.header.location
+				let redirectURL = (await response.header.location ?? await response.header.Location)
 				if (redirectURL.includes("link")) {
 					resolve({
 						"isSuccess": false,
@@ -89,7 +89,6 @@ export default {
 						"Message": "十分抱歉，小程序暂且只提供给学生使用"
 					})
 				}
-
 			}).catch(error => {
 				// 出错
 				resolve({
