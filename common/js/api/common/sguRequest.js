@@ -26,7 +26,7 @@ export default {
 		try {
 			let tokenExpTime = CryptoJS.enc.Utf8.stringify(CryptoJS.enc.Base64.parse(token.match(/\.(\S*)\./)[1])).match(/exp\":(\S*),/)[1]
 			if (tokenExpTime > new Date().getTime()) {
-				return true // 过期时间大于当前时间，token未过期
+				return // 过期时间大于当前时间，token未过期
 			}
 		} catch (e) {
 			// 解码失败，token过期，继续执行代码
@@ -89,7 +89,6 @@ export default {
 				// 存放token
 				uni.setStorageSync("token", res.data.token)
 			}
-			return true
 		}
 	},
 
@@ -111,8 +110,14 @@ export default {
 			return await This.envRequest(config)
 		}
 
-		// 检查token是否过期，未过期继续请求
+		// 检查token是否过期，未过期继续请求，过期刷新token
 		await uni.$api.isTokenEffective()
+
+		// header添加token
+		config.header = {
+			...config.header,
+			"token": uni.getStorageSync('token')
+		}
 
 		// 验证通过，发送请求
 		return await This.envRequest(config)
@@ -120,12 +125,6 @@ export default {
 
 	// 环境判断，发送对应请求
 	async envRequest(config) {
-		// 添加token
-		config.header = {
-			...config.header,
-			"token": uni.getStorageSync('token')
-		}
-
 		// H5支持http请求，直接发送即可
 		// #ifdef H5
 		return Util.commonRequest(config)
