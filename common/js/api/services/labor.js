@@ -1,3 +1,6 @@
+import dayjs from 'dayjs'
+import customParseFormat from 'dayjs/plugin/customParseFormat'
+dayjs.extend(customParseFormat)
 import Api from '@/common/js/api'
 import Util from '@/common/js/util'
 import CommentJson from 'comment-json'
@@ -43,7 +46,7 @@ export default {
 	},
 
 	// 获取地点记录
-	async hasLaborLocation(config) {
+	async hasHistoryLocation(config) {
 		return new Promise(function(resolve, reject) {
 			Api.getAsyncRepoContents({
 				owner: 'ideloveyou',
@@ -146,14 +149,31 @@ export default {
 				...config
 			})
 
-			if (!serverStatus.isSuccess) {
-				// 服务器状态异常
-				resolve(serverStatus)
-				return
+			// 服务器状态异常
+			if (!serverStatus.isSuccess) return resolve(serverStatus)
+
+			// 该劳动课是否有地点（通过是否有人签到过来判断)
+			let hasLocation = await Api.hasLocation({
+				"class_id": config.class_id,
+				...config
+			})
+
+			// 没有人签到成功，判断是否被拉进缓冲流中
+			if (!hasLocation) {
+				let [ifInBufferUserLabor, msg] = await Api.bufferUserLaborInfo({
+					"studentID": config.studentID,
+					"class_id": config.class_id,
+					...config
+				})
+				// 如果在缓冲流中，进行限制
+				if (ifInBufferUserLabor) return resolve({
+					"isSuccess": true,
+					"Message": msg
+				})
 			}
 
 			// 可以签到、签退，判断是否有历史地点
-			let location = await Api.hasLaborLocation({
+			let location = await Api.hasHistoryLocation({
 				"class_id": config.class_id,
 				...config
 			})
@@ -208,12 +228,46 @@ export default {
 	getLaborDetails(config) {
 		return new Promise(function(resolve, reject) {
 			Api.sguRequest({
-				url: '/teacher/ldksq_qrxs_mxlist?jx0404id=' + config.classId,
+				url: '/teacher/ldksq_qrxs_mxlist?jx0404id=' + config.class_id,
 				method: 'POST',
 				...config
 			}).then(response => {
 				resolve(response)
 			})
+		})
+	},
+
+	// 判断用户是否进入了缓冲流中
+	async bufferUserLaborInfo(config) {
+		return new Promise(async function(resolve, reject) {
+			Api.getAsyncRepoContents({
+				owner: 'ideloveyou',
+				repo: 'static',
+				path: 'SGU-Labor/data/bufferUserLabor',
+				...config
+			}).then(async response => {
+				let record = CommentJson.parse(response)[`${config.studentID}-${config.class_id}`]
+				// 不在流中
+				if (!record) return resolve([false, '不在缓冲流中'])
+				// 在流中，判断是否到期
+				let ifInBufferUserLabor = dayjs(record.createTime, "YYYY-MM-DD HH:mm:ss")
+					.add(30, 'minute')
+					.isAfter(dayjs())
+				resolve([ifInBufferUserLabor, ifInBufferUserLabor ? record.msg : '在缓冲流中，但已经释放'])
+			})
+		})
+	},
+
+	// 该劳动课是否有地点（通过是否有人签到过来判断)
+	async hasLocation(config) {
+		return new Promise(async function(resolve, reject) {
+			// 获取劳动课报名列表
+			let laborDetails = await Api.getLaborDetails({
+				"class_id": config.class_id,
+				...config
+			})
+			laborDetails = laborDetails == undefined ? [] : laborDetails.data.list
+			resolve(laborDetails.some(item => item.dksj !== ''))
 		})
 	}
 }

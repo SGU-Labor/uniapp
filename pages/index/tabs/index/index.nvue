@@ -340,7 +340,8 @@
 								"type": 0,
 								"class_id": laborData.jx0404id,
 								"checkTime": checkTime,
-								"showLoading": false
+								"showLoading": false,
+								"studentID": this.studentID
 							}).finally(async () => {
 								// 关闭提示
 								await uni.hideLoading()
@@ -449,7 +450,8 @@
 								"type": 1,
 								"class_id": laborData.jx0404id,
 								"checkTime": checkTime,
-								"showLoading": false
+								"showLoading": false,
+								"studentID": this.studentID
 							}).finally(async () => {
 								// 关闭提示
 								await uni.hideLoading()
@@ -506,14 +508,14 @@
 			async adClose(adName) {
 				this.$set(this.showAd, adName, false)
 			},
-			async navigateToDetails(classId) {
+			async navigateToDetails(class_id) {
 				// 仅在微信小程序中使用wx调用震动api
 				// #ifdef MP-WEIXIN
 				wx.vibrateShort({
 					type: 'medium'
 				})
 				// #endif
-				app.$navigateTo('/pages/index/tabs/index/details/details?classId=' + classId);
+				app.$navigateTo('/pages/index/tabs/index/details/details?class_id=' + class_id);
 			},
 			isDayPast(date) {
 				// 使用 dayjs 将日期字符串转换为日期对象，并设置时间为当天的开始  
