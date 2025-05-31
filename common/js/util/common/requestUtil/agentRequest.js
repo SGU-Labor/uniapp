@@ -46,17 +46,21 @@ export default {
 
 	// 返回代理请求
 	async agentRequest(config) {
-		// 如果指定请求代理
-		if (config.requestAgent != undefined) {
-			return AgentRequest[config.requestAgent](config)
-		}
-
-		// 如果没有则默认使用全局代理，自动检测代理设置为全局代理
+		// 如果全局为自动获取，初始化全局代理
 		if (Store.state.settingConfig.requestAgent == 'auto') {
 			Store.state.settingConfig.requestAgent = await This.checkAgentRequest(config)
 		}
 
-		let response = await AgentRequest[Store.state.settingConfig.requestAgent](config)
+		// 获取响应
+		let response
+
+		// 如果指定请求代理
+		if (config.requestAgent != undefined) {
+			response = await AgentRequest[config.requestAgent](config)
+		} else {
+			// 没有指定请求代理，使用全局代理
+			response = await AgentRequest[Store.state.settingConfig.requestAgent](config)
+		}
 
 		// 代理请求，过滤请求详细信息，只取响应体
 		return response.data ? response.data : response
