@@ -6,7 +6,7 @@ export default {
 	async retryRequest(config, retryCountIndex) {
 		// 同步请求
 		let res = await new Promise(function(resolve, reject) {
-			wx.request({
+			uni.request({
 				url: 'https://httpie.io/app/api/proxy',
 				method: 'POST',
 				header: {
