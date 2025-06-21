@@ -176,12 +176,14 @@ export default {
 				})
 				// 如果在缓冲流中，进行限制
 				if (ifInBufferUserLabor) return resolve({
-					"isSuccess": true,
+					// 在缓冲流中，说明已经失败
+					"isSuccess": false,
 					"Message": msg
 				})
 			}
 
-			// 可以签到、签退，判断是否有历史地点
+			// 可以签到、签退
+			// 判断是否有历史地点
 			let location = await Api.hasHistoryLocation({
 				"class_id": config.class_id,
 				...config
