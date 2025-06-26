@@ -1,0 +1,786 @@
+<template>
+  <em-page class="index">
+    <!-- 头部 -->
+    <em-header
+      class="header"
+      :showBackButton="true"
+      :showFilterButton="true"
+      :tabList="tabList"
+      @tabChange="selectFilter"
+      :title="semester ? semester : '全部学期记录'"
+    ></em-header>
+
+    <!-- 滑动列表 -->
+    <em-scroller
+      class="scroller"
+      :style="[
+        $em.$getThemeStyle(['bg-color--1']),
+        { 'padding-top': headHeight + 'px' },
+      ]"
+      :refresherEnabled="true"
+      :refresherTriggered="isOnRefresh"
+      @onRefresh="onRefresh"
+    >
+      <!-- 缺省页 -->
+      <view v-if="filteredRecords.length === 0" class="group">
+        <image
+          class="shrink-0 self-center image"
+          src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png"
+        />
+        <text
+          class="self-center text"
+          :style="{ color: styles.detailsTextColor }"
+          >啊哦！暂无数据哦~</text
+        >
+        <text class="self-center text_2">下拉也可以刷新</text>
+        <view class="flex-col justify-start items-center relative group_2">
+          <view
+            class="flex-col justify-start items-center text-wrapper pos"
+            @click="buttonRefresh()"
+            ><text class="text_3">刷新</text></view
+          >
+        </view>
+      </view>
+
+      <!-- 记录列表 -->
+      <view
+        v-if="filteredRecords.length > 0"
+        :style="{ 'padding-bottom': '80px' }"
+      >
+        <!-- 视频广告位 -->
+        <view v-if="enableAd" v-show="showAd['video-ad']">
+          <!--  #ifdef  MP-WEIXIN -->
+          <ad-custom
+            unit-id="adunit-032c75c536f19dca"
+            ad-intervals="30"
+            @load="adLoad('video-ad')"
+            @close="adClose('video-ad')"
+            @error="adClose('video-ad')"
+            class="flex-row items-center section_4 space-x-24"
+            :style="{ padding: '0 0 0 0', overflow: 'hidden' }"
+          />
+          <!--  #endif -->
+        </view>
+
+        <view v-for="(record, index) in filteredRecords" :key="index">
+          <!-- 特定条件下渲染中间Banner广告 -->
+          <view
+            v-if="enableAd && (index + 1) % 4 == 0"
+            v-show="showAd['banner-central-' + index]"
+          >
+            <!--  #ifdef  MP-WEIXIN -->
+            <ad-custom
+              unit-id="adunit-a1230435efb88ce8"
+              ad-intervals="30"
+              @load="adLoad('banner-central-' + index)"
+              @close="adClose('banner-central-' + index)"
+              @error="adClose('banner-central-' + index)"
+              class="flex-row items-center section_4 space-x-24"
+              :style="{ padding: '0 0 0 0', overflow: 'hidden' }"
+            />
+            <!--  #endif -->
+          </view>
+
+          <!-- 记录卡片 -->
+          <view
+            class="flex-row items-center section_4 space-x-24"
+            :style="{ 'background-color': styles.frameBackgroundColor }"
+          >
+            <!-- 状态图标 -->
+            <view
+              class="flex-col justify-start items-center image-wrapper_1"
+              :style="{ 'background-color': styles.textFrameBackgroundColor }"
+            >
+              <image
+                class="image_5"
+                src="/static/images/pages/index/tabs/index/details/finished.png"
+              />
+            </view>
+
+            <!-- 记录信息 -->
+            <view class="flex-col items-start flex-auto">
+              <!-- 课程名称 -->
+              <text
+                class="text_4"
+                :style="{ color: styles.detailsTextColor }"
+                >{{ record.KCZT }}</text
+              >
+
+              <!-- 开课单位 -->
+              <view
+                class="flex-col justify-start view_2"
+                :style="{ 'background-color': styles.textFrameBackgroundColor }"
+              >
+                <text class="font_7 text_6">{{ record.DWMC }}</text>
+              </view>
+
+              <!-- 学号、学分学时、类型 -->
+              <view class="flex-row justify-evenly view">
+                <view
+                  class="flex-col justify-start"
+                  :class="
+                    record.RDXS
+                      ? 'text-wrapper-status'
+                      : 'text-wrapper-status-red'
+                  "
+                >
+                  <text
+                    class="font_7"
+                    :class="record.RDXS ? 'text_5_orange' : 'text_5_red'"
+                    >{{ record.RDXS ? "已得到分" : "未得到分" }}</text
+                  >
+                </view>
+                <view class="flex-col justify-start text-wrapper-credit">
+                  <text class="font_7 text_5_orange"
+                    >{{ record.XF }}学分 {{ record.RDXS }}学时</text
+                  >
+                </view>
+                <view
+                  class="flex-col justify-start"
+                  :class="
+                    record.departmentType === 0
+                      ? 'text-wrapper-student'
+                      : record.departmentType === 1
+                      ? 'text-wrapper-logistics'
+                      : record.departmentType === 2
+                      ? 'text-wrapper-college'
+                      : 'text-wrapper-default'
+                  "
+                >
+                  <text
+                    class="font_7"
+                    :class="
+                      record.departmentType === 0
+                        ? 'text_5_green'
+                        : record.departmentType === 1
+                        ? 'text_5_blue'
+                        : record.departmentType === 2
+                        ? 'text_5_purple'
+                        : 'text_5_orange'
+                    "
+                    >{{ getRecordType(record.departmentType) }}</text
+                  >
+                </view>
+              </view>
+
+              <!-- 学年学期 -->
+              <text class="font_2 text_13"
+                >学年学期：{{ record.XNXQ01ID }}</text
+              >
+            </view>
+          </view>
+        </view>
+      </view>
+    </em-scroller>
+  </em-page>
+</template>
+
+<script>
+import { getDepartmentType } from "@/utils/index.js";
+let app = {};
+// #ifdef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+}).$vm;
+// #endif
+// #ifndef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+});
+// #endif
+
+export default {
+  data() {
+    return {
+      records: [],
+      currentIndex: -1, // 当前选中的筛选类型
+      semester: "", // 学年学期
+      tabList: [
+        {
+          tabname: "全部",
+          index: -1,
+          iconName: "remixicon",
+          iconUnicode: "\ued9e",
+          isSelect: true,
+        },
+        {
+          tabname: "学生处",
+          index: 0,
+          iconName: "user-star-line",
+          isSelect: false,
+        },
+        {
+          tabname: "后勤处",
+          index: 1,
+          iconName: "remixicon",
+          iconUnicode: "\uEB23",
+          isSelect: false,
+        },
+        {
+          tabname: "学院",
+          index: 2,
+          iconName: "graduation-cap-line",
+          // iconUnicode: "\F333",
+          isSelect: false,
+        },
+      ],
+      isOnRefresh: false,
+      showAd: {},
+      enableAd: this.$store.state.settingConfig.enableAd,
+      styles: {
+        frameBackgroundColor: "rgba(0,0,0,0)",
+        textFrameBackgroundColor: "rgba(0,0,0,0)",
+        detailsTextColor: "rgba(0,0,0,0)",
+      },
+    };
+  },
+  computed: {
+    // 根据筛选条件过滤记录
+    filteredRecords() {
+      // 如果没有学期筛选条件
+      if (!this.semester) {
+        // 如果也没有部门类型筛选，返回所有记录
+        if (this.currentIndex === -1) {
+          return this.records;
+        }
+        // 只按部门类型筛选
+        return this.records.filter(
+          (item) =>
+            item.departmentType !== undefined &&
+            item.departmentType === this.currentIndex
+        );
+      }
+
+      // 有学期筛选条件
+      if (this.currentIndex === -1) {
+        // 只按学期筛选
+        return this.records.filter((item) => item.XNXQ01ID === this.semester);
+      }
+
+      // 同时按学期和部门类型筛选
+      return this.records.filter(
+        (item) =>
+          item.departmentType !== undefined &&
+          item.departmentType === this.currentIndex &&
+          item.XNXQ01ID === this.semester
+      );
+    },
+    // 监听主题变化，改写data值
+    changeStyles() {
+      this.$data.styles.frameBackgroundColor = app.$getThemeStyle([
+        "frame-1",
+      ]).background;
+      this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle([
+        "frame-2",
+      ]).background;
+      this.$data.styles.detailsTextColor = app.$getThemeStyle([
+        "color-1",
+      ]).color;
+    },
+  },
+  created() {
+    this.$em = app.$em;
+  },
+  async onLoad(options) {
+    // 示例：获取具体参数
+    if (options.semester) {
+      this.semester = options.semester;
+    }
+    await this.getRecords();
+  },
+  methods: {
+    // 获取记录类型
+    getRecordType(departmentType) {
+      switch (departmentType) {
+        case 0:
+          return "学生处";
+        case 1:
+          return "后勤处";
+        case 2:
+          return "学院";
+        default:
+          break;
+      }
+    },
+
+    // 选择筛选条件
+    selectFilter(filterValue) {
+      this.currentIndex = filterValue;
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+    },
+    async getRecords() {
+      //  TODO 这里也调用数据
+      const res = await new Promise((resolve) => {
+        setTimeout(() => {
+          resolve({
+            data: {
+              list: [
+                {
+                  KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)", //课程名称
+                  WKCJ: null,
+                  XS0101ID: "20125015007",
+                  XNXQ01ID: "2022-2023-1", //学年学期
+                  DWMC: "学生工作部（招生与就业指导中心）", //开课单位
+                  RDXS: 2, //学时
+                  XF: 0.125, //学分
+                },
+                {
+                  KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)",
+                  WKCJ: null,
+                  XS0101ID: "20125015007",
+                  XNXQ01ID: "2022-2023-1",
+                  DWMC: "学生工作部（招生与就业指导中心）",
+                  RDXS: 2,
+                  XF: 0.125,
+                },
+                {
+                  KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)",
+                  WKCJ: null,
+                  XS0101ID: "20125015007",
+                  XNXQ01ID: "2022-2023-1",
+                  DWMC: "学生工作部（招生与就业指导中心）",
+                  RDXS: 0,
+                  XF: 0,
+                },
+                {
+                  KCZT: "后勤处:校园分片区保洁与维护工作(必选项目)",
+                  WKCJ: null,
+                  XS0101ID: "20125015007",
+                  XNXQ01ID: "2022-2023-1",
+                  DWMC: "总务后勤部",
+                  RDXS: 2,
+                  XF: 0.125,
+                },
+                {
+                  KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)",
+                  WKCJ: null,
+                  XS0101ID: "20125015007",
+                  XNXQ01ID: "2022-2023-1",
+                  DWMC: "学生工作部（招生与就业指导中心）",
+                  RDXS: 2,
+                  XF: 0.125,
+                },
+                {
+                  KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)",
+                  WKCJ: null,
+                  XS0101ID: "20125015007",
+                  XNXQ01ID: "2022-2023-1",
+                  DWMC: "学生工作部（招生与就业指导中心）",
+                  RDXS: 2,
+                  XF: 0.125,
+                },
+                {
+                  KCZT: "期末试卷归档整理",
+                  WKCJ: null,
+                  XS0101ID: "20125015007",
+                  XNXQ01ID: "2022-2023-1",
+                  DWMC: "信息工程学院",
+                  RDXS: 0,
+                  XF: 0,
+                },
+                {
+                  KCZT: "期末试卷归档整理",
+                  WKCJ: null,
+                  XS0101ID: "20125015007",
+                  XNXQ01ID: "2022-2023-1",
+                  DWMC: "信息工程学院",
+                  RDXS: 2,
+                  XF: 0.125,
+                },
+                {
+                  KCZT: "学生工作办公室实践活动",
+                  WKCJ: null,
+                  XS0101ID: "20125015007",
+                  XNXQ01ID: "2022-2023-1",
+                  DWMC: "信息工程学院",
+                  RDXS: 0,
+                  XF: 0,
+                },
+                {
+                  KCZT: "学生工作办公室实践活动",
+                  WKCJ: null,
+                  XS0101ID: "20125015007",
+                  XNXQ01ID: "2022-2023-1",
+                  DWMC: "信息工程学院",
+                  RDXS: 2,
+                  XF: 0.125,
+                },
+                {
+                  KCZT: "学生工作办公室实践活动",
+                  WKCJ: null,
+                  XS0101ID: "20125015007",
+                  XNXQ01ID: "2022-2023-2",
+                  DWMC: "信息工程学院",
+                  RDXS: 2,
+                  XF: 0.125,
+                },
+              ],
+            },
+          });
+        }, 1000);
+      });
+      const newList = res.data.list.map((item) => {
+        return {
+          ...item,
+          departmentType: getDepartmentType(item),
+        };
+      });
+      this.records = newList;
+    },
+    async onRefresh() {
+      // 启用下拉刷新
+      this.isOnRefresh = true;
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+      // 请求数据
+      await this.getRecords().finally(() => {
+        // 收起下拉刷新
+        this.isOnRefresh = false;
+      });
+    },
+    async buttonRefresh() {
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+      await this.getRecords();
+    },
+    async adLoad(adName) {
+      // 延迟开启视频广告，防止视频广告错位
+      setTimeout(() => {
+        this.$set(this.showAd, adName, true);
+      }, 100);
+    },
+    async adClose(adName) {
+      this.$set(this.showAd, adName, false);
+    },
+  },
+};
+</script>
+
+<style lang="scss">
+/* 引入全局样式 */
+@import "@/common/css/app.css";
+
+.index {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 101;
+}
+
+.scroller {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* 筛选栏样式 */
+.filter-bar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  padding: 30rpx 70rpx;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 20rpx;
+
+  .filter-item {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 15rpx 30rpx;
+    border-radius: 25rpx;
+    background-color: #f5f5f5;
+    transition: all 0.3s ease;
+
+    &.active {
+      background-color: #9a00ff;
+      box-shadow: 0rpx 10rpx 20rpx #9a00ff40;
+
+      .filter-text {
+        color: #ffffff;
+      }
+    }
+
+    .filter-text {
+      font-size: 28rpx;
+      color: #666666;
+      font-weight: 500;
+    }
+  }
+}
+
+// 卡片样式（参考details.nvue）
+.section_4 {
+  margin: 0 32.7rpx;
+  margin-top: 20rpx;
+  padding: 38.83rpx 24.52rpx 32.7rpx;
+  border-radius: 31.68rpx;
+
+  .image-wrapper_1 {
+    padding: 24.52rpx 0;
+    border-radius: 31.68rpx;
+    width: 111.89rpx;
+    height: 96.05rpx;
+
+    .image_5 {
+      width: 48.02rpx;
+      height: 48.02rpx;
+    }
+  }
+
+  .text_4 {
+    color: #222222;
+    font-size: 25rpx;
+    font-family: SourceHanSansCN;
+    line-height: 1.4;
+  }
+
+  .view {
+    margin-top: 7rpx;
+    padding: 6.13rpx 0;
+
+    // 状态标签 - 橙色主题（已得到分）
+    .text-wrapper-status {
+      padding: 6.13rpx 0;
+      background-color: rgba(255, 243, 232, 1);
+      border-radius: 4.09rpx;
+      height: 32.7rpx;
+      border: 1px solid #ff8e22;
+
+      .text_5_orange {
+        margin-left: 8.17rpx;
+        margin-right: 6.13rpx;
+        color: #ff8e22;
+      }
+    }
+
+    // 状态标签 - 红色主题（未得到分）
+    .text-wrapper-status-red {
+      padding: 6.13rpx 0;
+      background-color: rgba(255, 240, 240, 1);
+      border-radius: 4.09rpx;
+      height: 32.7rpx;
+      border: 1px solid #f44336;
+
+      .text_5_red {
+        margin-left: 8.17rpx;
+        margin-right: 6.13rpx;
+        color: #f44336;
+      }
+    }
+
+    // 学分学时标签 - 橙色主题（使用index.nvue的样式）
+    .text-wrapper-credit {
+      padding: 6.13rpx 0;
+      margin-left: 10rpx;
+      border-radius: 4.09rpx;
+      height: 32.7rpx;
+      border: 1px solid rgba(255, 142, 34, 1);
+      background-color: rgba(255, 243, 232, 1);
+
+      .text_5_orange {
+        margin-left: 8.17rpx;
+        margin-right: 6.13rpx;
+        color: #ff8e22;
+      }
+    }
+
+    // 学生处标签 - 绿色主题（对应statistics页面的学生处进度条颜色）
+    .text-wrapper-student {
+      padding: 6.13rpx 0;
+      margin-left: 10rpx;
+      border-radius: 4.09rpx;
+      height: 32.7rpx;
+      border: 1px solid #4caf50;
+      background-color: rgba(245, 251, 245, 1);
+    }
+
+    // 后勤处标签 - 蓝色主题（对应statistics页面的后勤处进度条颜色）
+    .text-wrapper-logistics {
+      padding: 6.13rpx 0;
+      margin-left: 10rpx;
+      border-radius: 4.09rpx;
+      height: 32.7rpx;
+      border: 1px solid #2196f3;
+      background-color: rgba(240, 248, 255, 1);
+    }
+
+    // 学院标签 - 紫色主题（对应statistics页面的学院进度条颜色）
+    .text-wrapper-college {
+      padding: 6.13rpx 0;
+      margin-left: 10rpx;
+      border-radius: 4.09rpx;
+      height: 32.7rpx;
+      border: 1px solid #9c27b0;
+      background-color: rgba(252, 240, 255, 1);
+    }
+
+    // 默认标签样式 - 橙色主题（对应index页面的tag颜色）
+    .text-wrapper-default {
+      padding: 6.13rpx 0;
+      margin-left: 10rpx;
+      border-radius: 4.09rpx;
+      height: 32.7rpx;
+      border: 1px solid #ff8e22;
+      background-color: rgba(255, 248, 240, 1);
+    }
+
+    // 文字颜色样式
+    .text_5_green {
+      margin-left: 8.17rpx;
+      margin-right: 6.13rpx;
+      color: #4caf50;
+    }
+
+    .text_5_blue {
+      margin-left: 8.17rpx;
+      margin-right: 6.13rpx;
+      color: #2196f3;
+    }
+
+    .text_5_purple {
+      margin-left: 8.17rpx;
+      margin-right: 6.13rpx;
+      color: #9c27b0;
+    }
+
+    .text_5_orange {
+      margin-left: 8.17rpx;
+      margin-right: 6.13rpx;
+      color: #ff8e22;
+    }
+
+    .text_5_red {
+      margin-left: 8.17rpx;
+      margin-right: 6.13rpx;
+      color: #f44336;
+    }
+  }
+
+  .view_2 {
+    margin-top: 10rpx;
+    margin-right: 40rpx;
+    border-radius: 4.09rpx;
+
+    .text_6 {
+      width: 100%;
+      height: 100;
+      padding: 6.13rpx 10rpx;
+      line-height: 1.2;
+      color: #999999;
+      word-break: break-all;
+      white-space: pre-wrap;
+    }
+  }
+
+  .font_7 {
+    font-size: 21.97rpx;
+    font-family: SourceHanSansCN;
+    line-height: 20.44rpx;
+  }
+
+  .font_2 {
+    font-size: 24.01rpx;
+    font-family: SourceHanSansCN;
+    line-height: 22.48rpx;
+    color: #999999;
+  }
+
+  .text_13 {
+    margin-top: 10rpx;
+    padding: 6.13rpx 0;
+    white-space: nowrap;
+  }
+}
+
+.space-x-24 {
+  & > view:not(:first-child),
+  & > text:not(:first-child),
+  & > image:not(:first-child) {
+    margin-left: 24.52rpx;
+  }
+}
+
+// 缺省页样式
+.group {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 800rpx;
+  width: 700rpx;
+
+  .image {
+    width: 417.92rpx;
+    height: 417.92rpx;
+  }
+
+  .text {
+    margin-top: 22.48rpx;
+    font-size: 23.5rpx;
+    font-family: SourceHanSansCN;
+    line-height: 21.97rpx;
+  }
+
+  .text_2 {
+    margin-top: 28.61rpx;
+    color: #999999;
+    font-size: 16.35rpx;
+    font-family: SourceHanSansCN;
+    line-height: 15.33rpx;
+  }
+
+  .group_2 {
+    margin-top: 49.05rpx;
+    padding-top: 32.7rpx;
+
+    .text-wrapper {
+      padding: 24.52rpx 0 20.44rpx;
+      background-color: #ff8f57;
+      border-radius: 32.19rpx;
+      width: 197.72rpx;
+
+      .text_3 {
+        color: #ffffff;
+        font-size: 20.95rpx;
+        font-family: SourceHanSansCN;
+        line-height: 19.41rpx;
+      }
+    }
+
+    .pos {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 4px #eeb4a3;
+    }
+  }
+}
+</style>

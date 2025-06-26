@@ -1,752 +1,942 @@
 <template>
-	<em-page>
-		<!-- 头部 -->
-		<em-header class="header" title="韶关学院劳动课" :showFilterButton=true @tabChange="filterLaborList"></em-header>
+  <em-page>
+    <!-- 头部 -->
+    <em-header
+      class="header"
+      title="韶关学院劳动课"
+      :showFilterButton="true"
+      @tabChange="filterLaborList"
+    ></em-header>
 
-		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
-			<!-- 缺省页 -->
-			<view v-if="laborList.length == 0" class="group">
-				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
-				<text class="self-center text" :style="{'color': styles.laborTextColor}">啊哦！暂无数据哦~</text>
-				<text class="self-center text_2">下拉也可以刷新</text>
-				<view class="flex-col justify-start items-center relative group_2">
-					<view class="flex-col justify-start items-center text-wrapper pos" @click="buttonRefresh()"><text class="text_3">刷新</text></view>
-				</view>
-			</view>
+    <!-- 滑动列表 -->
+    <em-scroller
+      class="scroller"
+      :style="[
+        $em.$getThemeStyle(['bg-color--1']),
+        { 'padding-top': headHeight + 'px' },
+      ]"
+      :refresherEnabled="true"
+      :refresherTriggered="isOnRefresh"
+      @onRefresh="onRefresh"
+    >
+      <!-- 缺省页 -->
+      <view v-if="laborList.length == 0" class="group">
+        <image
+          class="shrink-0 self-center image"
+          src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png"
+        />
+        <text class="self-center text" :style="{ color: styles.laborTextColor }"
+          >啊哦！暂无数据哦~</text
+        >
+        <text class="self-center text_2">下拉也可以刷新</text>
+        <view class="flex-col justify-start items-center relative group_2">
+          <view
+            class="flex-col justify-start items-center text-wrapper pos"
+            @click="buttonRefresh()"
+            ><text class="text_3">刷新</text></view
+          >
+        </view>
+      </view>
 
-			<!-- 有劳动课信息 -->
-			<view v-if="laborList.length != 0">
-				<!-- 视频广告位 -->
-				<view v-if="enableAd" v-show="showAd['video-ad']">
-					<!--  #ifdef  MP-WEIXIN -->
-					<ad-custom unit-id="adunit-032c75c536f19dca" ad-intervals="30" @load="adLoad('video-ad')" @close="adClose('video-ad')" @error="adClose('video-ad')" class="flex-row items-center section_4 space-x-24" :style="{'padding': '0 0 0 0','overflow': 'hidden'}" />
-					<!--  #endif -->
-				</view>
+      <!-- 有劳动课信息 -->
+      <view v-if="laborList.length != 0">
+        <!-- 视频广告位 -->
+        <view v-if="enableAd" v-show="showAd['video-ad']">
+          <!--  #ifdef  MP-WEIXIN -->
+          <ad-custom
+            unit-id="adunit-032c75c536f19dca"
+            ad-intervals="30"
+            @load="adLoad('video-ad')"
+            @close="adClose('video-ad')"
+            @error="adClose('video-ad')"
+            class="flex-row items-center section_4 space-x-24"
+            :style="{ padding: '0 0 0 0', overflow: 'hidden' }"
+          />
+          <!--  #endif -->
+        </view>
 
-				<!-- 劳动课信息列表 -->
-				<view v-if="laborList.length != 0" :style="{'padding-bottom': '80px'}">
-					<view v-for="(data,index) in laborList" :key="index">
-						<!-- 特点条件下渲染中间Banner广告 -->
-						<view v-if="enableAd && (index + 1) % 4 == 0" v-show="showAd['banner-central-' + index]">
-							<!--  #ifdef  MP-WEIXIN -->
-							<ad-custom unit-id="adunit-a1230435efb88ce8" ad-intervals="30" @load="adLoad('banner-central-' + index)" @close="adClose('banner-central-' + index)" @error="adClose('banner-central-' + index)" class="flex-row items-center section_4 space-x-24" :style="{'padding': '0 0 0 0','overflow': 'hidden'}" />
-							<!--  #endif -->
-						</view>
+        <!-- 劳动课信息列表 -->
+        <view
+          v-if="laborList.length != 0"
+          :style="{ 'padding-bottom': '80px' }"
+        >
+          <view v-for="(data, index) in laborList" :key="index">
+            <!-- 特点条件下渲染中间Banner广告 -->
+            <view
+              v-if="enableAd && (index + 1) % 4 == 0"
+              v-show="showAd['banner-central-' + index]"
+            >
+              <!--  #ifdef  MP-WEIXIN -->
+              <ad-custom
+                unit-id="adunit-a1230435efb88ce8"
+                ad-intervals="30"
+                @load="adLoad('banner-central-' + index)"
+                @close="adClose('banner-central-' + index)"
+                @error="adClose('banner-central-' + index)"
+                class="flex-row items-center section_4 space-x-24"
+                :style="{ padding: '0 0 0 0', overflow: 'hidden' }"
+              />
+              <!--  #endif -->
+            </view>
 
-						<!-- 一个显示框 -->
-						<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}">
-							<!-- 显示框左边的logo -->
-							<view class="flex-col justify-start items-center image-wrapper_1" :style="{'background-color': styles.textFrameBackgroundColor}">
-								<image class="image_5" :src="data.iskx == 0 ? '/static/images/pages/index/tabs/index/image_5 1.png' : '/static/images/pages/index/tabs/index/image_5 2.png'" />
-							</view>
+            <!-- 一个显示框 -->
+            <view
+              class="flex-row items-center section_4 space-x-24"
+              :style="{ 'background-color': styles.frameBackgroundColor }"
+            >
+              <!-- 显示框左边的logo -->
+              <view
+                class="flex-col justify-start items-center image-wrapper_1"
+                :style="{ 'background-color': styles.textFrameBackgroundColor }"
+              >
+                <image
+                  class="image_5"
+                  :src="
+                    data.iskx == 0
+                      ? '/static/images/pages/index/tabs/index/image_5 1.png'
+                      : '/static/images/pages/index/tabs/index/image_5 2.png'
+                  "
+                />
+              </view>
 
-							<!-- 一个信息框 -->
-							<view class="flex-col items-start flex-auto">
-								<!-- 课程标题 -->
-								<text selectable user-select class="text_4" :style="{'color': styles.laborTextColor}">{{data.ktzt}}</text>
-								<!-- 授课老师、人数、学分、是否有分 -->
-								<view class="flex-row justify-evenly view">
-									<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.skjs}}</text></view>
-									<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{parseInt(data.pkrs)-parseInt(data.bmsyrs)}}/{{data.pkrs}}人</text></view>
-									<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.xf}}学分 {{data.zxs}}学时</text></view>
-									<view class="flex-col justify-start text-wrapper-2" @click="navigateToDetails(data.jx0404id)"><text class="font_7 text_5">详情</text></view>
-								</view>
-								<!-- 地点 -->
-								<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}">
-									<text selectable user-select class="font_7 text_6">
-										{{data.ldkskdz}}
-									</text>
-								</view>
-								<!-- 时间 -->
-								<text selectable user-select class="font_2 text_13">报名时间: {{data.ldkxkkssj}} ~ {{data.ldkxkjssj.slice(5,)}}</text>
-								<text selectable user-select class="font_2 text_13">起止时间: {{data.ldksksj}} ~ {{data.ldkxksj.slice(5,)}}</text>
-								<!-- 按钮 -->
-								<view class="view_1">
-									<!-- 
+              <!-- 一个信息框 -->
+              <view
+                class="flex-col items-start flex-auto"
+                @click="navigateToDetails(data.jx0404id)"
+              >
+                <!-- 课程标题 -->
+                <text
+                  selectable
+                  user-select
+                  class="text_4"
+                  :style="{ color: styles.laborTextColor }"
+                  >{{ data.ktzt }}</text
+                >
+                <!-- 授课老师、人数、学分、是否有分 -->
+                <view class="flex-row justify-evenly view">
+                  <view class="flex-col justify-start text-wrapper"
+                    ><text selectable user-select class="font_7 text_5">{{
+                      data.skjs
+                    }}</text></view
+                  >
+                  <view class="flex-col justify-start text-wrapper-1"
+                    ><text selectable user-select class="font_7 text_5"
+                      >{{ parseInt(data.pkrs) - parseInt(data.bmsyrs) }}/{{
+                        data.pkrs
+                      }}人</text
+                    ></view
+                  >
+                  <view class="flex-col justify-start text-wrapper-1"
+                    ><text selectable user-select class="font_7 text_5"
+                      >{{ data.xf }}学分 {{ data.zxs }}学时</text
+                    ></view
+                  >
+                </view>
+                <!-- 地点 -->
+                <view
+                  class="flex-col justify-start view_2"
+                  :style="{
+                    'background-color': styles.textFrameBackgroundColor,
+                  }"
+                >
+                  <text selectable user-select class="font_7 text_6">
+                    {{ data.ldkskdz }}
+                  </text>
+                </view>
+                <!-- 时间 -->
+                <!-- prettier-ignore -->
+                <text selectable user-select class="font_2 text_13"
+                  >报名时间: {{ data.ldkxkkssj }} ~ {{ data.ldkxkjssj.slice(5) }}</text
+                >
+                <!-- prettier-ignore -->
+                <text selectable user-select class="font_2 text_13"
+                  >起止时间: {{ data.ldksksj }} ~ {{ data.ldkxksj.slice(5) }}</text
+                >
+                <!-- 按钮 -->
+                <view class="view_1">
+                  <!-- 
 										没报名的:请报名
 										报名了的且可以取消报名的:取消报名
 										报名了的且没过了当天的:签到、签退
 										(没报名且已经结束) or (报名了的且已经过了当天):活动已结束 
 									-->
-									<!-- iskx == 0 未报名 -->
-									<view v-if="data.iskx == 0" class="button" :style="{'width' : '350rpx', 'background-color' : styles.buttonStyles['enable']['background-color']}" @click="signUp(data.rownums)">
-										<text class="font_6" :style="{'color': styles.buttonStyles['enable']['text-color']}">未报名，请点击报名</text>
-									</view>
-									<!-- xksjfw == 1 可以取消报名 -->
-									<view v-if="data.iskx == 1 && data.xksjfw == 1" class="button" :style="{'background-color' : styles.buttonStyles['enable']['background-color']}" @click="signDown(data.rownums)">
-										<text class="font_6" :style="{'color': styles.buttonStyles['enable']['text-color']}">取消报名</text>
-									</view>
-									<!-- iskx == 1 已报名的且没过了当天的 -->
-									<view v-if="data.iskx == 1 && !isDayPast(data.ldkxksj)" class="button" :style="{'background-color' : styles.buttonStyles['enable']['background-color']}" @click="checkInWithTime(data.rownums)">
-										<text class="font_6" :style="{'color': styles.buttonStyles['enable']['text-color']}">签到</text>
-									</view>
-									<view v-if="data.iskx == 1 && !isDayPast(data.ldkxksj)" class="button" :style="{'background-color' : styles.buttonStyles['enable']['background-color']}" @click="checkOutWithTime(data.rownums)">
-										<text class="font_6" :style="{'color': styles.buttonStyles['enable']['text-color']}">签退</text>
-									</view>
-									<!-- (没报名且已经结束) or (报名了的且已经过了当天) -->
-									<view v-if="(data.iskx == 0 && data.isjs == 1) || (data.iskx == 1 && isDayPast(data.ldkxksj))" class="button" :style="{'width' : '350rpx', 'background-color' : styles.buttonStyles['disable']['background-color']}">
-										<text class="font_6" :style="{'color': styles.buttonStyles['disable']['text-color']}">活动已结束</text>
-									</view>
-								</view>
-							</view>
-						</view>
-					</view>
-				</view>
-			</view>
-		</em-scroller>
-	</em-page>
+                  <!-- iskx == 0 未报名 -->
+                  <view
+                    v-if="data.iskx == 0"
+                    class="button"
+                    :style="{
+                      width: '350rpx',
+                      'background-color':
+                        styles.buttonStyles['enable']['background-color'],
+                    }"
+                    @click="signUp(data.rownums)"
+                  >
+                    <text
+                      class="font_6"
+                      :style="{
+                        color: styles.buttonStyles['enable']['text-color'],
+                      }"
+                      >未报名，请点击报名</text
+                    >
+                  </view>
+                  <!-- xksjfw == 1 可以取消报名 -->
+                  <view
+                    v-if="data.iskx == 1 && data.xksjfw == 1"
+                    class="button"
+                    :style="{
+                      'background-color':
+                        styles.buttonStyles['enable']['background-color'],
+                    }"
+                    @click="signDown(data.rownums)"
+                  >
+                    <text
+                      class="font_6"
+                      :style="{
+                        color: styles.buttonStyles['enable']['text-color'],
+                      }"
+                      >取消报名</text
+                    >
+                  </view>
+                  <!-- iskx == 1 已报名的且没过了当天的 -->
+                  <view
+                    v-if="data.iskx == 1 && !isDayPast(data.ldkxksj)"
+                    class="button"
+                    :style="{
+                      'background-color':
+                        styles.buttonStyles['enable']['background-color'],
+                    }"
+                    @click="checkInWithTime(data.rownums)"
+                  >
+                    <text
+                      class="font_6"
+                      :style="{
+                        color: styles.buttonStyles['enable']['text-color'],
+                      }"
+                      >签到</text
+                    >
+                  </view>
+                  <view
+                    v-if="data.iskx == 1 && !isDayPast(data.ldkxksj)"
+                    class="button"
+                    :style="{
+                      'background-color':
+                        styles.buttonStyles['enable']['background-color'],
+                    }"
+                    @click="checkOutWithTime(data.rownums)"
+                  >
+                    <text
+                      class="font_6"
+                      :style="{
+                        color: styles.buttonStyles['enable']['text-color'],
+                      }"
+                      >签退</text
+                    >
+                  </view>
+                  <!-- (没报名且已经结束) or (报名了的且已经过了当天) -->
+                  <view
+                    v-if="
+                      (data.iskx == 0 && data.isjs == 1) ||
+                      (data.iskx == 1 && isDayPast(data.ldkxksj))
+                    "
+                    class="button"
+                    :style="{
+                      width: '350rpx',
+                      'background-color':
+                        styles.buttonStyles['disable']['background-color'],
+                    }"
+                  >
+                    <text
+                      class="font_6"
+                      :style="{
+                        color: styles.buttonStyles['disable']['text-color'],
+                      }"
+                      >活动已结束</text
+                    >
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </em-scroller>
+  </em-page>
 </template>
 
 <script>
-	import mixin from '../../mixins/tab'
-	import dayjs from 'dayjs'
-	import customParseFormat from 'dayjs/plugin/customParseFormat'
-	dayjs.extend(customParseFormat)
+import mixin from "../../mixins/tab";
+import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
+dayjs.extend(customParseFormat);
 
-	let app = {}
-	// #ifdef MP-WEIXIN
-	app = getApp({
-		allowDefault: true
-	}).$vm
-	// #endif
-	// #ifndef MP-WEIXIN
-	app = getApp({
-		allowDefault: true
-	})
-	// #endif
+let app = {};
+// #ifdef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+}).$vm;
+// #endif
+// #ifndef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+});
+// #endif
 
-	export default {
-		mixins: [mixin],
-		data() {
-			return {
-				type: -1, // -1全部,0未报名,1已报名
-				laborList: [],
-				allLaborList: [],
-				isOnRefresh: false,
-				studentID: '',
-				showAd: {},
-				enableAd: this.$store.state.settingConfig.enableAd,
-				enableCheckIn: this.$store.state.settingConfig.enableCheckIn,
-				enableCheckOut: this.$store.state.settingConfig.enableCheckOut,
-				styles: {
-					frameBackgroundColor: 'rgba(0,0,0,0)',
-					textFrameBackgroundColor: 'rgba(0,0,0,0)',
-					laborTextColor: 'rgba(0,0,0,0)',
-					buttonStyles: {
-						enable: {
-							'text-color': 'rgba(0,0,0,0)',
-							'background-color': 'rgba(0,0,0,0)'
-						},
-						disable: {
-							'text-color': 'rgba(0,0,0,0)',
-							'background-color': 'rgba(0,0,0,0)'
-						}
-					}
-				},
-				datetimePicker: this.$parent.$parent.$parent.$parent.$refs.datetimePicker
-			}
-		},
-		computed: {
-			// 监听主题变化，改写data值
-			changeStyles() {
-				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background
-				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['frame-2']).background
-				this.$data.styles.laborTextColor = app.$getThemeStyle(['color-1']).color
-				this.$data.styles.buttonStyles = app.$getThemeStyle(['labor-button'])
-			}
-		},
-		created() {
-			this.$em = app.$em
-			// 绑定uv-datetime-picker事件函数
-			this.datetimePicker.confirm = this.pickerConfirm
-		},
-		methods: {
-			async load() {
-				await this.getStudentId()
-				await this.getLaborList()
-			},
-			async show() {
-				console.log('tabs index on show')
-			},
-			async hide() {
-				console.log('tabs index on hide')
-			},
-			async onRefresh() {
-				// 启用下拉刷新
-				this.isOnRefresh = true
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'medium'
-				})
-				// #endif
-				// 请求数据
-				await this.getLaborList().finally(() => {
-					// 收起下拉刷新
-					this.isOnRefresh = false
-				})
-			},
-			async buttonRefresh() {
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'medium'
-				})
-				// #endif
-				await this.getLaborList()
-			},
-			// 报名函数
-			async signUp(rownums) {
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'medium'
-				})
-				// #endif
+export default {
+  mixins: [mixin],
+  data() {
+    return {
+      type: -1, // -1全部,0未报名,1已报名
+      laborList: [],
+      allLaborList: [],
+      isOnRefresh: false,
+      studentID: "",
+      showAd: {},
+      enableAd: this.$store.state.settingConfig.enableAd,
+      enableCheckIn: this.$store.state.settingConfig.enableCheckIn,
+      enableCheckOut: this.$store.state.settingConfig.enableCheckOut,
+      styles: {
+        frameBackgroundColor: "rgba(0,0,0,0)",
+        textFrameBackgroundColor: "rgba(0,0,0,0)",
+        laborTextColor: "rgba(0,0,0,0)",
+        buttonStyles: {
+          enable: {
+            "text-color": "rgba(0,0,0,0)",
+            "background-color": "rgba(0,0,0,0)",
+          },
+          disable: {
+            "text-color": "rgba(0,0,0,0)",
+            "background-color": "rgba(0,0,0,0)",
+          },
+        },
+      },
+      datetimePicker: this.$parent.$parent.$parent.$parent.$refs.datetimePicker,
+    };
+  },
+  computed: {
+    // 监听主题变化，改写data值
+    changeStyles() {
+      this.$data.styles.frameBackgroundColor = app.$getThemeStyle([
+        "frame-1",
+      ]).background;
+      this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle([
+        "frame-2",
+      ]).background;
+      this.$data.styles.laborTextColor = app.$getThemeStyle(["color-1"]).color;
+      this.$data.styles.buttonStyles = app.$getThemeStyle(["labor-button"]);
+    },
+  },
+  created() {
+    this.$em = app.$em;
+    // 绑定uv-datetime-picker事件函数
+    this.datetimePicker.confirm = this.pickerConfirm;
+  },
+  methods: {
+    async load() {
+      await this.getStudentId();
+      await this.getLaborList();
+    },
+    async show() {
+      console.log("tabs index on show");
+    },
+    async hide() {
+      console.log("tabs index on hide");
+    },
+    async onRefresh() {
+      // 启用下拉刷新
+      this.isOnRefresh = true;
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+      // 请求数据
+      await this.getLaborList().finally(() => {
+        // 收起下拉刷新
+        this.isOnRefresh = false;
+      });
+    },
+    async buttonRefresh() {
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+      await this.getLaborList();
+    },
+    // 报名函数
+    async signUp(rownums) {
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
 
-				let laborData = this.allLaborList[this.allLaborList.length - rownums]
-				uni.showModal({
-					title: '提示',
-					content: '是否报名',
-					success: async function(res) {
-						if (res.confirm) {
-							let res = await uni.$api.signUp({
-								"class_id": laborData.jx0404id
-							})
-							uni.showModal({
-								title: "提示",
-								content: res.Msg,
-								showCancel: false
-							})
-							await this.getLaborList()
-						}
-					}.bind(this)
-				});
-			},
-			// 取消报名函数
-			async signDown(rownums) {
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'medium'
-				})
-				// #endif
+      let laborData = this.allLaborList[this.allLaborList.length - rownums];
+      uni.showModal({
+        title: "提示",
+        content: "是否报名",
+        success: async function (res) {
+          if (res.confirm) {
+            let res = await uni.$api.signUp({
+              class_id: laborData.jx0404id,
+            });
+            uni.showModal({
+              title: "提示",
+              content: res.Msg,
+              showCancel: false,
+            });
+            await this.getLaborList();
+          }
+        }.bind(this),
+      });
+    },
+    // 取消报名函数
+    async signDown(rownums) {
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
 
-				let laborData = this.allLaborList[this.allLaborList.length - rownums]
-				uni.showModal({
-					title: '提示',
-					content: '是否取消报名',
-					success: async function(res) {
-						if (res.confirm) {
-							let res = await uni.$api.signDown({
-								"class_id": laborData.jx0404id
-							})
-							uni.showModal({
-								title: "提示",
-								content: res.code ? "取消报名成功" : res.Msg,
-								showCancel: false
-							})
-							await this.getLaborList()
-						}
-					}.bind(this)
-				})
-			},
-			// 选择自定义时间确认函数
-			async pickerConfirm(e) {
-				// 获取自定义时间
-				let checkTime = dayjs(e.value.join(''), "YYYY年MM月DD日HH时mm分")
-				if (this.datetimePicker.checkType == 0) {
-					// 签到
-					this.checkIn(this.datetimePicker.rownums, checkTime)
-				} else {
-					// 签退
-					this.checkOut(this.datetimePicker.rownums, checkTime)
-				}
-			},
-			// 设置签到时间
-			async checkInWithTime(rownums) {
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'medium'
-				})
-				// #endif
+      let laborData = this.allLaborList[this.allLaborList.length - rownums];
+      uni.showModal({
+        title: "提示",
+        content: "是否取消报名",
+        success: async function (res) {
+          if (res.confirm) {
+            let res = await uni.$api.signDown({
+              class_id: laborData.jx0404id,
+            });
+            uni.showModal({
+              title: "提示",
+              content: res.code ? "取消报名成功" : res.Msg,
+              showCancel: false,
+            });
+            await this.getLaborList();
+          }
+        }.bind(this),
+      });
+    },
+    // 选择自定义时间确认函数
+    async pickerConfirm(e) {
+      // 获取自定义时间
+      let checkTime = dayjs(e.value.join(""), "YYYY年MM月DD日HH时mm分");
+      if (this.datetimePicker.checkType == 0) {
+        // 签到
+        this.checkIn(this.datetimePicker.rownums, checkTime);
+      } else {
+        // 签退
+        this.checkOut(this.datetimePicker.rownums, checkTime);
+      }
+    },
+    // 设置签到时间
+    async checkInWithTime(rownums) {
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
 
-				// 是否开启签到功能
-				if (!this.enableCheckIn) {
-					uni.showModal({
-						title: "提示",
-						content: "签到功能被禁用",
-						showCancel: false
-					})
-					return
-				}
+      // 是否开启签到功能
+      if (!this.enableCheckIn) {
+        uni.showModal({
+          title: "提示",
+          content: "签到功能被禁用",
+          showCancel: false,
+        });
+        return;
+      }
 
-				// 获取劳动课信息
-				let laborData = this.allLaborList[this.allLaborList.length - rownums]
+      // 获取劳动课信息
+      let laborData = this.allLaborList[this.allLaborList.length - rownums];
 
-				// 劳动课开始时间
-				let startTime = dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm")
+      // 劳动课开始时间
+      let startTime = dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm");
 
-				// 劳动课结束时间
-				let endTime = dayjs(laborData.ldkxksj, "YYYY-MM-DD HH:mm")
+      // 劳动课结束时间
+      let endTime = dayjs(laborData.ldkxksj, "YYYY-MM-DD HH:mm");
 
-				if (this.isDayPast(laborData.ldkxksj)) {
-					uni.showModal({
-						title: "提示",
-						content: "活动已经结束",
-						showCancel: false
-					})
-					return
-				}
+      if (this.isDayPast(laborData.ldkxksj)) {
+        uni.showModal({
+          title: "提示",
+          content: "活动已经结束",
+          showCancel: false,
+        });
+        return;
+      }
 
-				uni.showModal({
-					title: '是否自定义签到时间',
-					content: '否的话将自动设置合理的时间段',
-					confirmText: '是',
-					cancelText: '否',
-					success: async function(res) {
-						if (res.confirm) {
-							// 设置待签到课程id
-							this.datetimePicker.rownums = rownums
-							// 设置签到类型
-							this.datetimePicker.checkType = 0
-							// 设置时间选择器的范围
-							this.$parent.$parent.$parent.$parent.minDate = startTime.valueOf()
-							this.$parent.$parent.$parent.$parent.maxDate = endTime.valueOf()
-							// 开启时间选择器
-							this.datetimePicker.open()
-						} else if (res.cancel) {
-							// 自动设置时间
-							// 签到时间(活动开始时间 + 5~20分钟)
-							let checkTime = startTime.add(Math.floor(Math.random() * 11) + 5, 'minute')
-							this.checkIn(rownums, checkTime)
-						}
-					}.bind(this)
-				})
-			},
-			// 签到函数
-			async checkIn(rownums, checkTime) {
-				// 获取劳动课信息
-				let laborData = this.allLaborList[this.allLaborList.length - rownums]
+      uni.showModal({
+        title: "是否自定义签到时间",
+        content: "否的话将自动设置合理的时间段",
+        confirmText: "是",
+        cancelText: "否",
+        success: async function (res) {
+          if (res.confirm) {
+            // 设置待签到课程id
+            this.datetimePicker.rownums = rownums;
+            // 设置签到类型
+            this.datetimePicker.checkType = 0;
+            // 设置时间选择器的范围
+            this.$parent.$parent.$parent.$parent.minDate = startTime.valueOf();
+            this.$parent.$parent.$parent.$parent.maxDate = endTime.valueOf();
+            // 开启时间选择器
+            this.datetimePicker.open();
+          } else if (res.cancel) {
+            // 自动设置时间
+            // 签到时间(活动开始时间 + 5~20分钟)
+            let checkTime = startTime.add(
+              Math.floor(Math.random() * 11) + 5,
+              "minute"
+            );
+            this.checkIn(rownums, checkTime);
+          }
+        }.bind(this),
+      });
+    },
+    // 签到函数
+    async checkIn(rownums, checkTime) {
+      // 获取劳动课信息
+      let laborData = this.allLaborList[this.allLaborList.length - rownums];
 
-				uni.showModal({
-					title: '提示',
-					content: '是否开始签到',
-					success: async function(res) {
-						if (res.confirm) {
-							let result = await uni.$api.check({
-								"type": 0,
-								"class_id": laborData.jx0404id,
-								"checkTime": checkTime,
-								"showLoading": false,
-								"studentID": this.studentID
-							}).finally(async () => {
-								// 关闭提示
-								await uni.hideLoading()
-							})
-							// 判断签到结果，本地记录状态，减轻云函数负担
-							if (result.isSuccess) {
-								uni.showModal({
-									title: "提示",
-									content: result.Message,
-									showCancel: false
-								})
-							} else {
-								uni.showModal({
-									title: "提示",
-									content: dayjs().isBefore(dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm")) ? "请在活动开始后进行签到" : result.Message,
-									showCancel: false
-								})
-							}
-							await this.getLaborList()
-						}
-					}.bind(this)
-				})
-			},
-			// 设置签退时间
-			async checkOutWithTime(rownums) {
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'medium'
-				})
-				// #endif
+      uni.showModal({
+        title: "提示",
+        content: "是否开始签到",
+        success: async function (res) {
+          if (res.confirm) {
+            let result = await uni.$api
+              .check({
+                type: 0,
+                class_id: laborData.jx0404id,
+                checkTime: checkTime,
+                showLoading: false,
+                studentID: this.studentID,
+              })
+              .finally(async () => {
+                // 关闭提示
+                await uni.hideLoading();
+              });
+            // 判断签到结果，本地记录状态，减轻云函数负担
+            if (result.isSuccess) {
+              uni.showModal({
+                title: "提示",
+                content: result.Message,
+                showCancel: false,
+              });
+            } else {
+              uni.showModal({
+                title: "提示",
+                content: dayjs().isBefore(
+                  dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm")
+                )
+                  ? "请在活动开始后进行签到"
+                  : result.Message,
+                showCancel: false,
+              });
+            }
+            await this.getLaborList();
+          }
+        }.bind(this),
+      });
+    },
+    // 设置签退时间
+    async checkOutWithTime(rownums) {
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
 
-				// 是否开启签退功能
-				if (!this.enableCheckOut) {
-					uni.showModal({
-						title: "提示",
-						content: "签退功能被禁用",
-						showCancel: false
-					})
-					return
-				}
+      // 是否开启签退功能
+      if (!this.enableCheckOut) {
+        uni.showModal({
+          title: "提示",
+          content: "签退功能被禁用",
+          showCancel: false,
+        });
+        return;
+      }
 
-				// 获取劳动课信息
-				let laborData = this.allLaborList[this.allLaborList.length - rownums]
+      // 获取劳动课信息
+      let laborData = this.allLaborList[this.allLaborList.length - rownums];
 
-				// 劳动课开始时间
-				let startTime = dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm")
+      // 劳动课开始时间
+      let startTime = dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm");
 
-				// 劳动课结束时间
-				let endTime = dayjs(laborData.ldkxksj, "YYYY-MM-DD HH:mm")
+      // 劳动课结束时间
+      let endTime = dayjs(laborData.ldkxksj, "YYYY-MM-DD HH:mm");
 
-				if (startTime.isAfter(dayjs())) {
-					uni.showModal({
-						title: "提示",
-						content: "活动未开始时，无法签退",
-						showCancel: false
-					})
-					return
-				}
+      if (startTime.isAfter(dayjs())) {
+        uni.showModal({
+          title: "提示",
+          content: "活动未开始时，无法签退",
+          showCancel: false,
+        });
+        return;
+      }
 
-				if (this.isDayPast(laborData.ldkxksj)) {
-					uni.showModal({
-						title: "提示",
-						content: "活动已经结束",
-						showCancel: false
-					})
-					return
-				}
+      if (this.isDayPast(laborData.ldkxksj)) {
+        uni.showModal({
+          title: "提示",
+          content: "活动已经结束",
+          showCancel: false,
+        });
+        return;
+      }
 
-				uni.showModal({
-					title: '是否自定义签退时间',
-					content: '否的话将自动设置合理的时间段',
-					confirmText: '是',
-					cancelText: '否',
-					success: async function(res) {
-						if (res.confirm) {
-							// 设置待签退课程id
-							this.datetimePicker.rownums = rownums
-							// 设置签退类型
-							this.datetimePicker.checkType = 1
-							// 设置时间选择器的范围
-							this.$parent.$parent.$parent.$parent.minDate = startTime.valueOf()
-							this.$parent.$parent.$parent.$parent.maxDate = endTime.valueOf()
-							// 开启时间选择器
-							this.datetimePicker.open()
-						} else if (res.cancel) {
-							// 自动设置时间
-							// 签退时间(活动结束时间 - 5~20分钟)
-							let checkTime = endTime.subtract(Math.floor(Math.random() * 11) + 5, 'minute')
-							this.checkOut(rownums, checkTime)
-						}
-					}.bind(this)
-				})
-			},
-			// 签退函数
-			async checkOut(rownums, checkTime) {
-				// 获取劳动课信息
-				let laborData = this.allLaborList[this.allLaborList.length - rownums]
+      uni.showModal({
+        title: "是否自定义签退时间",
+        content: "否的话将自动设置合理的时间段",
+        confirmText: "是",
+        cancelText: "否",
+        success: async function (res) {
+          if (res.confirm) {
+            // 设置待签退课程id
+            this.datetimePicker.rownums = rownums;
+            // 设置签退类型
+            this.datetimePicker.checkType = 1;
+            // 设置时间选择器的范围
+            this.$parent.$parent.$parent.$parent.minDate = startTime.valueOf();
+            this.$parent.$parent.$parent.$parent.maxDate = endTime.valueOf();
+            // 开启时间选择器
+            this.datetimePicker.open();
+          } else if (res.cancel) {
+            // 自动设置时间
+            // 签退时间(活动结束时间 - 5~20分钟)
+            let checkTime = endTime.subtract(
+              Math.floor(Math.random() * 11) + 5,
+              "minute"
+            );
+            this.checkOut(rownums, checkTime);
+          }
+        }.bind(this),
+      });
+    },
+    // 签退函数
+    async checkOut(rownums, checkTime) {
+      // 获取劳动课信息
+      let laborData = this.allLaborList[this.allLaborList.length - rownums];
 
-				uni.showModal({
-					title: '提示',
-					content: '是否开始签退',
-					success: async function(res) {
-						if (res.confirm) {
-							let result = await uni.$api.check({
-								"type": 1,
-								"class_id": laborData.jx0404id,
-								"checkTime": checkTime,
-								"showLoading": false,
-								"studentID": this.studentID
-							}).finally(async () => {
-								// 关闭提示
-								await uni.hideLoading()
-							})
-							// 判断签退结果，本地记录状态，减轻云函数负担
-							if (result.isSuccess) {
-								uni.showModal({
-									title: "提示",
-									content: result.Message,
-									showCancel: false
-								})
-							} else {
-								uni.showModal({
-									title: "提示",
-									content: result.Message,
-									showCancel: false
-								})
-							}
-							await this.getLaborList()
-						}
-					}.bind(this)
-				})
-			},
-			async getStudentId() {
-				let res = await uni.$api.getUserInfo()
-				this.studentID = res.studentID
-			},
-			async getLaborList() {
-				// 获取劳动课列表
-				let res = await uni.$api.getLaborList()
-				if (!res) {
-					return
-				}
-				this.allLaborList = res.data
-				// 筛选劳动课
-				await this.filterLaborList(this.type)
-			},
-			async filterLaborList(type) {
-				this.type = type
-				this.laborList = this.allLaborList.filter((item) => {
-					if (this.type === -1) {
-						return item
-					} else {
-						return item.iskx == this.type
-					}
-				})
-			},
-			async adLoad(adName) {
-				// 延迟开启视频广告，防止视频广告错位
-				setTimeout(() => {
-					this.$set(this.showAd, adName, true)
-				}, 100)
-			},
-			async adClose(adName) {
-				this.$set(this.showAd, adName, false)
-			},
-			async navigateToDetails(class_id) {
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'medium'
-				})
-				// #endif
-				app.$navigateTo('/pages/index/tabs/index/details/details?class_id=' + class_id);
-			},
-			isDayPast(date) {
-				// 使用 dayjs 将日期字符串转换为日期对象，并设置时间为当天的开始  
-				let targetDate = dayjs(date, "YYYY-MM-DD HH:mm").endOf('day')
-				// 获取当前日期并设置时间为当天的开始  
-				let currentDate = dayjs()
-				// 比较两个日期对象  
-				return targetDate.isBefore(currentDate)
-			}
-		}
-	}
+      uni.showModal({
+        title: "提示",
+        content: "是否开始签退",
+        success: async function (res) {
+          if (res.confirm) {
+            let result = await uni.$api
+              .check({
+                type: 1,
+                class_id: laborData.jx0404id,
+                checkTime: checkTime,
+                showLoading: false,
+                studentID: this.studentID,
+              })
+              .finally(async () => {
+                // 关闭提示
+                await uni.hideLoading();
+              });
+            // 判断签退结果，本地记录状态，减轻云函数负担
+            if (result.isSuccess) {
+              uni.showModal({
+                title: "提示",
+                content: result.Message,
+                showCancel: false,
+              });
+            } else {
+              uni.showModal({
+                title: "提示",
+                content: result.Message,
+                showCancel: false,
+              });
+            }
+            await this.getLaborList();
+          }
+        }.bind(this),
+      });
+    },
+    async getStudentId() {
+      let res = await uni.$api.getUserInfo();
+      this.studentID = res.studentID;
+    },
+    async getLaborList() {
+      // 获取劳动课列表
+      let res = await uni.$api.getLaborList();
+      if (!res) {
+        return;
+      }
+      this.allLaborList = res.data;
+      // 筛选劳动课
+      await this.filterLaborList(this.type);
+    },
+    async filterLaborList(type) {
+      this.type = type;
+      this.laborList = this.allLaborList.filter((item) => {
+        if (this.type === -1) {
+          return item;
+        } else {
+          return item.iskx == this.type;
+        }
+      });
+    },
+    async adLoad(adName) {
+      // 延迟开启视频广告，防止视频广告错位
+      setTimeout(() => {
+        this.$set(this.showAd, adName, true);
+      }, 100);
+    },
+    async adClose(adName) {
+      this.$set(this.showAd, adName, false);
+    },
+    async navigateToDetails(class_id) {
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+      app.$navigateTo(
+        "/pages/index/tabs/index/details/details?class_id=" + class_id
+      );
+    },
+    isDayPast(date) {
+      // 使用 dayjs 将日期字符串转换为日期对象，并设置时间为当天的开始
+      let targetDate = dayjs(date, "YYYY-MM-DD HH:mm").endOf("day");
+      // 获取当前日期并设置时间为当天的开始
+      let currentDate = dayjs();
+      // 比较两个日期对象
+      return targetDate.isBefore(currentDate);
+    },
+  },
+};
 </script>
 
 <style lang="scss">
-	.header {
-		position: absolute;
-		top: 0;
-		right: 0;
-		left: 0;
-		z-index: 101;
-	}
+.header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 101;
+}
 
-	.scroller {
-		position: absolute !important;
-		top: 0;
-		left: 0;
-		right: 0;
-		bottom: 0;
-	}
+.scroller {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
 
-	// code.fun
-	.section_4 {
-		margin: 0 32.7rpx;
-		margin-top: 20rpx;
-		padding: 38.83rpx 24.52rpx 32.7rpx;
-		border-radius: 31.68rpx;
+// code.fun
+.section_4 {
+  margin: 0 32.7rpx;
+  margin-top: 20rpx;
+  padding: 38.83rpx 24.52rpx 32.7rpx;
+  border-radius: 31.68rpx;
 
-		.image-wrapper_1 {
-			padding: 24.52rpx 0;
-			border-radius: 31.68rpx;
-			width: 111.89rpx;
-			height: 96.05rpx;
+  .image-wrapper_1 {
+    padding: 24.52rpx 0;
+    border-radius: 31.68rpx;
+    width: 111.89rpx;
+    height: 96.05rpx;
 
-			.image_5 {
-				width: 48.02rpx;
-				height: 48.02rpx;
-			}
-		}
+    .image_5 {
+      width: 48.02rpx;
+      height: 48.02rpx;
+    }
+  }
 
-		.text_4 {
-			color: #222222;
-			font-size: 25rpx;
-			font-family: SourceHanSansCN;
-			line-height: 1.4;
-		}
+  .text_4 {
+    color: #222222;
+    font-size: 25rpx;
+    font-family: SourceHanSansCN;
+    line-height: 1.4;
+  }
 
-		.view {
-			margin-top: 7rpx;
-			padding: 6.13rpx 0;
+  .view {
+    margin-top: 7rpx;
+    padding: 6.13rpx 0;
 
-			.text-wrapper {
-				padding: 6.13rpx 0;
-				background-color: rgba(255, 243, 232, 1.0);
-				border-radius: 4.09rpx;
-				height: 32.7rpx;
+    .text-wrapper {
+      padding: 6.13rpx 0;
+      background-color: rgba(255, 243, 232, 1);
+      border-radius: 4.09rpx;
+      height: 32.7rpx;
 
-				.text_5 {
-					margin-left: 8.17rpx;
-					margin-right: 6.13rpx;
-					color: #ff8e22;
-				}
-			}
+      .text_5 {
+        margin-left: 8.17rpx;
+        margin-right: 6.13rpx;
+        color: #ff8e22;
+      }
+    }
 
-			.text-wrapper-1 {
-				padding: 6.13rpx 0;
-				margin-left: 10rpx;
-				border-radius: 4.09rpx;
-				height: 32.7rpx;
-				border: 1px solid rgba(255, 142, 34, 1);
+    .text-wrapper-1 {
+      padding: 6.13rpx 0;
+      margin-left: 10rpx;
+      border-radius: 4.09rpx;
+      height: 32.7rpx;
+      border: 1px solid rgba(255, 142, 34, 1);
 
-				.text_5 {
-					margin-left: 8.17rpx;
-					margin-right: 6.13rpx;
-					color: #ff8e22;
-				}
-			}
+      .text_5 {
+        margin-left: 8.17rpx;
+        margin-right: 6.13rpx;
+        color: #ff8e22;
+      }
+    }
 
-			.text-wrapper-2 {
-				padding: 6.13rpx 0;
-				margin-left: 10rpx;
-				border-radius: 4.09rpx;
-				height: 32.7rpx;
-				border: 1px solid rgba(85, 85, 255, 1.0);
+    .text-wrapper-2 {
+      padding: 6.13rpx 0;
+      margin-left: 10rpx;
+      border-radius: 4.09rpx;
+      height: 32.7rpx;
+      border: 1px solid rgba(85, 85, 255, 1);
 
-				.text_5 {
-					margin-left: 8.17rpx;
-					margin-right: 6.13rpx;
-					color: rgba(85, 85, 255, 1.0);
-				}
-			}
-		}
+      .text_5 {
+        margin-left: 8.17rpx;
+        margin-right: 6.13rpx;
+        color: rgba(85, 85, 255, 1);
+      }
+    }
+  }
 
-		.view_2 {
-			margin-top: 10rpx;
-			margin-right: 40rpx;
-			border-radius: 4.09rpx;
+  .view_2 {
+    margin-top: 10rpx;
+    margin-right: 40rpx;
+    border-radius: 4.09rpx;
 
-			.text_6 {
-				width: 100%;
-				height: 100%;
-				padding: 6.13rpx 10rpx;
-				line-height: 1.2;
-				color: #999999;
-				word-break: break-all;
-				white-space: pre-wrap;
-			}
-		}
+    .text_6 {
+      width: 100%;
+      height: 100%;
+      padding: 6.13rpx 10rpx;
+      line-height: 1.2;
+      color: #999999;
+      word-break: break-all;
+      white-space: pre-wrap;
+    }
+  }
 
-		.font_7 {
-			font-size: 21.97rpx;
-			font-family: SourceHanSansCN;
-			line-height: 20.44rpx;
-		}
+  .font_7 {
+    font-size: 21.97rpx;
+    font-family: SourceHanSansCN;
+    line-height: 20.44rpx;
+  }
 
-		.font_2 {
-			font-size: 24.01rpx;
-			font-family: SourceHanSansCN;
-			line-height: 22.48rpx;
-			color: #999999;
-		}
+  .font_2 {
+    font-size: 24.01rpx;
+    font-family: SourceHanSansCN;
+    line-height: 22.48rpx;
+    color: #999999;
+  }
 
-		.text_13 {
-			margin-top: 10rpx;
-			padding: 6.13rpx 0;
-			white-space: nowrap;
-		}
+  .text_13 {
+    margin-top: 10rpx;
+    padding: 6.13rpx 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    flex-shrink: 0;
+    word-break: break-all;
+    white-space: pre-wrap;
+  }
 
-		.view_1 {
-			margin-top: 20rpx;
-			padding-right: 50rpx;
-			width: 100%;
-			display: flex;
-			/* 水平居中 */
-			justify-content: center;
-			/* 垂直居中 */
-			align-items: center;
-			flex-direction: row;
+  .view_1 {
+    margin-top: 20rpx;
+    padding-right: 50rpx;
+    width: 100%;
+    display: flex;
+    /* 水平居中 */
+    justify-content: center;
+    /* 垂直居中 */
+    align-items: center;
+    flex-direction: row;
 
-			.button {
-				border-style: solid;
-				border-radius: 10rpx;
-				overflow: hidden;
-				box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
-				padding: 8rpx 30rpx 8rpx 30rpx;
-				margin-right: 35rpx;
-				width: auto;
-				height: auto;
-			}
+    .button {
+      border-style: solid;
+      border-radius: 10rpx;
+      overflow: hidden;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+      padding: 8rpx 30rpx 8rpx 30rpx;
+      margin-right: 35rpx;
+      width: auto;
+      height: auto;
+    }
 
-			.font_6 {
-				font-size: 23rpx;
-				font-weight: 500;
-				margin: auto;
-				color: #000000;
-			}
-		}
-	}
+    .font_6 {
+      font-size: 23rpx;
+      font-weight: 500;
+      margin: auto;
+      color: #000000;
+    }
+  }
+}
 
-	.space-x-24 {
+.space-x-24 {
+  & > view:not(:first-child),
+  & > text:not(:first-child),
+  & > image:not(:first-child) {
+    margin-left: 24.52rpx;
+  }
+}
 
-		&>view:not(:first-child),
-		&>text:not(:first-child),
-		&>image:not(:first-child) {
-			margin-left: 24.52rpx;
-		}
-	}
+// 缺省页样式
+.group {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 800rpx;
+  width: 700rpx;
 
-	// 缺省页样式
-	.group {
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-		height: 800rpx;
-		width: 700rpx;
+  .image {
+    width: 417.92rpx;
+    height: 417.92rpx;
+  }
 
-		.image {
-			width: 417.92rpx;
-			height: 417.92rpx;
-		}
+  .text {
+    margin-top: 22.48rpx;
+    font-size: 23.5rpx;
+    font-family: SourceHanSansCN;
+    line-height: 21.97rpx;
+  }
 
-		.text {
-			margin-top: 22.48rpx;
-			font-size: 23.5rpx;
-			font-family: SourceHanSansCN;
-			line-height: 21.97rpx;
-		}
+  .text_2 {
+    margin-top: 28.61rpx;
+    color: #999999;
+    font-size: 16.35rpx;
+    font-family: SourceHanSansCN;
+    line-height: 15.33rpx;
+  }
 
-		.text_2 {
-			margin-top: 28.61rpx;
-			color: #999999;
-			font-size: 16.35rpx;
-			font-family: SourceHanSansCN;
-			line-height: 15.33rpx;
-		}
+  .group_2 {
+    margin-top: 49.05rpx;
+    padding-top: 32.7rpx;
 
-		.group_2 {
-			margin-top: 49.05rpx;
-			padding-top: 32.7rpx;
+    .text-wrapper {
+      padding: 24.52rpx 0 20.44rpx;
+      background-color: #ff8f57;
+      border-radius: 32.19rpx;
+      width: 197.72rpx;
 
-			.text-wrapper {
-				padding: 24.52rpx 0 20.44rpx;
-				background-color: #ff8f57;
-				border-radius: 32.19rpx;
-				width: 197.72rpx;
+      .text_3 {
+        color: #ffffff;
+        font-size: 20.95rpx;
+        font-family: SourceHanSansCN;
+        line-height: 19.41rpx;
+      }
+    }
 
-				.text_3 {
-					color: #ffffff;
-					font-size: 20.95rpx;
-					font-family: SourceHanSansCN;
-					line-height: 19.41rpx;
-				}
-			}
-
-			.pos {
-				position: absolute;
-				left: 50%;
-				top: 50%;
-				transform: translate(-50%, -50%);
-				box-shadow: 0 1px 4px #EEB4A3
-			}
-		}
-	}
+    .pos {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 4px #eeb4a3;
+    }
+  }
+}
 </style>
