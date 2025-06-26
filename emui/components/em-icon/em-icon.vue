@@ -8,7 +8,7 @@
         'ri-fw': fixedWidth,
       },
     ]"
-    :style="iconStyle"
+    :style="computedStyle"
   >
     {{ iconContent }}
   </text>
@@ -36,7 +36,7 @@ export default {
     },
 
     // 图标风格：line(线性) 或 fill(填充)
-    style: {
+    iconStyle: {
       type: String,
       default: "line",
       validator(value) {
@@ -110,7 +110,7 @@ export default {
 
       // 如果没有指定风格后缀，添加风格
       if (!iconName.endsWith("-line") && !iconName.endsWith("-fill")) {
-        iconName = `${iconName}-${this.style}`;
+        iconName = `${iconName}-${this.iconStyle}`;
       }
 
       return iconName;
@@ -144,7 +144,7 @@ export default {
     },
 
     // 计算内联样式
-    iconStyle() {
+    computedStyle() {
       const styles = {};
 
       // 自定义颜色
