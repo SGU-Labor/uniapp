@@ -9,15 +9,15 @@ import CommentJson from 'comment-json'
 export default {
 	// 获取劳动课列表
 	getLaborList(config) {
-		const uk = CryptoJs.enc.Utf8.parse('1234567812345678');
-		const uv = CryptoJs.enc.Utf8.parse('1234567812345678');
-		const day = dayjs().format('YYYY-MM-DD');
-		const cid = CryptoJs.AES.encrypt(day + "P17WZYPM1vQAtaANtvfoYTY+OI8=" + day, uk, {
-			iv: uv,
-			mode: CryptoJs.mode.CBC,
-			padding: CryptoJs.pad.Pkcs7
-		}).toString();
 		return new Promise(function(resolve, reject) {
+			const uk = CryptoJs.enc.Utf8.parse('1234567812345678')
+			const uv = CryptoJs.enc.Utf8.parse('1234567812345678')
+			const day = dayjs().format('YYYY-MM-DD')
+			const cid = CryptoJs.AES.encrypt(day + "P17WZYPM1vQAtaANtvfoYTY+OI8=" + day, uk, {
+				iv: uv,
+				mode: CryptoJs.mode.CBC,
+				padding: CryptoJs.pad.Pkcs7
+			}).toString()
 			Api.sguRequest({
 				url: '/student/ldkxk_list?type=0&fdsa=1&cid=' + cid,
 				method: 'POST',
