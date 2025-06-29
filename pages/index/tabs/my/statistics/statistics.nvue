@@ -800,6 +800,14 @@ export default {
   }
 }
 
+// 广告容器样式 - 与卡片圆角保持一致
+.section_4 {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
 // 主题色动画效果
 @keyframes themeGradient {
   0% {
