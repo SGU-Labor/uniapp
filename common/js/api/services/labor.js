@@ -280,5 +280,31 @@ export default {
 			laborDetails = laborDetails == undefined ? [] : laborDetails.data.list
 			resolve(laborDetails.some(item => item.dksj !== ''))
 		})
+	},
+	
+	// 获取劳动课学时学分
+	getCredit(config) {
+		return new Promise(function(resolve, reject) {
+			Api.sguRequest({
+				url: '/student/ldkxk_hdlist',
+				method: 'POST',
+				...config
+			}).then(response => {
+				resolve(response)
+			})
+		})
+	},
+	
+	// 获取劳动课详细学时学分
+	getDetailedCredits(config) {
+		return new Promise(function(resolve, reject) {
+			Api.sguRequest({
+				url: '/student/yxxs_mxlist?type=0&xs0101id=' + config.studentID + '&xnxq=' + config.XNXQ01ID,
+				method: 'POST',
+				...config
+			}).then(response => {
+				resolve(response)
+			})
+		})
 	}
 }
