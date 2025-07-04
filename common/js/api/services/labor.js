@@ -281,7 +281,7 @@ export default {
 			resolve(laborDetails.some(item => item.dksj !== ''))
 		})
 	},
-	
+
 	// 获取劳动课学时学分
 	getCredit(config) {
 		return new Promise(function(resolve, reject) {
@@ -294,7 +294,7 @@ export default {
 			})
 		})
 	},
-	
+
 	// 获取劳动课详细学时学分
 	getDetailedCredits(config) {
 		return new Promise(function(resolve, reject) {
