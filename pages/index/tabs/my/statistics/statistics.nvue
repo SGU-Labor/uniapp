@@ -1,807 +1,1092 @@
 <template>
-	<em-page class="index">
-		<!-- 头部 -->
-		<em-header class="header" :showBackButton="true" title="记录统计"></em-header>
+  <em-page class="index">
+    <!-- 头部 -->
+    <em-header
+      class="header"
+      :showBackButton="true"
+      title="记录统计"
+    ></em-header>
 
-		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[
+    <!-- 滑动列表 -->
+    <em-scroller
+      class="scroller"
+      :style="[
         $em.$getThemeStyle(['bg-color--1']),
         { 'padding-top': headHeight + 'px' },
-      ]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
-			<!-- 统计进度条区域 -->
-			<view class="statistics-section">
-				<!-- 简洁标题 -->
-				<view class="cool-title-wrapper">
-					<view class="title-decoration"></view>
-					<text class="section-title-cool" :style="{ color: styles.textColor }">
-						📊 劳务课完成情况
-					</text>
-				</view>
+      ]"
+      :refresherEnabled="true"
+      :refresherTriggered="isOnRefresh"
+      @onRefresh="onRefresh"
+    >
+      <!-- 统计进度条区域 -->
+      <view class="statistics-section">
+        <!-- 简洁标题 -->
+        <view class="cool-title-wrapper">
+          <view class="title-decoration"></view>
+          <text class="section-title-cool" :style="{ color: styles.textColor }">
+            📊 劳动课完成情况
+          </text>
+        </view>
 
-				<!-- 学生处进度条 -->
-				<view class="progress-item cool-progress">
-					<view class="progress-header">
-						<view class="label-wrapper">
-							<text class="progress-icon">🎓</text>
-							<text class="progress-label" :style="{ color: styles.textColor }">
-								学生处
-							</text>
-						</view>
-						<text class="progress-count" :style="{ color: styles.primaryColor }">
-							{{ statistics.studentDept.current }}/{{
-                statistics.studentDept.total
-              }}
-						</text>
-					</view>
-					<view class="progress-bar">
-						<view class="progress-bg-glow student-dept-glow"></view>
-						<view class="progress-fill student-dept" :style="{ width: getProgressWidth(statistics.studentDept) + '%' }">
-							<view class="progress-shine"></view>
-						</view>
-					</view>
-				</view>
+        <!-- 进度条区域包装器 -->
+        <view class="progress-wrapper">
+          <!-- 进度条容器 -->
+          <view
+            class="progress-container"
+            :class="{ 'has-mask': !hasViewedAd }"
+          >
+            <!-- 学生处进度条 -->
+            <view class="progress-item cool-progress">
+              <view class="progress-header">
+                <view class="label-wrapper">
+                  <text class="progress-icon">🎓</text>
+                  <text
+                    class="progress-label"
+                    :style="{ color: styles.textColor }"
+                  >
+                    学生处
+                  </text>
+                </view>
+                <text
+                  class="progress-count"
+                  :style="{ color: styles.primaryColor }"
+                >
+                  {{ statistics.studentDept.current }}/{{
+                    statistics.studentDept.total
+                  }}
+                </text>
+              </view>
+              <view class="progress-bar">
+                <view class="progress-bg-glow student-dept-glow"></view>
+                <view
+                  class="progress-fill student-dept"
+                  :style="{
+                    width: getProgressWidth(statistics.studentDept) + '%',
+                  }"
+                >
+                  <view class="progress-shine"></view>
+                </view>
+              </view>
+            </view>
 
-				<!-- 后勤处进度条 -->
-				<view class="progress-item cool-progress">
-					<view class="progress-header">
-						<view class="label-wrapper">
-							<text class="progress-icon">🔧</text>
-							<text class="progress-label" :style="{ color: styles.textColor }">
-								后勤处
-							</text>
-						</view>
-						<text class="progress-count" :style="{ color: styles.primaryColor }">
-							{{ statistics.logisticsDept.current }}/{{
-                statistics.logisticsDept.total
-              }}
-						</text>
-					</view>
-					<view class="progress-bar">
-						<view class="progress-bg-glow logistics-dept-glow"></view>
-						<view class="progress-fill logistics-dept" :style="{
-                width: getProgressWidth(statistics.logisticsDept) + '%',
-              }">
-							<view class="progress-shine"></view>
-						</view>
-					</view>
-				</view>
+            <!-- 后勤处进度条 -->
+            <view class="progress-item cool-progress">
+              <view class="progress-header">
+                <view class="label-wrapper">
+                  <text class="progress-icon">🔧</text>
+                  <text
+                    class="progress-label"
+                    :style="{ color: styles.textColor }"
+                  >
+                    后勤处
+                  </text>
+                </view>
+                <text
+                  class="progress-count"
+                  :style="{ color: styles.primaryColor }"
+                >
+                  {{ statistics.logisticsDept.current }}/{{
+                    statistics.logisticsDept.total
+                  }}
+                </text>
+              </view>
+              <view class="progress-bar">
+                <view class="progress-bg-glow logistics-dept-glow"></view>
+                <view
+                  class="progress-fill logistics-dept"
+                  :style="{
+                    width: getProgressWidth(statistics.logisticsDept) + '%',
+                  }"
+                >
+                  <view class="progress-shine"></view>
+                </view>
+              </view>
+            </view>
 
-				<!-- 学院进度条 -->
-				<view class="progress-item cool-progress">
-					<view class="progress-header">
-						<view class="label-wrapper">
-							<text class="progress-icon">🏫</text>
-							<text class="progress-label" :style="{ color: styles.textColor }">
-								学院
-							</text>
-						</view>
-						<text class="progress-count" :style="{ color: styles.primaryColor }">
-							{{ statistics.college.current }}/{{ statistics.college.total }}
-						</text>
-					</view>
-					<view class="progress-bar">
-						<view class="progress-bg-glow college-glow"></view>
-						<view class="progress-fill college" :style="{ width: getProgressWidth(statistics.college) + '%' }">
-							<view class="progress-shine"></view>
-						</view>
-					</view>
-				</view>
-			</view>
+            <!-- 学院进度条 -->
+            <view class="progress-item cool-progress">
+              <view class="progress-header">
+                <view class="label-wrapper">
+                  <text class="progress-icon">🏫</text>
+                  <text
+                    class="progress-label"
+                    :style="{ color: styles.textColor }"
+                  >
+                    学院
+                  </text>
+                </view>
+                <text
+                  class="progress-count"
+                  :style="{ color: styles.primaryColor }"
+                >
+                  {{ statistics.college.current }}/{{
+                    statistics.college.total
+                  }}
+                </text>
+              </view>
+              <view class="progress-bar">
+                <view class="progress-bg-glow college-glow"></view>
+                <view
+                  class="progress-fill college"
+                  :style="{ width: getProgressWidth(statistics.college) + '%' }"
+                >
+                  <view class="progress-shine"></view>
+                </view>
+              </view>
+            </view>
+          </view>
 
-			<!-- 学期列表区域 -->
-			<view class="semester-section">
-				<!-- 简洁标题 -->
-				<view class="cool-title-wrapper">
-					<view class="title-decoration-2"></view>
-					<text class="section-title-cool" :style="{ color: styles.textColor }">
-						📚 学期记录
-					</text>
-				</view>
+          <!-- 蒙版层和激励按钮 - 移到外层 -->
+          <view class="mask-overlay" v-if="!hasViewedAd">
+            <view class="mask-bg"></view>
+            <view class="ad-guide-floating">
+              <view class="ad-guide-btn-floating" @click="showRewardedVideoAd">
+                <view class="btn-content">
+                  <text class="btn-icon">🔓</text>
+                  <view class="btn-text-wrapper">
+                    <text class="btn-title"> 观看广告解锁详细统计 </text>
+                    <text class="btn-subtitle"> 观看激励视频获取完整数据 </text>
+                  </view>
+                </view>
+                <text class="btn-arrow"> 📺 </text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
 
-				<!-- 全部学期记录按钮 -->
-				<view class="all-records-btn" :style="{ 'background-color': styles.frameBackgroundColor }" @click="goToAllRecords">
-					<text class="btn-text" :style="{ color: styles.textColor }">
-						全部学期记录
-					</text>
-					<text class="arrow-icon" :style="{ color: styles.primaryColor }">
-						>
-					</text>
-				</view>
+      <!-- 学期列表区域 -->
+      <view class="semester-section">
+        <!-- 简洁标题 -->
+        <view class="cool-title-wrapper">
+          <view class="title-decoration-2"></view>
+          <text class="section-title-cool" :style="{ color: styles.textColor }">
+            📚 学期记录
+          </text>
+        </view>
 
-				<!-- 学期列表 -->
-				<view class="semester-list">
-					<view v-for="(semester, index) in semesterList" :key="index">
-						<!-- 学期项 -->
-						<view class="semester-item" :style="{ 'background-color': styles.frameBackgroundColor }" @click="goToSemesterDetail(semester)">
-							<view class="semester-content">
-								<text class="semester-name" :style="{ color: styles.textColor }">
-									{{ semester.name }}
-								</text>
-								<text class="semester-count" :style="{ color: styles.secondaryTextColor }">
-									{{ semester.count }}次劳动
-								</text>
-							</view>
-							<text class="arrow-icon" :style="{ color: styles.primaryColor }">
-								>
-							</text>
-						</view>
-					</view>
-				</view>
-			</view>
-		</em-scroller>
-	</em-page>
+        <!-- 学期列表 -->
+        <view class="semester-list">
+          <view v-for="(semester, index) in semesterList" :key="index">
+            <!-- 学期项 -->
+            <view
+              class="semester-item"
+              :style="{ 'background-color': styles.frameBackgroundColor }"
+              @click="goToSemesterDetail(semester)"
+            >
+              <view class="semester-content">
+                <text
+                  class="semester-name"
+                  :style="{ color: styles.textColor }"
+                >
+                  {{ semester.name }}
+                </text>
+                <view class="semester-stats">
+                  <text
+                    class="semester-count"
+                    :style="{ color: styles.secondaryTextColor }"
+                  >
+                    {{ semester.count }}次签到
+                  </text>
+                  <text
+                    class="semester-time"
+                    :style="{ color: styles.primaryColor }"
+                  >
+                    {{ semester.time }}学时
+                  </text>
+                  <text
+                    class="semester-score"
+                    :style="{ color: styles.primaryColor }"
+                  >
+                    {{ semester.score }}学分
+                  </text>
+                </view>
+              </view>
+              <text class="arrow-icon" :style="{ color: styles.primaryColor }">
+                >
+              </text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </em-scroller>
+  </em-page>
 </template>
 
 <script>
-	import {
-		getDepartmentType
-	} from "@/utils/index.js";
+import { getDepartmentType } from "@/utils/index.js";
 
-	let app = {};
-	// #ifdef MP-WEIXIN
-	app = getApp({
-		allowDefault: true,
-	}).$vm;
-	// #endif
-	// #ifndef MP-WEIXIN
-	app = getApp({
-		allowDefault: true,
-	});
-	// #endif
+let app = {};
+// #ifdef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+}).$vm;
+// #endif
+// #ifndef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+});
+// #endif
 
-	export default {
-		data() {
-			return {
-				statistics: {
-					studentDept: {
-						current: 0,
-						total: 4,
-					},
-					logisticsDept: {
-						current: 0,
-						total: 4,
-					},
-					college: {
-						current: 0,
-						total: 8,
-					},
-				},
-				semesterList: [],
-				isOnRefresh: false,
-				styles: {
-					textColor: "rgba(0,0,0,0)",
-					secondaryTextColor: "rgba(0,0,0,0)",
-					primaryColor: "rgba(0,0,0,0)",
-					frameBackgroundColor: "rgba(0,0,0,0)",
-				},
-			};
-		},
-		computed: {
-			// 监听主题变化，改写data值
-			changeStyles() {
-				this.$data.styles.textColor = app.$getThemeStyle(["color-1"]).color;
-				this.$data.styles.secondaryTextColor =
-					app.$getThemeStyle(["color-2"]).color || "#999999";
-				this.$data.styles.primaryColor = "#ff8e22";
-				this.$data.styles.frameBackgroundColor = app.$getThemeStyle([
-					"frame-1",
-				]).background;
-			},
-		},
-		created() {
-			this.$em = app.$em;
-		},
-		async onLoad() {
-			await this.getStatistics();
-		},
-		methods: {
-			// 计算进度条宽度
-			getProgressWidth(item) {
-				if (item.total === 0) return 0;
-				return Math.min((item.current / item.total) * 100, 100);
-			},
+export default {
+  data() {
+    return {
+      statistics: {
+        studentDept: {
+          current: 0,
+          total: 4,
+        },
+        logisticsDept: {
+          current: 0,
+          total: 4,
+        },
+        college: {
+          current: 0,
+          total: 8,
+        },
+      },
+      semesterList: [],
+      isOnRefresh: false,
+      videoAd: null,
+      hasViewedAd: false,
+      detailedStatistics: null,
+      styles: {
+        textColor: "rgba(0,0,0,0)",
+        secondaryTextColor: "rgba(0,0,0,0)",
+        primaryColor: "rgba(0,0,0,0)",
+        frameBackgroundColor: "rgba(0,0,0,0)",
+      },
+    };
+  },
+  computed: {
+    // 监听主题变化，改写data值
+    changeStyles() {
+      this.$data.styles.textColor = app.$getThemeStyle(["color-1"]).color;
+      this.$data.styles.secondaryTextColor =
+        app.$getThemeStyle(["color-2"]).color || "#999999";
+      this.$data.styles.primaryColor = "#ff8e22";
+      this.$data.styles.frameBackgroundColor = app.$getThemeStyle([
+        "frame-1",
+      ]).background;
+    },
+  },
+  created() {
+    this.$em = app.$em;
+  },
+  async onLoad() {
+    await this.getSemesterData();
+    this.initRewardedVideoAd();
+    // 不在页面加载时获取详细数据，等用户观看广告后再获取
+  },
+  methods: {
+    // 计算进度条宽度
+    getProgressWidth(item) {
+      if (item.total === 0) return 0;
+      return Math.min((item.current / item.total) * 100, 100);
+    },
 
-			// 获取统计数据
-			async getStatistics() {
-				// TODO 这里调用数据
-				const res = await new Promise((resolve) => {
-					setTimeout(() => {
-						resolve({
-							data: {
-								list: [{
-										KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)", //课程名称
-										WKCJ: null,
-										XS0101ID: "20125015007",
-										XNXQ01ID: "2022-2023-1", //学年学期
-										DWMC: "学生工作部（招生与就业指导中心）", //开课单位
-										RDXS: 2, //学时
-										XF: 0.125, //学分
-									},
-									{
-										KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)",
-										WKCJ: null,
-										XS0101ID: "20125015007",
-										XNXQ01ID: "2022-2023-1",
-										DWMC: "学生工作部（招生与就业指导中心）",
-										RDXS: 2,
-										XF: 0.125,
-									},
-									{
-										KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)",
-										WKCJ: null,
-										XS0101ID: "20125015007",
-										XNXQ01ID: "2022-2023-1",
-										DWMC: "学生工作部（招生与就业指导中心）",
-										RDXS: 0,
-										XF: 0,
-									},
-									{
-										KCZT: "后勤处:校园分片区保洁与维护工作(必选项目)",
-										WKCJ: null,
-										XS0101ID: "20125015007",
-										XNXQ01ID: "2022-2023-1",
-										DWMC: "总务后勤部",
-										RDXS: 2,
-										XF: 0.125,
-									},
-									{
-										KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)",
-										WKCJ: null,
-										XS0101ID: "20125015007",
-										XNXQ01ID: "2022-2023-1",
-										DWMC: "学生工作部（招生与就业指导中心）",
-										RDXS: 2,
-										XF: 0.125,
-									},
-									{
-										KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)",
-										WKCJ: null,
-										XS0101ID: "20125015007",
-										XNXQ01ID: "2022-2023-1",
-										DWMC: "学生工作部（招生与就业指导中心）",
-										RDXS: 2,
-										XF: 0.125,
-									},
-									{
-										KCZT: "期末试卷归档整理",
-										WKCJ: null,
-										XS0101ID: "20125015007",
-										XNXQ01ID: "2022-2023-1",
-										DWMC: "信息工程学院",
-										RDXS: 0,
-										XF: 0,
-									},
-									{
-										KCZT: "期末试卷归档整理",
-										WKCJ: null,
-										XS0101ID: "20125015007",
-										XNXQ01ID: "2022-2023-1",
-										DWMC: "信息工程学院",
-										RDXS: 2,
-										XF: 0.125,
-									},
-									{
-										KCZT: "学生工作办公室实践活动",
-										WKCJ: null,
-										XS0101ID: "20125015007",
-										XNXQ01ID: "2022-2023-1",
-										DWMC: "信息工程学院",
-										RDXS: 0,
-										XF: 0,
-									},
-									{
-										KCZT: "学生工作办公室实践活动",
-										WKCJ: null,
-										XS0101ID: "20125015007",
-										XNXQ01ID: "2022-2023-1",
-										DWMC: "信息工程学院",
-										RDXS: 2,
-										XF: 0.125,
-									},
-									{
-										KCZT: "学生工作办公室实践活动",
-										WKCJ: null,
-										XS0101ID: "20125015007",
-										XNXQ01ID: "2022-2023-2",
-										DWMC: "信息工程学院",
-										RDXS: 2,
-										XF: 0.125,
-									},
-								],
-							},
-						});
-					}, 1000);
-				});
-				const newList = res.data.list.map((item) => {
-					return {
-						...item,
-						departmentType: getDepartmentType(item),
-					};
-				});
-				// 计算每个部门的劳动次数
-				const departmentMap = new Map();
-				newList.forEach((item) => {
-					const departmentType = item.departmentType;
-					if (departmentMap.has(departmentType) && !!item.RDXS) {
-						departmentMap.set(
-							departmentType,
-							departmentMap.get(departmentType) + 1
-						);
-					} else {
-						departmentMap.set(departmentType, 1);
-					}
-				});
-				this.statistics = {
-					studentDept: {
-						current: departmentMap.get(0) || 0,
-						total: 4,
-					},
-					logisticsDept: {
-						current: departmentMap.get(1) || 0,
-						total: 4,
-					},
-					college: {
-						current: departmentMap.get(2) || 0,
-						total: 8,
-					},
-				};
+    // 本地部门类型判断方法
+    getDepartmentTypeLocal(record) {
+      if (!record || !record.DWMC) {
+        return -1; // 无效数据返回-1
+      }
 
-				// 获取学期列表
-				const semesterList = [...new Set(newList.map((item) => item.XNXQ01ID))];
-				this.semesterList = semesterList.map((semester) => {
-					return {
-						name: semester,
-						count: newList.filter((item) => item.XNXQ01ID === semester).length,
-					};
-				})
-			},
+      const dwmc = record.DWMC;
 
-			// 跳转到全部记录页面
-			goToAllRecords() {
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: "medium",
-				});
-				// #endif
+      if (dwmc.includes("学生工作部")) {
+        return 0;
+      } else if (dwmc.includes("总务后勤部")) {
+        return 1;
+      } else if (dwmc.includes("学院")) {
+        return 2;
+      }
 
-				uni.navigateTo({
-					url: "/pages/index/tabs/my/record/record",
-				});
-			},
+      return -1; // 未匹配到任何类型返回-1
+    },
 
-			// 跳转到学期详情页面
-			goToSemesterDetail(semester) {
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: "medium",
-				});
-				// #endif
+    // 获取学期数据
+    async getSemesterData() {
+      const res = await uni.$api.getCredit();
+      this.semesterList = res.data.ldklist.map((item) => {
+        return {
+          // 学期名称
+          name: item.XNXQ01ID,
+          // 签到次数
+          count: item.DKCS,
+          // 获得学时
+          time: item.RDXS,
+          // 获得学分
+          score: item.XF,
+        };
+      });
+    },
+    // 跳转到全部记录页面
+    goToAllRecords() {
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
 
-				uni.navigateTo({
-					url: `/pages/index/tabs/my/record/record?semester=${semester.name}`,
-				});
-			},
+      uni.navigateTo({
+        url: "/pages/index/tabs/my/record/record",
+      });
+    },
 
-			async onRefresh() {
-				// 启用下拉刷新
-				this.isOnRefresh = true;
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: "medium",
-				});
-				// #endif
-				// 请求数据
-				await this.getStatistics().finally(() => {
-					// 收起下拉刷新
-					this.isOnRefresh = false;
-				});
-			}
-		},
-	};
+    // 跳转到学期详情页面
+    goToSemesterDetail(semester) {
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+
+      uni.navigateTo({
+        url: `/pages/index/tabs/my/record/record?semester=${semester.name}`,
+      });
+    },
+
+    // 初始化激励视频广告
+    initRewardedVideoAd() {
+      // #ifdef MP-WEIXIN
+      if (wx.createRewardedVideoAd) {
+        this.videoAd = wx.createRewardedVideoAd({
+          adUnitId: "adunit-91e14940d6dc9c29", // 请替换为您的广告单元ID
+        });
+
+        // 监听广告加载事件
+        this.videoAd.onLoad(() => {
+          console.log("激励视频广告加载成功");
+        });
+
+        // 监听广告错误事件
+        this.videoAd.onError((err) => {
+          console.error("激励视频广告加载失败", err);
+          uni.showToast({
+            title: "广告加载失败，请稍后重试",
+            icon: "none",
+          });
+        });
+
+        // 监听广告关闭事件
+        this.videoAd.onClose((res) => {
+          if (res && res.isEnded) {
+            // 用户完整观看了广告，执行奖励逻辑
+            this.hasViewedAd = true;
+            this.fetchDetailedCredits();
+          } else {
+            // 用户提前关闭了广告
+            uni.showToast({
+              title: "请观看完整广告以获取详细统计",
+              icon: "none",
+            });
+          }
+        });
+      }
+      // #endif
+    },
+
+    // 显示激励视频广告
+    showRewardedVideoAd() {
+      // #ifdef MP-WEIXIN
+      if (this.videoAd) {
+        // 仅在微信小程序中使用wx调用震动api
+        wx.vibrateShort({
+          type: "medium",
+        });
+
+        this.videoAd.show().catch((err) => {
+          // 如果广告显示失败，可以尝试重新加载并显示
+          this.videoAd
+            .load()
+            .then(() => this.videoAd.show())
+            .catch((err) => {
+              console.error("激励视频广告显示失败", err);
+              uni.showToast({
+                title: "广告加载失败，请稍后重试",
+                icon: "none",
+              });
+            });
+        });
+      } else {
+        uni.showToast({
+          title: "广告组件未初始化",
+          icon: "none",
+        });
+      }
+      // #endif
+
+      // #ifndef MP-WEIXIN
+      // 非微信小程序环境，直接执行获取详细数据的逻辑
+      uni.showToast({
+        title: "非微信环境，直接获取数据",
+        icon: "none",
+      });
+      this.hasViewedAd = true;
+      this.fetchDetailedCredits();
+      // #endif
+    },
+
+    // 获取详细学期统计数据
+    async fetchDetailedCredits() {
+      if (this.semesterList.length === 0) {
+        uni.showToast({
+          title: "暂无学期数据",
+          icon: "none",
+        });
+        return;
+      }
+
+      uni.showLoading({
+        title: "正在获取详细统计...",
+        mask: true,
+      });
+
+      try {
+        // 获取当前用户ID
+        const studentInfo = await uni.$api.getUserInfo();
+        const { studentID } = studentInfo;
+
+        if (!studentID) {
+          throw new Error("无法获取学生ID");
+        }
+
+        // 使用Promise.all并发调用所有学期的详细数据
+        const promises = this.semesterList.map((semester) => {
+          return uni.$api.getDetailedCredits({
+            studentID: studentID,
+            XNXQ01ID: semester.name,
+            showLoading: false,
+          });
+        });
+
+        const results = await Promise.all(promises);
+
+        // 处理返回的结果
+        this.processDetailedCredits(results);
+
+        uni.hideLoading();
+      } catch (error) {
+        console.error("获取详细学期统计失败:", error);
+        uni.hideLoading();
+        uni.showToast({
+          title: "获取详细统计失败，请重试",
+          icon: "none",
+        });
+      }
+    },
+
+    // 处理详细统计数据
+    processDetailedCredits(results) {
+      // 将结果保存到本地存储或组件数据中
+      this.detailedStatistics = results;
+
+      // 这里可以根据详细数据更新统计显示
+      // 例如：重新计算各部门的完成情况等
+      this.updateStatisticsFromDetailedData(results);
+    },
+
+    // 根据详细数据更新统计
+    updateStatisticsFromDetailedData(detailedResults) {
+      // 合并所有学期的详细数据
+      let allRecords = [];
+      detailedResults.forEach((result, index) => {
+        if (result && result.data && result.data.list) {
+          allRecords = allRecords.concat(
+            result.data.list.map((item) => ({
+              ...item,
+              semester: this.semesterList[index].name,
+            }))
+          );
+        }
+      });
+      if (allRecords.length > 0) {
+        // 重新计算各部门统计
+        const departmentMap = new Map();
+        allRecords.forEach((item) => {
+          const departmentType = this.getDepartmentTypeLocal(item);
+          if (departmentMap.has(departmentType) && !!item.RDXS) {
+            departmentMap.set(
+              departmentType,
+              departmentMap.get(departmentType) + 1
+            );
+          } else if (!!item.RDXS) {
+            departmentMap.set(departmentType, 1);
+          }
+        });
+
+        // 更新统计数据
+        this.statistics = {
+          studentDept: {
+            current: departmentMap.get(0) || 0,
+            total: 4,
+          },
+          logisticsDept: {
+            current: departmentMap.get(1) || 0,
+            total: 4,
+          },
+          college: {
+            current: departmentMap.get(2) || 0,
+            total: 4,
+          },
+        };
+      }
+    },
+
+    async onRefresh() {
+      // 启用下拉刷新
+      this.isOnRefresh = true;
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+      // 请求数据
+      await this.getSemesterData().finally(() => {
+        // 收起下拉刷新
+        this.isOnRefresh = false;
+      });
+    },
+  },
+};
 </script>
 
 <style lang="scss">
-	/* 引入全局样式 */
-	@import "@/common/css/app.css";
-
-	.index {
-		position: fixed;
-		top: 0;
-		right: 0;
-		bottom: 0;
-		left: 0;
-	}
-
-	.header {
-		position: absolute;
-		top: 0;
-		right: 0;
-		left: 0;
-		z-index: 101;
-	}
-
-	.scroller {
-		position: absolute !important;
-		top: 0;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		padding-bottom: 80rpx;
-	}
-
-	// 公共简洁标题样式
-	.cool-title-wrapper {
-		position: relative;
-		padding: 15rpx 0;
-		margin-bottom: 20rpx;
-
-		.title-decoration,
-		.title-decoration-2 {
-			position: absolute;
-			top: 50%;
-			left: -15rpx;
-			transform: translateY(-50%);
-			width: 4rpx;
-			height: 60%;
-			background: linear-gradient(180deg, #ff8e22, #ffb366);
-			border-radius: 2rpx;
-		}
-
-		.section-title-cool {
-			font-size: 34rpx;
-			font-weight: 700;
-			position: relative;
-			display: inline-block;
-
-			// 使用主题色的优雅渐变
-			background: linear-gradient(135deg, #ff8e22 0%, #ffb366 50%, #ff8e22 100%);
-			background-size: 200% 200%;
-			background-clip: text;
-			-webkit-background-clip: text;
-			color: transparent;
-			animation: themeGradient 4s ease-in-out infinite;
-
-			&::after {
-				content: "";
-				position: absolute;
-				bottom: -8rpx;
-				left: 50%;
-				transform: translateX(-50%);
-				width: 60%;
-				height: 2rpx;
-				background: linear-gradient(90deg, transparent, #ff8e22, transparent);
-				border-radius: 1rpx;
-				opacity: 0.5;
-			}
-		}
-	}
-
-	// 公共玻璃拟态卡片样式
-	.cool-card {
-		background: rgba(255, 255, 255, 0.05);
-		border-radius: 20rpx;
-		padding: 30rpx;
-		backdrop-filter: blur(10rpx);
-		border: 1px solid rgba(255, 255, 255, 0.1);
-		box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
-		transition: all 0.3s ease;
-
-		&:hover {
-			transform: translateY(-4rpx);
-			box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.15);
-		}
-	}
-
-	// 公共进度条样式
-	.cool-progress-bar {
-		position: relative;
-		width: 100%;
-		height: 20rpx;
-		background: rgba(240, 240, 240, 0.3);
-		border-radius: 10rpx;
-		overflow: hidden;
-		box-shadow: inset 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
-
-		.progress-fill {
-			position: relative;
-			height: 100%;
-			border-radius: 10rpx;
-			transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-			overflow: hidden;
-
-			.progress-shine {
-				position: absolute;
-				top: 0;
-				left: -100%;
-				width: 100%;
-				height: 100%;
-				background: linear-gradient(90deg,
-						transparent,
-						rgba(255, 255, 255, 0.6),
-						transparent);
-				animation: shine 2s ease-in-out infinite;
-			}
-
-			&.student-dept {
-				background: linear-gradient(90deg, #4caf50, #8bc34a);
-				box-shadow: 0 0 20rpx rgba(76, 175, 80, 0.5);
-			}
-
-			&.logistics-dept {
-				background: linear-gradient(90deg, #2196f3, #03a9f4);
-				box-shadow: 0 0 20rpx rgba(33, 150, 243, 0.5);
-			}
-
-			&.college {
-				background: linear-gradient(90deg, #9c27b0, #e91e63);
-				box-shadow: 0 0 20rpx rgba(156, 39, 176, 0.5);
-			}
-		}
-	}
-
-	// 统计区域样式
-	.statistics-section {
-		margin: 40rpx 32.7rpx 0rpx;
-
-		.progress-item {
-			margin-bottom: 50rpx;
-
-			&.cool-progress {
-				@extend .cool-card;
-			}
-
-			.progress-header {
-				display: flex;
-				flex-direction: row;
-				justify-content: space-between;
-				align-items: center;
-				margin-bottom: 25rpx;
-
-				.label-wrapper {
-					display: flex;
-					flex-direction: row;
-					align-items: center;
-
-					.progress-icon {
-						font-size: 32rpx;
-						margin-right: 15rpx;
-						filter: drop-shadow(0 2rpx 4rpx rgba(0, 0, 0, 0.2));
-					}
-
-					.progress-label {
-						font-size: 30rpx;
-						font-weight: 600;
-					}
-				}
-
-				.progress-count {
-					font-size: 28rpx;
-					font-weight: 700;
-					padding: 8rpx 16rpx;
-					background: rgba(255, 142, 34, 0.1);
-					border-radius: 20rpx;
-					border: 1px solid rgba(255, 142, 34, 0.3);
-				}
-			}
-
-			.progress-bar {
-				@extend .cool-progress-bar;
-
-				.progress-bg-glow {
-					position: absolute;
-					top: 0;
-					left: 0;
-					width: 100%;
-					height: 100%;
-					border-radius: 10rpx;
-
-					&.student-dept-glow {
-						background: radial-gradient(ellipse at center,
-								rgba(76, 175, 80, 0.3) 0%,
-								transparent 70%);
-					}
-
-					&.logistics-dept-glow {
-						background: radial-gradient(ellipse at center,
-								rgba(33, 150, 243, 0.3) 0%,
-								transparent 70%);
-					}
-
-					&.college-glow {
-						background: radial-gradient(ellipse at center,
-								rgba(156, 39, 176, 0.3) 0%,
-								transparent 70%);
-					}
-				}
-			}
-		}
-	}
-
-	// 公共列表项样式
-	.cool-list-item {
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-		align-items: center;
-		padding: 25rpx 30rpx;
-		border-radius: 16rpx;
-		margin-bottom: 20rpx;
-
-		.item-content {
-			display: flex;
-			flex-direction: column;
-		}
-
-		.arrow-icon {
-			font-size: 32rpx;
-			font-weight: 600;
-		}
-	}
-
-	// 公共按钮样式
-	.cool-btn {
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-		align-items: center;
-		padding: 30rpx 40rpx;
-		border-radius: 20rpx;
-		margin-bottom: 30rpx;
-		box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
-
-		.btn-text {
-			font-size: 30rpx;
-			font-weight: 600;
-		}
-
-		.arrow-icon {
-			font-size: 36rpx;
-			font-weight: 600;
-		}
-	}
-
-	// 学期列表区域样式
-	.semester-section {
-		margin: 0 32.7rpx 40rpx;
-
-		.all-records-btn {
-			@extend .cool-btn;
-		}
-
-		.semester-list {
-			.semester-item {
-				@extend .cool-list-item;
-
-				.semester-content {
-					@extend .item-content;
-
-					.semester-name {
-						font-size: 28rpx;
-						font-weight: 500;
-						margin-bottom: 8rpx;
-					}
-
-					.semester-count {
-						font-size: 24rpx;
-					}
-				}
-			}
-		}
-	}
-
-	// 广告容器样式 - 与卡片圆角保持一致
-	.section_4 {
-		margin-top: 20rpx;
-		padding: 20rpx;
-		border-radius: 20rpx;
-		overflow: hidden;
-	}
-
-	// 主题色动画效果
-	@keyframes themeGradient {
-		0% {
-			background-position: 0% 50%;
-		}
-
-		50% {
-			background-position: 100% 50%;
-		}
-
-		100% {
-			background-position: 0% 50%;
-		}
-	}
-
-	@keyframes titleGradient {
-		0% {
-			background-position: 0% 50%;
-		}
-
-		50% {
-			background-position: 100% 50%;
-		}
-
-		100% {
-			background-position: 0% 50%;
-		}
-	}
-
-	@keyframes pulse {
-		0% {
-			opacity: 0.3;
-			transform: translate(-50%, -50%) scale(1);
-		}
-
-		50% {
-			opacity: 0.6;
-			transform: translate(-50%, -50%) scale(1.1);
-		}
-
-		100% {
-			opacity: 0.3;
-			transform: translate(-50%, -50%) scale(1);
-		}
-	}
-
-	@keyframes shine {
-		0% {
-			left: -100%;
-		}
-
-		50% {
-			left: 100%;
-		}
-
-		100% {
-			left: 100%;
-		}
-	}
-
-	@keyframes float {
-		0% {
-			transform: translateY(0px);
-		}
-
-		50% {
-			transform: translateY(-10rpx);
-		}
-
-		100% {
-			transform: translateY(0px);
-		}
-	}
-
-	@keyframes slideInUp {
-		from {
-			opacity: 0;
-			transform: translateY(30rpx);
-		}
-
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	// 给进度条卡片添加入场动画
-	.cool-progress {
-		animation: slideInUp 0.6s ease-out;
-
-		&:nth-child(2) {
-			animation-delay: 0.1s;
-		}
-
-		&:nth-child(3) {
-			animation-delay: 0.2s;
-		}
-
-		&:nth-child(4) {
-			animation-delay: 0.3s;
-		}
-	}
-
-	// 删除学期按钮悬浮效果（按用户要求）
+/* 引入全局样式 */
+@import "@/common/css/app.css";
+
+.index {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 101;
+}
+
+.scroller {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-bottom: 80rpx;
+}
+
+// 公共简洁标题样式
+.cool-title-wrapper {
+  position: relative;
+  padding: 15rpx 0;
+  margin-bottom: 20rpx;
+
+  .title-decoration,
+  .title-decoration-2 {
+    position: absolute;
+    top: 50%;
+    left: -15rpx;
+    transform: translateY(-50%);
+    width: 4rpx;
+    height: 60%;
+    background: linear-gradient(180deg, #ff8e22, #ffb366);
+    border-radius: 2rpx;
+  }
+
+  .section-title-cool {
+    font-size: 34rpx;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+
+    // 使用主题色的优雅渐变
+    background: linear-gradient(135deg, #ff8e22 0%, #ffb366 50%, #ff8e22 100%);
+    background-size: 200% 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: themeGradient 4s ease-in-out infinite;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -8rpx;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 2rpx;
+      background: linear-gradient(90deg, transparent, #ff8e22, transparent);
+      border-radius: 1rpx;
+      opacity: 0.5;
+    }
+  }
+}
+
+// 公共玻璃拟态卡片样式
+.cool-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  backdrop-filter: blur(10rpx);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4rpx);
+    box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.15);
+  }
+}
+
+// 公共进度条样式
+.cool-progress-bar {
+  position: relative;
+  width: 100%;
+  height: 20rpx;
+  background: rgba(240, 240, 240, 0.3);
+  border-radius: 10rpx;
+  overflow: hidden;
+  box-shadow: inset 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+
+  .progress-fill {
+    position: relative;
+    height: 100%;
+    border-radius: 10rpx;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+
+    .progress-shine {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.6),
+        transparent
+      );
+      animation: shine 2s ease-in-out infinite;
+    }
+
+    &.student-dept {
+      background: linear-gradient(90deg, #4caf50, #8bc34a);
+      box-shadow: 0 0 20rpx rgba(76, 175, 80, 0.5);
+    }
+
+    &.logistics-dept {
+      background: linear-gradient(90deg, #2196f3, #03a9f4);
+      box-shadow: 0 0 20rpx rgba(33, 150, 243, 0.5);
+    }
+
+    &.college {
+      background: linear-gradient(90deg, #9c27b0, #e91e63);
+      box-shadow: 0 0 20rpx rgba(156, 39, 176, 0.5);
+    }
+  }
+}
+
+// 统计区域样式
+.statistics-section {
+  margin: 40rpx 32.7rpx 0rpx;
+
+  .progress-wrapper {
+    position: relative;
+  }
+
+  .progress-container {
+    position: relative;
+    transition: all 0.3s ease;
+
+    &.has-mask {
+      filter: blur(2rpx);
+      opacity: 0.3;
+    }
+  }
+
+  .mask-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20rpx;
+
+    .mask-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(4rpx);
+      border-radius: 20rpx;
+    }
+
+    .ad-guide-floating {
+      position: relative;
+      z-index: 999;
+      width: 100%;
+      padding: 0 20rpx;
+
+      .ad-guide-btn-floating {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 30rpx 40rpx;
+        border-radius: 20rpx;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 142, 34, 0.95),
+          rgba(255, 179, 102, 0.95)
+        );
+        border: 2px solid rgba(255, 142, 34, 0.8);
+        box-shadow: 0 8rpx 32rpx rgba(255, 142, 34, 0.4);
+        backdrop-filter: blur(10rpx);
+        transition: all 0.3s ease;
+
+        &:active {
+          transform: scale(0.98);
+          box-shadow: 0 4rpx 16rpx rgba(255, 142, 34, 0.3);
+        }
+
+        .btn-content {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          flex: 1;
+
+          .btn-icon {
+            font-size: 48rpx;
+            margin-right: 20rpx;
+            filter: drop-shadow(0 2rpx 8rpx rgba(0, 0, 0, 0.3));
+          }
+
+          .btn-text-wrapper {
+            display: flex;
+            flex-direction: column;
+
+            .btn-title {
+              font-size: 36rpx;
+              font-weight: 700;
+              margin-bottom: 6rpx;
+              color: #fff;
+              text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+            }
+
+            .btn-subtitle {
+              font-size: 26rpx;
+              opacity: 0.9;
+              color: #fff;
+              text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.2);
+            }
+          }
+        }
+
+        .btn-arrow {
+          font-size: 48rpx;
+          font-weight: 600;
+          color: #fff;
+          filter: drop-shadow(0 2rpx 4rpx rgba(0, 0, 0, 0.3));
+        }
+      }
+    }
+  }
+
+  .progress-item {
+    margin-bottom: 50rpx;
+
+    &.cool-progress {
+      @extend .cool-card;
+    }
+
+    .progress-header {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25rpx;
+
+      .label-wrapper {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        .progress-icon {
+          font-size: 32rpx;
+          margin-right: 15rpx;
+          filter: drop-shadow(0 2rpx 4rpx rgba(0, 0, 0, 0.2));
+        }
+
+        .progress-label {
+          font-size: 30rpx;
+          font-weight: 600;
+        }
+      }
+
+      .progress-count {
+        font-size: 28rpx;
+        font-weight: 700;
+        padding: 8rpx 16rpx;
+        background: rgba(255, 142, 34, 0.1);
+        border-radius: 20rpx;
+        border: 1px solid rgba(255, 142, 34, 0.3);
+      }
+    }
+
+    .progress-bar {
+      @extend .cool-progress-bar;
+
+      .progress-bg-glow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 10rpx;
+
+        &.student-dept-glow {
+          background: radial-gradient(
+            ellipse at center,
+            rgba(76, 175, 80, 0.3) 0%,
+            transparent 70%
+          );
+        }
+
+        &.logistics-dept-glow {
+          background: radial-gradient(
+            ellipse at center,
+            rgba(33, 150, 243, 0.3) 0%,
+            transparent 70%
+          );
+        }
+
+        &.college-glow {
+          background: radial-gradient(
+            ellipse at center,
+            rgba(156, 39, 176, 0.3) 0%,
+            transparent 70%
+          );
+        }
+      }
+    }
+  }
+}
+
+// 公共列表项样式
+.cool-list-item {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 30rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+
+  .item-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .arrow-icon {
+    font-size: 32rpx;
+    font-weight: 600;
+  }
+}
+
+// 公共按钮样式
+.cool-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 40rpx;
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+
+  .btn-text {
+    font-size: 30rpx;
+    font-weight: 600;
+  }
+
+  .arrow-icon {
+    font-size: 36rpx;
+    font-weight: 600;
+  }
+}
+
+// 学期列表区域样式
+.semester-section {
+  margin: 0 32.7rpx 40rpx;
+
+  .all-records-btn {
+    @extend .cool-btn;
+  }
+
+  .semester-list {
+    .semester-item {
+      @extend .cool-list-item;
+
+      .semester-content {
+        @extend .item-content;
+
+        .semester-name {
+          font-size: 28rpx;
+          font-weight: 500;
+          margin-bottom: 8rpx;
+        }
+
+        .semester-count {
+          font-size: 24rpx;
+        }
+
+        .semester-stats {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: 20rpx;
+          margin-top: 8rpx;
+
+          .semester-time,
+          .semester-score {
+            font-size: 22rpx;
+            font-weight: 500;
+            padding: 4rpx 12rpx;
+            background: rgba(255, 142, 34, 0.1);
+            border-radius: 12rpx;
+            border: 1px solid rgba(255, 142, 34, 0.2);
+          }
+        }
+      }
+    }
+  }
+}
+
+// 广告容器样式 - 与卡片圆角保持一致
+.section_4 {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+// 主题色动画效果
+@keyframes themeGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes titleGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+
+  50% {
+    left: 100%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10rpx);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 给进度条卡片添加入场动画
+.cool-progress {
+  animation: slideInUp 0.6s ease-out;
+
+  &:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  &:nth-child(4) {
+    animation-delay: 0.3s;
+  }
+}
+
+// 删除学期按钮悬浮效果（按用户要求）
 </style>

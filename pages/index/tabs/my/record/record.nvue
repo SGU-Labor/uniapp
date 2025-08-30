@@ -314,115 +314,11 @@ export default {
       // #endif
     },
     async getRecords() {
-      //  TODO 这里也调用数据
-      const res = await new Promise((resolve) => {
-        setTimeout(() => {
-          resolve({
-            data: {
-              list: [
-                {
-                  KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)", //课程名称
-                  WKCJ: null,
-                  XS0101ID: "20125015007",
-                  XNXQ01ID: "2022-2023-1", //学年学期
-                  DWMC: "学生工作部（招生与就业指导中心）", //开课单位
-                  RDXS: 2, //学时
-                  XF: 0.125, //学分
-                },
-                {
-                  KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)",
-                  WKCJ: null,
-                  XS0101ID: "20125015007",
-                  XNXQ01ID: "2022-2023-1",
-                  DWMC: "学生工作部（招生与就业指导中心）",
-                  RDXS: 2,
-                  XF: 0.125,
-                },
-                {
-                  KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)",
-                  WKCJ: null,
-                  XS0101ID: "20125015007",
-                  XNXQ01ID: "2022-2023-1",
-                  DWMC: "学生工作部（招生与就业指导中心）",
-                  RDXS: 0,
-                  XF: 0,
-                },
-                {
-                  KCZT: "后勤处:校园分片区保洁与维护工作(必选项目)",
-                  WKCJ: null,
-                  XS0101ID: "20125015007",
-                  XNXQ01ID: "2022-2023-1",
-                  DWMC: "总务后勤部",
-                  RDXS: 2,
-                  XF: 0.125,
-                },
-                {
-                  KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)",
-                  WKCJ: null,
-                  XS0101ID: "20125015007",
-                  XNXQ01ID: "2022-2023-1",
-                  DWMC: "学生工作部（招生与就业指导中心）",
-                  RDXS: 2,
-                  XF: 0.125,
-                },
-                {
-                  KCZT: "学生处:学生社区爱国卫生运动和安全巡查(必选项目)",
-                  WKCJ: null,
-                  XS0101ID: "20125015007",
-                  XNXQ01ID: "2022-2023-1",
-                  DWMC: "学生工作部（招生与就业指导中心）",
-                  RDXS: 2,
-                  XF: 0.125,
-                },
-                {
-                  KCZT: "期末试卷归档整理",
-                  WKCJ: null,
-                  XS0101ID: "20125015007",
-                  XNXQ01ID: "2022-2023-1",
-                  DWMC: "信息工程学院",
-                  RDXS: 0,
-                  XF: 0,
-                },
-                {
-                  KCZT: "期末试卷归档整理",
-                  WKCJ: null,
-                  XS0101ID: "20125015007",
-                  XNXQ01ID: "2022-2023-1",
-                  DWMC: "信息工程学院",
-                  RDXS: 2,
-                  XF: 0.125,
-                },
-                {
-                  KCZT: "学生工作办公室实践活动",
-                  WKCJ: null,
-                  XS0101ID: "20125015007",
-                  XNXQ01ID: "2022-2023-1",
-                  DWMC: "信息工程学院",
-                  RDXS: 0,
-                  XF: 0,
-                },
-                {
-                  KCZT: "学生工作办公室实践活动",
-                  WKCJ: null,
-                  XS0101ID: "20125015007",
-                  XNXQ01ID: "2022-2023-1",
-                  DWMC: "信息工程学院",
-                  RDXS: 2,
-                  XF: 0.125,
-                },
-                {
-                  KCZT: "学生工作办公室实践活动",
-                  WKCJ: null,
-                  XS0101ID: "20125015007",
-                  XNXQ01ID: "2022-2023-2",
-                  DWMC: "信息工程学院",
-                  RDXS: 2,
-                  XF: 0.125,
-                },
-              ],
-            },
-          });
-        }, 1000);
+      const studentInfo = await uni.$api.getUserInfo();
+      const { studentID } = studentInfo;
+      const res = await uni.$api.getDetailedCredits({
+        studentID,
+        XNXQ01ID: this.semester,
       });
       const newList = res.data.list.map((item) => {
         return {
@@ -571,7 +467,6 @@ export default {
       background-color: rgba(255, 243, 232, 1);
       border-radius: 4.09rpx;
       height: 32.7rpx;
-      border: 1px solid #ff8e22;
 
       .text_5_orange {
         margin-left: 8.17rpx;
@@ -586,7 +481,6 @@ export default {
       background-color: rgba(255, 240, 240, 1);
       border-radius: 4.09rpx;
       height: 32.7rpx;
-      border: 1px solid #f44336;
 
       .text_5_red {
         margin-left: 8.17rpx;
@@ -602,7 +496,7 @@ export default {
       border-radius: 4.09rpx;
       height: 32.7rpx;
       border: 1px solid rgba(255, 142, 34, 1);
-      background-color: rgba(255, 243, 232, 1);
+      background-color: transparent;
 
       .text_5_orange {
         margin-left: 8.17rpx;
@@ -618,7 +512,7 @@ export default {
       border-radius: 4.09rpx;
       height: 32.7rpx;
       border: 1px solid #4caf50;
-      background-color: rgba(245, 251, 245, 1);
+      background-color: transparent;
     }
 
     // 后勤处标签 - 蓝色主题（对应statistics页面的后勤处进度条颜色）
@@ -628,7 +522,7 @@ export default {
       border-radius: 4.09rpx;
       height: 32.7rpx;
       border: 1px solid #2196f3;
-      background-color: rgba(240, 248, 255, 1);
+      background-color: transparent;
     }
 
     // 学院标签 - 紫色主题（对应statistics页面的学院进度条颜色）
@@ -638,7 +532,7 @@ export default {
       border-radius: 4.09rpx;
       height: 32.7rpx;
       border: 1px solid #9c27b0;
-      background-color: rgba(252, 240, 255, 1);
+      background-color: transparent;
     }
 
     // 默认标签样式 - 橙色主题（对应index页面的tag颜色）
