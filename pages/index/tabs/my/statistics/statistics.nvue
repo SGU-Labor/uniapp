@@ -580,7 +580,6 @@ export default {
   left: 0;
   right: 0;
   bottom: 0;
-  padding-bottom: 80rpx;
 }
 
 // 公共简洁标题样式
@@ -697,7 +696,7 @@ export default {
 
 // 统计区域样式
 .statistics-section {
-  margin: 40rpx 32.7rpx 0rpx;
+  padding: 15rpx 30rpx 0rpx;
 
   .progress-wrapper {
     position: relative;

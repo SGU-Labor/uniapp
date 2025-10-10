@@ -1,5 +1,5 @@
 <template>
-  <em-page>
+  <em-page @touchstart="closeTooltips">>
     <!-- 头部 -->
     <em-header
       class="header"
@@ -83,6 +83,7 @@
             <view
               class="flex-row items-center section_4 space-x-24"
               :style="{ 'background-color': styles.frameBackgroundColor }"
+			  @click="navigateToDetails(data.jx0404id)"
             >
               <!-- 显示框左边的logo -->
               <view
@@ -102,7 +103,6 @@
               <!-- 一个信息框 -->
               <view
                 class="flex-col items-start flex-auto"
-                @click="navigateToDetails(data.jx0404id)"
               >
                 <!-- 课程标题 -->
                 <text
@@ -110,10 +110,11 @@
                   user-select
                   class="text_4"
                   :style="{ color: styles.laborTextColor }"
+				  @click.stop
                   >{{ data.ktzt }}</text
                 >
                 <!-- 授课老师、人数、学分、是否有分 -->
-                <view class="flex-row justify-evenly view">
+                <view class="flex-row justify-evenly view" @click.stop>
                   <view class="flex-col justify-start text-wrapper"
                     ><text selectable user-select class="font_7 text_5">{{
                       data.skjs
@@ -131,9 +132,17 @@
                       >{{ data.xf }}学分 {{ data.zxs }}学时</text
                     ></view
                   >
+				  <view>
+				  	<zb-tooltip content="点击卡片任意空白处查看详情" placement="bottom" ref="tooltips">
+						<view class="flex-col justify-start text-wrapper-2">
+							  <view class="font_7 text_5">详情</view>
+						</view>
+				  	</zb-tooltip>
+				  </view>
                 </view>
                 <!-- 地点 -->
                 <view
+				  @click.stop
                   class="flex-col justify-start view_2"
                   :style="{
                     'background-color': styles.textFrameBackgroundColor,
@@ -145,21 +154,21 @@
                 </view>
                 <!-- 时间 -->
                 <!-- prettier-ignore -->
-                <text selectable user-select class="font_2 text_13"
+                <text selectable user-select class="font_2 text_13" @click.stop
                   >报名时间: {{ data.ldkxkkssj }} ~ {{ data.ldkxkjssj.slice(5) }}</text
                 >
                 <!-- prettier-ignore -->
-                <text selectable user-select class="font_2 text_13"
+                <text selectable user-select class="font_2 text_13" @click.stop
                   >起止时间: {{ data.ldksksj }} ~ {{ data.ldkxksj.slice(5) }}</text
                 >
                 <!-- 按钮 -->
                 <view class="view_1">
                   <!-- 
-										没报名的:请报名
-										报名了的且可以取消报名的:取消报名
-										报名了的且没过了当天的:签到、签退
-										(没报名且已经结束) or (报名了的且已经过了当天):活动已结束 
-									-->
+						没报名的:请报名
+						报名了的且可以取消报名的:取消报名
+						报名了的且没过了当天的:签到、签退
+						(没报名且已经结束) or (报名了的且已经过了当天):活动已结束 
+				  -->
                   <!-- iskx == 0 未报名 -->
                   <view
                     v-if="data.iskx == 0"
@@ -169,7 +178,7 @@
                       'background-color':
                         styles.buttonStyles['enable']['background-color'],
                     }"
-                    @click="signUp(data.rownums)"
+                    @click.stop="signUp(data.rownums)"
                   >
                     <text
                       class="font_6"
@@ -187,7 +196,7 @@
                       'background-color':
                         styles.buttonStyles['enable']['background-color'],
                     }"
-                    @click="signDown(data.rownums)"
+                    @click.stop="signDown(data.rownums)"
                   >
                     <text
                       class="font_6"
@@ -205,7 +214,7 @@
                       'background-color':
                         styles.buttonStyles['enable']['background-color'],
                     }"
-                    @click="checkInWithTime(data.rownums)"
+                    @click.stop="checkInWithTime(data.rownums)"
                   >
                     <text
                       class="font_6"
@@ -222,7 +231,7 @@
                       'background-color':
                         styles.buttonStyles['enable']['background-color'],
                     }"
-                    @click="checkOutWithTime(data.rownums)"
+                    @click.stop="checkOutWithTime(data.rownums)"
                   >
                     <text
                       class="font_6"
@@ -365,6 +374,13 @@ export default {
       // #endif
       await this.getLaborList();
     },
+	async closeTooltips() {
+		if (this.$refs.tooltips) {
+			this.$refs.tooltips.forEach((tooltip) => {
+				tooltip.close()
+			})
+		}
+	},
     // 报名函数
     async signUp(rownums) {
       // 仅在微信小程序中使用wx调用震动api
