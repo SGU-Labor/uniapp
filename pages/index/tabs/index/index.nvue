@@ -133,7 +133,7 @@
                     ></view
                   >
 				  <view>
-				  	<zb-tooltip content="点击卡片任意空白处查看详情" placement="bottom-end" ref="tooltips">
+				  	<zb-tooltip content="点击卡片任意空白处查看详情" placement="bottom" ref="tooltips">
 						<view class="flex-col justify-start text-wrapper-2">
 							  <view class="font_7 text_5">详情</view>
 						</view>

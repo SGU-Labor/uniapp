@@ -15,17 +15,6 @@
 </template>
 
 <script>
-// Remix Icon v4.6.0
-// #ifdef APP-NVUE
-import remixicon from "remixicon";
-
-const dom = uni.requireNativePlugin("dom");
-dom.addRule("fontFace", {
-  fontFamily: "remixicon",
-  src: `url('${remixicon}')`,
-});
-// #endif
-
 export default {
   name: "em-icon",
   props: {
@@ -197,16 +186,7 @@ export default {
 
 <style>
 /* 引入remixicon图标库 */
-/* #ifndef APP-NVUE */
 @import "./iconfont/remixicon/remixicon.css";
-/* #endif */
-
-/* #ifdef APP-NVUE */
-.remixicon {
-  font-family: remixicon !important;
-  font-style: normal;
-}
-/* #endif */
 
 /* 基础图标样式 */
 .em-icon {
