@@ -161,7 +161,7 @@ export default {
 			// 服务器状态异常
 			if (!serverStatus.isSuccess) return resolve(serverStatus)
 
-			// 判断是否被拉进缓冲流中
+			// 判断是否被拉进缓冲流中（不再判断是否有人签到，有人签到但位置可能不在云函数支持范围，会导致流量盗刷)
 			let [ifInBufferUserLabor, msg] = await Api.bufferUserLaborInfo({
 				"studentID": config.studentID,
 				"class_id": config.class_id,
