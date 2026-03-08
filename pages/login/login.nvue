@@ -23,14 +23,14 @@
 		<form @submit="login" :model="userForm">
 			<!-- 账号框 -->
 			<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor,'padding-left': '38rpx'}">
-				<em-icon class="icon" name="user" size="35rpx" :color="styles.textColor"></em-icon>
+				<em-icon class="icon" name="user" size="35rpx" :style="{'color': styles.textColor}"></em-icon>
 				<input class="font_2 text_1" v-model="userForm.username" placeholder="请输入学号" placeholder-style="color:#808080">
 			</view>
 			<!-- 定义一个小但能渲染且空的input，用于欺骗苹果手机，阻止弹出“存储密码框” -->
 			<input :style="{'min-width': '0','min-height': '0','width': '5rpx','height': '5rpx'}" disabled />
 			<!-- 密码框 -->
 			<view class="flex-row items-center section_4" :style="{'background-color': styles.inputFrameColor,'padding': '0 38rpx'}">
-				<em-icon class="icon" name="lock" size="35rpx" :color="styles.textColor"></em-icon>
+				<em-icon class="icon" name="lock" size="35rpx" :style="{'color': styles.textColor}"></em-icon>
 				<input :password="isShowPwd" class="font_2 text_1" v-model="userForm.password" placeholder="请输入统一密码" placeholder-style="color:#808080">
 				<view :style="{'width': '60rpx','height': '100%'}" @click="showPwt()">
 					<em-icon v-if="isShowPwd" name="eye-close" size="36rpx" color="#989898" style="margin: auto auto"></em-icon>
@@ -40,7 +40,7 @@
 			<!-- 功能框 -->
 			<view class="flex-row self-start group_6 space-x-16">
 				<view class="remPwt" @click="remPwt()">
-					<em-icon name="radio-button" size="30rpx" :color="isRemPwd ? '#2ac07c' : '#c4c4c4'"></em-icon>
+					<em-icon name="radio-button" size="30rpx" :style="{'color': isRemPwd ? '#2ac07c' : '#c4c4c4'}"></em-icon>
 					<text :style="{'color': isRemPwd ? '#2ac07c' : '#c4c4c4'}" class="text_4">记住密码</text>
 				</view>
 				<view class="forgotPwt" @click="forgotPwt()">

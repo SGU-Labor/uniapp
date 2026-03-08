@@ -161,26 +161,19 @@ export default {
 			// 服务器状态异常
 			if (!serverStatus.isSuccess) return resolve(serverStatus)
 
-			// 该劳动课是否有地点（通过是否有人签到过来判断)
-			let hasLocation = await Api.hasLocation({
+			// 判断是否被拉进缓冲流中
+			let [ifInBufferUserLabor, msg] = await Api.bufferUserLaborInfo({
+				"studentID": config.studentID,
 				"class_id": config.class_id,
 				...config
 			})
-
-			// 没有人签到成功，判断是否被拉进缓冲流中
-			if (!hasLocation) {
-				let [ifInBufferUserLabor, msg] = await Api.bufferUserLaborInfo({
-					"studentID": config.studentID,
-					"class_id": config.class_id,
-					...config
-				})
-				// 如果在缓冲流中，进行限制
-				if (ifInBufferUserLabor) return resolve({
-					// 在缓冲流中，说明已经失败
-					"isSuccess": false,
-					"Message": msg
-				})
-			}
+			
+			// 如果在缓冲流中，进行限制
+			if (ifInBufferUserLabor) return resolve({
+				// 在缓冲流中，说明已经失败
+				"isSuccess": false,
+				"Message": msg
+			})
 
 			// 可以签到、签退
 			// 判断是否有历史地点
@@ -266,19 +259,6 @@ export default {
 					.isAfter(dayjs())
 				resolve([ifInBufferUserLabor, ifInBufferUserLabor ? record.msg : '在缓冲流中，但已经释放'])
 			})
-		})
-	},
-
-	// 该劳动课是否有地点（通过是否有人签到过来判断)
-	async hasLocation(config) {
-		return new Promise(async function(resolve, reject) {
-			// 获取劳动课报名列表
-			let laborDetails = await Api.getLaborDetails({
-				"class_id": config.class_id,
-				...config
-			})
-			laborDetails = laborDetails == undefined ? [] : laborDetails.data.list
-			resolve(laborDetails.some(item => item.dksj !== ''))
 		})
 	},
 
