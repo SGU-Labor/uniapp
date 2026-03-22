@@ -250,14 +250,30 @@ export default {
 				path: 'SGU-Labor/data/bufferUserLabor',
 				...config
 			}).then(async response => {
-				let record = CommentJson.parse(response)[`${config.studentID}-${config.class_id}`]
-				// 不在流中
-				if (!record) return resolve([false, '不在缓冲流中'])
-				// 在流中，判断是否到期
-				let ifInBufferUserLabor = dayjs(record.createTime, "YYYY-MM-DD HH:mm:ss")
-					.add(30, 'minute')
-					.isAfter(dayjs())
-				resolve([ifInBufferUserLabor, ifInBufferUserLabor ? record.msg : '在缓冲流中，但已经释放'])
+				// 查看是否有多人失败
+				let bufferUserLabor = CommentJson.parse(response)
+	
+				// 过滤掉已经过期的
+				bufferUserLabor = Object.fromEntries(Object.entries(bufferUserLabor).filter(
+					([key, value]) => {
+						return dayjs(value.createTime, "YYYY-MM-DD HH:mm:ss")
+							.add(60, 'minute')
+							.isAfter(dayjs());
+					}));
+	
+				// 如果超过五人
+				if (
+					Object.keys(bufferUserLabor)
+					.filter(key => key.endsWith(config.class_id))
+					.length >= 5
+				) {
+					return resolve([true, '缓冲信息：该劳动课有多人签到失败，请联系开课老师确认签到地点是否有误'])
+				}
+	
+				// 是否在缓冲流
+				let record = bufferUserLabor[`${config.studentID}-${config.class_id}`]
+	
+				return record ? resolve([true, record.msg]) : resolve([false, '不在缓冲流中']);
 			})
 		})
 	},
