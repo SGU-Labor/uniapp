@@ -24,7 +24,7 @@ export default {
         // 已自定义处理showFailed
         showFailed: false,
         timeout: 3000,
-        retryCount: 1,
+        retryCount: 0,
       });
       if (res != undefined) {
         return agent;

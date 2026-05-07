@@ -24,7 +24,7 @@ export default {
     }
 
     // 失败进行重试
-    if (retryCountIndex <= config.retryCount && config.retryCount != 1) {
+    if (retryCountIndex <= config.retryCount) {
       console.log("云函数请求失败，开始第" + retryCountIndex + "次重试");
       return await This.retryRequest(config, retryCountIndex + 1);
     } else {
