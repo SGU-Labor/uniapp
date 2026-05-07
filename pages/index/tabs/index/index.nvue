@@ -1,5 +1,6 @@
 <template>
-  <em-page @touchstart="closeTooltips">>
+  <em-page @touchstart="closeTooltips"
+    >>
     <!-- 头部 -->
     <em-header
       class="header"
@@ -83,7 +84,7 @@
             <view
               class="flex-row items-center section_4 space-x-24"
               :style="{ 'background-color': styles.frameBackgroundColor }"
-			  @click="navigateToDetails(data.jx0404id)"
+              @click="navigateToDetails(data.jx0404id)"
             >
               <!-- 显示框左边的logo -->
               <view
@@ -101,16 +102,14 @@
               </view>
 
               <!-- 一个信息框 -->
-              <view
-                class="flex-col items-start flex-auto"
-              >
+              <view class="flex-col items-start flex-auto">
                 <!-- 课程标题 -->
                 <text
                   selectable
                   user-select
                   class="text_4"
                   :style="{ color: styles.laborTextColor }"
-				  @click.stop
+                  @click.stop
                   >{{ data.ktzt }}</text
                 >
                 <!-- 授课老师、人数、学分、是否有分 -->
@@ -132,17 +131,21 @@
                       >{{ data.xf }}学分 {{ data.zxs }}学时</text
                     ></view
                   >
-				  <view>
-				  	<zb-tooltip content="点击卡片任意空白处查看详情" placement="bottom" ref="tooltips">
-						<view class="flex-col justify-start text-wrapper-2">
-							  <view class="font_7 text_5">详情</view>
-						</view>
-				  	</zb-tooltip>
-				  </view>
+                  <view>
+                    <zb-tooltip
+                      content="点击卡片任意空白处查看详情"
+                      placement="bottom"
+                      ref="tooltips"
+                    >
+                      <view class="flex-col justify-start text-wrapper-2">
+                        <view class="font_7 text_5">详情</view>
+                      </view>
+                    </zb-tooltip>
+                  </view>
                 </view>
                 <!-- 地点 -->
                 <view
-				  @click.stop
+                  @click.stop
                   class="flex-col justify-start view_2"
                   :style="{
                     'background-color': styles.textFrameBackgroundColor,
@@ -374,13 +377,13 @@ export default {
       // #endif
       await this.getLaborList();
     },
-	async closeTooltips() {
-		if (this.$refs.tooltips) {
-			this.$refs.tooltips.forEach((tooltip) => {
-				tooltip.close()
-			})
-		}
-	},
+    async closeTooltips() {
+      if (this.$refs.tooltips) {
+        this.$refs.tooltips.forEach((tooltip) => {
+          tooltip.close();
+        });
+      }
+    },
     // 报名函数
     async signUp(rownums) {
       // 仅在微信小程序中使用wx调用震动api
@@ -507,7 +510,7 @@ export default {
             // 签到时间(活动开始时间 + 5~20分钟)
             let checkTime = startTime.add(
               Math.floor(Math.random() * 11) + 5,
-              "minute"
+              "minute",
             );
             this.checkIn(rownums, checkTime);
           }
@@ -547,7 +550,7 @@ export default {
               uni.showModal({
                 title: "提示",
                 content: dayjs().isBefore(
-                  dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm")
+                  dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm"),
                 )
                   ? "请在活动开始后进行签到"
                   : result.Message,
@@ -626,7 +629,7 @@ export default {
             // 签退时间(活动结束时间 - 5~20分钟)
             let checkTime = endTime.subtract(
               Math.floor(Math.random() * 11) + 5,
-              "minute"
+              "minute",
             );
             this.checkOut(rownums, checkTime);
           }
@@ -715,7 +718,7 @@ export default {
       });
       // #endif
       app.$navigateTo(
-        "/pages/index/tabs/index/details/details?class_id=" + class_id
+        "/pages/index/tabs/index/details/details?class_id=" + class_id,
       );
     },
     isDayPast(date) {

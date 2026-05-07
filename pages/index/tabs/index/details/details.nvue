@@ -1,398 +1,498 @@
 <template>
-	<em-page class="index" @touchstart="closeTooltips">
-		<!-- 头部 -->
-		<em-header class="header" :showBackButton=true title="报名详情"></em-header>
+  <em-page class="index" @touchstart="closeTooltips">
+    <!-- 头部 -->
+    <em-header
+      class="header"
+      :showBackButton="true"
+      title="报名详情"
+    ></em-header>
 
-		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
-			<!-- 缺省页 -->
-			<view v-if="detailList.length == 0" class="group">
-				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
-				<text class="self-center text" :style="{'color': styles.detailsTextColor}">啊哦！暂无数据哦~</text>
-				<text class="self-center text_2">下拉也可以刷新</text>
-				<view class="flex-col justify-start items-center relative group_2">
-					<view class="flex-col justify-start items-center text-wrapper pos" @click="buttonRefresh()"><text class="text_3">刷新</text></view>
-				</view>
-			</view>
+    <!-- 滑动列表 -->
+    <em-scroller
+      class="scroller"
+      :style="[
+        $em.$getThemeStyle(['bg-color--1']),
+        { 'padding-top': headHeight + 'px' },
+      ]"
+      :refresherEnabled="true"
+      :refresherTriggered="isOnRefresh"
+      @onRefresh="onRefresh"
+    >
+      <!-- 缺省页 -->
+      <view v-if="detailList.length == 0" class="group">
+        <image
+          class="shrink-0 self-center image"
+          src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png"
+        />
+        <text
+          class="self-center text"
+          :style="{ color: styles.detailsTextColor }"
+          >啊哦！暂无数据哦~</text
+        >
+        <text class="self-center text_2">下拉也可以刷新</text>
+        <view class="flex-col justify-start items-center relative group_2">
+          <view
+            class="flex-col justify-start items-center text-wrapper pos"
+            @click="buttonRefresh()"
+            ><text class="text_3">刷新</text></view
+          >
+        </view>
+      </view>
 
-			<!-- 报名信息列表 -->
-			<view v-if="detailList.length != 0" :style="{'padding-bottom': '80px'}">
-				<view v-for="(data,index) in sortedArray()" :key="index">
-					<!-- 特点条件下渲染中间Banner广告 -->
-					<view v-if="enableAd && (index + 1) % 4 == 0" v-show="showAd['banner-central-' + index]">
-						<!--  #ifdef  MP-WEIXIN -->
-						<ad-custom unit-id="adunit-01dd1e82bab4aebe" ad-intervals="30" @load="adLoad('banner-central-' + index)" @close="adClose('banner-central-' + index)" @error="adClose('banner-central-' + index)" class="flex-row items-center section_4 space-x-24" :style="{'padding': '0 0 0 0','overflow': 'hidden'}" />
-						<!--  #endif -->
-					</view>
-					<!-- 一个显示框 -->
-					<view class="flex-row items-center section_4 space-x-24" :style="{'background-color': styles.frameBackgroundColor}">
-						<zb-tooltip placement="bottom-start" color="rgb(71,71,71)" ref="tooltips1">
-							<view class="flex-col justify-start items-center image-wrapper_1" @click="vibrate()" :style="{'background-color': styles.textFrameBackgroundColor}">
-								<image class="image_5" :src="!data.lrsj ? '/static/images/pages/index/tabs/index/details/audit.png' : ( data.xf == '0' ? '/static/images/pages/index/tabs/index/details/unfinished.png' : '/static/images/pages/index/tabs/index/details/finished.png' )" />
-							</view>
-							<view slot="content">
-								<view v-if="!data.lrsj">
-									<view>该劳动课正在审核中</view>
-									<view>请耐心等待</view>
-								</view>
-								<view v-else-if="data.xf == '0'">
-									<view>很抱歉，该劳动课没有拿到分</view>
-									<view>请注意及时签到、签退</view>
-								</view>
-								<view v-else>
-									<view>恭喜恭喜，有分啦</view>
-									<view>你又完成了一次劳动课</view>
-								</view>
-							</view>
-						</zb-tooltip>
-						<!-- 一个消息框 -->
-						<view class="flex-col items-start flex-auto">
-							<!-- 姓名 -->
-							<text selectable user-select class="text_4" :style="{'color': styles.detailsTextColor}">{{data.xsxm}}</text>
-							<!-- 班级 -->
-							<view class="flex-col justify-start view_2" :style="{'background-color': styles.textFrameBackgroundColor}">
-								<text selectable user-select class="font_7 text_6">
-									{{data.bjmc}}
-								</text>
-							</view>
-							<!-- 学号、认定学分学时、状态 -->
-							<view class="flex-row justify-evenly view">
-								<view class="flex-col justify-start text-wrapper"><text selectable user-select class="font_7 text_5">{{data.xsxh}}</text></view>
-								<zb-tooltip placement="bottom" content="该分数" color="rgb(71,71,71)" ref="tooltips2">
-									<view class="flex-col justify-start text-wrapper-1" @click="vibrate()"><text selectable user-select class="font_7 text_5">{{data.xf}}学分 {{data.qrxs}}学时</text></view>
-									<view slot="content">
-										<view v-if="!data.lrsj">
-											<view>该劳动课正在审核中</view>
-											<view>此分数不是最终分数，请耐心等待</view>
-										</view>
-										<view v-else>
-											<view>该劳动课已被老师审核</view>
-											<view>此分数为最终分数</view>
-										</view>
-									</view>
-								</zb-tooltip>
-								<view class="flex-col justify-start text-wrapper-1"><text selectable user-select class="font_7 text_5">{{data.lrsj ? ( data.xf == '0' ? '没有分哦' : '拿到分啦' ) : '待审核'}}</text></view>
-							</view>
-							<!-- 考勤时间 -->
-							<text selectable user-select class="font_2 text_13">考勤记录时间：{{ data.dksj ?  data.dkrq + data.dksj.slice(0,5) + ' ~ ' + (data.dksj.length > 6 ? data.dksj.slice(6,) : '未签退') : '请及时签到签退'}}</text>
-						</view>
-					</view>
-				</view>
-			</view>
-		</em-scroller>
-	</em-page>
+      <!-- 报名信息列表 -->
+      <view v-if="detailList.length != 0" :style="{ 'padding-bottom': '80px' }">
+        <view v-for="(data, index) in sortedArray()" :key="index">
+          <!-- 特点条件下渲染中间Banner广告 -->
+          <view
+            v-if="enableAd && (index + 1) % 4 == 0"
+            v-show="showAd['banner-central-' + index]"
+          >
+            <!--  #ifdef  MP-WEIXIN -->
+            <ad-custom
+              unit-id="adunit-01dd1e82bab4aebe"
+              ad-intervals="30"
+              @load="adLoad('banner-central-' + index)"
+              @close="adClose('banner-central-' + index)"
+              @error="adClose('banner-central-' + index)"
+              class="flex-row items-center section_4 space-x-24"
+              :style="{ padding: '0 0 0 0', overflow: 'hidden' }"
+            />
+            <!--  #endif -->
+          </view>
+          <!-- 一个显示框 -->
+          <view
+            class="flex-row items-center section_4 space-x-24"
+            :style="{ 'background-color': styles.frameBackgroundColor }"
+          >
+            <zb-tooltip
+              placement="bottom-start"
+              color="rgb(71,71,71)"
+              ref="tooltips1"
+            >
+              <view
+                class="flex-col justify-start items-center image-wrapper_1"
+                @click="vibrate()"
+                :style="{ 'background-color': styles.textFrameBackgroundColor }"
+              >
+                <image
+                  class="image_5"
+                  :src="
+                    !data.lrsj
+                      ? '/static/images/pages/index/tabs/index/details/audit.png'
+                      : data.xf == '0'
+                        ? '/static/images/pages/index/tabs/index/details/unfinished.png'
+                        : '/static/images/pages/index/tabs/index/details/finished.png'
+                  "
+                />
+              </view>
+              <view slot="content">
+                <view v-if="!data.lrsj">
+                  <view>该劳动课正在审核中</view>
+                  <view>请耐心等待</view>
+                </view>
+                <view v-else-if="data.xf == '0'">
+                  <view>很抱歉，该劳动课没有拿到分</view>
+                  <view>请注意及时签到、签退</view>
+                </view>
+                <view v-else>
+                  <view>恭喜恭喜，有分啦</view>
+                  <view>你又完成了一次劳动课</view>
+                </view>
+              </view>
+            </zb-tooltip>
+            <!-- 一个消息框 -->
+            <view class="flex-col items-start flex-auto">
+              <!-- 姓名 -->
+              <text
+                selectable
+                user-select
+                class="text_4"
+                :style="{ color: styles.detailsTextColor }"
+                >{{ data.xsxm }}</text
+              >
+              <!-- 班级 -->
+              <view
+                class="flex-col justify-start view_2"
+                :style="{ 'background-color': styles.textFrameBackgroundColor }"
+              >
+                <text selectable user-select class="font_7 text_6">
+                  {{ data.bjmc }}
+                </text>
+              </view>
+              <!-- 学号、认定学分学时、状态 -->
+              <view class="flex-row justify-evenly view">
+                <view class="flex-col justify-start text-wrapper"
+                  ><text selectable user-select class="font_7 text_5">{{
+                    data.xsxh
+                  }}</text></view
+                >
+                <zb-tooltip
+                  placement="bottom"
+                  content="该分数"
+                  color="rgb(71,71,71)"
+                  ref="tooltips2"
+                >
+                  <view
+                    class="flex-col justify-start text-wrapper-1"
+                    @click="vibrate()"
+                    ><text selectable user-select class="font_7 text_5"
+                      >{{ data.xf }}学分 {{ data.qrxs }}学时</text
+                    ></view
+                  >
+                  <view slot="content">
+                    <view v-if="!data.lrsj">
+                      <view>该劳动课正在审核中</view>
+                      <view>此分数不是最终分数，请耐心等待</view>
+                    </view>
+                    <view v-else>
+                      <view>该劳动课已被老师审核</view>
+                      <view>此分数为最终分数</view>
+                    </view>
+                  </view>
+                </zb-tooltip>
+                <view class="flex-col justify-start text-wrapper-1"
+                  ><text selectable user-select class="font_7 text_5">{{
+                    data.lrsj
+                      ? data.xf == "0"
+                        ? "没有分哦"
+                        : "拿到分啦"
+                      : "待审核"
+                  }}</text></view
+                >
+              </view>
+              <!-- 考勤时间 -->
+              <text selectable user-select class="font_2 text_13"
+                >考勤记录时间：{{
+                  data.dksj
+                    ? data.dkrq +
+                      data.dksj.slice(0, 5) +
+                      " ~ " +
+                      (data.dksj.length > 6 ? data.dksj.slice(6) : "未签退")
+                    : "请及时签到签退"
+                }}</text
+              >
+            </view>
+          </view>
+        </view>
+      </view>
+    </em-scroller>
+  </em-page>
 </template>
 
 <script>
-	let app = {}
-	// #ifdef MP-WEIXIN
-	app = getApp({
-		allowDefault: true
-	}).$vm
-	// #endif
-	// #ifndef MP-WEIXIN
-	app = getApp({
-		allowDefault: true
-	})
-	// #endif
+let app = {};
+// #ifdef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+}).$vm;
+// #endif
+// #ifndef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+});
+// #endif
 
-	export default {
-		data() {
-			return {
-				studentID: undefined,
-				class_id: undefined,
-				detailList: [],
-				isOnRefresh: false,
-				showAd: {},
-				enableAd: this.$store.state.settingConfig.enableAd,
-				styles: {
-					frameBackgroundColor: 'rgba(0,0,0,0)',
-					textFrameBackgroundColor: 'rgba(0,0,0,0)',
-					detailsTextColor: 'rgba(0,0,0,0)',
-				}
-			}
-		},
-		computed: {
-			// 监听主题变化，改写data值
-			changeStyles() {
-				this.$data.styles.frameBackgroundColor = app.$getThemeStyle(['frame-1']).background
-				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['frame-2']).background
-				this.$data.styles.detailsTextColor = app.$getThemeStyle(['color-1']).color
-			}
-		},
-		created() {
-			this.$em = app.$em
-		},
-		async onLoad(option) {
-			this.class_id = option.class_id
-			await this.getStudentId()
-			await this.getLaborDetails()
-		},
-		methods: {
-			async getStudentId() {
-				let res = await uni.$api.getUserInfo()
-				this.studentID = res.studentID
-			},
-			async getLaborDetails() {
-				let res = await uni.$api.getLaborDetails({
-					'class_id': this.class_id
-				})
-				this.detailList = res.data.list == undefined ? [] : res.data.list
-			},
-			async vibrate() {
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'light'
-				})
-				// #endif
-			},
-			async closeTooltips() {
-				if (this.$refs.tooltips1) {
-					this.$refs.tooltips1.forEach((tooltip) => {
-						tooltip.close()
-					})
-				}
-				if (this.$refs.tooltips2) {
-					this.$refs.tooltips2.forEach((tooltip) => {
-						tooltip.close()
-					})
-				}
-			},
-			async onRefresh() {
-				// 启用下拉刷新
-				this.isOnRefresh = true
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'medium'
-				})
-				// #endif
-				// 请求数据
-				await this.getLaborDetails().finally(() => {
-					// 收起下拉刷新
-					this.isOnRefresh = false
-				})
-			},
-			async buttonRefresh() {
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'medium'
-				})
-				// #endif
-				await this.getLaborDetails()
-			},
-			sortedArray() {
-				return this.detailList.slice().sort((a, b) => {
-					if (a.xsxh == this.studentID) {
-						return -1; // 匹配对象排在前面
-					} else if (b.xsxh == this.studentID) {
-						return 1;
-					} else {
-						return 0;
-					}
-				});
-			},
-			async adLoad(adName) {
-				// 延迟开启视频广告，防止视频广告错位
-				setTimeout(() => {
-					this.$set(this.showAd, adName, true)
-				}, 100)
-			},
-			async adClose(adName) {
-				this.$set(this.showAd, adName, false)
-			}
-		}
-	}
+export default {
+  data() {
+    return {
+      studentID: undefined,
+      class_id: undefined,
+      detailList: [],
+      isOnRefresh: false,
+      showAd: {},
+      enableAd: this.$store.state.settingConfig.enableAd,
+      styles: {
+        frameBackgroundColor: "rgba(0,0,0,0)",
+        textFrameBackgroundColor: "rgba(0,0,0,0)",
+        detailsTextColor: "rgba(0,0,0,0)",
+      },
+    };
+  },
+  computed: {
+    // 监听主题变化，改写data值
+    changeStyles() {
+      this.$data.styles.frameBackgroundColor = app.$getThemeStyle([
+        "frame-1",
+      ]).background;
+      this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle([
+        "frame-2",
+      ]).background;
+      this.$data.styles.detailsTextColor = app.$getThemeStyle([
+        "color-1",
+      ]).color;
+    },
+  },
+  created() {
+    this.$em = app.$em;
+  },
+  async onLoad(option) {
+    this.class_id = option.class_id;
+    await this.getStudentId();
+    await this.getLaborDetails();
+  },
+  methods: {
+    async getStudentId() {
+      let res = await uni.$api.getUserInfo();
+      this.studentID = res.studentID;
+    },
+    async getLaborDetails() {
+      let res = await uni.$api.getLaborDetails({
+        class_id: this.class_id,
+      });
+      this.detailList = res.data.list == undefined ? [] : res.data.list;
+    },
+    async vibrate() {
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "light",
+      });
+      // #endif
+    },
+    async closeTooltips() {
+      if (this.$refs.tooltips1) {
+        this.$refs.tooltips1.forEach((tooltip) => {
+          tooltip.close();
+        });
+      }
+      if (this.$refs.tooltips2) {
+        this.$refs.tooltips2.forEach((tooltip) => {
+          tooltip.close();
+        });
+      }
+    },
+    async onRefresh() {
+      // 启用下拉刷新
+      this.isOnRefresh = true;
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+      // 请求数据
+      await this.getLaborDetails().finally(() => {
+        // 收起下拉刷新
+        this.isOnRefresh = false;
+      });
+    },
+    async buttonRefresh() {
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+      await this.getLaborDetails();
+    },
+    sortedArray() {
+      return this.detailList.slice().sort((a, b) => {
+        if (a.xsxh == this.studentID) {
+          return -1; // 匹配对象排在前面
+        } else if (b.xsxh == this.studentID) {
+          return 1;
+        } else {
+          return 0;
+        }
+      });
+    },
+    async adLoad(adName) {
+      // 延迟开启视频广告，防止视频广告错位
+      setTimeout(() => {
+        this.$set(this.showAd, adName, true);
+      }, 100);
+    },
+    async adClose(adName) {
+      this.$set(this.showAd, adName, false);
+    },
+  },
+};
 </script>
 
 <style lang="scss">
-	/* 引入全局样式 */
-	@import '@/common/css/app.css';
+/* 引入全局样式 */
+@import "@/common/css/app.css";
 
-	.index {
-		position: fixed;
-		top: 0;
-		right: 0;
-		bottom: 0;
-		left: 0;
-	}
+.index {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
 
-	.header {
-		position: absolute;
-		top: 0;
-		right: 0;
-		left: 0;
-		z-index: 101;
-	}
+.header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 101;
+}
 
-	.scroller {
-		position: absolute !important;
-		top: 0;
-		left: 0;
-		right: 0;
-		bottom: 0;
-	}
+.scroller {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
 
-	// code.fun
-	.section_4 {
-		margin: 0 32.7rpx;
-		margin-top: 20rpx;
-		padding: 38.83rpx 24.52rpx 32.7rpx;
-		border-radius: 31.68rpx;
+// code.fun
+.section_4 {
+  margin: 0 32.7rpx;
+  margin-top: 20rpx;
+  padding: 38.83rpx 24.52rpx 32.7rpx;
+  border-radius: 31.68rpx;
 
-		.image-wrapper_1 {
-			padding: 24.52rpx 0;
-			border-radius: 31.68rpx;
-			width: 111.89rpx;
-			height: 96.05rpx;
+  .image-wrapper_1 {
+    padding: 24.52rpx 0;
+    border-radius: 31.68rpx;
+    width: 111.89rpx;
+    height: 96.05rpx;
 
-			.image_5 {
-				width: 48.02rpx;
-				height: 48.02rpx;
-			}
-		}
+    .image_5 {
+      width: 48.02rpx;
+      height: 48.02rpx;
+    }
+  }
 
-		.text_4 {
-			color: #222222;
-			font-size: 25rpx;
-			font-family: SourceHanSansCN;
-			line-height: 1.4;
-		}
+  .text_4 {
+    color: #222222;
+    font-size: 25rpx;
+    font-family: SourceHanSansCN;
+    line-height: 1.4;
+  }
 
-		.view {
-			margin-top: 7rpx;
-			padding: 6.13rpx 0;
+  .view {
+    margin-top: 7rpx;
+    padding: 6.13rpx 0;
 
-			.text-wrapper {
-				padding: 6.13rpx 0;
-				background-color: rgba(255, 243, 232, 1.0);
-				border-radius: 4.09rpx;
-				height: 32.7rpx;
+    .text-wrapper {
+      padding: 6.13rpx 0;
+      background-color: rgba(255, 243, 232, 1);
+      border-radius: 4.09rpx;
+      height: 32.7rpx;
 
-				.text_5 {
-					margin-left: 8.17rpx;
-					margin-right: 6.13rpx;
-					color: rgba(0, 208, 0, 1.0);
-				}
-			}
+      .text_5 {
+        margin-left: 8.17rpx;
+        margin-right: 6.13rpx;
+        color: rgba(0, 208, 0, 1);
+      }
+    }
 
-			.text-wrapper-1 {
-				padding: 6.13rpx 0;
-				margin-left: 10rpx;
-				border-radius: 4.09rpx;
-				height: 32.7rpx;
-				border: 1px solid rgba(0, 175, 0, 1.0);
+    .text-wrapper-1 {
+      padding: 6.13rpx 0;
+      margin-left: 10rpx;
+      border-radius: 4.09rpx;
+      height: 32.7rpx;
+      border: 1px solid rgba(0, 175, 0, 1);
 
-				.text_5 {
-					margin-left: 8.17rpx;
-					margin-right: 6.13rpx;
-					color: rgba(0, 208, 0, 1.0);
-				}
-			}
-		}
+      .text_5 {
+        margin-left: 8.17rpx;
+        margin-right: 6.13rpx;
+        color: rgba(0, 208, 0, 1);
+      }
+    }
+  }
 
-		.view_2 {
-			margin-top: 10rpx;
-			margin-right: 40rpx;
-			border-radius: 4.09rpx;
+  .view_2 {
+    margin-top: 10rpx;
+    margin-right: 40rpx;
+    border-radius: 4.09rpx;
 
-			.text_6 {
-				width: 100%;
-				height: 100;
-				padding: 6.13rpx 10rpx;
-				line-height: 1.2;
-				color: #999999;
-				word-break: break-all;
-				white-space: pre-wrap;
-			}
-		}
+    .text_6 {
+      width: 100%;
+      height: 100;
+      padding: 6.13rpx 10rpx;
+      line-height: 1.2;
+      color: #999999;
+      word-break: break-all;
+      white-space: pre-wrap;
+    }
+  }
 
-		.font_7 {
-			font-size: 21.97rpx;
-			font-family: SourceHanSansCN;
-			line-height: 20.44rpx;
-		}
+  .font_7 {
+    font-size: 21.97rpx;
+    font-family: SourceHanSansCN;
+    line-height: 20.44rpx;
+  }
 
-		.font_2 {
-			font-size: 24.01rpx;
-			font-family: SourceHanSansCN;
-			line-height: 22.48rpx;
-			color: #999999;
-		}
+  .font_2 {
+    font-size: 24.01rpx;
+    font-family: SourceHanSansCN;
+    line-height: 22.48rpx;
+    color: #999999;
+  }
 
-		.text_13 {
-			margin-top: 10rpx;
-			padding: 6.13rpx 0;
-			white-space: nowrap;
-		}
+  .text_13 {
+    margin-top: 10rpx;
+    padding: 6.13rpx 0;
+    white-space: nowrap;
+  }
+}
 
-	}
+.space-x-24 {
+  & > view:not(:first-child),
+  & > text:not(:first-child),
+  & > image:not(:first-child) {
+    margin-left: 24.52rpx;
+  }
+}
 
-	.space-x-24 {
+// 缺省页样式
+.group {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 800rpx;
+  width: 700rpx;
 
-		&>view:not(:first-child),
-		&>text:not(:first-child),
-		&>image:not(:first-child) {
-			margin-left: 24.52rpx;
-		}
-	}
+  .image {
+    width: 417.92rpx;
+    height: 417.92rpx;
+  }
 
-	// 缺省页样式
-	.group {
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-		height: 800rpx;
-		width: 700rpx;
+  .text {
+    margin-top: 22.48rpx;
+    font-size: 23.5rpx;
+    font-family: SourceHanSansCN;
+    line-height: 21.97rpx;
+  }
 
-		.image {
-			width: 417.92rpx;
-			height: 417.92rpx;
-		}
+  .text_2 {
+    margin-top: 28.61rpx;
+    color: #999999;
+    font-size: 16.35rpx;
+    font-family: SourceHanSansCN;
+    line-height: 15.33rpx;
+  }
 
-		.text {
-			margin-top: 22.48rpx;
-			font-size: 23.5rpx;
-			font-family: SourceHanSansCN;
-			line-height: 21.97rpx;
-		}
+  .group_2 {
+    margin-top: 49.05rpx;
+    padding-top: 32.7rpx;
 
-		.text_2 {
-			margin-top: 28.61rpx;
-			color: #999999;
-			font-size: 16.35rpx;
-			font-family: SourceHanSansCN;
-			line-height: 15.33rpx;
-		}
+    .text-wrapper {
+      padding: 24.52rpx 0 20.44rpx;
+      background-color: #ff8f57;
+      border-radius: 32.19rpx;
+      width: 197.72rpx;
 
-		.group_2 {
-			margin-top: 49.05rpx;
-			padding-top: 32.7rpx;
+      .text_3 {
+        color: #ffffff;
+        font-size: 20.95rpx;
+        font-family: SourceHanSansCN;
+        line-height: 19.41rpx;
+      }
+    }
 
-			.text-wrapper {
-				padding: 24.52rpx 0 20.44rpx;
-				background-color: #ff8f57;
-				border-radius: 32.19rpx;
-				width: 197.72rpx;
-
-				.text_3 {
-					color: #ffffff;
-					font-size: 20.95rpx;
-					font-family: SourceHanSansCN;
-					line-height: 19.41rpx;
-				}
-			}
-
-			.pos {
-				position: absolute;
-				left: 50%;
-				top: 50%;
-				transform: translate(-50%, -50%);
-				box-shadow: 0 1px 4px #EEB4A3
-			}
-		}
-	}
+    .pos {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 4px #eeb4a3;
+    }
+  }
+}
 </style>

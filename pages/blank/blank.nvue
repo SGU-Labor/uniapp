@@ -1,64 +1,69 @@
 <template>
-	<em-page class="index">
-		<!-- 头部 -->
-		<em-header class="header" :showBackButton=true title="空白页"></em-header>
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headHeight + 'px'}]">
-		
-		</em-scroller>
-	</em-page>
+  <em-page class="index">
+    <!-- 头部 -->
+    <em-header class="header" :showBackButton="true" title="空白页"></em-header>
+    <em-scroller
+      class="scroller"
+      :style="[
+        $em.$getThemeStyle(['bg-color--1']),
+        { 'padding-top': headHeight + 'px' },
+      ]"
+    >
+    </em-scroller>
+  </em-page>
 </template>
 
 <script>
-	let app = {}
-	// #ifdef MP-WEIXIN
-	app = getApp({
-		allowDefault: true
-	}).$vm
-	// #endif
-	// #ifndef MP-WEIXIN
-	app = getApp({
-		allowDefault: true
-	})
-	// #endif
+let app = {};
+// #ifdef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+}).$vm;
+// #endif
+// #ifndef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+});
+// #endif
 
-	export default {
-		data() {
-			return {}
-		},
-		computed: {
-			// 监听主题变化，改写data值
-			changeStyles() {}
-		},
-		async onLoad() {},
-		methods: {}
-	}
+export default {
+  data() {
+    return {};
+  },
+  computed: {
+    // 监听主题变化，改写data值
+    changeStyles() {},
+  },
+  async onLoad() {},
+  methods: {},
+};
 </script>
 
 <style lang="scss">
-	/* 引入全局样式 */
-	@import '@/common/css/app.css';
+/* 引入全局样式 */
+@import "@/common/css/app.css";
 
-	.index {
-		position: fixed;
-		top: 0;
-		right: 0;
-		bottom: 0;
-		left: 0;
-	}
+.index {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
 
-	.header {
-		position: absolute;
-		top: 0;
-		right: 0;
-		left: 0;
-		z-index: 101;
-	}
-	
-	.scroller {
-		position: absolute !important;
-		top: 0;
-		left: 0;
-		right: 0;
-		bottom: 0;
-	}
+.header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 101;
+}
+
+.scroller {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
 </style>
