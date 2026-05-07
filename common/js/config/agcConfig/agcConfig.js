@@ -97,12 +97,37 @@ AGConnectCloudDB.initialize(agConnectConfig);
 const agcCloudDB = AGConnectCloudDB.getInstance();
 agcCloudDB.createObjectType(schema);
 
+let cloudDBZone = null;
+let cloudDBZonePromise = null;
+
 export async function getCloudDBZone() {
+  if (cloudDBZone) {
+    return cloudDBZone;
+  }
+
+  if (cloudDBZonePromise) {
+    return cloudDBZonePromise;
+  }
+
   try {
     const config = new CloudDBZoneConfig("SGULabor");
-    return await agcCloudDB.openCloudDBZone(config);
+    cloudDBZonePromise = agcCloudDB.openCloudDBZone(config);
+    cloudDBZone = await cloudDBZonePromise;
+    return cloudDBZone;
   } catch (e) {
+    cloudDBZonePromise = null;
     console.error("open zone fail");
     console.error(e);
+    throw e;
   }
+}
+
+export function closeCloudDBZone() {
+  if (!cloudDBZone) {
+    return;
+  }
+
+  agcCloudDB.closeCloudDBZone(cloudDBZone);
+  cloudDBZone = null;
+  cloudDBZonePromise = null;
 }

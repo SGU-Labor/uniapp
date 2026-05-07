@@ -57,7 +57,8 @@ export default {
           showCancel: false,
         });
       }
-      console.error("httpie代理的网络请求均失败");
+      console.error("httpie代理的网络请求均失败", config, res);
+      throw new Error("httpie代理的网络请求均失败");
     }
   },
 

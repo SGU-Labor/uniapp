@@ -57,7 +57,8 @@ export default {
           showCancel: false,
         });
       }
-      console.error("apiFox代理的网络请求均失败");
+      console.error("apiFox代理的网络请求均失败", config, res);
+      throw new Error("apiFox代理的网络请求均失败");
     }
   },
 

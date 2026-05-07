@@ -4,9 +4,6 @@ import This from "./agcRequest.js";
 const { AGCFunctionException } = require("@hw-agconnect/function");
 const { AGCError } = require("@hw-agconnect/instance");
 
-// 初始化AGC
-Agconnect.instance().configInstance(Config.agConnectConfig);
-
 export default {
   // 重试请求
   async retryRequest(config, retryCountIndex) {
@@ -27,7 +24,7 @@ export default {
     }
 
     // 失败进行重试
-    if (retryCountIndex <= config.retryCount) {
+    if (retryCountIndex <= config.retryCount && config.retryCount != 1) {
       console.log("云函数请求失败，开始第" + retryCountIndex + "次重试");
       return await This.retryRequest(config, retryCountIndex + 1);
     } else {
@@ -39,7 +36,8 @@ export default {
           showCancel: false,
         });
       }
-      console.error("所有云函数请求均失败");
+      console.error("所有云函数请求均失败", config, res);
+      throw new Error("所有云函数请求均失败");
     }
   },
 
