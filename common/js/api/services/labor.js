@@ -4,7 +4,7 @@ import customParseFormat from "dayjs/plugin/customParseFormat";
 dayjs.extend(customParseFormat);
 import Api from "@/common/js/api";
 import Util from "@/common/js/util";
-import CommentJson from "comment-json";
+import stripJsonComments from "strip-json-comments";
 
 export default {
   // 获取劳动课列表
@@ -67,7 +67,7 @@ export default {
         path: "SGU-Labor/data/laborLocation",
         ...config,
       }).then((response) => {
-        resolve(CommentJson.parse(response)[config.class_id]);
+        resolve(JSON.parse(stripJsonComments(response))[config.class_id]);
       });
     });
   },
@@ -285,7 +285,7 @@ export default {
         ...config,
       }).then(async (response) => {
         // 查看是否有多人失败
-        let bufferUserLabor = CommentJson.parse(response);
+        let bufferUserLabor = JSON.parse(stripJsonComments(response));
 
         // 过滤掉已经过期的
         bufferUserLabor = Object.fromEntries(

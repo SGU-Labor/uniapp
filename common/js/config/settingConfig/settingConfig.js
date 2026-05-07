@@ -1,7 +1,7 @@
 import Util from "@/common/js/util";
 import Config from "@/common/js/config";
 import Store from "@/store";
-import CommentJson from "comment-json";
+import stripJsonComments from "strip-json-comments";
 import Api from "@/common/js/api";
 
 export default {
@@ -34,7 +34,7 @@ export default {
         // 存储配置文件
         Store.commit(
           "setSettingConfig",
-          Config.parseObject(CommentJson.parse(response)),
+          Config.parseObject(JSON.parse(stripJsonComments(response))),
         );
         // 添加监听器监控新公告
         if (Store.state.settingConfig.enableNotice) {

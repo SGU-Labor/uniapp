@@ -2,7 +2,7 @@ import Util from "@/common/js/util";
 import Api from "@/common/js/api";
 import EmuiUtil from "@/emui/common/util/index.js";
 import CryptoJS from "crypto-js";
-import CommentJson from "comment-json";
+import stripJsonComments from "strip-json-comments";
 
 export default {
   // 获取通知说明
@@ -15,7 +15,7 @@ export default {
         ...config,
       }).then((response) => {
         // 解析成json对象，去除注释
-        resolve(CommentJson.parse(response));
+        resolve(JSON.parse(stripJsonComments(response)));
       });
     });
   },
@@ -30,7 +30,7 @@ export default {
         ...config,
       }).then((response) => {
         // 解析成json对象，去除注释
-        resolve(CommentJson.parse(response));
+        resolve(JSON.parse(stripJsonComments(response)));
       });
     });
   },
@@ -45,7 +45,7 @@ export default {
         ...config,
       }).then((response) => {
         // 解析成json对象，去除注释
-        resolve(CommentJson.parse(response));
+        resolve(JSON.parse(stripJsonComments(response)));
       });
     });
   },
@@ -60,7 +60,7 @@ export default {
         ...config,
       }).then((response) => {
         // 解析成json对象，去除注释
-        resolve(CommentJson.parse(response));
+        resolve(JSON.parse(stripJsonComments(response)));
       });
     });
   },

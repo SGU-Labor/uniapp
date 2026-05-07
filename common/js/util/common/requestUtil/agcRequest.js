@@ -1,8 +1,8 @@
 import Config from "@/common/js/config";
-import Agconnect from "@agconnect/api";
+import Agconnect from "@hw-agconnect/api";
 import This from "./agcRequest.js";
-const { AGCFunctionException } = require("@agconnect/function");
-const { AGCError } = require("@agconnect/instance");
+const { AGCFunctionException } = require("@hw-agconnect/function");
+const { AGCError } = require("@hw-agconnect/instance");
 
 // 初始化AGC
 Agconnect.instance().configInstance(Config.agConnectConfig);
