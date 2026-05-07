@@ -10,11 +10,11 @@ function getDepartmentType(record) {
 
   const dwmc = record.DWMC;
 
-  if (dwmc.includes('学生工作部')) {
+  if (dwmc.includes("学生工作部")) {
     return 0;
-  } else if (dwmc.includes('总务后勤部')) {
+  } else if (dwmc.includes("总务后勤部")) {
     return 1;
-  } else if (dwmc.includes('学院')) {
+  } else if (dwmc.includes("学院")) {
     return 2;
   }
 
@@ -22,5 +22,5 @@ function getDepartmentType(record) {
 }
 
 module.exports = {
-  getDepartmentType
+  getDepartmentType,
 };

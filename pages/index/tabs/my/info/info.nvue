@@ -1,339 +1,504 @@
 <template>
-	<em-page class="index">
-		<!-- 头部 -->
-		<em-header class="header" showBackButton=true title="个人信息"></em-header>
+  <em-page class="index">
+    <!-- 头部 -->
+    <em-header
+      class="header"
+      showBackButton="true"
+      title="个人信息"
+    ></em-header>
 
-		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
-			<!-- 缺省页 -->
-			<view v-if="this.userInfo.length == 0" class="group">
-				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
-				<text class="self-center text" :style="{'color': styles.textColor}">啊哦！暂无数据哦~</text>
-				<text class="self-center text_2">下拉也可以刷新</text>
-				<view class="flex-col justify-start items-center relative group_2">
-					<view class="flex-col justify-start items-center text-wrapper pos" @click="buttonRefresh()"><text class="text_3">刷新</text></view>
-				</view>
-			</view>
+    <!-- 滑动列表 -->
+    <em-scroller
+      class="scroller"
+      :style="[
+        $em.$getThemeStyle(['bg-color--1']),
+        { 'padding-top': headHeight + 'px' },
+      ]"
+      :refresherEnabled="true"
+      :refresherTriggered="isOnRefresh"
+      @onRefresh="onRefresh"
+    >
+      <!-- 缺省页 -->
+      <view v-if="this.userInfo.length == 0" class="group">
+        <image
+          class="shrink-0 self-center image"
+          src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png"
+        />
+        <text class="self-center text" :style="{ color: styles.textColor }"
+          >啊哦！暂无数据哦~</text
+        >
+        <text class="self-center text_2">下拉也可以刷新</text>
+        <view class="flex-col justify-start items-center relative group_2">
+          <view
+            class="flex-col justify-start items-center text-wrapper pos"
+            @click="buttonRefresh()"
+            ><text class="text_3">刷新</text></view
+          >
+        </view>
+      </view>
 
-			<view v-if="this.userInfo.length != 0">
-				<view class="flex-col flex-auto group_2">
-					<!-- 姓名 -->
-					<view class="flex-col group_4 space-y-18" v-if="userInfo.name != '' && settingConfig.info.showName && !settingConfig.isAudit">
-						<text class="self-start font_2">姓名</text>
-						<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text selectable user-select class="font_3 text_2">{{userInfo.name}}</text></view>
-					</view>
+      <view v-if="this.userInfo.length != 0">
+        <view class="flex-col flex-auto group_2">
+          <!-- 姓名 -->
+          <view
+            class="flex-col group_4 space-y-18"
+            v-if="
+              userInfo.name != '' &&
+              settingConfig.info.showName &&
+              !settingConfig.isAudit
+            "
+          >
+            <text class="self-start font_2">姓名</text>
+            <view
+              class="flex-col justify-start items-start text-wrapper"
+              :style="{ 'background-color': styles.textFrameBackgroundColor }"
+              ><text selectable user-select class="font_3 text_2">{{
+                userInfo.name
+              }}</text></view
+            >
+          </view>
 
-					<!-- 性别 -->
-					<view class="flex-col space-y-36 space-y-18" v-if="userInfo.gender != '' && settingConfig.info.showGender && !settingConfig.isAudit">
-						<text class="self-start font_2">性别</text>
-						<view class="flex-row group_3 space-x-46">
-							<view class="flex-row space-x-10">
-								<view class="shrink-0 section" :style="{'border': userInfo.gender == '男' ? '6rpx solid #d4d4d4' : '2rpx solid #d4d4d4'}"></view>
-								<text :selectable="userInfo.gender == '男' ? true : false" :user-select="userInfo.gender == '男' ? true : false" class="font_3">男</text>
-							</view>
-							<view class="flex-row space-x-10">
-								<view class="shrink-0 section" :style="{'border': userInfo.gender == '女' ? '6rpx solid #d4d4d4' : '2rpx solid #d4d4d4'}"></view>
-								<text :selectable="userInfo.gender == '女' ? true : false" :user-select="userInfo.gender == '女' ? true : false" class="font_3">女</text>
-							</view>
-						</view>
-					</view>
+          <!-- 性别 -->
+          <view
+            class="flex-col space-y-36 space-y-18"
+            v-if="
+              userInfo.gender != '' &&
+              settingConfig.info.showGender &&
+              !settingConfig.isAudit
+            "
+          >
+            <text class="self-start font_2">性别</text>
+            <view class="flex-row group_3 space-x-46">
+              <view class="flex-row space-x-10">
+                <view
+                  class="shrink-0 section"
+                  :style="{
+                    border:
+                      userInfo.gender == '男'
+                        ? '6rpx solid #d4d4d4'
+                        : '2rpx solid #d4d4d4',
+                  }"
+                ></view>
+                <text
+                  :selectable="userInfo.gender == '男' ? true : false"
+                  :user-select="userInfo.gender == '男' ? true : false"
+                  class="font_3"
+                  >男</text
+                >
+              </view>
+              <view class="flex-row space-x-10">
+                <view
+                  class="shrink-0 section"
+                  :style="{
+                    border:
+                      userInfo.gender == '女'
+                        ? '6rpx solid #d4d4d4'
+                        : '2rpx solid #d4d4d4',
+                  }"
+                ></view>
+                <text
+                  :selectable="userInfo.gender == '女' ? true : false"
+                  :user-select="userInfo.gender == '女' ? true : false"
+                  class="font_3"
+                  >女</text
+                >
+              </view>
+            </view>
+          </view>
 
-					<!-- 生日 -->
-					<view class="flex-col group_4 space-y-18" v-if="userInfo.dateBirth != '' && settingConfig.info.showDateBirth && !settingConfig.isAudit">
-						<text class="self-start font_2">生日</text>
-						<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text selectable user-select class="font_3 text_2">{{userInfo.dateBirth}}</text></view>
-					</view>
+          <!-- 生日 -->
+          <view
+            class="flex-col group_4 space-y-18"
+            v-if="
+              userInfo.dateBirth != '' &&
+              settingConfig.info.showDateBirth &&
+              !settingConfig.isAudit
+            "
+          >
+            <text class="self-start font_2">生日</text>
+            <view
+              class="flex-col justify-start items-start text-wrapper"
+              :style="{ 'background-color': styles.textFrameBackgroundColor }"
+              ><text selectable user-select class="font_3 text_2">{{
+                userInfo.dateBirth
+              }}</text></view
+            >
+          </view>
 
-					<!-- 学号 -->
-					<view class="flex-col group_4 space-y-18" v-if="userInfo.studentID != '' && settingConfig.info.showStudentID">
-						<text class="self-start font_2">学号</text>
-						<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text selectable user-select class="font_3 text_2">{{userInfo.studentID}}</text></view>
-					</view>
+          <!-- 学号 -->
+          <view
+            class="flex-col group_4 space-y-18"
+            v-if="userInfo.studentID != '' && settingConfig.info.showStudentID"
+          >
+            <text class="self-start font_2">学号</text>
+            <view
+              class="flex-col justify-start items-start text-wrapper"
+              :style="{ 'background-color': styles.textFrameBackgroundColor }"
+              ><text selectable user-select class="font_3 text_2">{{
+                userInfo.studentID
+              }}</text></view
+            >
+          </view>
 
-					<!-- 手机号 -->
-					<view class="flex-col group_4 space-y-18" v-if="userInfo.dh != '' && settingConfig.info.showDh && !settingConfig.isAudit">
-						<text class="self-start font_2">手机号</text>
-						<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text selectable user-select class="font_3 text_2">{{userInfo.dh}}</text></view>
-					</view>
+          <!-- 手机号 -->
+          <view
+            class="flex-col group_4 space-y-18"
+            v-if="
+              userInfo.dh != '' &&
+              settingConfig.info.showDh &&
+              !settingConfig.isAudit
+            "
+          >
+            <text class="self-start font_2">手机号</text>
+            <view
+              class="flex-col justify-start items-start text-wrapper"
+              :style="{ 'background-color': styles.textFrameBackgroundColor }"
+              ><text selectable user-select class="font_3 text_2">{{
+                userInfo.dh
+              }}</text></view
+            >
+          </view>
 
-					<!-- 身份证 -->
-					<view class="flex-col group_4 space-y-18" v-if="userInfo.idno != '' && settingConfig.info.showIdno && !settingConfig.isAudit">
-						<text class="self-start font_2">身份证</text>
-						<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text selectable user-select class="font_3 text_2">{{userInfo.idno}}</text></view>
-					</view>
+          <!-- 身份证 -->
+          <view
+            class="flex-col group_4 space-y-18"
+            v-if="
+              userInfo.idno != '' &&
+              settingConfig.info.showIdno &&
+              !settingConfig.isAudit
+            "
+          >
+            <text class="self-start font_2">身份证</text>
+            <view
+              class="flex-col justify-start items-start text-wrapper"
+              :style="{ 'background-color': styles.textFrameBackgroundColor }"
+              ><text selectable user-select class="font_3 text_2">{{
+                userInfo.idno
+              }}</text></view
+            >
+          </view>
 
-					<!-- 所在年级 -->
-					<view class="flex-col group_4 space-y-18" v-if="userInfo.inGrade != '' && settingConfig.info.showInGrade">
-						<text class="self-start font_2">所在年级</text>
-						<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text selectable user-select class="font_3 text_2">{{userInfo.inGrade}}</text></view>
-					</view>
+          <!-- 所在年级 -->
+          <view
+            class="flex-col group_4 space-y-18"
+            v-if="userInfo.inGrade != '' && settingConfig.info.showInGrade"
+          >
+            <text class="self-start font_2">所在年级</text>
+            <view
+              class="flex-col justify-start items-start text-wrapper"
+              :style="{ 'background-color': styles.textFrameBackgroundColor }"
+              ><text selectable user-select class="font_3 text_2">{{
+                userInfo.inGrade
+              }}</text></view
+            >
+          </view>
 
-					<!-- 学院 -->
-					<view class="flex-col group_4 space-y-18" v-if="userInfo.academy != '' && settingConfig.info.showAcademy">
-						<text class="self-start font_2">学院</text>
-						<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text selectable user-select class="font_3 text_2">{{userInfo.academy}}</text></view>
-					</view>
+          <!-- 学院 -->
+          <view
+            class="flex-col group_4 space-y-18"
+            v-if="userInfo.academy != '' && settingConfig.info.showAcademy"
+          >
+            <text class="self-start font_2">学院</text>
+            <view
+              class="flex-col justify-start items-start text-wrapper"
+              :style="{ 'background-color': styles.textFrameBackgroundColor }"
+              ><text selectable user-select class="font_3 text_2">{{
+                userInfo.academy
+              }}</text></view
+            >
+          </view>
 
-					<!-- 班级 -->
-					<view class="flex-col group_4 space-y-18" v-if="userInfo.className != '' && settingConfig.info.showClassName">
-						<text class="self-start font_2">班级</text>
-						<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text selectable user-select class="font_3 text_2">{{userInfo.className}}</text></view>
-					</view>
+          <!-- 班级 -->
+          <view
+            class="flex-col group_4 space-y-18"
+            v-if="userInfo.className != '' && settingConfig.info.showClassName"
+          >
+            <text class="self-start font_2">班级</text>
+            <view
+              class="flex-col justify-start items-start text-wrapper"
+              :style="{ 'background-color': styles.textFrameBackgroundColor }"
+              ><text selectable user-select class="font_3 text_2">{{
+                userInfo.className
+              }}</text></view
+            >
+          </view>
 
-					<!-- 学历 -->
-					<view class="flex-col group_4 space-y-18" v-if="userInfo.trainingLevel != '' && settingConfig.info.showTrainingLevel && !settingConfig.isAudit">
-						<text class="self-start font_2">学历</text>
-						<view class="flex-col justify-start items-start text-wrapper" :style="{'background-color': styles.textFrameBackgroundColor}"><text selectable user-select class="font_3 text_2">{{userInfo.trainingLevel}}</text></view>
-					</view>
+          <!-- 学历 -->
+          <view
+            class="flex-col group_4 space-y-18"
+            v-if="
+              userInfo.trainingLevel != '' &&
+              settingConfig.info.showTrainingLevel &&
+              !settingConfig.isAudit
+            "
+          >
+            <text class="self-start font_2">学历</text>
+            <view
+              class="flex-col justify-start items-start text-wrapper"
+              :style="{ 'background-color': styles.textFrameBackgroundColor }"
+              ><text selectable user-select class="font_3 text_2">{{
+                userInfo.trainingLevel
+              }}</text></view
+            >
+          </view>
 
-					<view v-if="enableAd" v-show="showAd['banner-bottom']" class="flex-col group_4 space-y-18">
-						<!--  #ifdef  MP-WEIXIN -->
-						<ad-custom unit-id="adunit-56e7cf2fae702b95" ad-intervals="30" @load="adLoad('banner-bottom')" @close="adClose('banner-bottom')" @error="adClose('banner-bottom')" class="flex-col justify-start items-start text-wrapper" :style="{'padding': '0 0 0 0','overflow': 'hidden'}" />
-						<!--  #endif -->
-					</view>
-				</view>
-			</view>
-		</em-scroller>
-	</em-page>
+          <view
+            v-if="enableAd"
+            v-show="showAd['banner-bottom']"
+            class="flex-col group_4 space-y-18"
+          >
+            <!--  #ifdef  MP-WEIXIN -->
+            <ad-custom
+              unit-id="adunit-56e7cf2fae702b95"
+              ad-intervals="30"
+              @load="adLoad('banner-bottom')"
+              @close="adClose('banner-bottom')"
+              @error="adClose('banner-bottom')"
+              class="flex-col justify-start items-start text-wrapper"
+              :style="{ padding: '0 0 0 0', overflow: 'hidden' }"
+            />
+            <!--  #endif -->
+          </view>
+        </view>
+      </view>
+    </em-scroller>
+  </em-page>
 </template>
 
 <script>
-	import {
-		mapState
-	} from 'vuex'
+import { mapState } from "vuex";
 
-	let app = {}
-	// #ifdef MP-WEIXIN
-	app = getApp({
-		allowDefault: true
-	}).$vm
-	// #endif
-	// #ifndef MP-WEIXIN
-	app = getApp({
-		allowDefault: true
-	})
-	// #endif
+let app = {};
+// #ifdef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+}).$vm;
+// #endif
+// #ifndef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+});
+// #endif
 
-	export default {
-		data() {
-			return {
-				userInfo: [],
-				styles: {
-					textFrameBackgroundColor: 'rgba(0,0,0,0)',
-					textColor: 'rgba(0,0,0,0)',
-				},
-				isOnRefresh: false,
-				showAd: {},
-				enableAd: this.$store.state.settingConfig.enableAd
-			}
-		},
-		async onLoad() {
-			await this.getUserInfo()
-		},
-		methods: {
-			async getUserInfo() {
-				let res = await uni.$api.getUserInfo()
-				this.userInfo = res
-			},
-			async onRefresh() {
-				// 启用下拉刷新
-				this.isOnRefresh = true
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'medium'
-				})
-				// #endif
-				// 请求数据
-				await this.getUserInfo().finally(() => {
-					// 收起下拉刷新
-					this.isOnRefresh = false
-				})
-			},
-			async buttonRefresh() {
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'medium'
-				})
-				// #endif
-				await this.getUserInfo()
-			},
-			async adLoad(adName) {
-				// 延迟开启视频广告，防止视频广告错位
-				setTimeout(() => {
-					this.$set(this.showAd, adName, true)
-				}, 100)
-			},
-			async adClose(adName) {
-				this.$set(this.showAd, adName, false)
-			}
-		},
-		computed: {
-			...mapState(['settingConfig']),
-			// 监听主题变化，改写data值
-			changeStyles() {
-				this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle(['info-frame-1']).background;
-				this.$data.styles.textColor = app.$getThemeStyle(['color-1']).color;
-			}
-		}
-	}
+export default {
+  data() {
+    return {
+      userInfo: [],
+      styles: {
+        textFrameBackgroundColor: "rgba(0,0,0,0)",
+        textColor: "rgba(0,0,0,0)",
+      },
+      isOnRefresh: false,
+      showAd: {},
+      enableAd: this.$store.state.settingConfig.enableAd,
+    };
+  },
+  async onLoad() {
+    await this.getUserInfo();
+  },
+  methods: {
+    async getUserInfo() {
+      let res = await uni.$api.getUserInfo();
+      this.userInfo = res;
+    },
+    async onRefresh() {
+      // 启用下拉刷新
+      this.isOnRefresh = true;
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+      // 请求数据
+      await this.getUserInfo().finally(() => {
+        // 收起下拉刷新
+        this.isOnRefresh = false;
+      });
+    },
+    async buttonRefresh() {
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+      await this.getUserInfo();
+    },
+    async adLoad(adName) {
+      // 延迟开启视频广告，防止视频广告错位
+      setTimeout(() => {
+        this.$set(this.showAd, adName, true);
+      }, 100);
+    },
+    async adClose(adName) {
+      this.$set(this.showAd, adName, false);
+    },
+  },
+  computed: {
+    ...mapState(["settingConfig"]),
+    // 监听主题变化，改写data值
+    changeStyles() {
+      this.$data.styles.textFrameBackgroundColor = app.$getThemeStyle([
+        "info-frame-1",
+      ]).background;
+      this.$data.styles.textColor = app.$getThemeStyle(["color-1"]).color;
+    },
+  },
+};
 </script>
 
 <style lang="scss">
-	/* 引入全局样式 */
-	@import '@/common/css/app.css';
+/* 引入全局样式 */
+@import "@/common/css/app.css";
 
-	.index {
-		position: fixed;
-		top: 0;
-		right: 0;
-		bottom: 0;
-		left: 0;
-	}
+.index {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
 
-	.header {
-		position: absolute;
-		top: 0;
-		right: 0;
-		left: 0;
-		z-index: 101;
-	}
+.header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 101;
+}
 
-	.scroller {
-		position: absolute !important;
-		top: 0;
-		left: 0;
-		right: 0;
-		bottom: 0;
-	}
+.scroller {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
 
-	// code-fun
-	.group_2 {
-		padding: 40rpx 48rpx 60rpx;
-		overflow-y: auto;
+// code-fun
+.group_2 {
+  padding: 40rpx 48rpx 60rpx;
+  overflow-y: auto;
 
-		.space-y-36 {
+  .space-y-36 {
+    .group_3 {
+      padding: 0 32rpx;
 
-			.group_3 {
-				padding: 0 32rpx;
+      .space-x-10 {
+        & > view:not(:first-child),
+        & > text:not(:first-child),
+        & > image:not(:first-child) {
+          margin-left: 20rpx;
+        }
 
-				.space-x-10 {
+        .section {
+          width: 24rpx;
+          height: 24rpx;
+          border-radius: 50%;
+        }
+      }
+    }
 
-					&>view:not(:first-child),
-					&>text:not(:first-child),
-					&>image:not(:first-child) {
-						margin-left: 20rpx;
-					}
+    .space-x-46 {
+      margin-left: 20rpx;
+      padding: 36rpx 0;
 
-					.section {
-						width: 24rpx;
-						height: 24rpx;
-						border-radius: 50%;
-					}
-				}
-			}
+      & > view:not(:first-child),
+      & > text:not(:first-child),
+      & > image:not(:first-child) {
+        margin-left: 92rpx;
+      }
+    }
+  }
 
-			.space-x-46 {
-				margin-left: 20rpx;
-				padding: 36rpx 0;
+  .group_4 {
+    .text-wrapper {
+      padding: 36rpx 0;
+      background-color: #fafafa;
+      border-radius: 20rpx;
 
-				&>view:not(:first-child),
-				&>text:not(:first-child),
-				&>image:not(:first-child) {
-					margin-left: 92rpx;
-				}
-			}
-		}
+      .text_2 {
+        margin-left: 32rpx;
+        color: #999999;
+      }
+    }
+  }
 
-		.group_4 {
+  .space-y-18 {
+    margin-bottom: 36rpx;
+  }
 
-			.text-wrapper {
-				padding: 36rpx 0;
-				background-color: #fafafa;
-				border-radius: 20rpx;
+  .font_2 {
+    font-size: 24rpx;
+    font-family: Roboto;
+    line-height: 18rpx;
+    color: #999999;
+    margin-bottom: 25rpx;
+  }
 
-				.text_2 {
-					margin-left: 32rpx;
-					color: #999999;
-				}
-			}
-		}
+  .font_3 {
+    font-size: 28rpx;
+    font-family: Roboto;
+    line-height: 21rpx;
+    color: #999999;
+  }
+}
 
-		.space-y-18 {
-			margin-bottom: 36rpx;
-		}
+// 缺省页样式
+.group {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 800rpx;
+  width: 700rpx;
 
-		.font_2 {
-			font-size: 24rpx;
-			font-family: Roboto;
-			line-height: 18rpx;
-			color: #999999;
-			margin-bottom: 25rpx;
-		}
+  .image {
+    width: 417.92rpx;
+    height: 417.92rpx;
+  }
 
-		.font_3 {
-			font-size: 28rpx;
-			font-family: Roboto;
-			line-height: 21rpx;
-			color: #999999;
-		}
-	}
+  .text {
+    margin-top: 22.48rpx;
+    font-size: 23.5rpx;
+    font-family: SourceHanSansCN;
+    line-height: 21.97rpx;
+  }
 
-	// 缺省页样式
-	.group {
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-		height: 800rpx;
-		width: 700rpx;
+  .text_2 {
+    margin-top: 28.61rpx;
+    color: #999999;
+    font-size: 16.35rpx;
+    font-family: SourceHanSansCN;
+    line-height: 15.33rpx;
+  }
 
-		.image {
-			width: 417.92rpx;
-			height: 417.92rpx;
-		}
+  .group_2 {
+    margin-top: 49.05rpx;
+    padding-top: 32.7rpx;
 
-		.text {
-			margin-top: 22.48rpx;
-			font-size: 23.5rpx;
-			font-family: SourceHanSansCN;
-			line-height: 21.97rpx;
-		}
+    .text-wrapper {
+      padding: 24.52rpx 0 20.44rpx;
+      background-color: #ff8f57;
+      border-radius: 32.19rpx;
+      width: 197.72rpx;
 
-		.text_2 {
-			margin-top: 28.61rpx;
-			color: #999999;
-			font-size: 16.35rpx;
-			font-family: SourceHanSansCN;
-			line-height: 15.33rpx;
-		}
+      .text_3 {
+        color: #ffffff;
+        font-size: 20.95rpx;
+        font-family: SourceHanSansCN;
+        line-height: 19.41rpx;
+      }
+    }
 
-		.group_2 {
-			margin-top: 49.05rpx;
-			padding-top: 32.7rpx;
-
-			.text-wrapper {
-				padding: 24.52rpx 0 20.44rpx;
-				background-color: #ff8f57;
-				border-radius: 32.19rpx;
-				width: 197.72rpx;
-
-				.text_3 {
-					color: #ffffff;
-					font-size: 20.95rpx;
-					font-family: SourceHanSansCN;
-					line-height: 19.41rpx;
-				}
-			}
-
-			.pos {
-				position: absolute;
-				left: 50%;
-				top: 50%;
-				transform: translate(-50%, -50%);
-				box-shadow: 0 1px 4px #EEB4A3
-			}
-		}
-	}
+    .pos {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 4px #eeb4a3;
+    }
+  }
+}
 </style>

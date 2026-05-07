@@ -141,10 +141,10 @@
                     record.departmentType === 0
                       ? 'text-wrapper-student'
                       : record.departmentType === 1
-                      ? 'text-wrapper-logistics'
-                      : record.departmentType === 2
-                      ? 'text-wrapper-college'
-                      : 'text-wrapper-default'
+                        ? 'text-wrapper-logistics'
+                        : record.departmentType === 2
+                          ? 'text-wrapper-college'
+                          : 'text-wrapper-default'
                   "
                 >
                   <text
@@ -153,10 +153,10 @@
                       record.departmentType === 0
                         ? 'text_5_green'
                         : record.departmentType === 1
-                        ? 'text_5_blue'
-                        : record.departmentType === 2
-                        ? 'text_5_purple'
-                        : 'text_5_orange'
+                          ? 'text_5_blue'
+                          : record.departmentType === 2
+                            ? 'text_5_purple'
+                            : 'text_5_orange'
                     "
                     >{{ getRecordType(record.departmentType) }}</text
                   >
@@ -247,7 +247,7 @@ export default {
         return this.records.filter(
           (item) =>
             item.departmentType !== undefined &&
-            item.departmentType === this.currentIndex
+            item.departmentType === this.currentIndex,
         );
       }
 
@@ -262,7 +262,7 @@ export default {
         (item) =>
           item.departmentType !== undefined &&
           item.departmentType === this.currentIndex &&
-          item.XNXQ01ID === this.semester
+          item.XNXQ01ID === this.semester,
       );
     },
     // 监听主题变化，改写data值

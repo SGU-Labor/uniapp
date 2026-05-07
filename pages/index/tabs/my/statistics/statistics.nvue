@@ -498,7 +498,7 @@ export default {
             result.data.list.map((item) => ({
               ...item,
               semester: this.semesterList[index].name,
-            }))
+            })),
           );
         }
       });
@@ -510,7 +510,7 @@ export default {
           if (departmentMap.has(departmentType) && !!item.RDXS) {
             departmentMap.set(
               departmentType,
-              departmentMap.get(departmentType) + 1
+              departmentMap.get(departmentType) + 1,
             );
           } else if (!!item.RDXS) {
             departmentMap.set(departmentType, 1);

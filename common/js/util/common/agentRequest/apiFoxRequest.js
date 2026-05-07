@@ -1,76 +1,89 @@
-import Config from '@/common/js/config'
-import This from './apiFoxRequest.js'
+import Config from "@/common/js/config";
+import This from "./apiFoxRequest.js";
 
 export default {
-	// 重试请求
-	async retryRequest(config, retryCountIndex) {
-		// 同步请求
-		let res = await new Promise(function(resolve, reject) {
-			uni.request({
-				url: 'https://web-proxy.apifox.cn/api/v1/request',
-				method: 'POST',
-				header: {
-					'Api-U': config.url,
-					'Api-H0': config.header ? Object.entries(config.header).map(([key, value]) => `${key}=${value}`).join(', ') : '',
-					'Api-O0': 'method=' + config.method + ', timeout=' + (config.timeout ?? Config.defaultTimeout),
-				},
-				data: config.data,
-				dataType: config.dataType,
-				timeout: (config.timeout ?? Config.defaultTimeout),
+  // 重试请求
+  async retryRequest(config, retryCountIndex) {
+    // 同步请求
+    let res = await new Promise(function (resolve, reject) {
+      uni.request({
+        url: "https://web-proxy.apifox.cn/api/v1/request",
+        method: "POST",
+        header: {
+          "Api-U": config.url,
+          "Api-H0": config.header
+            ? Object.entries(config.header)
+                .map(([key, value]) => `${key}=${value}`)
+                .join(", ")
+            : "",
+          "Api-O0":
+            "method=" +
+            config.method +
+            ", timeout=" +
+            (config.timeout ?? Config.defaultTimeout),
+        },
+        data: config.data,
+        dataType: config.dataType,
+        timeout: config.timeout ?? Config.defaultTimeout,
 
-				complete(res) {
-					resolve(res)
-				}
-			})
-		})
+        complete(res) {
+          resolve(res);
+        },
+      });
+    });
 
-		if (res.errMsg.includes('ok')) {
-			// apifox网络请求成功
-			if ((res.header["api-o0"] && res.header["api-o0"].match(/statusCode=(\d+)/)[1] == 200) || (res.header["Api-O0"] && res.header["Api-O0"].match(/statusCode=(\d+)/)[1] == 200)) {
-				return res
-			}
-		}
+    if (res.errMsg.includes("ok")) {
+      // apifox网络请求成功
+      if (
+        (res.header["api-o0"] &&
+          res.header["api-o0"].match(/statusCode=(\d+)/)[1] == 200) ||
+        (res.header["Api-O0"] &&
+          res.header["Api-O0"].match(/statusCode=(\d+)/)[1] == 200)
+      ) {
+        return res;
+      }
+    }
 
-		// 失败进行重试
-		if (retryCountIndex <= config.retryCount) {
-			console.log("apifox网络请求失败，开始第" + retryCountIndex + "次重试")
-			return await This.retryRequest(config, retryCountIndex + 1)
-		} else {
-			// 重试超过次数，抛出错误
-			if (config.showFailed == undefined || config.showFailed) {
-				uni.hideLoading()
-				uni.showModal({
-					content: "请求失败，请检查网络，稍后重试",
-					showCancel: false
-				})
-			}
-			console.error("apiFox代理的网络请求均失败")
-		}
-	},
+    // 失败进行重试
+    if (retryCountIndex <= config.retryCount) {
+      console.log("apifox网络请求失败，开始第" + retryCountIndex + "次重试");
+      return await This.retryRequest(config, retryCountIndex + 1);
+    } else {
+      // 重试超过次数，抛出错误
+      if (config.showFailed == undefined || config.showFailed) {
+        uni.hideLoading();
+        uni.showModal({
+          content: "请求失败，请检查网络，稍后重试",
+          showCancel: false,
+        });
+      }
+      console.error("apiFox代理的网络请求均失败");
+    }
+  },
 
-	// 尽量不要直接使用该函数，请使用agentRequest
-	// http->https请求，使用apifox的网络代理绕过
-	async request(config) {
-		// 提示加载中
-		if (config.showLoading == undefined || config.showLoading) {
-			uni.showLoading({
-				title: "数据加载中...",
-				mask: true
-			})
-		}
+  // 尽量不要直接使用该函数，请使用agentRequest
+  // http->https请求，使用apifox的网络代理绕过
+  async request(config) {
+    // 提示加载中
+    if (config.showLoading == undefined || config.showLoading) {
+      uni.showLoading({
+        title: "数据加载中...",
+        mask: true,
+      });
+    }
 
-		// 初始化重试次数
-		config.retryCount = config.retryCount ?? Config.defaultRetryCount
+    // 初始化重试次数
+    config.retryCount = config.retryCount ?? Config.defaultRetryCount;
 
-		let retryCountIndex = 1
+    let retryCountIndex = 1;
 
-		let res = await This.retryRequest(config, retryCountIndex)
+    let res = await This.retryRequest(config, retryCountIndex);
 
-		// 关闭提示
-		if (config.showLoading == undefined || config.showLoading) {
-			uni.hideLoading()
-		}
+    // 关闭提示
+    if (config.showLoading == undefined || config.showLoading) {
+      uni.hideLoading();
+    }
 
-		return res
-	}
-}
+    return res;
+  },
+};

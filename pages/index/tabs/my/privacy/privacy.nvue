@@ -1,228 +1,252 @@
 <template>
-	<em-page class="index">
-		<!-- 头部 -->
-		<em-header class="header" :showBackButton=true title="隐私政策"></em-header>
+  <em-page class="index">
+    <!-- 头部 -->
+    <em-header
+      class="header"
+      :showBackButton="true"
+      title="隐私政策"
+    ></em-header>
 
-		<!-- 滑动列表 -->
-		<em-scroller class="scroller" :style="[$em.$getThemeStyle(['bg-color--1']),{'padding-top': headHeight + 'px'}]" :refresherEnabled="true" :refresherTriggered="isOnRefresh" @onRefresh="onRefresh">
-			<!-- 缺省页 -->
-			<view v-if="this.privacy.length == 0" class="group">
-				<image class="shrink-0 self-center image" src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png" />
-				<text class="self-center text" :style="{'color': styles.textColor}">啊哦！暂无数据哦~</text>
-				<text class="self-center text_2">下拉也可以刷新</text>
-				<view class="flex-col justify-start items-center relative group_2">
-					<view class="flex-col justify-start items-center text-wrapper pos" @click="buttonRefresh()"><text class="text_3">刷新</text></view>
-				</view>
-			</view>
+    <!-- 滑动列表 -->
+    <em-scroller
+      class="scroller"
+      :style="[
+        $em.$getThemeStyle(['bg-color--1']),
+        { 'padding-top': headHeight + 'px' },
+      ]"
+      :refresherEnabled="true"
+      :refresherTriggered="isOnRefresh"
+      @onRefresh="onRefresh"
+    >
+      <!-- 缺省页 -->
+      <view v-if="this.privacy.length == 0" class="group">
+        <image
+          class="shrink-0 self-center image"
+          src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png"
+        />
+        <text class="self-center text" :style="{ color: styles.textColor }"
+          >啊哦！暂无数据哦~</text
+        >
+        <text class="self-center text_2">下拉也可以刷新</text>
+        <view class="flex-col justify-start items-center relative group_2">
+          <view
+            class="flex-col justify-start items-center text-wrapper pos"
+            @click="buttonRefresh()"
+            ><text class="text_3">刷新</text></view
+          >
+        </view>
+      </view>
 
-			<view v-if="this.privacy.length != 0">
-				<view class="flex-col page space-y-252">
-					<view class="flex-col">
-						<view class="group_1" v-for="(item, index) in privacy" :key="index">
-							<text class="font_2" :style="{'color': styles.textColor}">
-								{{item.title}}
-							</text>
-							<text class="font_1">
-								{{item.content}}
-							</text>
-						</view>
-					</view>
-					<text selectable user-select class="self-center text">联系邮箱：rabig@foxmail.com</text>
-				</view>
-			</view>
-		</em-scroller>
-	</em-page>
+      <view v-if="this.privacy.length != 0">
+        <view class="flex-col page space-y-252">
+          <view class="flex-col">
+            <view class="group_1" v-for="(item, index) in privacy" :key="index">
+              <text class="font_2" :style="{ color: styles.textColor }">
+                {{ item.title }}
+              </text>
+              <text class="font_1">
+                {{ item.content }}
+              </text>
+            </view>
+          </view>
+          <text selectable user-select class="self-center text"
+            >联系邮箱：rabig@foxmail.com</text
+          >
+        </view>
+      </view>
+    </em-scroller>
+  </em-page>
 </template>
 
 <script>
-	let app = {}
-	// #ifdef MP-WEIXIN
-	app = getApp({
-		allowDefault: true
-	}).$vm
-	// #endif
-	// #ifndef MP-WEIXIN
-	app = getApp({
-		allowDefault: true
-	})
-	// #endif
+let app = {};
+// #ifdef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+}).$vm;
+// #endif
+// #ifndef MP-WEIXIN
+app = getApp({
+  allowDefault: true,
+});
+// #endif
 
-	export default {
-		data() {
-			return {
-				styles: {
-					textColor: 'rgba(0,0,0,0)'
-				},
-				privacy: [],
-				isOnRefresh: false
-			}
-		},
-		computed: {
-			// 监听主题变化，改写data值
-			changeStyles() {
-				this.$data.styles.textColor = app.$getThemeStyle(['color-1']).color
-			}
-		},
-		async onLoad() {
-			await this.getPrivacy()
-		},
-		methods: {
-			async getPrivacy() {
-				let privacy = await uni.$api.getPrivacy()
-				this.privacy = privacy
-			},
-			async onRefresh() {
-				// 启用下拉刷新
-				this.isOnRefresh = true
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'medium'
-				})
-				// #endif
-				// 请求数据
-				await this.getPrivacy().finally(() => {
-					// 收起下拉刷新
-					this.isOnRefresh = false
-				})
-			},
-			async buttonRefresh() {
-				// 仅在微信小程序中使用wx调用震动api
-				// #ifdef MP-WEIXIN
-				wx.vibrateShort({
-					type: 'medium'
-				})
-				// #endif
-				await this.getPrivacy()
-			}
-		}
-	}
+export default {
+  data() {
+    return {
+      styles: {
+        textColor: "rgba(0,0,0,0)",
+      },
+      privacy: [],
+      isOnRefresh: false,
+    };
+  },
+  computed: {
+    // 监听主题变化，改写data值
+    changeStyles() {
+      this.$data.styles.textColor = app.$getThemeStyle(["color-1"]).color;
+    },
+  },
+  async onLoad() {
+    await this.getPrivacy();
+  },
+  methods: {
+    async getPrivacy() {
+      let privacy = await uni.$api.getPrivacy();
+      this.privacy = privacy;
+    },
+    async onRefresh() {
+      // 启用下拉刷新
+      this.isOnRefresh = true;
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+      // 请求数据
+      await this.getPrivacy().finally(() => {
+        // 收起下拉刷新
+        this.isOnRefresh = false;
+      });
+    },
+    async buttonRefresh() {
+      // 仅在微信小程序中使用wx调用震动api
+      // #ifdef MP-WEIXIN
+      wx.vibrateShort({
+        type: "medium",
+      });
+      // #endif
+      await this.getPrivacy();
+    },
+  },
+};
 </script>
 
 <style lang="scss">
-	/* 引入全局样式 */
-	@import '@/common/css/app.css';
+/* 引入全局样式 */
+@import "@/common/css/app.css";
 
-	.index {
-		position: fixed;
-		top: 0;
-		right: 0;
-		bottom: 0;
-		left: 0;
-	}
+.index {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
 
-	.header {
-		position: absolute;
-		top: 0;
-		right: 0;
-		left: 0;
-		z-index: 101;
-	}
+.header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 101;
+}
 
-	.scroller {
-		position: absolute !important;
-		top: 0;
-		left: 0;
-		right: 0;
-		bottom: 0;
-	}
+.scroller {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
 
-	// code-fun
-	.page {
-		padding: 60rpx 97.44rpx 100rpx;
-		width: 100%;
-		overflow-y: auto;
-		overflow-x: hidden;
-		height: 100%;
+// code-fun
+.page {
+  padding: 60rpx 97.44rpx 100rpx;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
 
-		.font_2 {
-			font-weight: bold;
-			font-size: 33rpx;
-			font-family: 微软雅黑;
-			line-height: 41.67rpx;
-		}
+  .font_2 {
+    font-weight: bold;
+    font-size: 33rpx;
+    font-family: 微软雅黑;
+    line-height: 41.67rpx;
+  }
 
-		.font_1 {
-			margin-top: 23rpx;
-			font-size: 25.64rpx;
-			font-family: 微软雅黑;
-			line-height: 41.67rpx;
-			color: #7d7d7d;
-		}
+  .font_1 {
+    margin-top: 23rpx;
+    font-size: 25.64rpx;
+    font-family: 微软雅黑;
+    line-height: 41.67rpx;
+    color: #7d7d7d;
+  }
 
-		.group_1 {
-			margin-bottom: 100rpx;
-		}
+  .group_1 {
+    margin-bottom: 100rpx;
+  }
 
-		.text {
-			color: #b1b1b1;
-			font-size: 24.04rpx;
-			font-family: 微软雅黑;
-			line-height: 25.64rpx;
-		}
-	}
+  .text {
+    color: #b1b1b1;
+    font-size: 24.04rpx;
+    font-family: 微软雅黑;
+    line-height: 25.64rpx;
+  }
+}
 
-	.space-y-252 {
+.space-y-252 {
+  & > view:not(:first-child),
+  & > text:not(:first-child),
+  & > image:not(:first-child) {
+  }
+}
 
-		&>view:not(:first-child),
-		&>text:not(:first-child),
-		&>image:not(:first-child) {}
-	}
+// 缺省页样式
+.group {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 800rpx;
+  width: 700rpx;
 
-	// 缺省页样式
-	.group {
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-		height: 800rpx;
-		width: 700rpx;
+  .image {
+    width: 417.92rpx;
+    height: 417.92rpx;
+  }
 
-		.image {
-			width: 417.92rpx;
-			height: 417.92rpx;
-		}
+  .text {
+    margin-top: 22.48rpx;
+    font-size: 23.5rpx;
+    font-family: SourceHanSansCN;
+    line-height: 21.97rpx;
+  }
 
-		.text {
-			margin-top: 22.48rpx;
-			font-size: 23.5rpx;
-			font-family: SourceHanSansCN;
-			line-height: 21.97rpx;
-		}
+  .text_2 {
+    margin-top: 28.61rpx;
+    color: #999999;
+    font-size: 16.35rpx;
+    font-family: SourceHanSansCN;
+    line-height: 15.33rpx;
+  }
 
-		.text_2 {
-			margin-top: 28.61rpx;
-			color: #999999;
-			font-size: 16.35rpx;
-			font-family: SourceHanSansCN;
-			line-height: 15.33rpx;
-		}
+  .group_2 {
+    margin-top: 49.05rpx;
+    padding-top: 32.7rpx;
 
-		.group_2 {
-			margin-top: 49.05rpx;
-			padding-top: 32.7rpx;
+    .text-wrapper {
+      padding: 24.52rpx 0 20.44rpx;
+      background-color: #ff8f57;
+      border-radius: 32.19rpx;
+      width: 197.72rpx;
 
-			.text-wrapper {
-				padding: 24.52rpx 0 20.44rpx;
-				background-color: #ff8f57;
-				border-radius: 32.19rpx;
-				width: 197.72rpx;
+      .text_3 {
+        color: #ffffff;
+        font-size: 20.95rpx;
+        font-family: SourceHanSansCN;
+        line-height: 19.41rpx;
+      }
+    }
 
-				.text_3 {
-					color: #ffffff;
-					font-size: 20.95rpx;
-					font-family: SourceHanSansCN;
-					line-height: 19.41rpx;
-				}
-			}
-
-			.pos {
-				position: absolute;
-				left: 50%;
-				top: 50%;
-				transform: translate(-50%, -50%);
-				box-shadow: 0 1px 4px #EEB4A3
-			}
-		}
-	}
+    .pos {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 4px #eeb4a3;
+    }
+  }
+}
 </style>

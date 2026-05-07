@@ -148,7 +148,7 @@ export default {
       if (this.enableGroup) {
         list = this.tabs.slice(
           this.groupCurrentIndex * this.eachGroupQuantity,
-          (this.groupCurrentIndex + 1) * this.eachGroupQuantity
+          (this.groupCurrentIndex + 1) * this.eachGroupQuantity,
         );
         list.push({
           name: "switch",
@@ -173,7 +173,7 @@ export default {
       }
       // 获取到tabs的index
       let tabIndex = this.tabs.indexOf(
-        this.tabs.filter((x) => x.name === item.name)[0]
+        this.tabs.filter((x) => x.name === item.name)[0],
       );
       // noSelect为true为不可被选中状态
       if (!item.noSelect) {
@@ -189,7 +189,7 @@ export default {
         index = this.groupCurrentIndex;
         index++;
         let groupQuantity = Math.ceil(
-          this.tabs.length / this.eachGroupQuantity
+          this.tabs.length / this.eachGroupQuantity,
         );
         if (index >= groupQuantity) {
           index = 0;

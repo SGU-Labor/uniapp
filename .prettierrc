@@ -1,0 +1,10 @@
+{
+  "overrides": [
+    {
+      "files": ["*.nvue", "*.uvue"],
+      "options": {
+        "parser": "vue"
+      }
+    }
+  ]
+}
