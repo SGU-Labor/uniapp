@@ -16,6 +16,7 @@ export default {
     }
 
     for (let agent in AgentRequest) {
+      console.log(agent);
       let res = await AgentRequest[agent]({
         url: Store.state.settingConfig.connectCheckUrl,
         method: "GET",
@@ -25,7 +26,7 @@ export default {
         showFailed: false,
         timeout: 3000,
         retryCount: 0,
-      });
+      }).catch((e) => {});
       if (res != undefined) {
         return agent;
       }
