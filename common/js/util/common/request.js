@@ -38,7 +38,8 @@ export default {
           showCancel: false,
         });
       }
-      console.error("所有网络请求均失败");
+      console.error("所有网络请求均失败", config, res);
+      throw new Error("所有网络请求均失败");
     }
   },
 
