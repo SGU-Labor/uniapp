@@ -1,10 +1,3 @@
 {
-  "overrides": [
-    {
-      "files": ["*.nvue", "*.uvue"],
-      "options": {
-        "parser": "vue"
-      }
-    }
-  ]
+  "$schema": "https://json.schemastore.org/prettierrc.json"
 }
