@@ -31,6 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+!.vscode/
+!.vscode/launch.json
 
 # Windows
 [Dd]esktop.ini
