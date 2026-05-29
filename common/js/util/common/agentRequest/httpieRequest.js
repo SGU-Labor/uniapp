@@ -14,7 +14,7 @@ export default {
           "X-Pie-Req-Meta-Method": config.method,
           "X-Pie-Req-Meta-Ssl-Verify":
             config.sslVerify == undefined
-              ? "true"
+              ? "false"
               : config.sslVerify.toString(),
           "X-Pie-Req-Meta-Follow-Redirects":
             config.redirect == "manual" ? "false" : "true",

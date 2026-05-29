@@ -55,11 +55,9 @@ export default {
   // 二维码登录
   qrCodeLogin(config) {
     return new Promise(function (resolve, reject) {
-      // 目前支持的代理方式只有httpie支持拦截重定向，直接使用该代理
       Api.sguRequest({
         url: "/login/wechatcp?code=" + config.code,
         method: "GET",
-        requestAgent: "httpie",
         redirect: "manual",
         ...config,
       })

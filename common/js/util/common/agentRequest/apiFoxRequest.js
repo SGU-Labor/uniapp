@@ -6,19 +6,27 @@ export default {
   async retryRequest(config, retryCountIndex) {
     // 同步请求
     let res = await new Promise(function (resolve, reject) {
+      config.header = {
+        ...config.header,
+        "User-Agent": "Apifox/1.0.0 (https://apifox.com)",
+      };
       uni.request({
         url: "https://web-proxy.apifox.cn/api/v1/request",
         method: "POST",
         header: {
           "Api-U": config.url,
-          "Api-H0": config.header
-            ? Object.entries(config.header)
-                .map(([key, value]) => `${key}=${value}`)
-                .join(", ")
-            : "",
+          "Api-H0": Object.entries(config.header)
+            .map(([key, value]) => `${key}=${value}`)
+            .join(", "),
           "Api-O0":
             "method=" +
             config.method +
+            ", rejectUnauthorized=" +
+            (config.sslVerify == undefined
+              ? "false"
+              : config.sslVerify.toString()) +
+            ", followRedirect=" +
+            (config.redirect == "manual" ? "false" : "true") +
             ", timeout=" +
             (config.timeout ?? Config.defaultTimeout),
         },
