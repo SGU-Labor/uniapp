@@ -8,7 +8,8 @@ export default {
     let res = await new Promise(function (resolve, reject) {
       config.header = {
         ...config.header,
-        "User-Agent": "Apifox/1.0.0 (https://apifox.com)",
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
       };
       uni.request({
         url: "https://web-proxy.apifox.cn/api/v1/request",
