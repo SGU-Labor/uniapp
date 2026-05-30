@@ -39,7 +39,7 @@ export default {
 
     if (res.errMsg.includes("ok")) {
       // httpie网络请求成功
-      if (res.statusCode == 200) {
+      if (res.statusCode < 400) {
         return res;
       }
     }

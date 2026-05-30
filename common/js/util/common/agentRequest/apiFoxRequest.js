@@ -45,10 +45,25 @@ export default {
       // apifox网络请求成功
       if (
         (res.header["api-o0"] &&
-          res.header["api-o0"].match(/statusCode=(\d+)/)[1] == 200) ||
+          res.header["api-o0"].match(/statusCode=(\d+)/)[1] < 400) ||
         (res.header["Api-O0"] &&
-          res.header["Api-O0"].match(/statusCode=(\d+)/)[1] == 200)
+          res.header["Api-O0"].match(/statusCode=(\d+)/)[1] < 400)
       ) {
+        // 处理响应头中的api-h0，这是真实请求的响应头
+        if ("api-h0" in res.header || "Api-H0" in res.header) {
+          const realHeader = ((str) => {
+            const result = {};
+            // 使用 matchAll 直接遍历所有匹配项，[, k, v] 直接解构出正则匹配的 key 和 value
+            for (const [, k, v] of str.matchAll(
+              /([A-Za-z0-9-]+)=([\s\S]*?)(?=(?:, [A-Za-z0-9-]+=)|$)/g,
+            )) {
+              // 如果 key 已存在，用 concat 自动转成数组拼接；如果不存在，直接赋值
+              result[k] = result[k] ? [].concat(result[k], v) : v;
+            }
+            return result;
+          })(decodeURIComponent(res.header["api-h0"] || res.header["Api-H0"]));
+          res.header = { ...res.header, ...realHeader };
+        }
         return res;
       }
     }

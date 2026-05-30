@@ -1,3 +1,11 @@
 {
-  "$schema": "https://json.schemastore.org/prettierrc.json"
+  "$schema": "https://json.schemastore.org/prettierrc.json",
+  "overrides": [
+    {
+      "files": ["*.nvue", "*.uvue"],
+      "options": {
+        "parser": "vue"
+      }
+    }
+  ]
 }
