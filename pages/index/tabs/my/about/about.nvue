@@ -20,7 +20,10 @@
     >
       <view>
         <view class="flex-col page">
-          <image class="self-center image" src="/static/images/logo/logo.png" />
+          <image
+            class="self-center image"
+            src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/logo/logo.png"
+          />
           <view class="flex-col items-center group space-y-50">
             <text class="text" :style="{ color: styles.textColor }"
               >韶院劳动课助手</text

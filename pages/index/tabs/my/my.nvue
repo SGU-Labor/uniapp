@@ -52,7 +52,7 @@
               <view class="flex-row items-center group_11 space-x-32">
                 <image
                   class="shrink-0 image_10"
-                  src="/static/images/pages/index/tabs/my/shrink-0 image_10 1.png"
+                  src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/my/shrink-0 image_10 1.png"
                 />
                 <text class="font_1 text_7" :style="{ color: styles.textColor }"
                   >个人信息</text
@@ -67,7 +67,7 @@
               <view class="flex-row items-center group_11 space-x-32">
                 <image
                   class="shrink-0 image_10"
-                  src="/static/images/pages/index/tabs/my/shrink-0 image_10 6.png"
+                  src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/my/shrink-0 image_10 6.png"
                 />
                 <text class="font_1 text_7" :style="{ color: styles.textColor }"
                   >记录统计</text
@@ -82,7 +82,7 @@
               <view class="flex-row items-center group_11 space-x-32">
                 <image
                   class="shrink-0 image_10"
-                  src="/static/images/pages/index/tabs/my/shrink-0 image_10 2.png"
+                  src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/my/shrink-0 image_10 2.png"
                 />
                 <text class="font_1 text_7" :style="{ color: styles.textColor }"
                   >通知说明</text
@@ -97,7 +97,7 @@
               <view class="flex-row items-center group_11 space-x-32">
                 <image
                   class="shrink-0 image_10"
-                  src="/static/images/pages/index/tabs/my/shrink-0 image_10 3.png"
+                  src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/my/shrink-0 image_10 3.png"
                 />
                 <text class="font_1 text_7" :style="{ color: styles.textColor }"
                   >隐私政策</text
@@ -112,7 +112,7 @@
               <view class="flex-row items-center group_11 space-x-32">
                 <image
                   class="shrink-0 image_10"
-                  src="/static/images/pages/index/tabs/my/shrink-0 image_10 4.png"
+                  src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/my/shrink-0 image_10 4.png"
                 />
                 <text class="font_1 text_7" :style="{ color: styles.textColor }"
                   >关于我们</text
@@ -127,7 +127,7 @@
               <view class="flex-row items-center group_11 space-x-32">
                 <image
                   class="shrink-0 image_10"
-                  src="/static/images/pages/index/tabs/my/shrink-0 image_10 5.png"
+                  src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/my/shrink-0 image_10 5.png"
                 />
                 <text class="font_1 text_7" :style="{ color: '#F29C90' }"
                   >买杯咖啡</text

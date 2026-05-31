@@ -11,31 +11,31 @@
         <view class="flex-col relative group_4">
           <image
             class="self-start image_4"
-            src="/static/images/pages/login/self-start image_4.png"
+            src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/login/self-start image_4.png"
           />
           <view
             class="flex-col justify-start items-end self-end image-wrapper_2"
           >
             <image
               class="image_8"
-              src="/static/images/pages/login/image_8.png"
+              src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/login/image_8.png"
             />
           </view>
           <view class="self-start section"></view>
           <view class="self-end section_2"></view>
           <image
             class="image_7 pos_3"
-            src="/static/images/pages/login/image_7 pos_3.png"
+            src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/login/image_7 pos_3.png"
           />
           <view class="flex-col justify-start items-start image-wrapper pos">
             <image
               class="image_5"
-              src="/static/images/pages/login/image_5.png"
+              src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/login/image_5.png"
             />
           </view>
           <image
             class="image_6 pos_2"
-            src="/static/images/pages/login/image_6 pos_2.png"
+            src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/login/image_6 pos_2.png"
           />
         </view>
       </view>
@@ -146,7 +146,7 @@
     <text class="text">—— 第三方登录 ——</text>
     <image
       class="image"
-      src="/static/images/pages/login/image.png"
+      src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/login/image.png"
       @click="qrLogin()"
     />
 
@@ -189,7 +189,10 @@
         >
         <br />
         <view class="tips" style="margin-top: 50rpx">
-          <image class="icon" src="/static/images/pages/login/image.png" />
+          <image
+            class="icon"
+            src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/login/image.png"
+          />
           <text style="margin-left: 15rpx" :style="{ color: styles.textColor }"
             >企业微信扫码登录</text
           >

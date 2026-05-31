@@ -22,7 +22,7 @@
       <view v-if="Object.keys(sponsor).length == 0" class="group">
         <image
           class="shrink-0 self-center image"
-          src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png"
+          src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/index/shrink-0 self-center image.png"
         />
         <text class="self-center text" :style="{ color: styles.textColor }"
           >啊哦！暂无数据哦~</text
@@ -94,7 +94,7 @@
           class="qrcode"
           style="margin-top: 40rpx"
           @click="previewImage()"
-          src="https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/sponsor/sponsor.png"
+          src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/my/sponsor/sponsor.png"
         ></image>
         <text class="tip">请长按保存，再使用微信扫码</text>
       </view>
@@ -120,7 +120,7 @@ export default {
     return {
       sponsor: {},
       backgroundImageSrc:
-        "/static/images/pages/index/tabs/my/sponsor/group " +
+        "https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/my/sponsor/group " +
         Math.floor(Math.random() * 5).toString() +
         ".png",
       isOnRefresh: false,
@@ -184,7 +184,7 @@ export default {
     async previewImage() {
       uni.previewImage({
         urls: [
-          "https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/sponsor/sponsor.png",
+          "https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/my/sponsor/sponsor.png",
         ],
       });
     },

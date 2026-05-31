@@ -22,7 +22,7 @@
       <view v-if="detailList.length == 0" class="group">
         <image
           class="shrink-0 self-center image"
-          src="/static/images/pages/index/tabs/index/shrink-0 self-center image.png"
+          src="https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/index/shrink-0 self-center image.png"
         />
         <text
           class="self-center text"
@@ -78,10 +78,10 @@
                   class="image_5"
                   :src="
                     !data.lrsj
-                      ? '/static/images/pages/index/tabs/index/details/audit.png'
+                      ? 'https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/index/details/audit.png'
                       : data.xf == '0'
-                        ? '/static/images/pages/index/tabs/index/details/unfinished.png'
-                        : '/static/images/pages/index/tabs/index/details/finished.png'
+                        ? 'https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/index/details/unfinished.png'
+                        : 'https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/pages/index/tabs/index/details/finished.png'
                   "
                 />
               </view>

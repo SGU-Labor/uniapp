@@ -15,7 +15,7 @@ module.exports.aop = {
       title: Store.state.settingConfig.shareMessage || "韶院劳助",
       path: "/pages/init?redirect=/" + curPage.route,
       imageUrl:
-        "https://gitee.com/ideloveyou/static/raw/main/SGU-Labor/images/logo/share.png",
+        "https://agc-storage-drcn.platform.dbankcloud.cn/v0/sgu-labor-lantc/public/static/images/logo/share.png",
     };
   },
   computed: {
