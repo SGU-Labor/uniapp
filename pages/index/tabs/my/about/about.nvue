@@ -22,7 +22,7 @@
         <view class="flex-col page">
           <image
             class="self-center image"
-            src="https://cdn.rabig.cn/public/static/images/logo/logo.png"
+            src="https://cdn.rabig.cn/public/sgu-labor/static/images/logo/logo.png"
           />
           <view class="flex-col items-center group space-y-50">
             <text class="text" :style="{ color: styles.textColor }"
