@@ -1,5 +1,4 @@
 import dayjs from "dayjs";
-import CryptoJs from "crypto-js";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 dayjs.extend(customParseFormat);
 import Api from "@/common/js/api";
