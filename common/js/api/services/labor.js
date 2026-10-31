@@ -86,7 +86,7 @@ export default {
           "&latitude=" +
           config.latitude +
           "&qdsj=" +
-          config.checkTime.format("YYYY-MM-DD+HH:mm") +
+          config.checkTime.format("YYYY-MM-DD HH:mm") +
           "&type=" +
           config.type,
         ...config,
@@ -128,7 +128,7 @@ export default {
         data: {
           token: uni.getStorageSync("token"),
           class_id: config.class_id,
-          check_time: config.checkTime.format("YYYY-MM-DD+HH:mm"),
+          check_time: config.checkTime.format("YYYY-MM-DD HH:mm"),
           check_type: config.type,
         },
         timeout: 1 * 60 * 1000,
