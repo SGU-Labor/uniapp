@@ -98,14 +98,6 @@
                     "target" : "http://jwc.sgu.edu.cn:8001",
                     "ws" : true,
                     "changeOrigin" : true
-                },
-                "/gitee" : {
-                    "target" : "https://gitee.com",
-                    "ws" : true,
-                    "changeOrigin" : true,
-                    "pathRewrite" : {
-                        "^/gitee" : ""
-                    }
                 }
             }
         },

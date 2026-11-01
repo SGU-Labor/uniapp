@@ -45,6 +45,22 @@ async function getConfigValue(key) {
   return configs[0]?.value;
 }
 
+async function subscribeConfigValue(key, onChange, onError) {
+  requirePrimaryKey("key", key);
+
+  return Client.subscribe(
+    SGULabor_config,
+    (query) => {
+      query.equalTo("key", key);
+    },
+    (objects) => {
+      const configs = objects.map(normalizeConfig);
+      return onChange(configs[0]?.value);
+    },
+    onError,
+  );
+}
+
 async function queryLaborLocation(id) {
   requirePrimaryKey("id", id);
 
@@ -63,6 +79,7 @@ async function getLaborLocation(id) {
 export default {
   queryConfig,
   getConfigValue,
+  subscribeConfigValue,
   queryLaborLocation,
   getLaborLocation,
 };

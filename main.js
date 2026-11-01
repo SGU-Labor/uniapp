@@ -6,7 +6,6 @@ import ThemeConfig from "./theme/config";
 import Store from "./store";
 import Util from "./common/js/util";
 import Api from "./common/js/api";
-import Dao from "./common/js/dao";
 
 // 添加Storage环境区分
 // #ifdef MP-WEIXIN
@@ -31,15 +30,6 @@ Vue.config.productionTip = false;
 
 Vue.use(Emui); // 安装emui库
 Vue.use(Theme, ThemeConfig); // 安装并使用主题配置
-
-// 开始监听数据库数据
-// Dao.subscribeSnapshot((settings) => {
-//   console.log("setting changed");
-//   console.log(settings);
-// }).catch((e) => {
-//   console.error("start subscribeSnapshot failed");
-//   console.error(e);
-// });
 
 Vue.prototype.$store = Store;
 // 监听窗体变化

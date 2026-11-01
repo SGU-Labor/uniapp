@@ -35,7 +35,6 @@ const store = new Vuex.Store({
       enableCheckOut: true,
       enableAd: true,
       enableNotice: true,
-      noticeInterval: 60000,
       requestAgent: "apifox",
       connectCheckUrl: "http://www.baidu.com",
       shareMessage: "🥳🥳你的朋友邀请你一起使用韶院劳助小程序~~",
