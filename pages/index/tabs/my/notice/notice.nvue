@@ -123,8 +123,6 @@
 </template>
 
 <script>
-import stripJsonComments from "strip-json-comments";
-
 let app = {};
 // #ifdef MP-WEIXIN
 app = getApp({
@@ -165,9 +163,7 @@ export default {
       let notice = await uni.$api.getNotice();
       //为图片添加主题适配，原谅我用这么蠢的方式
       notice = JSON.parse(
-        stripJsonComments(
-          JSON.stringify(notice).replaceAll("{{THEME}}", app.$getTheme()),
-        ),
+        JSON.stringify(notice).replaceAll("{{THEME}}", app.$getTheme()),
       );
       this.notice = notice;
     },

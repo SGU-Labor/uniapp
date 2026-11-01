@@ -1,13 +1,12 @@
 import Dao from "@/common/js/dao";
 import EmuiUtil from "@/emui/common/util/index.js";
 import CryptoJS from "crypto-js";
-import stripJsonComments from "strip-json-comments";
 
 let noticeListenerHandler = null;
 let noticeSubscribePromise = null;
 
 function parseNotice(value) {
-  return value ? JSON.parse(stripJsonComments(value)) : [];
+  return value ? JSON.parse(value) : [];
 }
 
 function showNewNotice(notice) {
