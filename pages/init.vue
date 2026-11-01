@@ -28,8 +28,6 @@
 <script>
 import dayjs from "dayjs";
 import Store from "@/store";
-import Config from "@/common/js/config";
-import { mapMutations } from "vuex";
 
 let app = {};
 // #ifdef MP-WEIXIN
@@ -54,11 +52,22 @@ export default {
     this.$em = app.$em;
   },
   async onLoad(options) {
-    // 获取配置文件
-    await Config.getSettingConfig({
-      showLoading: false,
-      showFailed: false,
-    });
+    // 添加监听器监控新公告
+    if (Store.state.settingConfig.enableNotice) {
+      // 小程序启动后 10 秒查询一次通知
+      setTimeout(() => {
+        uni.$api.hasNewNotice({
+          showLoading: false,
+          showFailed: false,
+        });
+      }, 10000);
+      setInterval(() => {
+        uni.$api.hasNewNotice({
+          showLoading: false,
+          showFailed: false,
+        });
+      }, Store.state.settingConfig.noticeInterval);
+    }
 
     // 获取校园网开放时间范围
     let campusNetOpenRange = Store.state.settingConfig.campusNetOpenRange;

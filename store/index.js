@@ -7,26 +7,40 @@ const store = new Vuex.Store({
   state: {
     systemInfo: uni.getSystemInfoSync(),
     currentTabName: "",
-    // 默认开启的配置
+    // 应用配置
     settingConfig: {
       info: {
+        // 显示姓名
+        showName: true,
+        // 显示性别
+        showGender: true,
+        // 显示生日
+        showDateBirth: true,
         // 显示学号
-        showStudentID: "true",
+        showStudentID: true,
+        // 显示手机号
+        showDh: true,
+        // 显示身份证号
+        showIdno: true,
         // 显示年级
-        showInGrade: "true",
+        showInGrade: true,
         // 显示学院
-        showAcademy: "true",
+        showAcademy: true,
         // 显示班级
-        showClassName: "true",
+        showClassName: true,
+        // 显示学历
+        showTrainingLevel: true,
       },
-      enableAd: "true",
       enableCheckIn: true,
       enableCheckOut: true,
-      enableNotice: false,
-      requestAgent: "auto",
+      enableAd: true,
+      enableNotice: true,
+      noticeInterval: 60000,
+      requestAgent: "apifox",
       connectCheckUrl: "http://www.baidu.com",
-      isAudit: true,
-      campusNetOpenRange: "06:30~23:59",
+      shareMessage: "🥳🥳你的朋友邀请你一起使用韶院劳助小程序~~",
+      isAudit: false,
+      campusNetOpenRange: "06:30~23:20",
     },
   },
   actions: {
@@ -55,11 +69,7 @@ const store = new Vuex.Store({
       state.currentTabName = tabName;
     },
   },
-  mutations: {
-    setSettingConfig(state, newObj) {
-      state.settingConfig = newObj;
-    },
-  },
+  mutations: {},
   getters: {},
 });
 
