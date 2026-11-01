@@ -74,7 +74,7 @@ export default {
     return new Promise(function (resolve, reject) {
       Util.agcRequest({
         function:
-          "sgu-check-labor-ver" +
+          "sgu-labor-ver" +
           uni.getSystemInfoSync()["appVersion"].replaceAll(".", ""),
         data: {
           token: uni.getStorageSync("token"),
