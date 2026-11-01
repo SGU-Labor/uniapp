@@ -1,13 +1,11 @@
 <template>
   <em-page class="index">
-    <!-- 头部 -->
     <em-header
       class="header"
       :showBackButton="true"
-      title="通知说明"
+      title="通知中心"
     ></em-header>
 
-    <!-- 滑动列表 -->
     <em-scroller
       class="scroller"
       :style="[
@@ -18,104 +16,171 @@
       :refresherTriggered="isOnRefresh"
       @onRefresh="onRefresh"
     >
-      <!-- 缺省页 -->
-      <view v-if="Object.keys(this.notice).length == 0" class="group">
+      <view v-if="!hasNotice" class="empty-state">
         <image
-          class="shrink-0 self-center image"
+          class="empty-image"
           src="https://cdn.rabig.cn/public/sgu-labor/static/images/pages/index/tabs/index/shrink-0 self-center image.png"
         />
-        <text class="self-center text" :style="{ color: styles.textColor }"
-          >啊哦！暂无数据哦~</text
+        <text class="empty-title" :style="{ color: styles.textColor }"
+          >暂无内容</text
         >
-        <text class="self-center text_2">下拉也可以刷新</text>
-        <view class="flex-col justify-start items-center relative group_2">
-          <view
-            class="flex-col justify-start items-center text-wrapper pos"
-            @click="buttonRefresh()"
-            ><text class="text_3">刷新</text></view
-          >
+        <text class="empty-description">暂时没有可展示的通知与更新</text>
+        <view
+          class="refresh-button"
+          :style="{ backgroundColor: styles.accentColor }"
+          @click="buttonRefresh"
+        >
+          <text class="refresh-button-text">重新加载</text>
         </view>
       </view>
 
-      <view v-if="Object.keys(this.notice).length != 0">
-        <view class="flex-col justify-start items-center page">
-          <view class="flex-col list space-y-91">
-            <!-- 公告 -->
+      <view v-else class="notice-page">
+        <view
+          class="overview-card"
+          :style="{ backgroundColor: styles.frameBackgroundColor }"
+        >
+          <view class="overview-row">
+            <view class="overview-copy">
+              <text class="overview-title" :style="{ color: styles.textColor }"
+                >消息总览</text
+              >
+              <text
+                class="overview-description"
+                :style="{ color: styles.textColor }"
+                >重要通知与版本动态</text
+              >
+            </view>
             <view
-              class="flex-col list-item"
-              :style="{ 'background-color': styles.frameBackgroundColor }"
+              class="total-badge"
+              :style="{ backgroundColor: styles.secondaryFrameColor }"
             >
-              <view class="flex-row items-center group_1 space-x-42">
-                <em-icon
-                  :style="{ 'font-size': '35rpx', color: styles.textColor }"
-                  :unicode="'\uef94'"
-                ></em-icon>
-                <text class="font_1 text" :style="{ color: styles.textColor }"
-                  >公告</text
+              <text
+                class="total-number"
+                :style="{ color: styles.accentColor }"
+                >{{ totalCount }}</text
+              >
+              <text class="total-label" :style="{ color: styles.textColor }"
+                >项内容</text
+              >
+            </view>
+          </view>
+
+          <view
+            class="section-tabs"
+            :style="{ backgroundColor: styles.secondaryFrameColor }"
+          >
+            <view
+              v-for="section in sections"
+              :key="section.key"
+              class="section-tab"
+              :style="{
+                backgroundColor:
+                  activeSection === section.key
+                    ? styles.accentColor
+                    : 'transparent',
+              }"
+              @click="switchSection(section.key)"
+            >
+              <text
+                class="section-tab-label"
+                :style="{
+                  color:
+                    activeSection === section.key
+                      ? '#ffffff'
+                      : styles.textColor,
+                }"
+                >{{ section.label }}</text
+              >
+              <text
+                class="section-tab-count"
+                :style="{
+                  color:
+                    activeSection === section.key
+                      ? '#ffffff'
+                      : styles.textColor,
+                }"
+                >{{ getSectionCount(section.key) }}</text
+              >
+            </view>
+          </view>
+        </view>
+
+        <view class="list-heading">
+          <view class="list-heading-copy">
+            <text class="list-title" :style="{ color: styles.textColor }">{{
+              activeSectionLabel
+            }}</text>
+            <text class="list-hint" :style="{ color: styles.textColor }">{{
+              activeSectionHint
+            }}</text>
+          </view>
+          <text class="visible-count" :style="{ color: styles.accentColor }"
+            >{{ visibleItems.length }}/{{ activeItems.length }}</text
+          >
+        </view>
+
+        <view class="notice-list">
+          <view
+            v-for="(item, index) in visibleItems"
+            :key="index"
+            class="notice-item"
+            :style="{ backgroundColor: styles.frameBackgroundColor }"
+          >
+            <view class="notice-item-header" @click="toggleItem(index)">
+              <view class="notice-title-row">
+                <text
+                  v-if="getItemTag(item, index)"
+                  class="notice-tag"
+                  :style="{ backgroundColor: styles.accentColor }"
+                  >{{ getItemTag(item, index) }}</text
+                >
+                <text
+                  user-select
+                  class="notice-title"
+                  :style="{ color: styles.textColor }"
+                  >{{ formatTitle(item.title) }}</text
                 >
               </view>
-              <view class="flex-col list_2 space-y-68">
-                <view
-                  class="flex-col list-item_2"
-                  v-for="(item, index) in notice.adminNotice"
-                  :key="index"
+              <view class="expand-control">
+                <text
+                  class="expand-label"
+                  :style="{ color: styles.accentColor }"
+                  >{{ expandedIndex === index ? "收起" : "详情" }}</text
                 >
-                  <text
-                    selectable
-                    user-select
-                    class="self-start font_2"
-                    :style="{ color: styles.textColor }"
-                    >{{ item.title }}</text
-                  >
-                  <mp-html
-                    selectable="force"
-                    container-style="white-space:pre-wrap"
-                    class="font_3 text_3"
-                    :style="{ color: styles.textColor }"
-                    :content="item.content"
-                  />
-                </view>
+                <text
+                  class="expand-arrow"
+                  :class="{ 'expand-arrow--open': expandedIndex === index }"
+                  :style="{ color: styles.accentColor }"
+                  >⌄</text
+                >
               </view>
             </view>
 
-            <!-- 更新详情 -->
             <view
-              class="flex-col list-item"
-              :style="{ 'background-color': styles.frameBackgroundColor }"
+              v-if="expandedIndex === index"
+              class="notice-detail"
+              :style="{ borderTopColor: styles.secondaryFrameColor }"
             >
-              <view class="flex-row items-center group_1 space-x-42">
-                <em-icon
-                  :style="{ 'font-size': '35rpx', color: styles.textColor }"
-                  :unicode="'\uef98'"
-                ></em-icon>
-                <text class="font_1 text" :style="{ color: styles.textColor }"
-                  >更新详情</text
-                >
-              </view>
-              <view class="flex-col list_2 space-y-68">
-                <view
-                  class="flex-col list-item_2"
-                  v-for="(item, index) in notice.updateNotice"
-                  :key="index"
-                >
-                  <text
-                    selectable
-                    user-select
-                    class="self-start font_2"
-                    :style="{ color: styles.textColor }"
-                    >{{ item.title }}</text
-                  >
-                  <mp-html
-                    selectable="force"
-                    container-style="white-space:pre-wrap"
-                    class="font_3 text_3"
-                    :style="{ color: styles.textColor }"
-                    :content="item.content"
-                  />
-                </view>
-              </view>
+              <mp-html
+                selectable="force"
+                container-style="white-space:pre-wrap"
+                class="notice-content"
+                :style="{ color: styles.textColor }"
+                :content="item.content"
+              />
             </view>
           </view>
+        </view>
+
+        <view
+          v-if="activeItems.length > previewCount"
+          class="show-all-button"
+          :style="{ backgroundColor: styles.frameBackgroundColor }"
+          @click="toggleAll"
+        >
+          <text class="show-all-text" :style="{ color: styles.accentColor }">
+            {{ isShowingAll ? "收起历史内容" : `查看更早的 ${hiddenCount} 条` }}
+          </text>
         </view>
       </view>
     </em-scroller>
@@ -141,18 +206,64 @@ export default {
       styles: {
         textColor: "rgba(0,0,0,0)",
         frameBackgroundColor: "rgba(0,0,0,0)",
+        secondaryFrameColor: "rgba(0,0,0,0)",
+        accentColor: "#f76842",
       },
       notice: {},
+      sections: [
+        { key: "adminNotice", label: "通知公告" },
+        { key: "updateNotice", label: "版本更新" },
+      ],
+      activeSection: "adminNotice",
+      expandedIndex: null,
+      previewCount: 6,
+      isShowingAll: false,
       isOnRefresh: false,
     };
   },
   computed: {
-    // 监听主题变化，改写data值
     changeStyles() {
       this.$data.styles.frameBackgroundColor = app.$getThemeStyle([
         "frame-1",
       ]).background;
+      this.$data.styles.secondaryFrameColor = app.$getThemeStyle([
+        "frame-2",
+      ]).background;
       this.$data.styles.textColor = app.$getThemeStyle(["color-1"]).color;
+      this.$data.styles.accentColor = app.$getThemeStyle(["color-2"]).color;
+    },
+    hasNotice() {
+      return this.totalCount > 0;
+    },
+    totalCount() {
+      return this.sections.reduce(
+        (total, section) => total + this.getSectionCount(section.key),
+        0,
+      );
+    },
+    activeItems() {
+      return Array.isArray(this.notice[this.activeSection])
+        ? this.notice[this.activeSection]
+        : [];
+    },
+    visibleItems() {
+      return this.isShowingAll
+        ? this.activeItems
+        : this.activeItems.slice(0, this.previewCount);
+    },
+    hiddenCount() {
+      return Math.max(this.activeItems.length - this.previewCount, 0);
+    },
+    activeSectionLabel() {
+      return (
+        this.sections.find((section) => section.key === this.activeSection)
+          ?.label ?? "通知"
+      );
+    },
+    activeSectionHint() {
+      return this.activeSection === "adminNotice"
+        ? "置顶与近期消息"
+        : "版本功能与修复记录";
     },
   },
   async onLoad() {
@@ -161,29 +272,59 @@ export default {
   methods: {
     async getNotice() {
       let notice = await uni.$api.getNotice();
-      //为图片添加主题适配，原谅我用这么蠢的方式
+      // 为图片地址补充当前主题标识。
       notice = JSON.parse(
         JSON.stringify(notice).replaceAll("{{THEME}}", app.$getTheme()),
       );
       this.notice = notice;
+      this.expandedIndex =
+        this.getSectionCount(this.activeSection) > 0 ? 0 : null;
+    },
+    getSectionCount(key) {
+      return Array.isArray(this.notice[key]) ? this.notice[key].length : 0;
+    },
+    switchSection(key) {
+      if (this.activeSection === key) {
+        return;
+      }
+
+      this.activeSection = key;
+      this.expandedIndex = this.getSectionCount(key) > 0 ? 0 : null;
+      this.isShowingAll = false;
+    },
+    toggleItem(index) {
+      this.expandedIndex = this.expandedIndex === index ? null : index;
+    },
+    toggleAll() {
+      this.isShowingAll = !this.isShowingAll;
+      this.expandedIndex = null;
+    },
+    getItemTag(item, index) {
+      if (/[(（]置顶[)）]/.test(item.title)) {
+        return "置顶";
+      }
+
+      if (this.activeSection === "updateNotice" && index === 0) {
+        return "最新";
+      }
+
+      return "";
+    },
+    formatTitle(title) {
+      return title.replace(/\s*[(（]置顶[)）]\s*/g, "");
     },
     async onRefresh() {
-      // 启用下拉刷新
       this.isOnRefresh = true;
-      // 仅在微信小程序中使用wx调用震动api
       // #ifdef MP-WEIXIN
       wx.vibrateShort({
         type: "medium",
       });
       // #endif
-      // 请求数据
       await this.getNotice().finally(() => {
-        // 收起下拉刷新
         this.isOnRefresh = false;
       });
     },
     async buttonRefresh() {
-      // 仅在微信小程序中使用wx调用震动api
       // #ifdef MP-WEIXIN
       wx.vibrateShort({
         type: "medium",
@@ -196,7 +337,6 @@ export default {
 </script>
 
 <style lang="scss">
-/* 引入全局样式 */
 @import "@/common/css/app.css";
 
 .index {
@@ -218,154 +358,284 @@ export default {
 .scroller {
   position: absolute !important;
   top: 0;
-  left: 0;
   right: 0;
   bottom: 0;
+  left: 0;
 }
 
-// code-fun
-.page {
-  padding: 20rpx 0 100rpx;
+.notice-page {
   width: 100%;
-  height: 100%;
-  overflow-y: auto;
-  overflow-x: auto;
-
-  .list {
-    width: 90%;
-
-    .list-item {
-      padding: 0 25.62rpx;
-      border-radius: 18.15rpx;
-      box-shadow: 1.49rpx 1.49rpx 0 #00000040;
-
-      .group_1 {
-        padding: 32.73rpx 7.12rpx 17.08rpx;
-        border-bottom: solid 0.91rpx #d8d8d8b3;
-
-        .font_1 {
-          font-size: 35rpx;
-          font-family: 微软雅黑;
-          color: #222831;
-        }
-
-        .text {
-          margin-right: 428.37rpx;
-        }
-      }
-
-      .space-x-42 {
-        & > view:not(:first-child),
-        & > text:not(:first-child),
-        & > image:not(:first-child) {
-          margin-left: 29.89rpx;
-        }
-      }
-
-      .list_2 {
-        padding: 37rpx 12.81rpx 52.66rpx;
-
-        .list-item_2 {
-          padding: 17.08rpx 14.23rpx 25.62rpx;
-          border-radius: 7.47rpx;
-          box-shadow: 0px 2.72rpx 13.55rpx #bccae099;
-
-          .font_2 {
-            font-size: 20rpx;
-            letter-spacing: 1.5rpx;
-            font-weight: bold;
-            color: #000000cc;
-          }
-
-          .font_3 {
-            font-size: 25rpx;
-            font-family: 微软雅黑;
-            font-weight: 300;
-            color: #4e535a;
-          }
-
-          .text_3 {
-            word-break: break-all;
-            white-space: pre-line;
-            margin: 14.23rpx 14.23rpx 0 9.96rpx;
-            text-shadow: 0px 1.49rpx 3.02rpx #00000040;
-          }
-        }
-      }
-
-      .space-y-68 {
-        & > view:not(:first-child),
-        & > text:not(:first-child),
-        & > image:not(:first-child) {
-          margin-top: 48.39rpx;
-        }
-      }
-    }
-  }
-
-  .space-y-91 {
-    & > view:not(:first-child),
-    & > text:not(:first-child),
-    & > image:not(:first-child) {
-      margin-top: 64.75rpx;
-    }
-  }
+  padding: 24rpx 30rpx 120rpx;
+  box-sizing: border-box;
 }
 
-// 缺省页样式
-.group {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  height: 800rpx;
-  width: 700rpx;
+.overview-card {
+  padding: 30rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 28rpx rgba(0, 0, 0, 0.06);
+}
 
-  .image {
-    width: 417.92rpx;
-    height: 417.92rpx;
-  }
+.overview-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
 
-  .text {
-    margin-top: 22.48rpx;
-    font-size: 23.5rpx;
-    font-family: SourceHanSansCN;
-    line-height: 21.97rpx;
-  }
+.overview-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
 
-  .text_2 {
-    margin-top: 28.61rpx;
-    color: #999999;
-    font-size: 16.35rpx;
-    font-family: SourceHanSansCN;
-    line-height: 15.33rpx;
-  }
+.overview-title {
+  font-size: 34rpx;
+  line-height: 48rpx;
+  font-weight: 600;
+}
 
-  .group_2 {
-    margin-top: 49.05rpx;
-    padding-top: 32.7rpx;
+.overview-description {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  line-height: 34rpx;
+  opacity: 0.55;
+}
 
-    .text-wrapper {
-      padding: 24.52rpx 0 20.44rpx;
-      background-color: #ff8f57;
-      border-radius: 32.19rpx;
-      width: 197.72rpx;
+.total-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 104rpx;
+  height: 90rpx;
+  margin-left: 20rpx;
+  border-radius: 18rpx;
+}
 
-      .text_3 {
-        color: #ffffff;
-        font-size: 20.95rpx;
-        font-family: SourceHanSansCN;
-        line-height: 19.41rpx;
-      }
-    }
+.total-number {
+  font-size: 32rpx;
+  line-height: 38rpx;
+  font-weight: 700;
+}
 
-    .pos {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 1px 4px #eeb4a3;
-    }
-  }
+.total-label {
+  margin-top: 2rpx;
+  font-size: 19rpx;
+  line-height: 26rpx;
+  opacity: 0.5;
+}
+
+.section-tabs {
+  display: flex;
+  flex-direction: row;
+  margin-top: 28rpx;
+  padding: 6rpx;
+  border-radius: 18rpx;
+}
+
+.section-tab {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  height: 72rpx;
+  border-radius: 14rpx;
+}
+
+.section-tab-label {
+  font-size: 26rpx;
+  line-height: 34rpx;
+  font-weight: 500;
+}
+
+.section-tab-count {
+  margin-left: 10rpx;
+  font-size: 21rpx;
+  line-height: 30rpx;
+  opacity: 0.72;
+}
+
+.list-heading {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 34rpx 8rpx 18rpx;
+}
+
+.list-heading-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-title {
+  font-size: 30rpx;
+  line-height: 42rpx;
+  font-weight: 600;
+}
+
+.list-hint {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  line-height: 30rpx;
+  opacity: 0.48;
+}
+
+.visible-count {
+  padding-bottom: 2rpx;
+  font-size: 22rpx;
+  line-height: 30rpx;
+  font-weight: 600;
+}
+
+.notice-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.notice-item {
+  margin-bottom: 16rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 5rpx 18rpx rgba(0, 0, 0, 0.045);
+  overflow: hidden;
+}
+
+.notice-item-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 92rpx;
+  padding: 18rpx 22rpx;
+  box-sizing: border-box;
+}
+
+.notice-title-row {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  padding-right: 18rpx;
+}
+
+.notice-tag {
+  flex-shrink: 0;
+  margin-right: 14rpx;
+  padding: 5rpx 10rpx;
+  border-radius: 8rpx;
+  color: #ffffff;
+  font-size: 18rpx;
+  line-height: 24rpx;
+  font-weight: 600;
+}
+
+.notice-title {
+  flex: 1;
+  font-size: 25rpx;
+  line-height: 36rpx;
+  font-weight: 500;
+}
+
+.expand-control {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: row;
+  align-items: center;
+}
+
+.expand-label {
+  font-size: 20rpx;
+  line-height: 28rpx;
+}
+
+.expand-arrow {
+  margin-left: 6rpx;
+  font-size: 27rpx;
+  line-height: 28rpx;
+  transform: rotate(-90deg);
+  transition: transform 0.18s ease;
+}
+
+.expand-arrow--open {
+  transform: rotate(0deg);
+}
+
+.notice-detail {
+  margin: 0 22rpx;
+  padding: 22rpx 4rpx 28rpx;
+  border-top-width: 1rpx;
+  border-top-style: solid;
+}
+
+.notice-content {
+  color: #4e535a;
+  font-size: 25rpx;
+  line-height: 42rpx;
+  font-weight: 300;
+  word-break: break-all;
+  white-space: pre-line;
+}
+
+.show-all-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 82rpx;
+  margin-top: 8rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 5rpx 18rpx rgba(0, 0, 0, 0.035);
+}
+
+.show-all-text {
+  font-size: 24rpx;
+  line-height: 34rpx;
+  font-weight: 500;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 920rpx;
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+.empty-image {
+  width: 360rpx;
+  height: 360rpx;
+}
+
+.empty-title {
+  margin-top: 20rpx;
+  font-size: 29rpx;
+  line-height: 42rpx;
+  font-weight: 600;
+}
+
+.empty-description {
+  margin-top: 10rpx;
+  color: #999999;
+  font-size: 22rpx;
+  line-height: 32rpx;
+}
+
+.refresh-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 190rpx;
+  height: 72rpx;
+  margin-top: 36rpx;
+  border-radius: 36rpx;
+}
+
+.refresh-button-text {
+  color: #ffffff;
+  font-size: 24rpx;
+  line-height: 34rpx;
+  font-weight: 500;
 }
 </style>
