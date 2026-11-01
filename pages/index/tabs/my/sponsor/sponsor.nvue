@@ -14,36 +14,16 @@
         $em.$getThemeStyle(['bg-color--1']),
         { 'padding-top': headHeight + 'px' },
       ]"
-      :refresherEnabled="true"
-      :refresherTriggered="isOnRefresh"
-      @onRefresh="onRefresh"
     >
-      <!-- 缺省页 -->
-      <view v-if="Object.keys(sponsor).length == 0" class="group">
-        <image
-          class="shrink-0 self-center image"
-          src="https://cdn.rabig.cn/public/sgu-labor/static/images/pages/index/tabs/index/shrink-0 self-center image.png"
-        />
-        <text class="self-center text" :style="{ color: styles.textColor }"
-          >啊哦！暂无数据哦~</text
-        >
-        <text class="self-center text_2">下拉也可以刷新</text>
-        <view class="flex-col justify-start items-center relative group_2">
-          <view
-            class="flex-col justify-start items-center text-wrapper pos"
-            @click="buttonRefresh()"
-            ><text class="text_3">刷新</text></view
-          >
-        </view>
-      </view>
-
-      <view v-if="Object.keys(sponsor).length != 0">
+      <view>
         <view class="flex-col items-start relative page">
           <text :style="{ color: styles.textColor }" class="text">
             至此，已成艺术
           </text>
           <text class="font text_2">
-            {{ sponsor.description }}
+            {{
+              "韶院劳助于23年9月上线以来，始终秉承着不收费原则；但是，渐渐地我们发现，现有的云函数套餐慢慢承载不住日益增多的流量。\n\n于是我们一边优化底层代码逻辑，一边希望能够得到一部分收入以维持小程序长久运行。\n\nSo~ 我们开通了微信赞赏码，期待得到老板们的赞助, right here, right now!"
+            }}
           </text>
 
           <view
@@ -53,25 +33,33 @@
             ><text class="text_3">这就去 买咖啡</text></view
           >
 
-          <view
-            v-for="(item, index) in sponsor.acknowledgment"
-            :key="index"
-            class="flex-col group_2"
-          >
+          <view class="flex-col group_2">
             <text
               class="self-start font_2 text_4"
               :style="{ color: styles.textColor }"
-              >{{ item.title }}</text
+              >组件鸣谢</text
             >
-            <text class="self-start font text_5">{{ item.content }}</text>
+            <text class="self-start font text_5">
+              {{
+                "mp-html\nuni-popup\nuv-datetime-picker\nzb-tooltip\nmp-html"
+              }}
+            </text>
+          </view>
+          <view class="flex-col group_2">
+            <text
+              class="self-start font_2 text_4"
+              :style="{ color: styles.textColor }"
+              >依赖鸣谢</text
+            >
+            <text class="self-start font text_5">
+              {{
+                "@agconnect/function\ncomment-json\ncrypto-js\ndayjs\nfs\nhe\npath"
+              }}
+            </text>
           </view>
         </view>
       </view>
-      <image
-        v-if="Object.keys(sponsor).length != 0"
-        class="backgroundImage"
-        :src="backgroundImageSrc"
-      />
+      <image class="backgroundImage" :src="backgroundImageSrc" />
     </em-scroller>
 
     <!-- 赞赏码弹窗 -->
@@ -118,12 +106,10 @@ app = getApp({
 export default {
   data() {
     return {
-      sponsor: {},
       backgroundImageSrc:
         "https://cdn.rabig.cn/public/sgu-labor/static/images/pages/index/tabs/my/sponsor/group " +
         Math.floor(Math.random() * 5).toString() +
         ".png",
-      isOnRefresh: false,
       styles: {
         textColor: "rgba(0,0,0,0)",
         popupFrameColor: "rgba(0,0,0,0)",
@@ -139,38 +125,7 @@ export default {
       ]).color;
     },
   },
-  async onLoad() {
-    await this.getSponsor();
-  },
   methods: {
-    async getSponsor() {
-      let sponsor = await uni.$api.getSponsor();
-      this.sponsor = sponsor;
-    },
-    async onRefresh() {
-      // 启用下拉刷新
-      this.isOnRefresh = true;
-      // 仅在微信小程序中使用wx调用震动api
-      // #ifdef MP-WEIXIN
-      wx.vibrateShort({
-        type: "medium",
-      });
-      // #endif
-      // 请求数据
-      await this.getSponsor().finally(() => {
-        // 收起下拉刷新
-        this.isOnRefresh = false;
-      });
-    },
-    async buttonRefresh() {
-      // 仅在微信小程序中使用wx调用震动api
-      // #ifdef MP-WEIXIN
-      wx.vibrateShort({
-        type: "medium",
-      });
-      // #endif
-      await this.getSponsor();
-    },
     async reward() {
       // 仅在微信小程序中使用wx调用震动api
       // #ifdef MP-WEIXIN

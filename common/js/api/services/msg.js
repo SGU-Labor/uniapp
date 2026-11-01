@@ -1,4 +1,3 @@
-import Util from "@/common/js/util";
 import Api from "@/common/js/api";
 import EmuiUtil from "@/emui/common/util/index.js";
 import CryptoJS from "crypto-js";
@@ -12,51 +11,6 @@ export default {
         owner: "ideloveyou",
         repo: "static",
         path: "SGU-Labor/msg/notice",
-        ...config,
-      }).then((response) => {
-        // 解析成json对象，去除注释
-        resolve(JSON.parse(stripJsonComments(response)));
-      });
-    });
-  },
-
-  // 获取隐私政策
-  getPrivacy(config) {
-    return new Promise(function (resolve, reject) {
-      Api.getRepoContents({
-        owner: "ideloveyou",
-        repo: "static",
-        path: "SGU-Labor/msg/privacy",
-        ...config,
-      }).then((response) => {
-        // 解析成json对象，去除注释
-        resolve(JSON.parse(stripJsonComments(response)));
-      });
-    });
-  },
-
-  // 获取关于我们
-  getAbout(config) {
-    return new Promise(function (resolve, reject) {
-      Api.getRepoContents({
-        owner: "ideloveyou",
-        repo: "static",
-        path: "SGU-Labor/msg/about",
-        ...config,
-      }).then((response) => {
-        // 解析成json对象，去除注释
-        resolve(JSON.parse(stripJsonComments(response)));
-      });
-    });
-  },
-
-  // 获取打赏页信息
-  getSponsor(config) {
-    return new Promise(function (resolve, reject) {
-      Api.getRepoContents({
-        owner: "ideloveyou",
-        repo: "static",
-        path: "SGU-Labor/msg/sponsor",
         ...config,
       }).then((response) => {
         // 解析成json对象，去除注释

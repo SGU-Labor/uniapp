@@ -14,38 +14,38 @@
         $em.$getThemeStyle(['bg-color--1']),
         { 'padding-top': headHeight + 'px' },
       ]"
-      :refresherEnabled="true"
-      :refresherTriggered="isOnRefresh"
-      @onRefresh="onRefresh"
     >
-      <!-- 缺省页 -->
-      <view v-if="this.privacy.length == 0" class="group">
-        <image
-          class="shrink-0 self-center image"
-          src="https://cdn.rabig.cn/public/sgu-labor/static/images/pages/index/tabs/index/shrink-0 self-center image.png"
-        />
-        <text class="self-center text" :style="{ color: styles.textColor }"
-          >啊哦！暂无数据哦~</text
-        >
-        <text class="self-center text_2">下拉也可以刷新</text>
-        <view class="flex-col justify-start items-center relative group_2">
-          <view
-            class="flex-col justify-start items-center text-wrapper pos"
-            @click="buttonRefresh()"
-            ><text class="text_3">刷新</text></view
-          >
-        </view>
-      </view>
-
-      <view v-if="this.privacy.length != 0">
+      <view>
         <view class="flex-col page space-y-252">
           <view class="flex-col">
-            <view class="group_1" v-for="(item, index) in privacy" :key="index">
+            <view class="group_1">
               <text class="font_2" :style="{ color: styles.textColor }">
-                {{ item.title }}
+                我们如何收集和使用您的个人信息
               </text>
               <text class="font_1">
-                {{ item.content }}
+                {{
+                  '1、您的账号密码将会保存在您的设备，韶院劳动课助手（以下简称"小程序"）不会收集和储存您的账号信息。\n2、对于您的个人信息，小程序只负责用于请求学校的接口，或显示在“个人信息”界面上。'
+                }}
+              </text>
+            </view>
+            <view class="group_1">
+              <text class="font_2" :style="{ color: styles.textColor }">
+                您的信息从何而来
+              </text>
+              <text class="font_1">
+                {{
+                  "1、小程序请求的所有数据均由韶关学院“微课程”抓包而来，我们并不具备您的信息所有权。\n2、企业微信登录只调用了企业微信公众平台接口，是否授权本小程序均由您决定。"
+                }}
+              </text>
+            </view>
+            <view class="group_1">
+              <text class="font_2" :style="{ color: styles.textColor }">
+                功能与责任说明
+              </text>
+              <text class="font_1">
+                {{
+                  "1、小程序签到、签退将会在系统中保存对应的信息，但有些老师依旧会手动核对劳动人员名单，手动筛除你的分数。\n2、小程序会伪造劳动签到的时间以及签退的时间，所以您并不需要等待间隔15分钟再签退。\n3、如果您因为使用本小程序签到、签退，而没有得到应得的学分，很可能是老师手动核对了名单，小程序不负任何责任。\n4、小程序打赏功能仅视为您对我们产出的认可，不具备任何商业性质。\n5、如您有任何异议请及时联系我。"
+                }}
               </text>
             </view>
           </view>
@@ -77,47 +77,12 @@ export default {
       styles: {
         textColor: "rgba(0,0,0,0)",
       },
-      privacy: [],
-      isOnRefresh: false,
     };
   },
   computed: {
     // 监听主题变化，改写data值
     changeStyles() {
       this.$data.styles.textColor = app.$getThemeStyle(["color-1"]).color;
-    },
-  },
-  async onLoad() {
-    await this.getPrivacy();
-  },
-  methods: {
-    async getPrivacy() {
-      let privacy = await uni.$api.getPrivacy();
-      this.privacy = privacy;
-    },
-    async onRefresh() {
-      // 启用下拉刷新
-      this.isOnRefresh = true;
-      // 仅在微信小程序中使用wx调用震动api
-      // #ifdef MP-WEIXIN
-      wx.vibrateShort({
-        type: "medium",
-      });
-      // #endif
-      // 请求数据
-      await this.getPrivacy().finally(() => {
-        // 收起下拉刷新
-        this.isOnRefresh = false;
-      });
-    },
-    async buttonRefresh() {
-      // 仅在微信小程序中使用wx调用震动api
-      // #ifdef MP-WEIXIN
-      wx.vibrateShort({
-        type: "medium",
-      });
-      // #endif
-      await this.getPrivacy();
     },
   },
 };
