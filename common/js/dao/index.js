@@ -1,183 +1,68 @@
-import {
-  AGConnectCloudDBExceptionCode,
-  CloudDBZoneQuery,
-} from "@hw-agconnect/database";
+import Client from "./client.js";
+import { SGULabor_config } from "./model/js/SGULabor_config.js";
+import { SGULabor_laborLocation } from "./model/js/SGULabor_laborLocation.js";
 
-import Agconnect from "@hw-agconnect/api";
-
-import { SGULabor_setting } from "@/common/js/dao/model/SGULabor_setting";
-
-import { getCloudDBZone } from "@/common/js/config/agcConfig/agcConfig.js";
-
-let listenerHandler = null;
-let subscribePromise = null;
-let signInPromise = null;
-let settingChangeCallback = null;
-let subscribedSettingKey = "privacy";
-
-function getExceptionCode(e) {
-  if (!e) {
-    return AGConnectCloudDBExceptionCode.Ok;
-  }
-
-  return typeof e.getCode === "function" ? e.getCode() : e.code;
-}
-
-async function ensureLogin() {
-  if (signInPromise) {
-    return signInPromise;
-  }
-
-  signInPromise = (async () => {
-    const currentUser = await Agconnect.auth().getCurrentUser();
-    if (currentUser) {
-      return currentUser;
-    }
-
-    return Agconnect.auth().signInAnonymously();
-  })();
-
-  try {
-    return await signInPromise;
-  } catch (e) {
-    signInPromise = null;
-    throw e;
+function requirePrimaryKey(name, value) {
+  if (typeof value !== "string" || value.length === 0) {
+    throw new TypeError(`${name} must be a non-empty string`);
   }
 }
 
-const onSnapshotListener = {
-  onSnapshot: async (snapshot, e) => {
-    try {
-      if (getExceptionCode(e) !== AGConnectCloudDBExceptionCode.Ok) {
-        console.error("subscribeSnapshot error");
-        console.error(e);
-        return;
-      }
-
-      console.log("subscribeSnapshot success");
-      if (snapshot) {
-        console.log(normalizeSettingObjects(snapshot.getSnapshotObjects()));
-        console.log(normalizeSettingObjects(snapshot.getUpsertedObjects()));
-        console.log(normalizeSettingObjects(snapshot.getDeletedObjects()));
-      }
-
-      await notifySettingChange(subscribedSettingKey);
-    } catch (error) {
-      console.error("handle subscribeSnapshot failed");
-      console.error(error);
-    }
-  },
-};
-
-function createSettingQuery(key) {
-  return CloudDBZoneQuery.where(SGULabor_setting).equalTo("key", key);
+function getField(object, getterName, fieldName) {
+  return typeof object[getterName] === "function"
+    ? object[getterName]()
+    : object[fieldName];
 }
 
-function getSnapshotObjects(snapshot) {
-  if (!snapshot) {
-    return [];
-  }
-
-  if (typeof snapshot.getSnapshotObjects === "function") {
-    return snapshot.getSnapshotObjects();
-  }
-
-  return snapshot.snapshotObjects || [];
+function normalizeConfig(object) {
+  return {
+    key: getField(object, "getKey", "key"),
+    value: getField(object, "getValue", "value"),
+  };
 }
 
-function normalizeSettingObjects(objects) {
-  return objects.map((item) => ({
-    key: item.getKey ? item.getKey() : item.key,
-    value: item.getValue ? item.getValue() : item.value,
-  }));
+function normalizeLaborLocation(object) {
+  return {
+    id: getField(object, "getId", "id"),
+    longitude: getField(object, "getLongitude", "longitude"),
+    latitude: getField(object, "getLatitude", "latitude"),
+    updateTime: getField(object, "getUpdateTime", "updateTime"),
+  };
 }
 
-async function subscribeSnapshot(callback) {
-  return subscribeSetting("privacy", callback);
+async function queryConfig(key) {
+  requirePrimaryKey("key", key);
+
+  const objects = await Client.query(SGULabor_config, (query) => {
+    query.equalTo("key", key);
+  });
+
+  return objects.map(normalizeConfig);
 }
 
-async function subscribeSetting(key, callback) {
-  subscribedSettingKey = key;
-  settingChangeCallback = callback;
-
-  if (listenerHandler) {
-    await notifySettingChange(subscribedSettingKey);
-    return listenerHandler;
-  }
-
-  if (subscribePromise) {
-    return subscribePromise;
-  }
-
-  subscribePromise = doSubscribeSetting(subscribedSettingKey);
-
-  try {
-    listenerHandler = await subscribePromise;
-    return listenerHandler;
-  } catch (e) {
-    subscribePromise = null;
-    throw e;
-  }
+async function getConfigValue(key) {
+  const configs = await queryConfig(key);
+  return configs[0]?.value;
 }
 
-async function doSubscribeSetting(key) {
-  try {
-    await ensureLogin();
+async function queryLaborLocation(id) {
+  requirePrimaryKey("id", id);
 
-    const cloudDBZone = await getCloudDBZone();
-    const query = createSettingQuery(key);
-    console.log("subscribeSnapshot query conditions");
-    console.log(query.getQueryConditions());
+  const objects = await Client.query(SGULabor_laborLocation, (query) => {
+    query.equalTo("id", id);
+  });
 
-    await notifySettingChange(key);
-
-    return await cloudDBZone.subscribeSnapshot(query, onSnapshotListener);
-  } catch (e) {
-    console.error("subscribeSnapshot error");
-    console.error(e);
-    throw e;
-  }
+  return objects.map(normalizeLaborLocation);
 }
 
-async function removeSnapshot() {
-  if (!listenerHandler) {
-    return;
-  }
-
-  try {
-    await listenerHandler.remove();
-  } finally {
-    listenerHandler = null;
-    subscribePromise = null;
-  }
-}
-
-async function querySetting(key) {
-  await ensureLogin();
-
-  const cloudDBZone = await getCloudDBZone();
-  const snapshot = await cloudDBZone.executeQuery(createSettingQuery(key));
-  const objects = normalizeSettingObjects(getSnapshotObjects(snapshot));
-
-  console.log("querySetting success", key);
-  console.log(objects);
-
-  return objects;
-}
-
-async function notifySettingChange(key) {
-  const objects = await querySetting(key);
-
-  if (typeof settingChangeCallback === "function") {
-    settingChangeCallback(objects);
-  }
-
-  return objects;
+async function getLaborLocation(id) {
+  const locations = await queryLaborLocation(id);
+  return locations[0];
 }
 
 export default {
-  subscribeSnapshot,
-  subscribeSetting,
-  removeSnapshot,
-  querySetting,
+  queryConfig,
+  getConfigValue,
+  queryLaborLocation,
+  getLaborLocation,
 };

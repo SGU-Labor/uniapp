@@ -533,7 +533,7 @@ export default {
                 class_id: laborData.jx0404id,
                 checkTime: checkTime,
                 showLoading: false,
-                studentID: this.studentID,
+                userId: this.studentID,
               })
               .finally(async () => {
                 // 关闭提示
@@ -652,7 +652,7 @@ export default {
                 class_id: laborData.jx0404id,
                 checkTime: checkTime,
                 showLoading: false,
-                studentID: this.studentID,
+                userId: this.studentID,
               })
               .finally(async () => {
                 // 关闭提示
