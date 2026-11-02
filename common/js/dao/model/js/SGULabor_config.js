@@ -6,7 +6,7 @@
 class SGULabor_config {
     constructor() {
         this.key = undefined;
-        this.value = "";
+        this.value = undefined;
         this.version = 1;
     }
 
