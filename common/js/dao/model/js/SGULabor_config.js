@@ -6,7 +6,8 @@
 class SGULabor_config {
     constructor() {
         this.key = undefined;
-        this.value = undefined;
+        this.value = "";
+        this.version = 1;
     }
 
     setKey(key) {
@@ -23,6 +24,14 @@ class SGULabor_config {
 
     getValue() {
         return this.value;
+    }
+
+    setVersion(version) {
+        this.version = version;
+    }
+
+    getVersion() {
+        return this.version;
     }
 }
 
