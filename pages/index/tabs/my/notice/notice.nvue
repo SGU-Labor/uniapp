@@ -218,6 +218,7 @@ export default {
       expandedIndex: null,
       previewCount: 6,
       isShowingAll: false,
+      isLoading: false,
       isOnRefresh: false,
     };
   },
@@ -271,14 +272,37 @@ export default {
   },
   methods: {
     async getNotice() {
-      let notice = await uni.$api.getNotice();
-      // 为图片地址补充当前主题标识。
-      notice = JSON.parse(
-        JSON.stringify(notice).replaceAll("{{THEME}}", app.$getTheme()),
-      );
-      this.notice = notice;
-      this.expandedIndex =
-        this.getSectionCount(this.activeSection) > 0 ? 0 : null;
+      if (this.isLoading) {
+        return;
+      }
+
+      this.setLoading(true);
+
+      try {
+        let notice = await uni.$api.getNotice();
+        // 为图片地址补充当前主题标识。
+        notice = JSON.parse(
+          JSON.stringify(notice).replaceAll("{{THEME}}", app.$getTheme()),
+        );
+        this.notice = notice;
+        this.expandedIndex =
+          this.getSectionCount(this.activeSection) > 0 ? 0 : null;
+      } finally {
+        this.setLoading(false);
+      }
+    },
+    setLoading(isLoading) {
+      this.isLoading = isLoading;
+
+      if (isLoading) {
+        uni.showLoading({
+          title: "数据加载中...",
+          mask: true,
+        });
+        return;
+      }
+
+      uni.hideLoading();
     },
     getSectionCount(key) {
       return Array.isArray(this.notice[key]) ? this.notice[key].length : 0;
