@@ -1,7 +1,11 @@
 import Agconnect from "@hw-agconnect/api";
 import "@hw-agconnect/storage/dist/index.wx.js";
 import "@hw-agconnect/network/dist/index.wx.js";
-import { AGConnectCloudDB, CloudDBZoneConfig } from "@hw-agconnect/database";
+// UniApp 会优先解析 browser 入口，小程序必须显式使用微信版 Cloud DB。
+import {
+  AGConnectCloudDB,
+  CloudDBZoneConfig,
+} from "@hw-agconnect/database/dist/index.js";
 import { default as schema } from "@/common/js/dao/app-schema";
 
 const agConnectConfig = {

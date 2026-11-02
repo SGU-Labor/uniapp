@@ -121,8 +121,22 @@ export default {
       noPage: true,
     });
   },
-  onReady() {
-    this.createInterstitialAd();
+  async onReady() {
+    let noticeNavigationStarted = false;
+
+    if (this.$store.state.settingConfig.enableNotice) {
+      try {
+        // 启动页只负责监听和缓存，等首页稳定后再显示，避免被 reLaunch 销毁。
+        noticeNavigationStarted = await uni.$api.startNotice();
+      } catch (error) {
+        console.error("首页启动公告失败");
+        console.error(error);
+      }
+    }
+
+    // 公告弹窗结束后再显示插屏广告，避免两个顶层弹层互相覆盖。
+    // 如果正在跳转通知中心，则只创建广告实例，不在页面切换时强制展示。
+    this.createInterstitialAd(!noticeNavigationStarted);
   },
   onLoad(options) {
     let tab = this.tabs.filter((x) => x.name === options.tab)[0];
@@ -289,13 +303,15 @@ export default {
       // }, '', `#/?tab=${name}`)
       // #endif
     },
-    async createInterstitialAd() {
+    async createInterstitialAd(showImmediately = true) {
       // 在页面onLoad回调事件中创建插屏广告实例
       if (this.$store.state.settingConfig.enableAd && wx.createInterstitialAd) {
         this.interstitialAd = wx.createInterstitialAd({
           adUnitId: "adunit-112d66b0c4e080e7",
         });
-        this.showInterstitialAd();
+        if (showImmediately) {
+          this.showInterstitialAd();
+        }
       }
     },
     showInterstitialAd() {

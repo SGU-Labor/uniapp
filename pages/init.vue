@@ -99,7 +99,7 @@ export default {
     // 使用本地缓存的个人信息判断今天是否为生日。
     await this.showBirthdayCelebrationIfNeeded();
 
-    // 生日庆祝结束后再监听新公告，避免两个弹窗重叠。
+    // 生日庆祝结束后再监听新公告；启动页只缓存变更，由实际页面就绪后展示。
     if (Store.state.settingConfig.enableNotice) {
       uni.$api.subscribeNotice().catch((error) => {
         console.error("启动公告数据监听失败");

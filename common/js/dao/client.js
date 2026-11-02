@@ -2,7 +2,7 @@ import Agconnect from "@hw-agconnect/api";
 import {
   AGConnectCloudDBExceptionCode,
   CloudDBZoneQuery,
-} from "@hw-agconnect/database";
+} from "@hw-agconnect/database/dist/index.js";
 
 import { getCloudDBZone } from "@/common/js/config/agcConfig/agcConfig.js";
 
