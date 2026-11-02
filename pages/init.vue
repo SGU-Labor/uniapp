@@ -22,12 +22,18 @@
         >{{ countDownInfo }}</text
       >
     </view>
+    <birthday-celebration
+      v-if="showBirthdayCelebration"
+      :name="birthdayName"
+      @close="closeBirthdayCelebration"
+    ></birthday-celebration>
   </view>
 </template>
 
 <script>
 import dayjs from "dayjs";
 import Store from "@/store";
+import BirthdayCelebration from "@/components/birthday-celebration/birthday-celebration.vue";
 
 let app = {};
 // #ifdef MP-WEIXIN
@@ -42,24 +48,21 @@ app = getApp({
 // #endif
 
 export default {
+  components: {
+    BirthdayCelebration,
+  },
   data() {
     return {
       loading: true,
       countDownInfo: "",
+      showBirthdayCelebration: false,
+      birthdayName: "",
     };
   },
   created() {
     this.$em = app.$em;
   },
   async onLoad(options) {
-    // 添加监听器监控新公告
-    if (Store.state.settingConfig.enableNotice) {
-      uni.$api.subscribeNotice().catch((error) => {
-        console.error("启动公告数据监听失败");
-        console.error(error);
-      });
-    }
-
     // 获取校园网开放时间范围
     let campusNetOpenRange = Store.state.settingConfig.campusNetOpenRange;
 
@@ -93,6 +96,17 @@ export default {
     // 处理token拦截器
     await uni.$api.isTokenEffective();
 
+    // 使用本地缓存的个人信息判断今天是否为生日。
+    await this.showBirthdayCelebrationIfNeeded();
+
+    // 生日庆祝结束后再监听新公告，避免两个弹窗重叠。
+    if (Store.state.settingConfig.enableNotice) {
+      uni.$api.subscribeNotice().catch((error) => {
+        console.error("启动公告数据监听失败");
+        console.error(error);
+      });
+    }
+
     // 验证通过，跳转页面
     // 获取要跳转的页面路径，如果没有则返回首页路径
     let redirectPath = options.redirect || "/pages/index/index";
@@ -108,6 +122,38 @@ export default {
         url: decodeURIComponent(redirectPath),
       });
     }, 250);
+  },
+  methods: {
+    showBirthdayCelebrationIfNeeded() {
+      const userInfo = uni.getStorageSync("userInfo") || {};
+      const birthday = String(userInfo.dateBirth || "").replace(/\D/g, "");
+      const today = dayjs().format("YYYY-MM-DD");
+      const isBirthday =
+        birthday.length === 8 &&
+        birthday.slice(4, 8) === dayjs().format("MMDD");
+      const studentID = userInfo.studentID || "unknown";
+      const storageKey = `birthdayCelebrated:${studentID}:${today}`;
+
+      if (!isBirthday || uni.getStorageSync(storageKey)) {
+        return Promise.resolve();
+      }
+
+      this.birthdayName = userInfo.name || "同学";
+      uni.setStorageSync(storageKey, true);
+      this.showBirthdayCelebration = true;
+
+      return new Promise((resolve) => {
+        this.birthdayCelebrationResolve = resolve;
+      });
+    },
+    closeBirthdayCelebration() {
+      this.showBirthdayCelebration = false;
+
+      if (this.birthdayCelebrationResolve) {
+        this.birthdayCelebrationResolve();
+        this.birthdayCelebrationResolve = null;
+      }
+    },
   },
 };
 </script>
