@@ -154,10 +154,15 @@
                   }}</text></view
                 >
               </view>
-              <!-- 考勤时间 -->
-              <text selectable user-select class="font_2 text_13"
-                >考勤记录时间：{{ data.displayText.attendanceText }}</text
-              >
+              <!-- 考勤标题固定在左侧，右侧文案独立换行。 -->
+              <view class="flex-row items-start attendance-row">
+                <text selectable user-select class="font_2 attendance-label"
+                  >考勤记录时间：</text
+                >
+                <text selectable user-select class="font_2 attendance-value">{{
+                  data.displayText.attendanceText
+                }}</text>
+              </view>
             </view>
           </view>
         </view>
@@ -671,10 +676,24 @@ export default {
     color: #999999;
   }
 
-  .text_13 {
+  .attendance-row {
+    width: 100%;
     margin-top: 10rpx;
     padding: 6.13rpx 0;
-    white-space: nowrap;
+
+    .attendance-label {
+      flex-shrink: 0;
+      line-height: 34rpx;
+      white-space: nowrap;
+    }
+
+    .attendance-value {
+      flex: 1;
+      min-width: 0;
+      line-height: 34rpx;
+      white-space: normal;
+      word-break: break-all;
+    }
   }
 }
 
