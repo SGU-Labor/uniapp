@@ -695,7 +695,9 @@ export default {
       });
     },
     async getStudentId() {
-      let res = await uni.$api.getUserInfo();
+      let res = await uni.$api.getUserInfo({
+        showLoading: false,
+      });
       this.studentID = res.studentID;
     },
     async getLaborList() {

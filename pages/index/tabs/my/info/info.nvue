@@ -266,7 +266,7 @@
 </template>
 
 <script>
-import { mapState } from "vuex";
+import {mapState} from "vuex";
 
 let app = {};
 // #ifdef MP-WEIXIN
@@ -288,7 +288,6 @@ export default {
         textFrameBackgroundColor: "rgba(0,0,0,0)",
         textColor: "rgba(0,0,0,0)",
       },
-      isLoading: false,
       isOnRefresh: false,
       showAd: {},
       enableAd: this.$store.state.settingConfig.enableAd,
@@ -299,31 +298,9 @@ export default {
   },
   methods: {
     async getUserInfo() {
-      if (this.isLoading) {
-        return;
-      }
-
-      this.setLoading(true);
-
-      try {
-        const userInfo = await uni.$api.getUserInfo({ showLoading: false });
-        this.userInfo = userInfo;
-      } finally {
-        this.setLoading(false);
-      }
-    },
-    setLoading(isLoading) {
-      this.isLoading = isLoading;
-
-      if (isLoading) {
-        uni.showLoading({
-          title: "数据加载中...",
-          mask: true,
-        });
-        return;
-      }
-
-      uni.hideLoading();
+      this.userInfo = await uni.$api.getUserInfo({
+        unUseCache: true,
+      });
     },
     async onRefresh() {
       // 启用下拉刷新
