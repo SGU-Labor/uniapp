@@ -1,4 +1,24 @@
 {
+  "name": "sgu-labor",
+  "private": true,
+  "description": "基于 uni-app 开发的韶关学院劳动课助手",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SGU-Labor/uniapp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SGU-Labor/uniapp/issues"
+  },
+  "homepage": "https://github.com/SGU-Labor/uniapp#readme",
+  "scripts": {
+    "format:check": "prettier . --check",
+    "format:fix": "prettier . --write"
+  },
+  "engines": {
+    "node": ">=20",
+    "npm": ">=10"
+  },
   "dependencies": {
     "@hw-agconnect/database": "^1.5.1",
     "@hw-agconnect/function": "^1.5.1",

@@ -81,7 +81,8 @@ SGU-Labor 是一款基于 uni-app 开发的韶关学院劳动课助手，提供�
 项目使用 Prettier 统一代码风格。修改后可按需执行：
 
 ```bash
-npx prettier --write "**/*.{js,json,vue,nvue,css,scss,md}"
+npm run format:check
+npm run format:fix
 ```
 
 请避免格式化 `uni_modules` 中未修改的第三方源码，以免产生大量无关变更。

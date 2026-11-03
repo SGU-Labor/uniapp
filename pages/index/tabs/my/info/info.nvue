@@ -266,7 +266,7 @@
 </template>
 
 <script>
-import {mapState} from "vuex";
+import { mapState } from "vuex";
 
 let app = {};
 // #ifdef MP-WEIXIN
