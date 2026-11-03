@@ -477,6 +477,23 @@ export default {
       // 劳动课开始时间
       let startTime = dayjs(laborData.ldksksj, "YYYY-MM-DD HH:mm");
 
+      if (dayjs().isBefore(startTime)) {
+        let shouldContinue = await new Promise((resolve) => {
+          uni.showModal({
+            title: "提示",
+            content: "当前未到上课时间，签到可能失败，是否继续尝试签到",
+            confirmText: "是",
+            cancelText: "否",
+            success: (res) => resolve(res.confirm),
+            fail: () => resolve(false),
+          });
+        });
+
+        if (!shouldContinue) {
+          return;
+        }
+      }
+
       // 劳动课结束时间
       let endTime = dayjs(laborData.ldkxksj, "YYYY-MM-DD HH:mm");
 
