@@ -4,46 +4,46 @@
  */
 
 class SGULabor_laborLocation {
-    constructor() {
-        this.id = undefined;
-        this.longitude = undefined;
-        this.latitude = undefined;
-        this.updateTime = undefined;
-    }
+  constructor() {
+    this.id = undefined;
+    this.longitude = undefined;
+    this.latitude = undefined;
+    this.updateTime = undefined;
+  }
 
-    setId(id) {
-        this.id = id;
-    }
+  setId(id) {
+    this.id = id;
+  }
 
-    getId() {
-        return this.id;
-    }
+  getId() {
+    return this.id;
+  }
 
-    setLongitude(longitude) {
-        this.longitude = longitude;
-    }
+  setLongitude(longitude) {
+    this.longitude = longitude;
+  }
 
-    getLongitude() {
-        return this.longitude;
-    }
+  getLongitude() {
+    return this.longitude;
+  }
 
-    setLatitude(latitude) {
-        this.latitude = latitude;
-    }
+  setLatitude(latitude) {
+    this.latitude = latitude;
+  }
 
-    getLatitude() {
-        return this.latitude;
-    }
+  getLatitude() {
+    return this.latitude;
+  }
 
-    setUpdateTime(updateTime) {
-        this.updateTime = updateTime;
-    }
+  setUpdateTime(updateTime) {
+    this.updateTime = updateTime;
+  }
 
-    getUpdateTime() {
-        return this.updateTime;
-    }
+  getUpdateTime() {
+    return this.updateTime;
+  }
 }
 
-SGULabor_laborLocation.className = 'SGULabor_laborLocation';
+SGULabor_laborLocation.className = "SGULabor_laborLocation";
 
-export {SGULabor_laborLocation}
+export { SGULabor_laborLocation };

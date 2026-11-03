@@ -4,28 +4,28 @@
  */
 
 class SGULabor_listener {
-    constructor() {
-        this.key = undefined;
-        this.version = 1;
-    }
+  constructor() {
+    this.key = undefined;
+    this.version = 1;
+  }
 
-    setKey(key) {
-        this.key = key;
-    }
+  setKey(key) {
+    this.key = key;
+  }
 
-    getKey() {
-        return this.key;
-    }
+  getKey() {
+    return this.key;
+  }
 
-    setVersion(version) {
-        this.version = version;
-    }
+  setVersion(version) {
+    this.version = version;
+  }
 
-    getVersion() {
-        return this.version;
-    }
+  getVersion() {
+    return this.version;
+  }
 }
 
-SGULabor_listener.className = 'SGULabor_listener';
+SGULabor_listener.className = "SGULabor_listener";
 
-export {SGULabor_listener}
+export { SGULabor_listener };

@@ -4,37 +4,37 @@
  */
 
 class SGULabor_config {
-    constructor() {
-        this.key = undefined;
-        this.value = undefined;
-        this.version = 1;
-    }
+  constructor() {
+    this.key = undefined;
+    this.value = undefined;
+    this.version = 1;
+  }
 
-    setKey(key) {
-        this.key = key;
-    }
+  setKey(key) {
+    this.key = key;
+  }
 
-    getKey() {
-        return this.key;
-    }
+  getKey() {
+    return this.key;
+  }
 
-    setValue(value) {
-        this.value = value;
-    }
+  setValue(value) {
+    this.value = value;
+  }
 
-    getValue() {
-        return this.value;
-    }
+  getValue() {
+    return this.value;
+  }
 
-    setVersion(version) {
-        this.version = version;
-    }
+  setVersion(version) {
+    this.version = version;
+  }
 
-    getVersion() {
-        return this.version;
-    }
+  getVersion() {
+    return this.version;
+  }
 }
 
-SGULabor_config.className = 'SGULabor_config';
+SGULabor_config.className = "SGULabor_config";
 
-export {SGULabor_config}
+export { SGULabor_config };
