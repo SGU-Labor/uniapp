@@ -80,7 +80,7 @@
                 <!-- 每条文案各渲染一行，兼容两行和三行提示。 -->
                 <view
                   v-for="(text, tipIndex) in data.displayText.statusIconText"
-                  :key="'status-icon-tip-' + tipIndex"
+                  :key="tipIndex"
                   >{{ text }}</view
                 >
               </view>
@@ -142,7 +142,7 @@
                     <!-- 渲染当前状态对应的学分、学时提示文案。 -->
                     <view
                       v-for="(text, tipIndex) in data.displayText.scoreTipText"
-                      :key="'score-tip-' + tipIndex"
+                      :key="tipIndex"
                       >{{ text }}</view
                     >
                   </view>
