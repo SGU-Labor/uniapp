@@ -402,7 +402,7 @@ export default {
         // 审核结果不改变考勤时间，继续按实际记录显示。
         attendanceText = attendanceTime
           ? `${attendanceDate ? attendanceDate + " " : ""}${checkIn || "未签到"} ~ ${checkOut || "未签退"}`
-          : "请及时签到签退";
+          : "未签到签退，但是拿到分了";
         // 学分、学时区域的两行提示。
         scoreTipText = ["该劳动课已被老师审核", "此分数为最终分数"];
         // 审核通过，使用完成图标。
@@ -417,7 +417,7 @@ export default {
         // 审核结果不改变考勤时间，继续按实际记录显示。
         attendanceText = attendanceTime
           ? `${attendanceDate ? attendanceDate + " " : ""}${checkIn || "未签到"} ~ ${checkOut || "未签退"}`
-          : "请及时签到签退";
+          : "没有签到、签退记录，可能是因此而未通过审核";
         // 学分、学时区域的两行提示。
         scoreTipText = [
           "该劳动课已被老师审核，但没有通过",
