@@ -74,42 +74,41 @@
                 @click="vibrate()"
                 :style="{ 'background-color': styles.textFrameBackgroundColor }"
               >
-                <image
-                  class="image_5"
-                  :src="
-                    !data.lrsj
-                      ? 'https://cdn.rabig.cn/public/sgu-labor/static/images/pages/index/tabs/index/details/audit.png'
-                      : data.xf == '0'
-                        ? 'https://cdn.rabig.cn/public/sgu-labor/static/images/pages/index/tabs/index/details/unfinished.png'
-                        : 'https://cdn.rabig.cn/public/sgu-labor/static/images/pages/index/tabs/index/details/finished.png'
-                  "
-                />
+                <image class="image_5" :src="data.displayText.statusIcon" />
               </view>
               <view slot="content">
-                <view v-if="!data.lrsj">
-                  <view>该劳动课正在审核中</view>
-                  <view>请耐心等待</view>
-                </view>
-                <view v-else-if="data.xf == '0'">
-                  <view>很抱歉，该劳动课没有拿到分</view>
-                  <view>请注意及时签到、签退</view>
-                </view>
-                <view v-else>
-                  <view>恭喜恭喜，有分啦</view>
-                  <view>你又完成了一次劳动课</view>
-                </view>
+                <!-- 每条文案各渲染一行，兼容两行和三行提示。 -->
+                <view
+                  v-for="(text, tipIndex) in data.displayText.statusIconText"
+                  :key="'status-icon-tip-' + tipIndex"
+                  >{{ text }}</view
+                >
               </view>
             </zb-tooltip>
             <!-- 一个消息框 -->
             <view class="flex-col items-start flex-auto">
-              <!-- 姓名 -->
-              <text
-                selectable
-                user-select
-                class="text_4"
-                :style="{ color: styles.detailsTextColor }"
-                >{{ data.xsxm }}</text
-              >
+              <!-- 姓名、审核时间 -->
+              <view class="flex-row items-center name-row">
+                <text
+                  selectable
+                  user-select
+                  class="text_4 student-name"
+                  :style="{ color: styles.detailsTextColor }"
+                  >{{ data.xsxm }}</text
+                >
+                <!-- 只有两种“已审核”状态显示审核时间，判断依据统一使用状态枚举。 -->
+                <view
+                  v-if="
+                    data.laborStatus === laborStatusEnum.REVIEWED_WITH_SCORE ||
+                    data.laborStatus === laborStatusEnum.REVIEWED_WITHOUT_SCORE
+                  "
+                  class="review-time-tag"
+                >
+                  <text selectable user-select class="review-time-text"
+                    >审核时间：{{ data.lrsj }}</text
+                  >
+                </view>
+              </view>
               <!-- 班级 -->
               <view
                 class="flex-col justify-start view_2"
@@ -140,36 +139,24 @@
                     ></view
                   >
                   <view slot="content">
-                    <view v-if="!data.lrsj">
-                      <view>该劳动课正在审核中</view>
-                      <view>此分数不是最终分数，请耐心等待</view>
-                    </view>
-                    <view v-else>
-                      <view>该劳动课已被老师审核</view>
-                      <view>此分数为最终分数</view>
-                    </view>
+                    <!-- 渲染当前状态对应的学分、学时提示文案。 -->
+                    <view
+                      v-for="(text, tipIndex) in data.displayText.scoreTipText"
+                      :key="'score-tip-' + tipIndex"
+                      >{{ text }}</view
+                    >
                   </view>
                 </zb-tooltip>
+                <!-- 当前记录的简短状态：待签到、待签退、待审核或审核结果。 -->
                 <view class="flex-col justify-start text-wrapper-1"
                   ><text selectable user-select class="font_7 text_5">{{
-                    data.lrsj
-                      ? data.xf == "0"
-                        ? "没有分哦"
-                        : "拿到分啦"
-                      : "待审核"
+                    data.displayText.statusText
                   }}</text></view
                 >
               </view>
               <!-- 考勤时间 -->
               <text selectable user-select class="font_2 text_13"
-                >考勤记录时间：{{
-                  data.dksj
-                    ? data.dkrq +
-                      data.dksj.slice(0, 5) +
-                      " ~ " +
-                      (data.dksj.length > 6 ? data.dksj.slice(6) : "未签退")
-                    : "请及时签到签退"
-                }}</text
+                >考勤记录时间：{{ data.displayText.attendanceText }}</text
               >
             </view>
           </view>
@@ -192,11 +179,40 @@ app = getApp({
 });
 // #endif
 
+/**
+ * 劳动课记录状态枚举。
+ *
+ * 页面只使用枚举区分状态，不直接判断 lrsj、dksj 或 xf。
+ * 原始字段到枚举的转换规则统一维护在 getLaborStatus 中。
+ *
+ * @readonly
+ * @enum {String}
+ */
+const LABOR_STATUS = Object.freeze({
+  // 未审核，签到和签退都不存在。
+  NO_ATTENDANCE: "NO_ATTENDANCE",
+  // 未审核，只有签到时间，等待签退。
+  ONLY_CHECK_IN: "ONLY_CHECK_IN",
+  // 未审核，只有签退时间，等待补签到。
+  ONLY_CHECK_OUT: "ONLY_CHECK_OUT",
+  // 未审核，签到和签退都存在，等待老师审核。
+  PENDING_REVIEW: "PENDING_REVIEW",
+  // 已审核，实际得分不为 "0"。
+  REVIEWED_WITH_SCORE: "REVIEWED_WITH_SCORE",
+  // 已审核，实际得分为 "0"。
+  REVIEWED_WITHOUT_SCORE: "REVIEWED_WITHOUT_SCORE",
+});
+
 export default {
   data() {
     return {
+      // 暴露给模板，用于审核时间等需要按状态显示的元素。
+      laborStatusEnum: LABOR_STATUS,
+      // 当前登录学生的学号，用于将本人记录排在列表最前面。
       studentID: undefined,
+      // 从详情页路由参数中取得的劳动课 ID。
       class_id: undefined,
+      // 接口原始记录、状态枚举和展示内容组合后的列表。
       detailList: [],
       isOnRefresh: false,
       showAd: {},
@@ -231,15 +247,222 @@ export default {
     await this.getLaborDetails();
   },
   methods: {
+    /**
+     * 第一部分：只负责判断记录属于六种状态中的哪一种。
+     * 后续修改状态规则时，只修改这个函数。
+     *
+     * 判断优先级：
+     * 1. lrsj 不为空时代表已经审核，直接用 xf 区分有分和没分；
+     * 2. lrsj 为空时才解析 dksj，按签到、签退是否存在区分四种未审核状态。
+     *
+     * 接口中的 dksj 固定使用“签到时间~签退时间”格式：
+     * - ""：没有考勤；
+     * - "18:15~"：只有签到；
+     * - "~19:58"：只有签退；
+     * - "18:15~19:58"：签到、签退都有。
+     *
+     * @param {Object} data 接口返回的一条劳动课记录
+     * @returns {String} LABOR_STATUS 中的一个状态值
+     */
+    getLaborStatus(data) {
+      // 去掉 dksj 首尾空格，空字符串可以直接代表没有考勤。
+      const attendanceTime = data.dksj.trim();
+      // “~”左侧保存签到时间，右侧保存签退时间。
+      const [checkIn = "", checkOut = ""] = attendanceTime
+        .split("~")
+        .map((time) => time.trim());
+
+      // 已审核状态优先级最高，不再根据签到、签退时间返回待处理状态。
+      if (data.lrsj !== "") {
+        // 审核后 xf 是实际得分："0" 为没有分，其他值为拿到分。
+        return data.xf === "0"
+          ? LABOR_STATUS.REVIEWED_WITHOUT_SCORE
+          : LABOR_STATUS.REVIEWED_WITH_SCORE;
+      }
+      // dksj 为空表示既没有签到，也没有签退。
+      if (attendanceTime === "") {
+        return LABOR_STATUS.NO_ATTENDANCE;
+      }
+      // ~ 前有时间、后无时间，表示只有签到。
+      if (checkIn && !checkOut) {
+        return LABOR_STATUS.ONLY_CHECK_IN;
+      }
+      // ~ 前无时间、后有时间，表示只有签退。
+      if (!checkIn && checkOut) {
+        return LABOR_STATUS.ONLY_CHECK_OUT;
+      }
+      // 其余合法格式只剩签到、签退都有，状态为等待审核。
+      return LABOR_STATUS.PENDING_REVIEW;
+    },
+    /**
+     * 第二部分：只负责把状态转换成页面文案和图标。
+     * 后续修改文案时，只修改这个函数。
+     * 此函数不再判断 lrsj 或 xf，所有分支都只比较 laborStatus 枚举。
+     *
+     * @param {Object} data 接口返回的一条劳动课记录
+     * @param {String} laborStatus getLaborStatus 返回的状态枚举
+     * @returns {{
+     *   statusText: String,
+     *   attendanceText: String,
+     *   scoreTipText: String[],
+     *   statusIcon: String,
+     *   statusIconText: String[]
+     * }} 页面展示配置
+     */
+    getDisplayText(data, laborStatus) {
+      // dkrq 只作为可选日期前缀；即使日期为空，也不能忽略 dksj 中的考勤时间。
+      const attendanceDate = data.dkrq.trim();
+      // dksj 决定考勤时间正文，没有考勤时为空字符串。
+      const attendanceTime = data.dksj.trim();
+      // 按 ~ 拆分时间：左侧是签到时间，右侧是签退时间。
+      const [checkIn = "", checkOut = ""] = attendanceTime
+        .split("~")
+        .map((time) => time.trim());
+
+      // 尚未满足审核条件或正在等待审核时使用的图标。
+      const auditIcon =
+        "https://cdn.rabig.cn/public/sgu-labor/static/images/pages/index/tabs/index/details/audit.png";
+      // 审核通过并拿到分时使用的图标。
+      const finishedIcon =
+        "https://cdn.rabig.cn/public/sgu-labor/static/images/pages/index/tabs/index/details/finished.png";
+      // 已审核但没有拿到分时使用的图标。
+      const unfinishedIcon =
+        "https://cdn.rabig.cn/public/sgu-labor/static/images/pages/index/tabs/index/details/unfinished.png";
+
+      // 学号、学分同行右侧显示的简短状态文字。
+      let statusText;
+      // “考勤记录时间：”后面显示的文字。
+      let attendanceText;
+      // 点击“学分、学时”后逐行显示的提示文案。
+      let scoreTipText;
+      // 左侧状态图标的图片地址。
+      let statusIcon;
+      // 点击左侧状态图标后逐行显示的提示文案。
+      let statusIconText;
+
+      // 1. 完全没有考勤
+      if (laborStatus === LABOR_STATUS.NO_ATTENDANCE) {
+        // 下一步应先签到。
+        statusText = "待签到";
+        // dksj 为空，说明签到和签退都没有。
+        attendanceText = "请及时签到签退";
+        // 数组中的每个元素会在学分提示框中独占一行。
+        scoreTipText = ["该劳动课未签到并签退", "开课老师无法审核"];
+        // 当前还不能审核，使用待审核图标。
+        statusIcon = auditIcon;
+        // 数组中的每个元素会在状态图标提示框中独占一行。
+        statusIconText = [
+          "该劳动课还未签到并签退",
+          "请先签到并签退，否则开课老师无法审核",
+        ];
+      }
+      // 2. 只有签到时间
+      else if (laborStatus === LABOR_STATUS.ONLY_CHECK_IN) {
+        // 下一步需要签退。
+        statusText = "待签退";
+        // 显示签到时间，并把缺失的签退时间显示为“未签退”。
+        attendanceText = `${attendanceDate ? attendanceDate + " " : ""}${checkIn} ~ 未签退`;
+        // 学分、学时区域的两行提示。
+        scoreTipText = ["该劳动课未签退", "开课老师无法审核"];
+        // 当前还不能审核，使用待审核图标。
+        statusIcon = auditIcon;
+        // 状态图标区域的两行提示。
+        statusIconText = ["该劳动课还未签退", "请先签退，否则开课老师无法审核"];
+      }
+      // 3. 只有签退时间
+      else if (laborStatus === LABOR_STATUS.ONLY_CHECK_OUT) {
+        // 下一步需要补签到。
+        statusText = "待签到";
+        // 把缺失的签到时间显示为“未签到”，同时显示签退时间。
+        attendanceText = `${attendanceDate ? attendanceDate + " " : ""}未签到 ~ ${checkOut}`;
+        // 学分、学时区域的两行提示。
+        scoreTipText = ["该劳动课未签到", "开课老师无法审核"];
+        // 当前还不能审核，使用待审核图标。
+        statusIcon = auditIcon;
+        // 状态图标区域的两行提示。
+        statusIconText = ["该劳动课还未签到", "请先签到，否则开课老师无法审核"];
+      }
+      // 4. 签到、签退都有，尚未审核
+      else if (laborStatus === LABOR_STATUS.PENDING_REVIEW) {
+        // 考勤完整，等待老师审核。
+        statusText = "待审核";
+        // 签到、签退时间都按接口数据正常显示。
+        attendanceText = `${attendanceDate ? attendanceDate + " " : ""}${checkIn} ~ ${checkOut}`;
+        // 学分、学时区域的两行提示。
+        scoreTipText = ["该劳动课正在审核中", "此分数不是最终分数，请耐心等待"];
+        // 尚未完成审核，使用待审核图标。
+        statusIcon = auditIcon;
+        // 状态图标区域的两行提示。
+        statusIconText = ["该劳动课正在审核中", "请耐心等待"];
+      }
+      // 5. 已审核，拿到分
+      else if (laborStatus === LABOR_STATUS.REVIEWED_WITH_SCORE) {
+        // 审核后的实际得分不是 "0"，显示拿到分。
+        statusText = "拿到分啦";
+        // 审核结果不改变考勤时间，继续按实际记录显示。
+        attendanceText = attendanceTime
+          ? `${attendanceDate ? attendanceDate + " " : ""}${checkIn || "未签到"} ~ ${checkOut || "未签退"}`
+          : "请及时签到签退";
+        // 学分、学时区域的两行提示。
+        scoreTipText = ["该劳动课已被老师审核", "此分数为最终分数"];
+        // 审核通过，使用完成图标。
+        statusIcon = finishedIcon;
+        // 状态图标区域的两行提示。
+        statusIconText = ["恭喜恭喜，有分啦", "你又完成了一次劳动课"];
+      }
+      // 6. 已审核，没有分
+      else if (laborStatus === LABOR_STATUS.REVIEWED_WITHOUT_SCORE) {
+        // lrsj 有值且实际得分为 "0"，显示没有分。
+        statusText = "没有分哦";
+        // 审核结果不改变考勤时间，继续按实际记录显示。
+        attendanceText = attendanceTime
+          ? `${attendanceDate ? attendanceDate + " " : ""}${checkIn || "未签到"} ~ ${checkOut || "未签退"}`
+          : "请及时签到签退";
+        // 学分、学时区域的两行提示。
+        scoreTipText = [
+          "该劳动课已被老师审核，但没有通过",
+          "该劳动课没有拿到分",
+        ];
+        // 审核没有通过，使用未完成图标。
+        statusIcon = unfinishedIcon;
+        // 状态图标区域的三行提示。
+        statusIconText = [
+          "很抱歉，该劳动课未通过老师审核",
+          "请注意及时签到、签退，以免影响老师审核",
+          "不过，即使完成签到、签退，也有可能被老师拒绝审批哦",
+        ];
+      }
+
+      // 把本条记录的所有展示内容交给模板统一使用。
+      return {
+        statusText,
+        attendanceText,
+        scoreTipText,
+        statusIcon,
+        statusIconText,
+      };
+    },
     async getStudentId() {
       let res = await uni.$api.getUserInfo();
       this.studentID = res.studentID;
     },
     async getLaborDetails() {
+      // 根据班级 ID 请求劳动课详情列表。
       let res = await uni.$api.getLaborDetails({
         class_id: this.class_id,
       });
-      this.detailList = res.data.list == undefined ? [] : res.data.list;
+      // 接口没有返回列表时使用空数组，避免后续 map 报错。
+      const list = res.data.list == undefined ? [] : res.data.list;
+      // 每条记录只调用一次分类函数，避免模板渲染时重复解析原始字段。
+      this.detailList = list.map((item) => {
+        // laborStatus 同时提供给文案函数和模板中的条件渲染使用。
+        const laborStatus = this.getLaborStatus(item);
+        // 创建新对象，不直接修改接口返回的原始记录。
+        return Object.assign({}, item, {
+          laborStatus,
+          displayText: this.getDisplayText(item, laborStatus),
+        });
+      });
     },
     async vibrate() {
       // 仅在微信小程序中使用wx调用震动api
@@ -361,6 +584,30 @@ export default {
     font-size: 25rpx;
     font-family: SourceHanSansCN;
     line-height: 1.4;
+  }
+
+  .name-row {
+    width: 100%;
+
+    .student-name {
+      flex-shrink: 0;
+    }
+
+    .review-time-tag {
+      margin-left: 14rpx;
+      padding: 4rpx 12rpx;
+      background-color: rgba(0, 175, 0, 0.08);
+      border: 1rpx solid rgba(0, 175, 0, 0.25);
+      border-radius: 10rpx;
+
+      .review-time-text {
+        color: rgba(0, 150, 0, 1);
+        font-size: 17rpx;
+        font-family: SourceHanSansCN;
+        line-height: 24rpx;
+        white-space: nowrap;
+      }
+    }
   }
 
   .view {
