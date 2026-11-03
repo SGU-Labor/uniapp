@@ -7,8 +7,6 @@ export default {
       // 获取userInfo
       let userInfo = uni.getStorageSync("userInfo");
 
-      console.log("请求用户信息：" + (userInfo && !config?.unUseCache));
-
       // userInfo不为空，直接返回用户信息
       if (userInfo && !config?.unUseCache) {
         resolve(userInfo);
