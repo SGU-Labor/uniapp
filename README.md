@@ -43,7 +43,7 @@ SGU-Labor 是一款基于 uni-app 开发的韶关学院劳动课助手，提供�
 
 建议准备以下工具：
 
-- HBuilderX（安装 uni-app 相关组件）
+- WebStorm（安装 Uniapp Tool 插件，推荐）/ HBuilderX（安装 uni-app 相关组件）
 - Node.js 当前维护中的 LTS 版本
 - npm
 - 微信开发者工具（运行微信小程序时需要）
@@ -58,14 +58,11 @@ SGU-Labor 是一款基于 uni-app 开发的韶关学院劳动课助手，提供�
    npm install
    ```
 
-2. 使用 HBuilderX 打开项目目录。
+2. 使用 WebStorm 打开项目目录
 
-3. 根据目标平台选择 HBuilderX 的“运行”菜单：
-   - H5：运行到浏览器，默认开发端口为 `8088`。
-   - 微信小程序：运行到微信开发者工具。
-   - App：运行到 Android/iOS 模拟器或真机。
+3. 右上角编辑配置 - 添加 UniApp - 运行微信小程序
 
-本项目暂未提供 npm 启动或构建脚本，请通过 HBuilderX 完成编译、调试和发行。
+本项目未改造成CLI项目，暂未提供 npm 启动或构建脚本；请通过 WebStorm / HBuilderX 完成编译、调试和发行。
 
 ## 配置说明
 
@@ -100,6 +97,6 @@ feat | fix | refactor | perf | style | docs | test | build | chore | ci | revert
 
 Git 自动生成的 merge、revert、fixup、squash 和 amend 提交信息会按原格式放行。
 
-## 使用说明
+## 免责说明
 
 本项目为非官方工具，与韶关学院及相关平台不存在官方隶属关系。项目依赖的学校接口或云服务可能发生变化，使用前请自行确认功能可用性，并妥善保护个人账号及数据。因使用本项目产生的风险由使用者自行承担。
