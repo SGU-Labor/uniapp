@@ -76,34 +76,29 @@ SGU-Labor 是一款基于 uni-app 开发的韶关学院劳动课助手，提供�
 
 如需部署自己的实例，请替换为自己的平台、云服务和接口配置。不要将账号密码、访问令牌或其他私密凭据提交到仓库。
 
-## 代码格式
+## 提交前检查
 
-项目使用 Prettier 统一代码风格。修改后可按需执行：
+项目将 Git Hook 保存在 `.githooks` 目录。执行 `npm install` 或 `npm ci` 时，npm 的 `prepare` 脚本会自动将当前仓库的 `core.hooksPath` 设置为 `.githooks`。如果安装依赖时使用了 `--ignore-scripts`，可手动执行：
 
 ```bash
-npm run format:check
-npm run format:fix
+npm run prepare
 ```
 
-请避免格式化 `uni_modules` 中未修改的第三方源码，以免产生大量无关变更。
+提交时，`pre-commit` 会执行 `npm run check`，检查失败时拒绝提交。Hook 不会修改或自动暂存文件；如果同一文件同时存在已暂存和未暂存的修改，Hook 也会拒绝提交，避免检查内容与实际提交内容不一致。请手动执行 `npm run fix`，检查并重新暂存修复后再次提交。
 
-## 提交规范
-
-提交信息采用 Conventional Commits 格式：
+`commit-msg` 会校验提交标题是否符合 Conventional Commits 格式：
 
 ```text
-<type>(<scope>): <message>
+<type>(<scope>)!: <message>
 ```
 
-示例：
+`scope` 必填，破坏性标记 `!` 可选。可用的 `type` 如下：
 
 ```text
-feat(labor): 添加劳动课记录筛选
-fix(login): 修复扫码登录状态未刷新
-docs(readme): 完善项目开发说明
+feat | fix | refactor | perf | style | docs | test | build | chore | ci | revert
 ```
 
-常用类型包括 `feat`、`fix`、`refactor`、`perf`、`style`、`docs`、`test`、`build` 和 `chore`。
+Git 自动生成的 merge、revert、fixup、squash 和 amend 提交信息会按原格式放行。
 
 ## 使用说明
 

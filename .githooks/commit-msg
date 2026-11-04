@@ -1,0 +1,31 @@
+#!/bin/sh
+
+set -u
+
+commit_msg_file=${1:-}
+if [ -z "$commit_msg_file" ] || [ ! -r "$commit_msg_file" ]; then
+  echo "[commit-msg] 无法读取提交信息文件，已拒绝提交。"
+  exit 1
+fi
+
+# 只校验第一行标题，正文和脚注不受限制。
+commit_subject=$(sed -n '1p' "$commit_msg_file")
+
+# 放行 Git 自动生成的 merge、revert 和自动压缩提交标题。
+git_generated_pattern='^(Merge .+|Revert ".+"|(fixup|squash|amend)! .+)$'
+if printf '%s\n' "$commit_subject" | grep -Eq "$git_generated_pattern"; then
+  exit 0
+fi
+
+# 普通提交必须包含 scope，破坏性变更标记 ! 可选。
+commit_pattern='^(feat|fix|refactor|perf|style|docs|test|build|chore|ci|revert)\([A-Za-z0-9][A-Za-z0-9_./-]*\)!?: [^[:space:]].*$'
+if printf '%s\n' "$commit_subject" | grep -Eq "$commit_pattern"; then
+  exit 0
+fi
+
+echo "[commit-msg] 提交信息格式错误，已拒绝提交。"
+echo "[commit-msg] 格式：type(scope)!: 描述"
+echo "[commit-msg] scope 必填，! 可选。"
+echo "[commit-msg] 示例：fix(login): 修复登录"
+echo "[commit-msg] 示例：feat(api)!: 调整接口"
+exit 1

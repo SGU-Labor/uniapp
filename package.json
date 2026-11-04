@@ -12,8 +12,11 @@
   },
   "homepage": "https://github.com/SGU-Labor/uniapp#readme",
   "scripts": {
+    "prepare": "git config --local core.hooksPath .githooks",
     "format:check": "prettier . --check",
-    "format:fix": "prettier . --write"
+    "check": "npm run format:check",
+    "format:fix": "prettier . --write",
+    "fix": "npm run format:fix"
   },
   "engines": {
     "node": ">=20",

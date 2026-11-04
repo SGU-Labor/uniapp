@@ -1,0 +1,30 @@
+#!/bin/sh
+
+set -u
+
+# 确保后续命令始终在当前 Git 仓库的根目录中执行。
+repo_root=$(git rev-parse --show-toplevel) || exit 1
+cd "$repo_root" || exit 1
+
+# 检查的是工作区内容。如果同一文件还有未暂存修改，暂存区可能与检查结果不一致。
+tracked_status=$(git status --porcelain=v1 --untracked-files=no) || exit 1
+partially_staged_files=$(
+  printf '%s\n' "$tracked_status" | awk 'substr($0, 1, 1) != " " && substr($0, 2, 1) != " "'
+)
+
+if [ -n "$partially_staged_files" ]; then
+  echo "[pre-commit] 以下文件同时存在已暂存和未暂存的修改："
+  printf '%s\n' "$partially_staged_files"
+  echo "[pre-commit] 请重新暂存或还原这些文件的未暂存修改后再提交。"
+  exit 1
+fi
+
+# 只检查代码，不在提交过程中修改或自动暂存文件。
+echo "[pre-commit] 正在执行 npm run check..."
+if ! npm run check; then
+  echo "[pre-commit] 检查失败，已拒绝提交。"
+  echo "[pre-commit] 请执行 npm run fix，检查并重新暂存修改后再提交。"
+  exit 1
+fi
+
+echo "[pre-commit] 所有检查均已通过。"
