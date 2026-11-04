@@ -80,12 +80,10 @@ export default {
     );
 
     // 在校园网时间范围内
-    if (
-      !(
-        currentTime.isAfter(campusNetStartTime) &&
-        currentTime.isBefore(campusNetEndTime)
-      )
-    ) {
+    if (!(
+      currentTime.isAfter(campusNetStartTime) &&
+      currentTime.isBefore(campusNetEndTime)
+    )) {
       for (let i = 7; i > 0; i--) {
         this.countDownInfo = "请勿在午夜使用小程序\n" + i + " 秒后进入 ~";
         await app.$threadSleep(1000);
