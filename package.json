@@ -28,7 +28,7 @@
     "dayjs": "^1.11.23"
   },
   "overrides": {
-    "axios": "0.34.0",
+    "axios": "1.21.0",
     "crypto-js": "4.2.0",
     "protobufjs": "7.6.6"
   },
