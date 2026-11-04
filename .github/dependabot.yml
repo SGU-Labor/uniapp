@@ -7,6 +7,10 @@ updates:
       interval: "monthly"
     open-pull-requests-limit: 5
     groups:
+      security_updates:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
       production_dependencies:
         dependency-type: "production"
         update-types:
