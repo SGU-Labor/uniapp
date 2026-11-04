@@ -25,7 +25,7 @@
   "dependencies": {
     "@hw-agconnect/database": "^1.5.1",
     "@hw-agconnect/function": "^1.5.1",
-    "dayjs": "^1.11.10"
+    "dayjs": "^1.11.23"
   },
   "devDependencies": {
     "prettier": "3.8.3"
