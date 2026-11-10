@@ -2,6 +2,21 @@ import Api from "@/common/js/api";
 import Dao from "@/common/js/dao";
 import Util from "@/common/js/util";
 
+function getWechatCode() {
+  return new Promise((resolve, reject) => {
+    uni.login({
+      success: (response) => {
+        if (response.code) {
+          resolve(response.code);
+        } else {
+          reject(new Error("未获取到 uni.login 临时凭证"));
+        }
+      },
+      fail: reject,
+    });
+  });
+}
+
 export default {
   // 获取劳动课列表
   getLaborList(config) {
@@ -71,28 +86,26 @@ export default {
 
   // 华为云函数签到、签退接口
   async checkWithoutLocation(config) {
-    return new Promise(function (resolve, reject) {
-      Util.agcRequest({
-        function:
-          "sgu-labor-ver" +
-          uni.getSystemInfoSync()["appVersion"].replaceAll(".", ""),
-        data: {
-          token: uni.getStorageSync("token"),
-          classId: config.class_id,
-          userId: config.userId,
-          checkTime: config.checkTime.format("YYYY-MM-DD HH:mm"),
-          checkType: config.type,
-        },
-        timeout: 60 * 1000,
-        ...config,
-      }).then((response) => {
-        // 统一响应体
-        resolve({
-          Message: response["message"],
-          isSuccess: response["message"] !== "未到上课地点，打卡失败！",
-        });
-      });
+    const response = await Util.agcRequest({
+      function: "sgu-labor-$latest",
+      timeout: 60 * 1000,
+      ...config,
+      createData: async () => ({
+        token: uni.getStorageSync("token"),
+        code: await getWechatCode(),
+        classId: config.class_id,
+        userId: config.userId,
+        checkTime: config.checkTime.format("YYYY-MM-DD HH:mm"),
+        checkType: config.type,
+        retryCount: 3,
+      }),
+      retryCount: 3,
     });
+
+    return {
+      Message: response["message"],
+      isSuccess: response["message"] !== "未到上课地点，打卡失败！",
+    };
   },
 
   // 签到、签退接口

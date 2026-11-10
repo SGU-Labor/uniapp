@@ -13,12 +13,22 @@ export default {
     // 设置超时时间
     functionCallable.timeout = config.timeout ?? Config.defaultTimeout;
 
-    // 请求华为云函数
-    let res = await functionCallable.call(config.data).catch((err) => {
-      return err;
-    });
+    let res;
+    let requestFailed = false;
 
-    if (!(res instanceof AGCFunctionException || res instanceof AGCError)) {
+    try {
+      // 每次尝试前可重新生成请求数据。
+      const data = config.createData ? await config.createData() : config.data;
+      res = await functionCallable.call(data);
+    } catch (err) {
+      requestFailed = true;
+      res = err;
+    }
+
+    if (
+      !requestFailed &&
+      !(res instanceof AGCFunctionException || res instanceof AGCError)
+    ) {
       // 请求成功
       return res;
     }
