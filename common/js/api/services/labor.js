@@ -99,7 +99,9 @@ export default {
     };
 
     const cloudFunctionConfig = {
-      function: "sgu-labor-$latest",
+      function:
+        "sgu-labor-ver" +
+        uni.getSystemInfoSync()["appVersion"].replaceAll(".", ""),
       timeout: 60 * 1000,
       ...config,
     };
