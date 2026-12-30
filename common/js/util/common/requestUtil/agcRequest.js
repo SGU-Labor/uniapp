@@ -17,9 +17,7 @@ export default {
     let requestFailed = false;
 
     try {
-      // 每次尝试前可重新生成请求数据。
-      const data = config.createData ? await config.createData() : config.data;
-      res = await functionCallable.call(data);
+      res = await functionCallable.call(config.data);
     } catch (err) {
       requestFailed = true;
       res = err;

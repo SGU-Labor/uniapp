@@ -73,6 +73,16 @@ SGU-Labor 是一款基于 uni-app 开发的韶关学院劳动课助手，提供�
 
 如需部署自己的实例，请替换为自己的平台、云服务和接口配置。不要将账号密码、访问令牌或其他私密凭据提交到仓库。
 
+## 云函数签到协议
+
+云函数签到使用 `path`、`retryCount`、`data` 分离的请求格式，需配合新版云函数使用：
+
+1. 调用 `uni.login` 获取新的微信 code，再调用 `/auth/sign`，将 `{ method: "MP-WEIXIN", code }` 放入 `data.verification`，完整的 `/labor/check` 目标请求放入 `data.request`。
+2. 将签名响应的 `data` 原样放入目标请求的 `_codeValidation`，再调用 `/labor/check`。业务数据放在 `data` 中，不传递微信 code。
+3. 业务网络重试复用同一份目标请求和凭证；目标 `path`、`data` 和固定 `retryCount` 保持一致。签名请求关闭封装层重试，失败后重新发起签到操作以获取新的 code。
+
+获取签名失败或业务响应码不是 `200` 时，不作为签到成功处理。
+
 ## 提交前检查
 
 项目将 Git Hook 保存在 `.githooks` 目录。执行 `npm install` 或 `npm ci` 时，npm 的 `prepare` 脚本会自动将当前仓库的 `core.hooksPath` 设置为 `.githooks`。如果安装依赖时使用了 `--ignore-scripts`，可手动执行：

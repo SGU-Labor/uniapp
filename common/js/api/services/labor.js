@@ -86,25 +86,70 @@ export default {
 
   // 华为云函数签到、签退接口
   async checkWithoutLocation(config) {
-    const response = await Util.agcRequest({
-      function: "sgu-labor-$latest",
-      timeout: 60 * 1000,
-      ...config,
-      createData: async () => ({
+    const request = {
+      path: "/labor/check",
+      retryCount: 3,
+      data: {
         token: uni.getStorageSync("token"),
-        code: await getWechatCode(),
         classId: config.class_id,
         userId: config.userId,
         checkTime: config.checkTime.format("YYYY-MM-DD HH:mm"),
         checkType: config.type,
-        retryCount: 3,
-      }),
+      },
+    };
+
+    const cloudFunctionConfig = {
+      function: "sgu-labor-$latest",
+      timeout: 60 * 1000,
+      ...config,
+    };
+
+    let code;
+    try {
+      code = await getWechatCode();
+    } catch (error) {
+      return {
+        Message:
+          error?.message || error?.errMsg || "获取微信临时凭证失败，请重试",
+        isSuccess: false,
+      };
+    }
+
+    // 签名请求关闭封装层重试，失败后重新操作以获取新的微信 code。
+    const signResponse = await Util.agcRequest({
+      ...cloudFunctionConfig,
+      data: {
+        path: "/auth/sign",
+        data: { verification: { method: "MP-WEIXIN", code }, request },
+      },
+      retryCount: 0,
+      showLoading: false,
+    });
+    if (signResponse.code !== 200) {
+      return {
+        Message: signResponse.message || "获取系统凭证失败，请重试",
+        isSuccess: false,
+      };
+    }
+    if (!signResponse.data) {
+      return {
+        Message: "云函数未返回系统凭证，请重试",
+        isSuccess: false,
+      };
+    }
+
+    // 业务网络重试复用目标请求和凭证，不再获取或传递微信 code。
+    const response = await Util.agcRequest({
+      ...cloudFunctionConfig,
+      data: { ...request, _codeValidation: signResponse.data },
       retryCount: 3,
     });
 
     return {
       Message: response["message"],
-      isSuccess: response["message"] !== "未到上课地点，打卡失败！",
+      isSuccess:
+        response["code"] === 200 &&
+        response["message"] !== "未到上课地点，打卡失败！",
     };
   },
 
